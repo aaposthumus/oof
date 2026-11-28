@@ -1,5 +1,5 @@
 {
-  "_comment": "Keys are Jolpica circuitIds. outline = file in outlines/ (bacinger/f1-circuits, MIT). file = output name, kebab-case like the backdrops. landmark/water are optional extras per circuit.",
+  "_comment": "Keys are Jolpica circuitIds. outline = file in outlines/ (bacinger/f1-circuits, MIT). file = output name, kebab-case like the backdrops. water and landmark are kept for later but not drawn now.",
   "bahrain":       {"outline": "bh-2002", "file": "bahrain"},
   "jeddah":        {"outline": "sa-2021", "file": "jeddah"},
   "albert_park":   {"outline": "au-1953", "file": "albert-park"},

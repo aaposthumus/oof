@@ -23,7 +23,7 @@ class OofDiorama extends Command
      *
      * @var string
      */
-    protected $description = 'Render the paper track dioramas with tools/diorama/render.mjs (setup: tools/diorama/README.md)';
+    protected $description = 'Render the paper track models with tools/diorama/render.mjs (setup: tools/diorama/README.md)';
 
     /**
      * Execute the console command.
