@@ -77,7 +77,9 @@ class OofStatus extends Command
         $this->components->twoColumnDetail('Total', number_format($total));
         $this->components->twoColumnDetail('Normalized', number_format($total - $rawOnlyTotal - $pending->sum()));
         $this->components->twoColumnDetail('Pending', number_format($pending->sum()).$this->bySource($pending->all()));
-        $this->components->twoColumnDetail('Stored raw only', number_format($rawOnlyTotal).' (OpenF1 '.implode(', ', config('openf1.raw_only_endpoints')).')');
+        if (config('openf1.raw_only_endpoints') !== []) {
+            $this->components->twoColumnDetail('Stored raw only', number_format($rawOnlyTotal).' (OpenF1 '.implode(', ', config('openf1.raw_only_endpoints')).')');
+        }
         $this->components->twoColumnDetail('Last fetched', $latestFetch ?? 'never');
     }
 

@@ -43,3 +43,17 @@ Schedule::command('oof:nicknames:evolve')
     ->dailyAt('00:10')
     ->withoutOverlapping()
     ->appendOutputTo(storage_path('logs/nicknames.log'));
+
+// Pirelli's tyre nominations from the FIA's Pirelli preview, daily in race week until found.
+// Off: the FIA's terms forbid using its documents' data without consent (config/fia.php).
+Schedule::command('oof:tyre-nominations')
+    ->dailyAt('09:20')
+    ->when(fn (): bool => config('fia.tyre_nominations_enabled'))
+    ->withoutOverlapping()
+    ->appendOutputTo(storage_path('logs/tyre-nominations.log'));
+
+// Tyre nominations announced in Pirelli's new F1 press releases, as suggestions to confirm in the admin.
+Schedule::command('oof:pirelli-suggestions')
+    ->dailyAt('08:40')
+    ->withoutOverlapping()
+    ->appendOutputTo(storage_path('logs/pirelli-suggestions.log'));

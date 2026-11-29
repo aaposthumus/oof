@@ -126,6 +126,34 @@ class ImporterTest extends TestCase
         $this->assertSame(4, $this->requestsFor('laps', 11396));
     }
 
+    public function test_fetches_the_starting_grid_once_more_two_hours_before_the_race_starts(): void
+    {
+        $race = ['date_start' => '2026-10-25T20:00:00+00:00'] + $this->openF1Session(11396, 'Race', '2026-10-25T22:00:00+00:00');
+        $this->fakeOpenF1([$this->openF1Session(11392, 'Qualifying', '2026-10-24T22:00:00+00:00'), $race]);
+
+        foreach (['2026-10-24 22:40', '2026-10-25 01:10', '2026-10-25 17:50', '2026-10-25 18:15', '2026-10-25 18:40'] as $moment) {
+            $this->travelTo($moment);
+            app(Importer::class)->import([2026]);
+        }
+
+        // 30 min and 3 h after qualifying, then at 18:15, the first run after 18:00 (race start minus 2 h).
+        $this->assertSame(3, $this->requestsFor('starting_grid', 11392));
+        $this->assertSame(2, $this->requestsFor('laps', 11392));
+    }
+
+    public function test_the_pre_race_grid_fetch_follows_the_sprint_for_sprint_qualifying(): void
+    {
+        $sprint = ['date_start' => '2026-10-25T16:00:00+00:00'] + $this->openF1Session(11394, 'Sprint', '2026-10-25T17:00:00+00:00');
+        $this->fakeOpenF1([$this->openF1Session(11390, 'Sprint Qualifying', '2026-10-24T18:00:00+00:00'), $sprint]);
+
+        foreach (['2026-10-24 21:30', '2026-10-25 14:10'] as $moment) {
+            $this->travelTo($moment);
+            app(Importer::class)->import([2026]);
+        }
+
+        $this->assertSame(2, $this->requestsFor('starting_grid', 11390));
+    }
+
     public function test_only_imports_the_sessions_of_one_meeting_when_asked(): void
     {
         $this->travelTo('2026-10-26 12:00:00');

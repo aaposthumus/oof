@@ -52,7 +52,8 @@ return [
 
     /*
     | Endpoints fetched for every session, in order. starting_grid is fetched
-    | for qualifying sessions only, as OpenF1 keys the grid by them.
+    | for qualifying sessions only, as OpenF1 keys the grid by them, and once
+    | more before the race (grid_refetch_before_race_minutes).
     | car_data, location and intervals are deliberately left out.
     */
     'session_endpoints' => [
@@ -62,9 +63,23 @@ return [
     'grid_session_names' => ['Qualifying', 'Sprint Qualifying', 'Sprint Shootout'],
 
     /*
+    | The session each grid is for, by the name of the session it follows from.
+    | Its starting grid is fetched again this many minutes before that
+    | session's start (OpenF1's stored date_start), so penalties issued after
+    | qualifying are in. The hourly import picks it up within the hour after.
+    */
+    'grid_for_session' => [
+        'Qualifying' => 'Race',
+        'Sprint Qualifying' => 'Sprint',
+        'Sprint Shootout' => 'Sprint',
+    ],
+
+    'grid_refetch_before_race_minutes' => 120,
+
+    /*
     | Endpoints stored in the raw layer only, with no normalizer (yet).
     */
-    'raw_only_endpoints' => ['starting_grid'],
+    'raw_only_endpoints' => [],
 
     /*
     |--------------------------------------------------------------------------

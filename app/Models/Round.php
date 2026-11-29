@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * A round of a season. Its name, short name and country are its own and are
@@ -69,5 +70,13 @@ class Round extends Model
     public function constructorStandings(): HasMany
     {
         return $this->hasMany(ConstructorStanding::class);
+    }
+
+    /**
+     * @return HasOne<TyreNomination, $this>
+     */
+    public function tyreNomination(): HasOne
+    {
+        return $this->hasOne(TyreNomination::class);
     }
 }

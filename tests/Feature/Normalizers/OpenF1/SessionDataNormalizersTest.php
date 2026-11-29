@@ -12,6 +12,7 @@ use App\Models\QualifyingResult;
 use App\Models\RaceControlMessage;
 use App\Models\RaceSession;
 use App\Models\SessionLap;
+use App\Models\StartingGridSlot;
 use App\Models\Stint;
 use App\Models\TeamRadioMessage;
 use App\Models\WeatherSample;
@@ -25,6 +26,7 @@ use App\Normalizers\OpenF1\PositionNormalizer;
 use App\Normalizers\OpenF1\RaceControlNormalizer;
 use App\Normalizers\OpenF1\SessionResultNormalizer;
 use App\Normalizers\OpenF1\SessionsNormalizer;
+use App\Normalizers\OpenF1\StartingGridNormalizer;
 use App\Normalizers\OpenF1\StintsNormalizer;
 use App\Normalizers\OpenF1\TeamRadioNormalizer;
 use App\Normalizers\OpenF1\WeatherNormalizer;
@@ -113,6 +115,28 @@ class SessionDataNormalizersTest extends TestCase
         $this->assertSame([1, 71_622, 19], [$entry->practiceResult->position, $entry->practiceResult->best_lap_millis, $entry->practiceResult->laps]);
         $this->assertNull($gone->fresh()->practiceResult);
         $this->assertSame(0, QualifyingResult::count());
+    }
+
+    public function test_stores_the_starting_grid_on_the_qualifying_session_with_its_entries(): void
+    {
+        $qualifying = RaceSession::factory()->create(['type' => SessionType::Qualifying, 'openf1_session_key' => 11392]);
+        $pole = DriverEntry::factory()->for($qualifying)->create(['car_number' => 12]);
+        $penalised = DriverEntry::factory()->for($qualifying)->create(['car_number' => 5]);
+        OpenF1SessionDriver::factory()->for($qualifying)->create(['driver_number' => 12, 'driver_entry_id' => $pole->id]);
+        OpenF1SessionDriver::factory()->for($qualifying)->create(['driver_number' => 5, 'driver_entry_id' => $penalised->id]);
+        $grid = [
+            ['session_key' => 11392, 'meeting_key' => 1297, 'driver_number' => 12, 'position' => 1, 'lap_duration' => 94.035],
+            ['session_key' => 11392, 'meeting_key' => 1297, 'driver_number' => 5, 'position' => 22, 'lap_duration' => null],
+        ];
+
+        app(StartingGridNormalizer::class)->normalize($grid);
+
+        $slots = $qualifying->startingGridSlots()->orderBy('position')->get();
+        $this->assertSame([[1, 12, $pole->id, 94_035], [22, 5, $penalised->id, null]], $slots->map(fn (StartingGridSlot $slot) => [$slot->position, $slot->driver_number, $slot->driver_entry_id, $slot->lap_duration_millis])->all());
+
+        app(StartingGridNormalizer::class)->normalize([[...$grid[0], 'position' => 2]]);
+
+        $this->assertSame([[2, 12]], $qualifying->startingGridSlots()->get()->map(fn (StartingGridSlot $slot) => [$slot->position, $slot->driver_number])->all());
     }
 
     public function test_leaves_results_of_other_sessions_to_jolpica(): void

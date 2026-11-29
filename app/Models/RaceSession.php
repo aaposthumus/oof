@@ -99,6 +99,16 @@ class RaceSession extends Model
     }
 
     /**
+     * OpenF1's starting grid; only qualifying and sprint qualifying sessions have one.
+     *
+     * @return HasMany<StartingGridSlot, $this>
+     */
+    public function startingGridSlots(): HasMany
+    {
+        return $this->hasMany(StartingGridSlot::class);
+    }
+
+    /**
      * @return HasMany<Position, $this>
      */
     public function positions(): HasMany

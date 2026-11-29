@@ -34,4 +34,27 @@ class ScheduleTest extends TestCase
         $this->assertSame('50 * * * *', $achievements->expression);
         $this->assertTrue($achievements->withoutOverlapping);
     }
+
+    public function test_reads_tyre_nominations_daily_only_once_enabled(): void
+    {
+        $nominations = collect(app(Schedule::class)->events())->sole(fn (Event $event) => str_contains($event->command, 'oof:tyre-nominations'));
+
+        $this->assertSame('20 9 * * *', $nominations->expression);
+        $this->assertTrue($nominations->withoutOverlapping);
+
+        config(['fia.tyre_nominations_enabled' => false]);
+        $this->assertFalse($nominations->filtersPass($this->app));
+
+        config(['fia.tyre_nominations_enabled' => true]);
+        $this->assertTrue($nominations->filtersPass($this->app));
+    }
+
+    public function test_reads_pirelli_suggestions_daily(): void
+    {
+        $suggestions = collect(app(Schedule::class)->events())->sole(fn (Event $event) => str_contains($event->command, 'oof:pirelli-suggestions'));
+
+        $this->assertSame('40 8 * * *', $suggestions->expression);
+        $this->assertTrue($suggestions->withoutOverlapping);
+        $this->assertTrue($suggestions->filtersPass($this->app));
+    }
 }

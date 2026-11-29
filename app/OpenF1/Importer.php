@@ -62,7 +62,8 @@ class Importer
 
             foreach ($this->endedSessions($sessions->payload, $meetingKey) as $session) {
                 foreach ($this->endpointsFor($session) as $endpoint) {
-                    $this->ensureSessionData(OpenF1Request::forSession($endpoint, $session), $session);
+                    $extraMoments = $endpoint === 'starting_grid' ? $this->gridRefetchMoments($session, $sessions->payload) : [];
+                    $this->ensureSessionData(OpenF1Request::forSession($endpoint, $session), $session, $extraMoments);
                 }
             }
         }
@@ -103,6 +104,30 @@ class Importer
     }
 
     /**
+     * The moment a grid is fetched once more before the session it is for:
+     * the race (or sprint) of the same meeting, by its stored start time.
+     *
+     * @param  array<string, mixed>  $session  The qualifying session the grid follows from
+     * @param  list<array<string, mixed>>  $sessions  The season's sessions
+     * @return list<CarbonImmutable>
+     */
+    private function gridRefetchMoments(array $session, array $sessions): array
+    {
+        $gridFor = config('openf1.grid_for_session')[$session['session_name']] ?? null;
+
+        foreach ($sessions as $candidate) {
+            if ($candidate['meeting_key'] === $session['meeting_key']
+                && $candidate['session_name'] === $gridFor
+                && ! ($candidate['is_cancelled'] ?? false)
+                && isset($candidate['date_start'])) {
+                return [CarbonImmutable::parse($candidate['date_start'])->subMinutes(config('openf1.grid_refetch_before_race_minutes'))];
+            }
+        }
+
+        return [];
+    }
+
+    /**
      * A season's listing is fetched again when older than the maximum age,
      * until it was fetched a few days after the season's year ended.
      */
@@ -116,15 +141,16 @@ class Importer
 
     /**
      * Session data is fetched again once each refetch moment after the session
-     * ended has passed since it was last fetched.
+     * ended, and each extra moment, has passed since it was last fetched.
      *
      * @param  array<string, mixed>  $session
+     * @param  list<CarbonImmutable>  $extraMoments
      */
-    private function ensureSessionData(OpenF1Request $request, array $session): void
+    private function ensureSessionData(OpenF1Request $request, array $session, array $extraMoments = []): void
     {
         $endedAt = CarbonImmutable::parse($session['date_end']);
         $passedMoments = array_filter(
-            array_map(fn (int $minutes) => $endedAt->addMinutes($minutes), config('openf1.refetch_after_minutes')),
+            [...array_map(fn (int $minutes) => $endedAt->addMinutes($minutes), config('openf1.refetch_after_minutes')), ...$extraMoments],
             fn (CarbonImmutable $moment) => $moment->lte(now()),
         );
         $latestMoment = max($passedMoments);

@@ -24,6 +24,7 @@ use App\Normalizers\OpenF1\PositionNormalizer;
 use App\Normalizers\OpenF1\RaceControlNormalizer;
 use App\Normalizers\OpenF1\SessionResultNormalizer;
 use App\Normalizers\OpenF1\SessionsNormalizer;
+use App\Normalizers\OpenF1\StartingGridNormalizer;
 use App\Normalizers\OpenF1\StintsNormalizer;
 use App\Normalizers\OpenF1\TeamRadioNormalizer;
 use App\Normalizers\OpenF1\WeatherNormalizer;
@@ -70,6 +71,7 @@ class NormalizationRunner
             SessionResultNormalizer::class,
             WeatherNormalizer::class,
             TeamRadioNormalizer::class,
+            StartingGridNormalizer::class,
         ],
     ];
 

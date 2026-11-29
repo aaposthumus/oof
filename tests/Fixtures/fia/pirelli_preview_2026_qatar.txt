@@ -1,0 +1,16 @@
+                         Tyre briefing for a made-up desert race, written for tests
+
+                                      Compounds
+                                                Compound                  FL           FR           RL           RR                                Required race sets
+                                                                                                                                                   Required race sets
+                                                       C1                A1W         A2W          A3W          A4W                                               C1
+                                                                                                                                                                 C1
+                                                       C2                B1Y          B2Y          B3Y          B4Y                                              C2
+                                                                                                                                                                 C2
+                                                       C3                C1R          C2R          C3R          C4R
+                                               Intermediate              IN1          IN2          IN3          IN4                                          Q3 set
+                                                                                                                                                             Q3 set
+                                                     Wet                 WT1         WT2          WT3          WT4                                               C3
+                                                                                                                                                                 C3
+
+                         Heating limits and other details would follow in this invented note.

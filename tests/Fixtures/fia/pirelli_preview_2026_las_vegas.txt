@@ -1,0 +1,11 @@
+                         Tyre briefing for a made-up street race, written for tests
+
+                                    Compounds
+                                              Compound                  FL           FR           RL           RR                                Required race sets
+                                                     C3                C1W          C2W         C3W          C4W                                               C3
+                                                     C4                D1Y          D2Y          D3Y          D4Y                                              C4
+                                                     C5                 E1R         E2R          E3R          E4R
+                                             Intermediate              IN1          IN2          IN3          IN4                                          Q3 set
+                                                    Wet                WT1          WT2         WT3          WT4                                               C5
+
+                         Pressures and cambers follow in a later section of this invented note.

@@ -1,0 +1,85 @@
+{
+  "description": "Pirelli dry compound nominations as C-numbers, each read from Pirelli's own announcement on press.pirelli.com and checked by hand on 2026-11-29. Only the C-numbers (facts) and the release address are kept, no release text.",
+  "nominations": [
+    {
+      "year": 2026,
+      "round": 15,
+      "event": "Azerbaijan",
+      "hard": 3,
+      "medium": 4,
+      "soft": 5,
+      "source_url": "https://press.pirelli.com/tyre-compound-selections-for-baku-sepang-and-singapore/",
+      "released_on": "2026-08-27"
+    },
+    {
+      "year": 2026,
+      "round": 16,
+      "event": "Bahrain (Sepang)",
+      "hard": 2,
+      "medium": 3,
+      "soft": 4,
+      "source_url": "https://press.pirelli.com/tyre-compound-selections-for-baku-sepang-and-singapore/",
+      "released_on": "2026-08-27"
+    },
+    {
+      "year": 2026,
+      "round": 17,
+      "event": "Singapore",
+      "hard": 3,
+      "medium": 4,
+      "soft": 5,
+      "source_url": "https://press.pirelli.com/tyre-compound-selections-for-baku-sepang-and-singapore/",
+      "released_on": "2026-08-27"
+    },
+    {
+      "year": 2026,
+      "round": 18,
+      "event": "United States",
+      "hard": 2,
+      "medium": 3,
+      "soft": 4,
+      "source_url": "https://press.pirelli.com/the-compound-selection-for-austin-mexico-city-and-so-paulo/",
+      "released_on": "2026-10-09"
+    },
+    {
+      "year": 2026,
+      "round": 19,
+      "event": "Mexico City",
+      "hard": 3,
+      "medium": 4,
+      "soft": 5,
+      "source_url": "https://press.pirelli.com/the-compound-selection-for-austin-mexico-city-and-so-paulo/",
+      "released_on": "2026-10-09"
+    },
+    {
+      "year": 2026,
+      "round": 20,
+      "event": "Sao Paulo",
+      "hard": 3,
+      "medium": 4,
+      "soft": 5,
+      "source_url": "https://press.pirelli.com/the-compound-selection-for-austin-mexico-city-and-so-paulo/",
+      "released_on": "2026-10-09"
+    },
+    {
+      "year": 2026,
+      "round": 21,
+      "event": "Las Vegas",
+      "hard": 3,
+      "medium": 4,
+      "soft": 5,
+      "source_url": "https://press.pirelli.com/tyre-compounds-selected-for-the-final-three-races-of-the-season/",
+      "released_on": "2026-11-13"
+    },
+    {
+      "year": 2026,
+      "round": 22,
+      "event": "Qatar",
+      "hard": 1,
+      "medium": 2,
+      "soft": 3,
+      "source_url": "https://press.pirelli.com/tyre-compounds-selected-for-the-final-three-races-of-the-season/",
+      "released_on": "2026-11-13"
+    }
+  ]
+}
