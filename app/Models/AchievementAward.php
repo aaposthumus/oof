@@ -364,6 +364,37 @@ class AchievementAward extends Model
     }
 
     /**
+     * Whether the stamp is shown only as a small icon (an "also earned" row),
+     * never large on a full slide: every Bronze stamp on the OOF shelf. Tiers
+     * follow frequency, so Bronze OOF stamps are the common ones; the tier
+     * decides, so a retiered stamp follows automatically. Glory stamps always
+     * show full size, whatever their tier (Solid Bronze is a podium), and the
+     * Safety Car shelf is not affected.
+     */
+    public function displaysAsIcon(): bool
+    {
+        return $this->shelf === AchievementShelf::Oof && $this->tier === AchievementTier::Bronze;
+    }
+
+    /**
+     * Whether a driver's awards earn a full slide: at least one OOF stamp of
+     * Silver or higher, or a glory stamp. Bronze OOF stamps never count, so
+     * any number of them leaves the driver without a slide.
+     *
+     * @param  iterable<self>  $awards  One driver's awards for the post
+     */
+    public static function earnFullSlide(iterable $awards): bool
+    {
+        foreach ($awards as $award) {
+            if ($award->shelf === AchievementShelf::Glory || ($award->shelf === AchievementShelf::Oof && ! $award->displaysAsIcon())) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Whether a person decided on it. The engine's own suppression of a
      * historic award does not count: it judges that award again on each run.
      */

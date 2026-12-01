@@ -30,6 +30,7 @@ Drivers unlock tongue-in-cheek achievements every session, presented like a vide
   2. Slides 2 to 9: the eight juiciest drivers, biggest OOF first
   3. Slide 10: "The quiet ones" (drivers with Nothing to See Here)
 - Rare moments (Grand Chelem, title clinched) get their own post.
+- A driver gets a full slide only with at least one OOF stamp of Silver or higher, or a glory stamp. Bronze means one or more awards per race weekend, so every Bronze stamp on the OOF shelf is common and is shown only as a small icon (an "also earned" row), never large; any number of Bronze OOF stamps earns no slide. Glory stamps always show full size, whatever their tier (Solid Bronze is a podium). The Safety Car shelf is not affected. There is no separate "common" flag: the tier decides, so a retiered stamp follows automatically (`AchievementAward::displaysAsIcon()` and `earnFullSlide()`).
 - Every driver's full collection lives in a trophy cabinet page on the website; a Story can point there.
 - Positive achievements go on a separate glory shelf, so the account stays about the OOFs.
 
