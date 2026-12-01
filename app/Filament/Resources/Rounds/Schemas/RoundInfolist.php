@@ -43,21 +43,11 @@ class RoundInfolist
     {
         return $schema->components([
             Grid::make(['default' => 1, 'lg' => 3])
+                ->columnSpanFull()
                 ->schema([
-                    Section::make('Round')
-                        ->columnSpan(['lg' => 1])
-                        ->columnStart(['lg' => 3])
-                        ->columns(1)
-                        ->schema([
-                            TextEntry::make('season.year')->label('Season'),
-                            TextEntry::make('round_number')->label('Round'),
-                            TextEntry::make('name'),
-                            TextEntry::make('circuit.name')->label('Circuit')->placeholder('–'),
-                            TextEntry::make('date')->date(),
-                        ]),
                     Tabs::make('Sessions')
                         ->columnSpan(['lg' => 2])
-                        ->columnStart(['lg' => 1])
+                        ->columnOrder(['default' => 2, 'lg' => 1])
                         ->persistTabInQueryString()
                         ->tabs(fn (Round $record): array => [
                             ...self::sessions($record)->map(fn (RaceSession $session) => Tab::make($session->type->label())
@@ -69,6 +59,17 @@ class RoundInfolist
                             Tab::make('By driver')
                                 ->id('by-driver')
                                 ->schema([View::make('filament.rounds.by-driver')->viewData(['drivers' => self::awardsByDriver($record)])]),
+                        ]),
+                    Section::make('Round')
+                        ->columnSpan(['lg' => 1])
+                        ->columnOrder(['default' => 1, 'lg' => 2])
+                        ->columns(1)
+                        ->schema([
+                            TextEntry::make('season.year')->label('Season'),
+                            TextEntry::make('round_number')->label('Round'),
+                            TextEntry::make('name'),
+                            TextEntry::make('circuit.name')->label('Circuit')->placeholder('–'),
+                            TextEntry::make('date')->date(),
                         ]),
                 ]),
         ]);
