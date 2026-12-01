@@ -14,7 +14,14 @@ return [
     | the release's address, title and dates are stored, never its text.
     | What is read is a suggestion until confirmed in the admin.
     |
+    |
+    | From the production server press.pirelli.com answers 403, so the
+    | scheduled run is off and nominations are entered in the admin. The
+    | command can be run by hand whatever this setting is.
+    |
     */
+
+    'suggestions_enabled' => (bool) env('PIRELLI_SUGGESTIONS_ENABLED', false),
 
     'base_url' => env('PIRELLI_BASE_URL', 'https://press.pirelli.com'),
 

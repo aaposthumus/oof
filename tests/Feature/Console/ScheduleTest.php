@@ -49,12 +49,15 @@ class ScheduleTest extends TestCase
         $this->assertTrue($nominations->filtersPass($this->app));
     }
 
-    public function test_reads_pirelli_suggestions_daily(): void
+    public function test_reads_pirelli_suggestions_daily_only_once_enabled(): void
     {
         $suggestions = collect(app(Schedule::class)->events())->sole(fn (Event $event) => str_contains($event->command, 'oof:pirelli-suggestions'));
 
         $this->assertSame('40 8 * * *', $suggestions->expression);
         $this->assertTrue($suggestions->withoutOverlapping);
+        $this->assertFalse($suggestions->filtersPass($this->app));
+
+        config(['pirelli.suggestions_enabled' => true]);
         $this->assertTrue($suggestions->filtersPass($this->app));
     }
 }

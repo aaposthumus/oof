@@ -53,7 +53,9 @@ Schedule::command('oof:tyre-nominations')
     ->appendOutputTo(storage_path('logs/tyre-nominations.log'));
 
 // Tyre nominations announced in Pirelli's new F1 press releases, as suggestions to confirm in the admin.
+// Off: press.pirelli.com answers 403 to the production server (config/pirelli.php).
 Schedule::command('oof:pirelli-suggestions')
     ->dailyAt('08:40')
+    ->when(fn (): bool => config('pirelli.suggestions_enabled'))
     ->withoutOverlapping()
     ->appendOutputTo(storage_path('logs/pirelli-suggestions.log'));

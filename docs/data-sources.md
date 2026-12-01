@@ -13,7 +13,7 @@ Credit lines for posts live in config (`attribution` in `config/jolpica.php`,
 | OpenF1 | Session data from 2023: laps, stints, weather, race control, starting grid | CC BY-NC-SA 4.0, "non-commercial fan engagement" | `Data: OpenF1` (not required, appreciated) | **No, without a licence from OpenF1** |
 | MET Norway Locationforecast | Forecast for the race start | NLOD 2.0 and CC BY 4.0 | `Weather forecast: MET Norway` | Yes, free |
 | ARIS dataset | Pirelli tyre nominations 2023 to 2026 R14 | MIT | Copyright notice kept with the data | Yes |
-| Pirelli press releases | Tyre nominations from 2026 R15: checked by hand, and suggested daily from the news feed | Copyright, no reuse of content without written consent; robots.txt allows reading | Name Pirelli as the source of a nomination | Facts only; no copying of text or images |
+| Pirelli press releases | Tyre nominations from 2026 R15: entered by hand; suggestions from the news feed only when the command is run | Copyright, no reuse of content without written consent; robots.txt allows reading | Name Pirelli as the source of a nomination | Facts only; no copying of text or images |
 | FIA documents | **Not used for data** | FIA website terms, all rights reserved | Reference the FIA document when quoting | **Not without written consent** |
 | bacinger/f1-circuits | Circuit outlines for the dioramas | MIT | Copyright notice kept with the outlines | Yes |
 
@@ -86,7 +86,13 @@ Credit lines for posts live in config (`attribution` in `config/jolpica.php`,
 - **Checked by hand:** 2026 rounds 15 to 22 in
   `database/seeders/data/tyre-nominations-pirelli.json`, each with the
   press.pirelli.com release it was read from (source `pirelli`).
-- **Suggestions:** `oof:pirelli-suggestions` runs daily at 08:40. It reads
+- **Entry:** nominations are entered manually in the admin's Tyre
+  nominations page.
+- **Scheduled run: off by default**, because press.pirelli.com answers 403
+  to the production server, so every scheduled run there failed.
+  `PIRELLI_SUGGESTIONS_ENABLED=true` schedules it daily at 08:40.
+- **Suggestions:** `oof:pirelli-suggestions` can still be run by hand,
+  whatever that setting is. It reads
   the news feed (https://press.pirelli.com/tagfeed/en/tags/news, one
   request: the feed holds the full text of the latest 50 releases), takes the
   releases tagged "Formula 1", and stores the nominations it can match to a
