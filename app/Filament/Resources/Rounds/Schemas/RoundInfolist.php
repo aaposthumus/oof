@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Rounds\Schemas;
 use App\Achievements\Support\Finish;
 use App\Enums\AchievementTier;
 use App\Enums\AwardScope;
+use App\Enums\RecipientType;
 use App\Enums\SessionType;
 use App\Filament\Resources\AchievementAwards\AchievementAwardResource;
 use App\Models\AchievementAward;
@@ -260,11 +261,14 @@ class RoundInfolist
     }
 
     /**
-     * The weekend's awards per recipient: those with the rarest full stamps
-     * first, and within each the stamps by tier, rarest first, with the
-     * Bronze OOF icons last. Glory stamps count as full stamps.
+     * The weekend's awards per recipient: drivers with the rarest full stamps
+     * first, and within each the stamps by tier, rarest first, with the Bronze
+     * OOF icons last. Glory stamps count as full stamps. Awards without a
+     * driver follow in their own groups: Team, Safety Car, and awards whose
+     * driver is not known yet. A stamp without a tier (Safety Car shelf)
+     * ranks below Bronze.
      *
-     * @return list<array{driver: string, stamps: list<array{title: string, tier: string, shelf: string, session: string, icon: bool, url: string}>}>
+     * @return list<array{driver: string, stamps: list<array{title: string, tier: string, shelf: string, session: string, recipient: string|null, icon: bool, url: string}>}>
      */
     private static function awardsByDriver(Round $round): array
     {
@@ -274,10 +278,16 @@ class RoundInfolist
             ->orderBy('id')
             ->get();
 
-        $rank = fn (AchievementAward $award): int => array_search($award->tier, AchievementTier::cases(), true);
+        $rank = fn (AchievementAward $award): int => $award->tier === null ? -1 : array_search($award->tier, AchievementTier::cases(), true);
+        $groupOf = fn (AchievementAward $award): string => match (true) {
+            $award->recipient_type === RecipientType::Team => 'Team',
+            $award->recipient_type === RecipientType::SafetyCar => 'Safety Car',
+            default => $award->recipientLabel() ?? 'Unknown driver',
+        };
+        $trailing = ['Team', 'Safety Car', 'Unknown driver'];
 
         return $awards
-            ->groupBy(fn (AchievementAward $award) => $award->recipientLabel() ?? 'Unknown')
+            ->groupBy($groupOf)
             ->map(function (Collection $group, string $recipient) use ($rank): array {
                 $stamps = $group->sortBy([
                     fn (AchievementAward $a, AchievementAward $b) => $a->displaysAsIcon() <=> $b->displaysAsIcon(),
@@ -287,19 +297,29 @@ class RoundInfolist
                 $full = $stamps->reject(fn (AchievementAward $award) => $award->displaysAsIcon());
 
                 return [
-                    'sort' => [$full->isEmpty() ? -1 : $rank($full->first()), $full->count(), $recipient],
+                    'sort' => [$full->isEmpty() ? -2 : $rank($full->first()), $full->count(), $recipient],
                     'driver' => $recipient,
                     'stamps' => $stamps->map(fn (AchievementAward $award) => [
                         'title' => $award->title(),
-                        'tier' => $award->tier->label(),
-                        'shelf' => $award->shelf->label(),
-                        'session' => $award->scope === AwardScope::Weekend ? 'Weekend' : $award->raceSession->type->label(),
+                        'tier' => $award->tier?->label() ?? '',
+                        'shelf' => $award->shelf?->label() ?? '',
+                        'session' => $award->scope === AwardScope::Weekend ? 'Weekend' : ($award->raceSession?->type->label() ?? ''),
+                        'recipient' => $award->recipient_type === RecipientType::Team ? $award->seasonTeam?->name : null,
                         'icon' => $award->displaysAsIcon(),
                         'url' => AchievementAwardResource::getUrl('view', ['record' => $award]),
                     ])->all(),
                 ];
             })
-            ->sort(fn (array $a, array $b) => [$b['sort'][0], $b['sort'][1], $a['sort'][2]] <=> [$a['sort'][0], $a['sort'][1], $b['sort'][2]])
+            ->sort(function (array $a, array $b) use ($trailing): int {
+                $aTrailing = array_search($a['driver'], $trailing, true);
+                $bTrailing = array_search($b['driver'], $trailing, true);
+
+                if ($aTrailing !== false || $bTrailing !== false) {
+                    return ($aTrailing === false ? -1 : $aTrailing) <=> ($bTrailing === false ? -1 : $bTrailing);
+                }
+
+                return [$b['sort'][0], $b['sort'][1], $a['sort'][2]] <=> [$a['sort'][0], $a['sort'][1], $b['sort'][2]];
+            })
             ->map(fn (array $group) => ['driver' => $group['driver'], 'stamps' => $group['stamps']])
             ->values()
             ->all();

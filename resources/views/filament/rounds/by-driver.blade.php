@@ -10,9 +10,16 @@
                 <ul>
                     @foreach ($driver['stamps'] as $stamp)
                         <li @class(['oof-muted' => $stamp['icon']]) @style(['font-size: 0.75rem' => $stamp['icon']])>
-                            <strong>{{ $stamp['tier'] }}</strong>
+                            @if ($stamp['tier'] !== '')
+                                <strong>{{ $stamp['tier'] }}</strong>
+                            @endif
                             <a href="{{ $stamp['url'] }}" class="underline">{{ $stamp['title'] }}</a>
-                            · {{ $stamp['session'] }}
+                            @if ($stamp['recipient'])
+                                · {{ $stamp['recipient'] }}
+                            @endif
+                            @if ($stamp['session'] !== '')
+                                · {{ $stamp['session'] }}
+                            @endif
                         </li>
                     @endforeach
                 </ul>

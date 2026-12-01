@@ -5,6 +5,7 @@ namespace Tests\Feature\Admin;
 use App\Enums\AchievementShelf;
 use App\Enums\AchievementTier;
 use App\Enums\AwardStatus;
+use App\Enums\RecipientType;
 use App\Enums\SessionType;
 use App\Filament\Resources\AchievementAwards\AchievementAwardResource;
 use App\Filament\Resources\Rounds\Pages\ListRounds;
@@ -14,6 +15,7 @@ use App\Models\Achievement;
 use App\Models\AchievementAward;
 use App\Models\DriverEntry;
 use App\Models\Season;
+use App\Models\SeasonTeam;
 use App\Models\SessionLap;
 use App\Models\User;
 use Filament\Facades\Filament;
@@ -148,6 +150,31 @@ class RoundsTest extends TestCase
 
         Livewire::test(ViewRound::class, ['record' => $round->getRouteKey()])
             ->assertSeeHtmlInOrder([$name($loud), 'Loud Platinum', 'Loud Gold', 'Loud Bronze', $name($quiet), 'Quiet Bronze']);
+    }
+
+    public function test_by_driver_keeps_team_and_safety_car_awards_in_their_own_groups_at_the_end(): void
+    {
+        $round = $this->round(2024, 6);
+        $race = $this->raceSession(SessionType::Race, $round);
+        $driver = $this->car($race, 1);
+        $team = SeasonTeam::factory()->create(['season_id' => $round->season_id, 'name' => 'Red Bull']);
+
+        $this->awardTo($driver, AchievementTier::Bronze, 'Driver Bronze');
+        AchievementAward::factory()->create([
+            'race_session_id' => $race->id,
+            'recipient_type' => RecipientType::Team,
+            'season_team_id' => $team->id,
+            'achievement_id' => Achievement::factory()->create(['name' => 'In Tandem', 'recipient_type' => RecipientType::Team, 'tier' => AchievementTier::Silver, 'shelf' => AchievementShelf::Oof])->id,
+        ]);
+        AchievementAward::factory()->create([
+            'race_session_id' => $race->id,
+            'recipient_type' => RecipientType::SafetyCar,
+            'achievement_id' => Achievement::factory()->create(['name' => 'Out Again', 'recipient_type' => RecipientType::SafetyCar, 'tier' => null, 'shelf' => AchievementShelf::SafetyCar])->id,
+        ]);
+
+        Livewire::test(ViewRound::class, ['record' => $round->getRouteKey()])
+            ->assertOk()
+            ->assertSeeHtmlInOrder(["{$driver->driver->given_name} {$driver->driver->family_name}", 'Driver Bronze', 'Team', 'In Tandem', 'Red Bull', 'Safety Car', 'Out Again']);
     }
 
     private function awardTo(DriverEntry $entry, AchievementTier $tier, string $name): AchievementAward
