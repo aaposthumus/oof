@@ -8,6 +8,7 @@ use App\Achievements\Facts\FactEvidence;
 use App\Achievements\Facts\FactProvider;
 use App\Achievements\Facts\MeasuresCoverage;
 use App\Achievements\SessionData;
+use App\Achievements\Support\Finish;
 use App\Achievements\Support\PitStops;
 use App\Models\PitLaneVisit;
 use Illuminate\Support\Collection;
@@ -19,7 +20,10 @@ use Illuminate\Support\Collection;
  *
  * Attributes: stop_millis, stop_time ("5.3 s"), rejoined (whether the car
  * completed a lap after the stop's lap, so it did not retire in the pits;
- * null without a result).
+ * null without a result), retirement_stop (whether the car retired on the
+ * stop's lap or the next one, as timing can record a retirement a lap late;
+ * a long repair stop the car raced on from is not one; null without a
+ * result).
  *
  * Coverage: the share of the session's pit visits with a stationary time.
  */
@@ -55,6 +59,7 @@ class PitStopFacts implements FactProvider, MeasuresCoverage
                     'stop_millis' => $visit->stop_duration_millis,
                     'stop_time' => PitStops::seconds($visit->stop_duration_millis),
                     'rejoined' => fn () => self::rejoined($visit, $data),
+                    'retirement_stop' => fn () => self::retirementStop($visit, $data),
                 ],
                 evidence: FactEvidence::rows('openf1', [PitStops::row($visit)]),
             ))
@@ -73,5 +78,16 @@ class PitStopFacts implements FactProvider, MeasuresCoverage
         $completed = $data->entry($visit->driver_entry_id)?->result?->laps_completed;
 
         return $completed === null || $visit->lap_number === null ? null : $completed > $visit->lap_number;
+    }
+
+    private static function retirementStop(PitLaneVisit $visit, SessionData $data): ?bool
+    {
+        $result = $data->entry($visit->driver_entry_id)?->result;
+
+        if ($result?->laps_completed === null || $visit->lap_number === null) {
+            return null;
+        }
+
+        return Finish::retired($result) && $visit->lap_number >= $result->laps_completed - 1;
     }
 }

@@ -862,7 +862,7 @@ return [
             'recipient' => 'driver',
             'scope' => 'session',
             'withheld_on_sensitive_weekends' => false,
-            'trigger' => ['type' => 'match', 'fact' => 'pit_stop', 'where' => [['stop_millis', '>', 5_000]], 'detail' => '{stop_time}'],
+            'trigger' => ['type' => 'match', 'fact' => 'pit_stop', 'where' => [['stop_millis', '>', 5_000], ['retirement_stop', '!=', true]], 'detail' => '{stop_time}'],
         ],
 
         'fine_dining' => [
@@ -880,9 +880,9 @@ return [
             'decided_after' => 'race',
             'withheld_on_sensitive_weekends' => false,
             'trigger' => [
-                'type' => 'extreme', 'fact' => 'pit_stop',
+                'type' => 'extreme', 'fact' => 'pit_stop', 'where' => [['retirement_stop', '!=', true]],
                 'measure' => 'stop_millis', 'pick' => 'max', 'ties' => 'none',
-                'detail' => '{stop_time}', 'note' => 'The slowest measured stop of the weekend.',
+                'detail' => '{stop_time}', 'note' => 'The slowest measured stop of the weekend, leaving out a stop the car retired on.',
             ],
         ],
 
