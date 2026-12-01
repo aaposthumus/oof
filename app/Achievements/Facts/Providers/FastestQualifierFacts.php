@@ -23,9 +23,12 @@ use Illuminate\Support\Collection;
  * decided on race day, so the OpenF1 grid misses it), otherwise the
  * driver's slot on the OpenF1 starting grid (2023 on, grid penalties
  * applied), otherwise Jolpica's grid. From P1 in qualifying only the
- * driver's own penalty moves them back, except on the 2021 and 2022 sprint
- * weekends (a sprint and no sprint qualifying), where the sprint set the
- * Grand Prix grid: those give no fact.
+ * driver's own penalty moves them back.
+ *
+ * On the 2021 and 2022 sprint weekends (a sprint and no sprint qualifying)
+ * the sprint set the Grand Prix grid. In 2021 pole went to the sprint
+ * winner (decided by the owner on 1 December 2026), so there the fact is
+ * on the sprint winner instead; the 2022 ones give no fact.
  *
  * Attributes: grid (the starting position, 0 for the pit lane), start
  * ("P6", or "from the pit lane"), on_pole (started first). Without a known
@@ -33,6 +36,11 @@ use Illuminate\Support\Collection;
  */
 class FastestQualifierFacts implements FactProvider, GatesSessions
 {
+    /**
+     * Seasons whose sprint weekends gave pole to the sprint winner.
+     */
+    public const SPRINT_WINNER_POLE_SEASONS = [2021];
+
     public function sources(): array
     {
         return [DataSource::JolpicaResults, DataSource::JolpicaQualifying];
@@ -56,18 +64,26 @@ class FastestQualifierFacts implements FactProvider, GatesSessions
         return [
             'The starting position comes from the OpenF1 starting grid (2023 on), otherwise Jolpica\'s grid; a pit lane start from Jolpica (grid 0).',
             'The size of a grid penalty is not in the data (race control does not announce them), so the detail is the starting position.',
-            'Not on the 2021 and 2022 sprint weekends, where the sprint set the Grand Prix grid.',
+            'On the 2021 sprint weekends the sprint winner stands in for the fastest qualifier (pole went to the sprint winner); not on the 2022 sprint weekends.',
         ];
     }
 
     public function facts(SessionData $data): Collection
     {
-        if ($data->type() !== SessionType::Race || self::gridSetBySprint($data)) {
+        if ($data->type() !== SessionType::Race) {
+            return collect();
+        }
+
+        $gridSetBySprint = self::gridSetBySprint($data);
+
+        if ($gridSetBySprint && ! in_array($data->year(), self::SPRINT_WINNER_POLE_SEASONS, true)) {
             return collect();
         }
 
         $qualifying = $data->roundSession(SessionType::Qualifying);
-        $fastest = $qualifying?->entries->first(fn (DriverEntry $entry) => $entry->qualifyingResult?->position === 1);
+        $fastest = $gridSetBySprint
+            ? $data->roundSession(SessionType::Sprint)?->resultEntries()->first(fn (DriverEntry $entry) => $entry->result->position === 1)
+            : $qualifying?->entries->first(fn (DriverEntry $entry) => $entry->qualifyingResult?->position === 1);
         $car = $fastest === null ? null : $data->resultEntries()
             ->first(fn (DriverEntry $entry) => $entry->driver_id === $fastest->driver_id && ! in_array($entry->id, $data->setAsideEntryIds(), true));
 
@@ -81,6 +97,8 @@ class FastestQualifierFacts implements FactProvider, GatesSessions
             return collect();
         }
 
+        $earned = $gridSetBySprint ? 'Won the sprint' : 'P1 in qualifying';
+
         return collect([new Fact(
             type: 'fastest_qualifier',
             entryId: $car->id,
@@ -92,21 +110,21 @@ class FastestQualifierFacts implements FactProvider, GatesSessions
                 'on_pole' => $grid === 1,
             ],
             evidence: FactEvidence::results([$fastest, $car], $grid === 0
-                ? 'P1 in qualifying; started from the pit lane.'
-                : "P1 in qualifying; started P{$grid}."),
+                ? "{$earned}; started from the pit lane."
+                : "{$earned}; started P{$grid}."),
         )]);
     }
 
     /**
      * The starting position: 0 for the pit lane, else the starting grid slot, else Jolpica's grid.
      */
-    private static function startedFrom(DriverEntry $car, DriverEntry $fastest, SessionData $qualifying): ?int
+    private static function startedFrom(DriverEntry $car, DriverEntry $fastest, ?SessionData $qualifying): ?int
     {
         if ($car->result->grid !== null && (int) $car->result->grid === 0) {
             return 0;
         }
 
-        $slot = $qualifying->startingGrid()->first(fn (StartingGridSlot $slot) => $slot->driver_entry_id === $fastest->id);
+        $slot = $qualifying?->startingGrid()->first(fn (StartingGridSlot $slot) => $slot->driver_entry_id === $fastest->id);
 
         return $slot !== null ? (int) $slot->position : ($car->result->grid === null ? null : (int) $car->result->grid);
     }

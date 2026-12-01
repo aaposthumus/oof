@@ -834,7 +834,7 @@ return [
             'name' => 'Clipped Wings',
             'section' => 'race',
             'shelf' => 'oof',
-            'tier' => 'gold', // placeholder until the owner decides
+            'tier' => 'platinum',
             'score_category' => 'driver',
             'description' => 'Fastest in qualifying, but a grid penalty (or a pit lane start) took pole away.',
             'supersedes' => [],

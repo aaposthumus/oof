@@ -117,6 +117,38 @@ class ClippedWingsTest extends TestCase
         $this->assertSame([], $this->awarded('clipped_wings'));
     }
 
+    /**
+     * A 2021 sprint weekend: the given driver won the sprint.
+     */
+    private function sprintWon(Round $round, Driver $winner, Driver $other): void
+    {
+        $sprint = $this->raceSession(SessionType::Sprint, $round);
+        $this->resultFor($this->car($sprint, 1, null, $winner), ['grid' => 1, 'position' => 1, 'position_text' => '1', 'classification_order' => 1, 'points' => 3, 'status' => 'Finished', 'laps_completed' => 18]);
+        $this->resultFor($this->car($sprint, 2, null, $other), ['grid' => 2, 'position' => 2, 'position_text' => '2', 'classification_order' => 2, 'points' => 2, 'status' => 'Finished', 'laps_completed' => 18]);
+    }
+
+    public function test_on_a_2021_sprint_weekend_the_sprint_winner_with_a_grid_penalty_gets_clipped_wings(): void
+    {
+        // Monza 2021: Bottas fastest in qualifying, won the sprint, engine penalty, started from the back.
+        $round = $this->round(2021, 14, ['date' => '2021-09-12']);
+        $this->sprintWon($round, $this->fastest, $this->starter);
+
+        $this->runRound($this->weekend(fastestSlot: 19, fastestGrid: 19, round: $round));
+
+        $this->assertSame([[$this->fastest->id, 'started P19']], $this->awarded('clipped_wings'));
+    }
+
+    public function test_on_a_2021_sprint_weekend_the_fastest_qualifier_beaten_in_the_sprint_gets_nothing(): void
+    {
+        // Silverstone 2021: Hamilton fastest in qualifying, Verstappen won the sprint and started first.
+        $round = $this->round(2021, 10, ['date' => '2021-07-18']);
+        $this->sprintWon($round, $this->starter, $this->fastest);
+
+        $this->runRound($this->weekend(fastestSlot: 2, fastestGrid: 2, round: $round));
+
+        $this->assertSame([], $this->awarded('clipped_wings'));
+    }
+
     public function test_not_on_a_2022_sprint_weekend_where_the_sprint_set_the_grid(): void
     {
         $round = $this->round(2022, 21, ['date' => '2022-11-13']);

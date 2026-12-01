@@ -2144,8 +2144,18 @@ penalty, started P6). Official statistics credit pole to the driver who starts f
   Morning Person 2023 Verstappen 13 to 12, 2024 Verstappen 10 to 8 and shared with Norris
   (8); 11 Clipped Wings; Most Collected and Rarest Award follow. Early Chick, Plot Twist,
   Clean Sweep and First Time for Everything: no change.
-- Open: rounds before 2023 where the fastest qualifier did not start first can be added to
-  `config/official_poles.php` once checked against the official record.
+- Decided by the owner on 1 December 2026, after the report:
+  - Clipped Wings is Platinum by the frequency rule (awards per race weekend, 2023 to 2026:
+    1 or more Bronze, 0.25 or more Silver, 0.05 or more Gold, below that Platinum): 4 in 92
+    weekends, 0.043.
+  - `config/official_poles.php` gets the ten rounds with qualifying data where the fastest
+    qualifier did not start first (checked by the owner against F1.com, FIA and
+    motorsport.com): 2005 R15 Montoya, 2007 R11 Hamilton, 2012 R5 Maldonado, 2012 R6 Webber,
+    2019 R18 Leclerc, 2021 R16 Bottas, 2022 R14 Sainz, and the 2021 sprint weekends R10
+    Verstappen, R14 Verstappen, R19 Bottas. In 2021 pole went to the sprint winner unless a
+    grid penalty kept him off the front; in 2022 to the fastest in Friday qualifying.
+  - On the 2021 sprint weekends Clipped Wings goes to the sprint winner when he did not
+    start the Grand Prix first (Bottas, Monza 2021, P19). 2022 sprint weekends stay out.
 
 ## Working notes
 
