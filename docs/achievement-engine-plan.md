@@ -2157,6 +2157,21 @@ penalty, started P6). Official statistics credit pole to the driver who starts f
   - On the 2021 sprint weekends Clipped Wings goes to the sprint winner when he did not
     start the Grand Prix first (Bottas, Monza 2021, P19). 2022 sprint weekends stay out.
 
+**Tier audit (1 December 2026).**
+
+- Rule: awards per race weekend, 2023 to 2026 (92 weekends): 1 or more Bronze, 0.25 or more
+  Silver, 0.05 or more Gold, below that Platinum.
+- Changed by the owner: Teacher's Stare Silver to Bronze (1.196), Bubble Burst Gold to
+  Platinum (0.011). The migration `apply_the_tier_audit_to_achievements` changes existing
+  rows (the tier is editorial, so the sync never writes it), through the model, so open
+  seasons take the new snapshot and their OOFscore is rebuilt. Then run the seasons again
+  for the season awards.
+- Deliberate exceptions (in `docs/oof-concept.md` and the catalogue): penalty stamps follow
+  severity (High Five, Perfect Ten, Drive-Thru, Red Light, Green Light); Table for One and
+  Fine Dining stay Bronze (missing stop-time data); practice awards capped at Bronze
+  (Practice Makes Imperfect, Overtime). Called the Tow Truck and Whole Class Detention match
+  once review candidates are counted.
+
 ## Working notes
 
 - The work lives on the branch `achievement-engine`, one commit per phase. `main` stays

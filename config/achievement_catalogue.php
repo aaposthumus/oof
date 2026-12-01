@@ -32,6 +32,13 @@ use App\Achievements\Triggers\Custom\ToTheRescue;
 | the specific one. Any new penalty or offence stamp must follow it
 | (CataloguePenaltyRuleTest checks the whole catalogue).
 |
+| Tiers follow the frequency rule (awards per race weekend, 2023 to 2026:
+| 1 or more Bronze, 0.25 or more Silver, 0.05 or more Gold, below that
+| Platinum), with three deliberate exceptions (1 December 2026, see
+| docs/oof-concept.md): penalty stamps follow severity; Table for One and
+| Fine Dining stay Bronze; practice awards are capped at Bronze. A tier
+| change for an existing row needs a migration (the CMS owns the tier).
+|
 | Scope: session (decided per session, in the sessions listed), weekend
 | (once per round from the sessions listed, after decided_after: practice
 | for the last practice session, or a session type) or season (an
@@ -373,7 +380,7 @@ return [
             'name' => 'High Five',
             'section' => 'penalty',
             'shelf' => 'oof',
-            'tier' => 'silver',
+            'tier' => 'silver', // severity ladder, not frequency (the heavier-penalty supersedes rule depends on it)
             'score_category' => 'driver',
             'description' => '5-second time penalty.',
             'supersedes' => ['it_was_like_that_when_i_got_there', 'sibling_rivalry', 'outside_the_lines', 'teachers_stare'],
@@ -394,7 +401,7 @@ return [
             'name' => 'Perfect Ten',
             'section' => 'penalty',
             'shelf' => 'oof',
-            'tier' => 'gold',
+            'tier' => 'gold', // severity ladder, not frequency (the heavier-penalty supersedes rule depends on it)
             'score_category' => 'driver',
             'description' => '10-second time penalty.',
             'supersedes' => ['it_was_like_that_when_i_got_there', 'sibling_rivalry', 'outside_the_lines', 'teachers_stare'],
@@ -415,7 +422,7 @@ return [
             'name' => 'Drive-Thru',
             'section' => 'penalty',
             'shelf' => 'oof',
-            'tier' => 'platinum',
+            'tier' => 'platinum', // severity ladder, not frequency (the heavier-penalty supersedes rule depends on it)
             'score_category' => 'driver',
             'description' => 'Drive-through penalty.',
             'supersedes' => ['it_was_like_that_when_i_got_there', 'sibling_rivalry', 'outside_the_lines', 'teachers_stare'],
@@ -436,7 +443,7 @@ return [
             'name' => 'Red Light, Green Light',
             'section' => 'penalty',
             'shelf' => 'oof',
-            'tier' => 'platinum',
+            'tier' => 'platinum', // severity ladder, not frequency (the heavier-penalty supersedes rule depends on it)
             'score_category' => 'driver',
             'description' => 'Stop-go penalty.',
             'supersedes' => ['it_was_like_that_when_i_got_there', 'sibling_rivalry', 'outside_the_lines', 'teachers_stare'],
@@ -545,7 +552,7 @@ return [
             'name' => 'Teacher\'s Stare',
             'section' => 'race',
             'shelf' => 'oof',
-            'tier' => 'silver',
+            'tier' => 'bronze',
             'score_category' => 'driver',
             'description' => 'Black-and-white warning flag in a race or qualifying, for any reason (track limits, driving slowly, etc.).',
             'supersedes' => ['outside_the_lines'],
@@ -694,7 +701,7 @@ return [
             'name' => 'Bubble Burst',
             'section' => 'race',
             'shelf' => 'oof',
-            'tier' => 'gold',
+            'tier' => 'platinum',
             'score_category' => 'reliability',
             'description' => 'Retired while leading the race.',
             'supersedes' => ['home_before_dinner'],
@@ -872,7 +879,7 @@ return [
             'name' => 'Table for One',
             'section' => 'race',
             'shelf' => 'oof',
-            'tier' => 'bronze',
+            'tier' => 'bronze', // stays Bronze: missing stop-time data holds the count down; real rate about 1 per weekend
             'score_category' => 'reliability',
             'description' => 'Pit stop longer than 5 seconds stationary.',
             'supersedes' => [],
@@ -888,7 +895,7 @@ return [
             'name' => 'Fine Dining',
             'section' => 'race',
             'shelf' => 'oof',
-            'tier' => 'bronze',
+            'tier' => 'bronze', // stays Bronze: missing stop-time data holds the count down; real rate about 1 per weekend
             'score_category' => 'reliability',
             'description' => 'Slowest pit stop of the whole weekend, sprint included.',
             'supersedes' => ['table_for_one'],
@@ -1032,7 +1039,7 @@ return [
             'name' => 'Overtime',
             'section' => 'practice',
             'shelf' => 'oof',
-            'tier' => 'bronze',
+            'tier' => 'bronze', // practice awards are capped at Bronze: practice is low-stakes
             'score_category' => 'driver',
             'description' => 'Most laps driven in practice over the whole weekend.',
             'supersedes' => [],
@@ -1054,7 +1061,7 @@ return [
             'name' => 'Practice Makes Imperfect',
             'section' => 'practice',
             'shelf' => 'oof',
-            'tier' => 'bronze',
+            'tier' => 'bronze', // practice awards are capped at Bronze: practice is low-stakes
             'score_category' => 'driver',
             'description' => 'Most deleted laps in practice over the whole weekend, at least 3.',
             'supersedes' => [],
