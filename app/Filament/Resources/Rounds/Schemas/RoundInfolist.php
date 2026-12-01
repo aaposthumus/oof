@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Rounds\Schemas;
 
 use App\Achievements\Support\Finish;
+use App\Enums\AchievementTier;
 use App\Enums\AwardScope;
 use App\Enums\SessionType;
 use App\Filament\Resources\AchievementAwards\AchievementAwardResource;
@@ -14,6 +15,7 @@ use App\Models\Result;
 use App\Models\Round;
 use App\Models\SessionLap;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
@@ -23,7 +25,7 @@ use Illuminate\Support\Collection;
 
 /**
  * The round page: its details, one tab per session with the classification
- * and the race control messages, and a tab with the awards.
+ * and the race control messages, and a tab with the awards and one with them per driver.
  */
 class RoundInfolist
 {
@@ -40,24 +42,34 @@ class RoundInfolist
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Round')
-                ->columns(5)
+            Grid::make(['default' => 1, 'lg' => 3])
                 ->schema([
-                    TextEntry::make('season.year')->label('Season'),
-                    TextEntry::make('round_number')->label('Round'),
-                    TextEntry::make('name'),
-                    TextEntry::make('circuit.name')->label('Circuit')->placeholder('–'),
-                    TextEntry::make('date')->date(),
-                ]),
-            Tabs::make('Sessions')
-                ->persistTabInQueryString()
-                ->tabs(fn (Round $record): array => [
-                    ...self::sessions($record)->map(fn (RaceSession $session) => Tab::make($session->type->label())
-                        ->id($session->type->value)
-                        ->schema([View::make('filament.rounds.session')->viewData(self::sessionData($session))]))->all(),
-                    Tab::make('Awards')
-                        ->id('awards')
-                        ->schema([View::make('filament.rounds.awards')->viewData(['awards' => self::awards($record)])]),
+                    Section::make('Round')
+                        ->columnSpan(['lg' => 1])
+                        ->columnStart(['lg' => 3])
+                        ->columns(1)
+                        ->schema([
+                            TextEntry::make('season.year')->label('Season'),
+                            TextEntry::make('round_number')->label('Round'),
+                            TextEntry::make('name'),
+                            TextEntry::make('circuit.name')->label('Circuit')->placeholder('–'),
+                            TextEntry::make('date')->date(),
+                        ]),
+                    Tabs::make('Sessions')
+                        ->columnSpan(['lg' => 2])
+                        ->columnStart(['lg' => 1])
+                        ->persistTabInQueryString()
+                        ->tabs(fn (Round $record): array => [
+                            ...self::sessions($record)->map(fn (RaceSession $session) => Tab::make($session->type->label())
+                                ->id($session->type->value)
+                                ->schema([View::make('filament.rounds.session')->viewData(self::sessionData($session))]))->all(),
+                            Tab::make('Awards')
+                                ->id('awards')
+                                ->schema([View::make('filament.rounds.awards')->viewData(['awards' => self::awards($record)])]),
+                            Tab::make('By driver')
+                                ->id('by-driver')
+                                ->schema([View::make('filament.rounds.by-driver')->viewData(['drivers' => self::awardsByDriver($record)])]),
+                        ]),
                 ]),
         ]);
     }
@@ -244,5 +256,51 @@ class RoundInfolist
                 'status' => $award->status->label(),
                 'url' => AchievementAwardResource::getUrl('view', ['record' => $award]),
             ])->all();
+    }
+
+    /**
+     * The weekend's awards per recipient: those with the rarest full stamps
+     * first, and within each the stamps by tier, rarest first, with the
+     * Bronze OOF icons last. Glory stamps count as full stamps.
+     *
+     * @return list<array{driver: string, stamps: list<array{title: string, tier: string, shelf: string, session: string, icon: bool, url: string}>}>
+     */
+    private static function awardsByDriver(Round $round): array
+    {
+        $awards = AchievementAward::query()
+            ->whereIn('race_session_id', $round->raceSessions()->select('id'))
+            ->with(['raceSession', 'driver', 'seasonTeam', 'achievement'])
+            ->orderBy('id')
+            ->get();
+
+        $rank = fn (AchievementAward $award): int => array_search($award->tier, AchievementTier::cases(), true);
+
+        return $awards
+            ->groupBy(fn (AchievementAward $award) => $award->recipientLabel() ?? 'Unknown')
+            ->map(function (Collection $group, string $recipient) use ($rank): array {
+                $stamps = $group->sortBy([
+                    fn (AchievementAward $a, AchievementAward $b) => $a->displaysAsIcon() <=> $b->displaysAsIcon(),
+                    fn (AchievementAward $a, AchievementAward $b) => $rank($b) <=> $rank($a),
+                    fn (AchievementAward $a, AchievementAward $b) => $a->id <=> $b->id,
+                ])->values();
+                $full = $stamps->reject(fn (AchievementAward $award) => $award->displaysAsIcon());
+
+                return [
+                    'sort' => [$full->isEmpty() ? -1 : $rank($full->first()), $full->count(), $recipient],
+                    'driver' => $recipient,
+                    'stamps' => $stamps->map(fn (AchievementAward $award) => [
+                        'title' => $award->title(),
+                        'tier' => $award->tier->label(),
+                        'shelf' => $award->shelf->label(),
+                        'session' => $award->scope === AwardScope::Weekend ? 'Weekend' : $award->raceSession->type->label(),
+                        'icon' => $award->displaysAsIcon(),
+                        'url' => AchievementAwardResource::getUrl('view', ['record' => $award]),
+                    ])->all(),
+                ];
+            })
+            ->sort(fn (array $a, array $b) => [$b['sort'][0], $b['sort'][1], $a['sort'][2]] <=> [$a['sort'][0], $a['sort'][1], $b['sort'][2]])
+            ->map(fn (array $group) => ['driver' => $group['driver'], 'stamps' => $group['stamps']])
+            ->values()
+            ->all();
     }
 }

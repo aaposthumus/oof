@@ -2,13 +2,17 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Enums\AchievementShelf;
+use App\Enums\AchievementTier;
 use App\Enums\AwardStatus;
 use App\Enums\SessionType;
 use App\Filament\Resources\AchievementAwards\AchievementAwardResource;
 use App\Filament\Resources\Rounds\Pages\ListRounds;
 use App\Filament\Resources\Rounds\Pages\ViewRound;
+use App\Filament\Resources\Rounds\RoundResource;
 use App\Models\Achievement;
 use App\Models\AchievementAward;
+use App\Models\DriverEntry;
 use App\Models\Season;
 use App\Models\SessionLap;
 use App\Models\User;
@@ -100,5 +104,61 @@ class RoundsTest extends TestCase
             ->assertSeeText('1:20.250')
             ->assertSeeText('CAR 77 (BOT) STOPPED AT TURN 7')
             ->assertSeeHtml(AchievementAwardResource::getUrl('view', ['record' => $award]));
+    }
+
+    public function test_the_round_page_renders_the_details_beside_the_awards(): void
+    {
+        $round = $this->round(2024, 22, ['name' => 'Qatar Grand Prix', 'short_name' => 'Qatar']);
+        $this->raceSession(SessionType::Race, $round);
+
+        Livewire::test(ViewRound::class, ['record' => $round->getRouteKey()])
+            ->assertOk()
+            ->assertSeeInOrder(['Season', '2024', 'Round', '22', 'Qatar Grand Prix', 'Circuit', 'Date'])
+            ->assertSeeText('By driver');
+    }
+
+    public function test_the_dropdown_lists_rounds_newest_first_grouped_by_season(): void
+    {
+        $first = $this->round(2023, 1, ['short_name' => 'Bahrain']);
+        $this->round(2023, 22, ['short_name' => 'Abu Dhabi']);
+        $this->round(2024, 3, ['short_name' => 'Australia']);
+        $latest = $this->round(2024, 22, ['short_name' => 'Qatar']);
+
+        $component = Livewire::test(ViewRound::class, ['record' => $latest->getRouteKey()]);
+
+        $this->assertSame([2024, 2023], array_keys($component->instance()->roundJumpOptions()));
+        $component->assertSeeHtmlInOrder(['R22 Qatar', 'R3 Australia', 'R22 Abu Dhabi', 'R1 Bahrain'])
+            ->set('jumpToRound', $first->id)
+            ->assertRedirect(RoundResource::getUrl('view', ['record' => $first]));
+    }
+
+    public function test_by_driver_puts_a_platinum_driver_above_one_with_only_bronze_icons(): void
+    {
+        $round = $this->round(2024, 5);
+        $race = $this->raceSession(SessionType::Race, $round);
+        $quiet = $this->car($race, 1);
+        $loud = $this->car($race, 2);
+
+        $this->awardTo($quiet, AchievementTier::Bronze, 'Quiet Bronze');
+        $this->awardTo($loud, AchievementTier::Bronze, 'Loud Bronze');
+        $this->awardTo($loud, AchievementTier::Platinum, 'Loud Platinum');
+        $this->awardTo($loud, AchievementTier::Gold, 'Loud Gold');
+
+        $name = fn ($entry) => "{$entry->driver->given_name} {$entry->driver->family_name}";
+
+        Livewire::test(ViewRound::class, ['record' => $round->getRouteKey()])
+            ->assertSeeHtmlInOrder([$name($loud), 'Loud Platinum', 'Loud Gold', 'Loud Bronze', $name($quiet), 'Quiet Bronze']);
+    }
+
+    private function awardTo(DriverEntry $entry, AchievementTier $tier, string $name): AchievementAward
+    {
+        $achievement = Achievement::factory()->create(['name' => $name, 'tier' => $tier, 'shelf' => AchievementShelf::Oof]);
+
+        return AchievementAward::factory()->create([
+            'race_session_id' => $entry->race_session_id,
+            'driver_entry_id' => $entry->id,
+            'driver_id' => $entry->driver_id,
+            'achievement_id' => $achievement->id,
+        ]);
     }
 }
