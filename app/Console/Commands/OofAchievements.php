@@ -51,6 +51,7 @@ class OofAchievements extends Command
         'session_laps' => 'race_session_id',
         'pit_lane_visits' => 'race_session_id',
         'positions' => 'race_session_id',
+        'starting_grid_slots' => 'race_session_id',
         'driver_entries' => 'race_session_id',
         'results' => 'driver_entry_id',
         'qualifying_results' => 'driver_entry_id',

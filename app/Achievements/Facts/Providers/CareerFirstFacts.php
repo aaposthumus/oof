@@ -22,7 +22,8 @@ use Illuminate\Support\Facades\DB;
  * In a Grand Prix: the first win, else the first podium, else the first
  * points (one fact per car, the most specific first). In Grand Prix
  * qualifying: the first pole, where every pole, earlier or now, is the one
- * definition of Poles (qualifying P1, else the official grid pole). Sprints and sprint
+ * definition of Poles (the starting grid, the official list, qualifying P1,
+ * else the official grid pole). Sprints and sprint
  * qualifying do not count, as for the nickname breakthroughs.
  *
  * Attributes: first (win, podium, points or pole), label ("First win").
@@ -56,7 +57,7 @@ class CareerFirstFacts implements FactProvider, GatesSessions, ReadsEarlierRaces
     {
         return [
             'Grands Prix and their qualifying only; sprints do not count.',
-            'A pole is P1 in qualifying where present, otherwise the official grid pole (see Poles).',
+            'A pole is slot 1 of the starting grid where present, otherwise the listed official pole, P1 in qualifying, or the official grid pole (see Poles).',
         ];
     }
 
@@ -126,7 +127,8 @@ class CareerFirstFacts implements FactProvider, GatesSessions, ReadsEarlierRaces
      */
     private function poleFirsts(SessionData $data): Collection
     {
-        $pole = $data->entries->first(fn (DriverEntry $entry) => $entry->qualifyingResult?->position === 1);
+        $poleEntryId = Poles::poleEntryId($data);
+        $pole = $poleEntryId === null ? null : $data->entries->get($poleEntryId);
 
         if ($pole === null || $this->poles->hadPoleBefore($data, $pole->driver_id)) {
             return collect();

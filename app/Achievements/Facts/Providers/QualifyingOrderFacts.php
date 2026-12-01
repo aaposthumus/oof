@@ -27,7 +27,9 @@ use Illuminate\Support\Collection;
  * 21 November 2026): it is earned by one driver before the race, so it
  * keeps the car its driver later left for another (KeepsLeftCars). See
  * Poles, the one definition of pole. The other drivers on grid 1 get no
- * qualifying order.
+ * qualifying order. The pole achievements find the pole car with on_pole,
+ * not position 1: with a starting grid the pole is grid slot 1, which a
+ * grid penalty can give to a driver who was not P1 in qualifying.
  */
 class QualifyingOrderFacts implements FactProvider, GatesSessions, KeepsLeftCars
 {

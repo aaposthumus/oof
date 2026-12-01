@@ -830,6 +830,25 @@ return [
             ],
         ],
 
+        'clipped_wings' => [
+            'name' => 'Clipped Wings',
+            'section' => 'race',
+            'shelf' => 'oof',
+            'tier' => 'gold', // placeholder until the owner decides
+            'score_category' => 'driver',
+            'description' => 'Fastest in qualifying, but a grid penalty (or a pit lane start) took pole away.',
+            'supersedes' => [],
+            'sessions' => ['race'],
+            'stacks' => false,
+            'recipient' => 'driver',
+            'scope' => 'session',
+            'withheld_on_sensitive_weekends' => false,
+            'trigger' => [
+                'type' => 'match', 'fact' => 'fastest_qualifier', 'where' => [['on_pole', '=', false]],
+                'detail' => 'started {start}',
+            ],
+        ],
+
         'led_astray' => [
             'name' => 'Led Astray',
             'section' => 'race',
@@ -1155,7 +1174,7 @@ return [
             'shelf' => 'glory',
             'tier' => 'gold',
             'score_category' => 'driver',
-            'description' => 'Pole position for the Grand Prix.',
+            'description' => 'Pole position for the Grand Prix: first on the starting grid.',
             'supersedes' => [],
             'sessions' => ['qualifying', 'race'],
             'stacks' => false,
@@ -1163,7 +1182,7 @@ return [
             'scope' => 'session',
             'withheld_on_sensitive_weekends' => false,
             'trigger' => [
-                'type' => 'match', 'fact' => 'qualifying_order', 'where' => [['position', '=', 1]],
+                'type' => 'match', 'fact' => 'qualifying_order', 'where' => ['on_pole'],
                 'instance' => 'pole', 'event' => 'pole:{entry}',
             ],
         ],
@@ -1174,7 +1193,7 @@ return [
             'shelf' => 'glory',
             'tier' => 'silver',
             'score_category' => 'driver',
-            'description' => 'Pole position for the sprint: P1 in sprint qualifying.',
+            'description' => 'Pole position for the sprint: first on the sprint starting grid.',
             'supersedes' => [],
             'sessions' => ['sprint_qualifying'],
             'stacks' => false,
@@ -1182,7 +1201,7 @@ return [
             'scope' => 'session',
             'withheld_on_sensitive_weekends' => false,
             'trigger' => [
-                'type' => 'match', 'fact' => 'qualifying_result', 'where' => [['position', '=', 1]],
+                'type' => 'match', 'fact' => 'qualifying_result', 'where' => ['on_pole'],
                 'instance' => 'pole', 'event' => 'pole:{entry}',
             ],
         ],
@@ -1273,7 +1292,7 @@ return [
             'withheld_on_sensitive_weekends' => false,
             'trigger' => [
                 'type' => 'match', 'fact' => 'qualifying_order',
-                'where' => [['position', '=', 1], 'is_surprise'],
+                'where' => ['on_pole', 'is_surprise'],
                 'instance' => 'pole', 'event' => 'pole:{entry}',
                 'detail' => '{surprise.detail}', 'note' => '{surprise.note}',
             ],
@@ -1640,7 +1659,7 @@ return [
             'scope' => 'season',
             'withheld_on_sensitive_weekends' => false,
             'trigger' => [
-                'type' => 'aggregate', 'source' => 'facts', 'fact' => 'qualifying_order', 'where' => [['position', '=', 1]],
+                'type' => 'aggregate', 'source' => 'facts', 'fact' => 'qualifying_order', 'where' => ['on_pole'],
                 'group' => 'driver', 'measure' => 'count', 'pick' => 'max', 'at_least' => 1, 'ties' => 'share',
                 'detail' => '{value} {value:pole|poles}',
             ],

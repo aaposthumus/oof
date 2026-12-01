@@ -14,6 +14,12 @@
 | credits with pole. A round with several drivers on grid 1 that is not
 | listed gives no pole at all, rather than a guess.
 |
+| Since 1 December 2026 the list also settles a round with qualifying data
+| but no OpenF1 starting grid (before 2023), where the fastest qualifier
+| did not start first after a grid penalty (Turkey 2021: Bottas, not
+| Hamilton). The OpenF1 starting grid comes first, then this list, then
+| qualifying P1 (see App\Achievements\Support\Poles).
+|
 | The poles are the published pole sitters of each race. They are part of
 | the catalogue version, so an edit makes oof:achievements --stale re-run.
 |

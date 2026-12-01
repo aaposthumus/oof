@@ -28,7 +28,7 @@ and 4 for the design, and "Working notes" at the end.
 | 11b | Historic backfill: achievements for 1950 to 2022 | Done, 19 November 2026 (curated Clean Sweeps before 1996 approved 19 November) |
 | 12a | Rename Early Bird (false start) to Itchy Feet | Done, 21 November 2026 |
 | 12b | Engine extensions for the new achievements | Done, 21 November 2026 |
-| 12c | Race-weekend glory: Early Bird (pole), Early Chick, Fun Size, Purple Patch, Encore, In Tandem, Hometown Hero | Done, 21 November 2026 (then: official poles, one definition of pole, 22 November) |
+| 12c | Race-weekend glory: Early Bird (pole), Early Chick, Fun Size, Purple Patch, Encore, In Tandem, Hometown Hero | Done, 21 November 2026 (then: official poles, one definition of pole, 22 November; pole from the starting grid and Clipped Wings, 1 December) |
 | 12d | OOF: Bubble Burst, Dropped the Baton | Done, 22 November 2026 |
 | 12e | Fourteen season Oofies | Done, 22 November 2026 (then: Food coverage per race) |
 | 12f | Stamp framing service, CMS preview, preview command | Done, 22 November 2026 (then: equal visual weight, background removal) |
@@ -2114,6 +2114,38 @@ a Drive Thru or Red Light Green Light. Only these two were changed.
 - Local database: 51 awards got a penalty stamp back (Perfect Ten x40, Drive-Thru x8, Red
   Light, Green Light x3; +3,100 points). OOFscore moved: the 2025 OOFscore Champion goes from
   Antonelli to Tsunoda (nothing is live yet, so the owner accepted it).
+
+**Pole from the starting grid; Clipped Wings (1 December 2026).**
+
+Las Vegas 2026 gave Early Bird to Antonelli (fastest in qualifying, five-place grid
+penalty, started P6). Official statistics credit pole to the driver who starts first.
+
+- `Poles` now reads, in order: slot 1 of the OpenF1 starting grid (`starting_grid_slots`
+  of the qualifying session, 2023 on, refetched before the race); the driver named in
+  `config/official_poles.php` (now for any round, not only grid ties); P1 in qualifying;
+  without qualifying data, grid 1 of the race as before. The sprint pole is slot 1 of the
+  sprint starting grid, else P1 in sprint qualifying.
+- New predicate `on_pole` (the session's pole car). Early Bird, Plot Twist and Morning
+  Person use it instead of `qualifying_order` position 1, Early Chick instead of
+  `qualifying_result` position 1. `took_pole` (Clean Sweep, Peaked Too Soon) and First
+  Time for Everything (`Poles::poleEntryId()`, `hadPoleBefore()`) follow the same rules.
+- `oof:achievements --changed` now also watches `starting_grid_slots`, so the refetch
+  before the race re-runs qualifying and moves Early Bird when a penalty lands late.
+- Clipped Wings: OOF, `race`, tier gold (placeholder), fact provider `fastest_qualifier`
+  (`FastestQualifierFacts`): P1 in the qualifying classification, started the Grand Prix,
+  and not from slot 1 (pit lane: Jolpica grid 0; else the OpenF1 slot; else Jolpica's
+  grid). Not on the 2021 and 2022 sprint weekends, where the sprint set the grid. Detail
+  "started P6" or "started from the pit lane": no grid penalty size is in the data (race
+  control never announces them).
+- Tests: `StartingGridPoleTest` (4), `ClippedWingsTest` (5).
+- Golden master: 30 differences, all intended. Early Bird moved in 4 rounds (2023 R12 and
+  2024 R14 to Leclerc, 2024 R23 to Russell, 2026 R21 to Verstappen); Peaked Too Soon
+  removed for Verstappen 2024 R14 and Antonelli 2026 R21, added for Russell 2024 R23;
+  Morning Person 2023 Verstappen 13 to 12, 2024 Verstappen 10 to 8 and shared with Norris
+  (8); 11 Clipped Wings; Most Collected and Rarest Award follow. Early Chick, Plot Twist,
+  Clean Sweep and First Time for Everything: no change.
+- Open: rounds before 2023 where the fastest qualifier did not start first can be added to
+  `config/official_poles.php` once checked against the official record.
 
 ## Working notes
 

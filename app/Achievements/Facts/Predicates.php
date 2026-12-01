@@ -23,6 +23,7 @@ class Predicates
         'last_classified_finisher' => Predicates\LastClassifiedFinisher::class,
         'is_surprise' => Predicates\IsSurprise::class,
         'took_pole' => Predicates\TookPole::class,
+        'on_pole' => Predicates\OnPole::class,
         'led_every_lap' => Predicates\LedEveryLap::class,
         'led_most_laps' => Predicates\LedMostLaps::class,
         'set_fastest_lap' => Predicates\SetFastestLap::class,

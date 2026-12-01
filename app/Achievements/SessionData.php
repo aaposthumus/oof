@@ -14,6 +14,7 @@ use App\Models\Position;
 use App\Models\RaceControlMessage;
 use App\Models\RaceSession;
 use App\Models\SessionLap;
+use App\Models\StartingGridSlot;
 use App\RaceControl\MessageClassifier;
 use App\RaceControl\MessageType;
 use Carbon\CarbonImmutable;
@@ -243,6 +244,18 @@ class SessionData
     public function lapTimes(): Collection
     {
         return $this->loaded['lap_times'] ??= LapTime::query()->whereIn('driver_entry_id', $this->entries->pluck('id'))->orderBy('lap')->get();
+    }
+
+    /**
+     * OpenF1's starting grid, kept on a qualifying or sprint qualifying
+     * session (refetched before the race, so grid penalties are in), by
+     * position. Pit lane starts decided on race day are not in it.
+     *
+     * @return Collection<int, StartingGridSlot>
+     */
+    public function startingGrid(): Collection
+    {
+        return $this->loaded['starting_grid'] ??= StartingGridSlot::query()->where('race_session_id', $this->session->id)->orderBy('position')->get();
     }
 
     /**

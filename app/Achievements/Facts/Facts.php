@@ -36,6 +36,7 @@ class Facts
         'speed_trap' => Providers\SpeedTrapFacts::class,
         'career_first' => Providers\CareerFirstFacts::class,
         'lost_one_two' => Providers\LostOneTwoFacts::class,
+        'fastest_qualifier' => Providers\FastestQualifierFacts::class,
     ];
 
     /**
