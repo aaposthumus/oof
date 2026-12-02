@@ -48,6 +48,39 @@ class ExcavationRunnerTest extends TestCase
         $this->assertEquals(['starters' => 6, 'raw_score' => 70.0], MomentCandidate::sole()->evidence);
     }
 
+    public function test_the_comparable_score_weighs_the_percentile_by_type_and_ties_go_to_the_bigger_field(): void
+    {
+        config(['excavators.type_weights' => ['test_excavator' => 0.8]]);
+        [$low, $high, $alsoHigh] = Round::factory()->count(3)->create();
+
+        app(ExcavationRunner::class)->run($this->excavator(
+            new Candidate($low->id, null, null, 10.0, []),
+            new Candidate($high->id, null, null, 20.0, []),
+            new Candidate($alsoHigh->id, null, null, 20.0, []),
+        ), new DigParameters);
+
+        $this->assertEquals(
+            [$low->id => ['0.00', '0.00', 0], $high->id => ['100.00', '80.00', 1], $alsoHigh->id => ['100.00', '80.00', 1]],
+            MomentCandidate::all()->mapWithKeys(fn (MomentCandidate $candidate) => [$candidate->round_id => [$candidate->score, $candidate->comparable_score, $candidate->outranked]])->all(),
+        );
+    }
+
+    public function test_rescoring_applies_a_changed_weight_and_orders_across_types(): void
+    {
+        $lightBest = MomentCandidate::factory()->create(['type' => 'light', 'evidence' => ['raw_score' => 9.0]]);
+        MomentCandidate::factory()->create(['type' => 'light', 'evidence' => ['raw_score' => 1.0]]);
+        $heavyBest = MomentCandidate::factory()->create(['type' => 'heavy', 'evidence' => ['raw_score' => 3.0]]);
+        $heavyMiddle = MomentCandidate::factory()->create(['type' => 'heavy', 'evidence' => ['raw_score' => 2.0]]);
+        MomentCandidate::factory()->create(['type' => 'heavy', 'evidence' => ['raw_score' => 1.0]]);
+        config(['excavators.type_weights' => ['light' => 0.7, 'heavy' => 1.0]]);
+
+        $this->artisan('oof:dig', ['--rescore' => true])->assertSuccessful();
+
+        $this->assertSame('70.00', $lightBest->refresh()->comparable_score);
+        $this->assertSame('50.00', $heavyMiddle->refresh()->comparable_score);
+        $this->assertSame([$heavyBest->id, $lightBest->id, $heavyMiddle->id], MomentCandidate::query()->orderByComparableScore()->limit(3)->pluck('id')->all());
+    }
+
     public function test_re_digging_updates_a_round_level_candidate_instead_of_duplicating_it(): void
     {
         $round = Round::factory()->create();

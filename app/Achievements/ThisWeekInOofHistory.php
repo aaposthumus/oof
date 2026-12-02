@@ -3,11 +3,14 @@
 namespace App\Achievements;
 
 use App\Enums\AwardStatus;
+use App\Enums\MomentCandidateStatus;
 use App\Models\AchievementAward;
 use App\Models\HistoricMoment;
+use App\Models\MomentCandidate;
 use App\Models\MomentSensitivity;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
 /**
@@ -39,8 +42,8 @@ class ThisWeekInOofHistory
      */
     public function weekOf(CarbonInterface $day): array
     {
-        $requested = CarbonImmutable::parse($day)->startOfWeek();
-        $requestedWeek = ['requested_from' => $requested, 'requested_to' => $requested->addDays(6)];
+        [$requested, $requestedTo] = self::weekAround($day);
+        $requestedWeek = ['requested_from' => $requested, 'requested_to' => $requestedTo];
         $week = $this->week($requested);
 
         if ($this->hasSomething($week)) {
@@ -58,6 +61,64 @@ class ThisWeekInOofHistory
         }
 
         return [...$week, ...$requestedWeek, 'is_fallback' => false];
+    }
+
+    /**
+     * The week (Monday to Sunday) a day falls in.
+     *
+     * @return array{0: CarbonImmutable, 1: CarbonImmutable} First and last day
+     */
+    public static function weekAround(CarbonInterface $day): array
+    {
+        $from = CarbonImmutable::parse($day)->startOfWeek();
+
+        return [$from, $from->addDays(6)];
+    }
+
+    /**
+     * Limit a query to rows whose date column falls between two calendar
+     * days in any year, wrapping at New Year.
+     *
+     * @template TModel of \Illuminate\Database\Eloquent\Model
+     *
+     * @param  Builder<TModel>  $query
+     */
+    public static function whereInCalendarWindow(Builder $query, string $column, CarbonInterface $from, CarbonInterface $to): void
+    {
+        $start = (int) $from->format('md');
+        $end = (int) $to->format('md');
+        $monthDay = "month({$column}) * 100 + day({$column})";
+
+        $start <= $end
+            ? $query->whereRaw("{$monthDay} between ? and ?", [$start, $end])
+            : $query->where(fn (Builder $query) => $query->whereRaw("{$monthDay} >= ?", [$start])->orWhereRaw("{$monthDay} <= ?", [$end]));
+    }
+
+    /**
+     * The candidates of a calendar window in any year that still matter for
+     * review (new or accepted; not rejected, not blocked), best first across
+     * types.
+     *
+     * @return Builder<MomentCandidate>
+     */
+    public function candidatesQuery(CarbonInterface $from, CarbonInterface $to): Builder
+    {
+        return MomentCandidate::query()
+            ->whereIn('status', [MomentCandidateStatus::New, MomentCandidateStatus::Accepted])
+            ->whereHas('round', fn (Builder $round) => self::whereInCalendarWindow($round, 'rounds.date', $from, $to))
+            ->orderByComparableScore();
+    }
+
+    /**
+     * The historic moments of a calendar window in any year, in date order.
+     *
+     * @return Builder<HistoricMoment>
+     */
+    public function momentsQuery(CarbonInterface $from, CarbonInterface $to): Builder
+    {
+        return HistoricMoment::query()
+            ->tap(fn (Builder $query) => self::whereInCalendarWindow($query, 'historic_moments.date', $from, $to))
+            ->orderBy('date');
     }
 
     /**
@@ -99,18 +160,8 @@ class ThisWeekInOofHistory
      */
     public function moments(CarbonInterface $from, CarbonInterface $to): Collection
     {
-        $start = (int) $from->format('md');
-        $end = (int) $to->format('md');
-        $monthDay = 'month(date) * 100 + day(date)';
-
-        $moments = HistoricMoment::query()
-            ->when(
-                $start <= $end,
-                fn ($query) => $query->whereRaw("{$monthDay} between ? and ?", [$start, $end]),
-                fn ($query) => $query->where(fn ($query) => $query->whereRaw("{$monthDay} >= ?", [$start])->orWhereRaw("{$monthDay} <= ?", [$end])),
-            )
+        $moments = $this->momentsQuery($from, $to)
             ->with('round.season')
-            ->orderBy('date')
             ->get();
 
         $sensitive = MomentSensitivity::query()->whereIn('round_id', $moments->pluck('round_id'))->whereNull('dismissed_at')->pluck('round_id')->flip();

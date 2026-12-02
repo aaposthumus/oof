@@ -4,15 +4,19 @@ namespace App\Filament\Resources\HistoricMoments\Schemas;
 
 use App\Enums\HistoricMomentStatus;
 use App\Filament\Resources\MomentCandidates\MomentCandidateResource;
+use App\Filament\Support\DraftStoryAction;
 use App\Filament\Support\SensitiveNotice;
 use App\Models\HistoricMoment;
 use App\Models\Round;
+use Closure;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 
 class HistoricMomentForm
@@ -24,6 +28,7 @@ class HistoricMomentForm
                 SensitiveNotice::make(
                     fn (?HistoricMoment $record): bool => $record?->sensitivityNote() !== null,
                     fn (HistoricMoment $record): ?string => $record->sensitivityNote(),
+                    DraftStoryAction::SENSITIVE,
                 ),
                 TextInput::make('title')
                     ->required()
@@ -31,6 +36,7 @@ class HistoricMomentForm
                     ->columnSpanFull(),
                 Textarea::make('story')
                     ->rows(12)
+                    ->dehydrateStateUsing(fn (?string $state): string => $state ?? '')
                     ->columnSpanFull(),
                 TagsInput::make('tags')
                     ->columnSpanFull(),
@@ -44,7 +50,19 @@ class HistoricMomentForm
                         HistoricMomentStatus::Published->value => 'Published',
                     ])
                     ->default(HistoricMomentStatus::Draft->value)
-                    ->required(),
+                    ->required()
+                    ->rule(fn (Get $get): Closure => function (string $attribute, mixed $value, Closure $fail) use ($get): void {
+                        if ($value === HistoricMomentStatus::Published->value && ! $get('is_verified')) {
+                            $fail('Verify the title and story against the facts before publishing.');
+                        }
+                    }),
+                Toggle::make('is_verified')
+                    ->label('Verified')
+                    ->helperText('Every fact in the title and story checked against the data. Needed to publish.'),
+                TextEntry::make('drafted')
+                    ->label('Drafted by')
+                    ->state(fn (HistoricMoment $record): string => "{$record->drafted_by_model}, {$record->drafted_at?->format('j M Y H:i')}")
+                    ->visible(fn (?HistoricMoment $record): bool => $record?->drafted_by_model !== null),
                 Select::make('round_id')
                     ->label('Round')
                     ->relationship('round', 'name', fn ($query) => $query->with('season'))

@@ -40,4 +40,31 @@ class PercentileRank
 
         return $ranks;
     }
+
+    /**
+     * How many of the other scores each score beats (is strictly higher than).
+     *
+     * @param  array<int|string, float>  $scores
+     * @return array<int|string, int> Same keys
+     */
+    public static function outranked(array $scores): array
+    {
+        $scores = array_map(fn (float $score) => round($score, 2), $scores);
+        asort($scores);
+
+        $outranked = [];
+        $below = 0;
+        $previous = null;
+
+        foreach (array_keys($scores) as $index => $key) {
+            if ($scores[$key] !== $previous) {
+                $below = $index;
+                $previous = $scores[$key];
+            }
+
+            $outranked[$key] = $below;
+        }
+
+        return $outranked;
+    }
 }

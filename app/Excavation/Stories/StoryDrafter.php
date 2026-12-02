@@ -1,0 +1,175 @@
+<?php
+
+namespace App\Excavation\Stories;
+
+use App\Models\HistoricMoment;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\RequestException;
+use Illuminate\Http\Client\Response;
+use Illuminate\Support\Facades\Http;
+use Throwable;
+
+/**
+ * Asks Claude (the Anthropic Messages API) for a title and a story for a
+ * historic moment, from the facts in our database only (StoryFacts), and
+ * saves them as an unverified draft with the model that wrote them.
+ * Sensitive moments are never drafted. Configured in services.anthropic;
+ * without ANTHROPIC_API_KEY it does nothing.
+ */
+class StoryDrafter
+{
+    public const MIN_WORDS = 60;
+
+    public const MAX_WORDS = 90;
+
+    /**
+     * Models that take server-side refusal fallbacks: on a policy decline the
+     * API runs the request again on a fallback model it picks.
+     */
+    private const FALLBACK_MODELS = ['claude-fable-5-2', 'claude-fable-5-1', 'claude-opus-5-5', 'claude-opus-5', 'claude-sonnet-5-5'];
+
+    private const SYSTEM_PROMPT = <<<'PROMPT'
+        You write short stories for OOF, a playful Formula 1 fan site that celebrates the odd, unlucky and remarkable moments of the sport's history. You get the facts of one historic moment as JSON, taken from our race database. Write a title and a story about it.
+
+        Rules:
+        - Write in English.
+        - The story is 60 to 90 words. The title is short, at most 10 words.
+        - Use a warm and playful OOF tone: fond of the sport and its people. Never mock, belittle or make fun of anyone, and do not joke about danger or harm.
+        - State only what the given facts show. Do not add names, numbers, dates, places, records, causes or background that are not in the facts, even when you know them. When something is not in the facts, leave it out.
+        - No quotes, real or invented.
+        - Make no claims about what anyone thought, felt, hoped, feared or intended; describe only what happened.
+        - No hashtags, emoji or Markdown.
+        PROMPT;
+
+    public static function isConfigured(): bool
+    {
+        return filled(config('services.anthropic.key'));
+    }
+
+    public static function model(): string
+    {
+        return (string) config('services.anthropic.model');
+    }
+
+    public static function wordCount(string $text): int
+    {
+        return count(preg_split('/\s+/u', trim($text), flags: PREG_SPLIT_NO_EMPTY));
+    }
+
+    /**
+     * Draft and save a title and story for the moment.
+     *
+     * @throws StoryDraftingFailed
+     */
+    public function draft(HistoricMoment $moment): HistoricMoment
+    {
+        if (! self::isConfigured()) {
+            throw new StoryDraftingFailed('Set ANTHROPIC_API_KEY in .env to draft stories with Claude.');
+        }
+
+        if ($moment->isSensitive()) {
+            throw new StoryDraftingFailed('This moment is sensitive, so its story is not drafted by Claude. Write it by hand, with care.');
+        }
+
+        $message = $this->send(StoryFacts::for($moment));
+        $draft = $this->parse($message);
+
+        $moment->saveDraftedStory($draft['title'], $draft['story'], (string) ($message['model'] ?? self::model()));
+
+        return $moment;
+    }
+
+    /**
+     * @param  array<string, mixed>  $facts
+     * @return array<string, mixed> The Message the API returned
+     */
+    private function send(array $facts): array
+    {
+        $model = self::model();
+        $usesFallbacks = in_array($model, self::FALLBACK_MODELS, true);
+
+        $body = [
+            'model' => $model,
+            'max_tokens' => 8000,
+            'system' => self::SYSTEM_PROMPT,
+            'messages' => [[
+                'role' => 'user',
+                'content' => "The facts of the moment:\n\n".json_encode($facts, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+            ]],
+            'output_config' => [
+                'format' => [
+                    'type' => 'json_schema',
+                    'schema' => [
+                        'type' => 'object',
+                        'properties' => [
+                            'title' => ['type' => 'string'],
+                            'story' => ['type' => 'string'],
+                        ],
+                        'required' => ['title', 'story'],
+                        'additionalProperties' => false,
+                    ],
+                ],
+            ],
+        ];
+
+        if ($usesFallbacks) {
+            $body['fallbacks'] = 'default';
+        }
+
+        try {
+            $response = Http::baseUrl(config('services.anthropic.base_url'))
+                ->withHeaders(array_filter([
+                    'x-api-key' => config('services.anthropic.key'),
+                    'anthropic-version' => config('services.anthropic.version'),
+                    'anthropic-beta' => $usesFallbacks ? 'server-side-fallback-2026-07-01' : null,
+                ]))
+                ->acceptJson()
+                ->timeout(config('services.anthropic.timeout'))
+                ->retry(2, 2000, fn (Throwable $exception) => $exception instanceof ConnectionException
+                    || ($exception instanceof RequestException && ($exception->response->status() === 429 || $exception->response->serverError())), throw: false)
+                ->post('messages', $body);
+        } catch (ConnectionException) {
+            throw new StoryDraftingFailed('Claude could not be reached. Try again in a moment.');
+        }
+
+        return $this->message($response);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function message(Response $response): array
+    {
+        if ($response->failed()) {
+            $reason = $response->json('error.message') ?? "HTTP {$response->status()}";
+
+            throw new StoryDraftingFailed("Claude returned an error: {$reason}");
+        }
+
+        return $response->json();
+    }
+
+    /**
+     * @param  array<string, mixed>  $message
+     * @return array{title: string, story: string}
+     */
+    private function parse(array $message): array
+    {
+        match ($message['stop_reason'] ?? null) {
+            'refusal' => throw new StoryDraftingFailed('Claude declined to write this story. Write it by hand.'),
+            'max_tokens' => throw new StoryDraftingFailed('Claude ran out of room before finishing. Try again.'),
+            default => null,
+        };
+
+        $text = collect($message['content'] ?? [])->where('type', 'text')->pluck('text')->implode('');
+        $draft = json_decode($text, true);
+        $title = trim((string) ($draft['title'] ?? ''));
+        $story = trim((string) ($draft['story'] ?? ''));
+
+        if (! is_array($draft) || $title === '' || $story === '') {
+            throw new StoryDraftingFailed('Claude did not return a title and a story. Try again.');
+        }
+
+        return ['title' => mb_substr($title, 0, 255), 'story' => $story];
+    }
+}

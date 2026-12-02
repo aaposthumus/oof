@@ -18,8 +18,9 @@ class SensitiveNotice
     /**
      * @param  Closure(mixed): bool  $isVisible
      * @param  Closure(mixed): ?string  $note
+     * @param  string|null  $remark  A line under the note, such as what is switched off for sensitive moments
      */
-    public static function make(Closure $isVisible, Closure $note): Section
+    public static function make(Closure $isVisible, Closure $note, ?string $remark = null): Section
     {
         return Section::make('Sensitive: read before using')
             ->icon(Heroicon::OutlinedExclamationTriangle)
@@ -34,6 +35,11 @@ class SensitiveNotice
                     ->color('danger')
                     ->state($note)
                     ->placeholder('Marked sensitive, but no note was recorded.'),
+                TextEntry::make('sensitivity_remark')
+                    ->hiddenLabel()
+                    ->color('danger')
+                    ->state($remark)
+                    ->visible($remark !== null),
             ])
             ->columnSpanFull();
     }

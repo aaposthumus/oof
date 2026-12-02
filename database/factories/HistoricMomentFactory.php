@@ -28,6 +28,17 @@ class HistoricMomentFactory extends Factory
             'tags' => [],
             'era' => '2000s',
             'status' => HistoricMomentStatus::Draft,
+            'is_verified' => false,
         ];
+    }
+
+    public function verified(): static
+    {
+        return $this->state(fn () => ['is_verified' => true]);
+    }
+
+    public function published(): static
+    {
+        return $this->state(fn () => ['is_verified' => true, 'status' => HistoricMomentStatus::Published]);
     }
 }

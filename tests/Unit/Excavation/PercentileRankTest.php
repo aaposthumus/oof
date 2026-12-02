@@ -26,4 +26,9 @@ class PercentileRankTest extends TestCase
     {
         $this->assertSame([], PercentileRank::of([]));
     }
+
+    public function test_outranked_counts_the_scores_strictly_below_and_ties_share_it(): void
+    {
+        $this->assertEquals([0 => 2, 1 => 2, 2 => 1, 3 => 0], PercentileRank::outranked([30.0, 30.0, 20.0, 10.0]));
+    }
 }

@@ -23,7 +23,8 @@ class OofDig extends Command
         {--season=* : Only dig in these seasons}
         {--from= : Only dig from this season on}
         {--to= : Only dig up to this season}
-        {--dry-run : Show what would be found without storing anything}';
+        {--dry-run : Show what would be found without storing anything}
+        {--rescore : Only rank the stored candidates again (after changing a type weight), without digging}';
 
     /**
      * The console command description.
@@ -42,6 +43,12 @@ class OofDig extends Command
      */
     public function handle(ExcavationRunner $runner): int
     {
+        if ($this->option('rescore')) {
+            $this->components->info('Ranked '.number_format($runner->rescoreAll()).' candidates again.');
+
+            return self::SUCCESS;
+        }
+
         $excavators = $runner->excavators();
         $type = $this->argument('type');
 
@@ -75,7 +82,7 @@ class OofDig extends Command
             $this->components->info('Top '.self::TOP.' across all excavators');
             $this->showCandidates($results
                 ->flatMap(fn (ExcavationResult $result) => $result->candidates->map(fn (Candidate $candidate) => [$result->excavator->key(), $candidate]))
-                ->sortByDesc(fn (array $typed) => $typed[1]->score)
+                ->sortByDesc(fn (array $typed) => $typed[1]->score * ExcavationRunner::typeWeight($typed[0]))
                 ->take(self::TOP));
         }
 

@@ -47,6 +47,11 @@ use Throwable;
  * Unreviewed candidates that a dig no longer finds are removed, within the
  * seasons the dig covered, so a corrected threshold or fixed data does not
  * leave stale candidates behind.
+ *
+ * Next to the percentile, every candidate gets a comparable score (the
+ * percentile times its type's weight, config excavators.type_weights) and
+ * the number of candidates of its type it outranks, the tiebreak between
+ * equal comparable scores. See MomentCandidate::scopeOrderByComparableScore().
  */
 class ExcavationRunner
 {
@@ -154,7 +159,7 @@ class ExcavationRunner
 
             $this->blockExisting($excavator, $sensitivities->flatten()->where('level', SensitivityLevel::Blocked));
             $stats['pruned'] = $this->pruneStale($excavator, $parameters, $found);
-            $stats['ranked'] = $this->recalculateScores($excavator->key());
+            $stats['ranked'] = $this->rescore($excavator->key());
 
             $run->update(['finished_at' => now(), 'candidates_found' => $candidates->count()]);
 
@@ -245,14 +250,29 @@ class ExcavationRunner
     }
 
     /**
-     * Replace the score of every candidate of the type, not only those just
-     * dug, by the percentile rank of its raw score. Blocked candidates are
-     * left out. Candidates stored before raw scores existed keep their old
-     * score as raw score.
+     * Rank the candidates of every stored type again, for example after a
+     * type weight changed.
      *
      * @return int Number of candidates ranked
      */
-    private function recalculateScores(string $type): int
+    public function rescoreAll(): int
+    {
+        return MomentCandidate::query()
+            ->distinct()
+            ->pluck('type')
+            ->sum(fn (string $type) => $this->rescore($type));
+    }
+
+    /**
+     * Replace the score of every candidate of the type, not only those just
+     * dug, by the percentile rank of its raw score, and set its comparable
+     * score and how many candidates of the type it outranks. Blocked
+     * candidates are left out. Candidates stored before raw scores existed
+     * keep their old score as raw score.
+     *
+     * @return int Number of candidates ranked
+     */
+    public function rescore(string $type): int
     {
         $candidates = MomentCandidate::query()
             ->where('type', $type)
@@ -261,14 +281,26 @@ class ExcavationRunner
 
         $rawScores = $candidates->mapWithKeys(fn (MomentCandidate $candidate) => [$candidate->id => (float) ($candidate->evidence['raw_score'] ?? $candidate->score)]);
         $percentiles = PercentileRank::of($rawScores->all());
+        $outranked = PercentileRank::outranked($rawScores->all());
+        $weight = self::typeWeight($type);
 
         foreach ($candidates as $candidate) {
             $candidate->evidence = [...$candidate->evidence, 'raw_score' => $rawScores[$candidate->id]];
             $candidate->score = $percentiles[$candidate->id];
+            $candidate->comparable_score = round($percentiles[$candidate->id] * $weight, 2);
+            $candidate->outranked = $outranked[$candidate->id];
             $candidate->save();
         }
 
         return $candidates->count();
+    }
+
+    /**
+     * How much a moment of this type tends to make a story, 0 to 1.
+     */
+    public static function typeWeight(string $type): float
+    {
+        return (float) config("excavators.type_weights.{$type}", config('excavators.default_type_weight'));
     }
 
     private function candidateKey(int $roundId, ?int $driverId): string

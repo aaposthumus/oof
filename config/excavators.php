@@ -32,6 +32,46 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Type weights
+    |--------------------------------------------------------------------------
+    |
+    | A candidate's score is its percentile rank within its type, so the best
+    | of every type scores 100. The comparable score multiplies it by its
+    | type's weight: how much a moment of that kind tends to make a story.
+    | The percentile says how extreme it is among its kind, the weight how
+    | good its kind is. Weights run from 0.70 to 1.00, so the very best of a
+    | light type (70) still beats a middling one of the heaviest (50). Equal
+    | comparable scores go to the candidate that outranks more candidates of
+    | its own type: being best of 200 is harder than best of 13. A type not
+    | listed weighs default_type_weight. After changing a weight, run
+    | `php artisan oof:dig --rescore`.
+    |
+    */
+
+    'type_weights' => [
+        'title_decider' => 1.00,
+        'first_time_winner' => 0.95,
+        'surprise_winner' => 0.95,
+        'fewest_starters' => 0.95,
+        'fewest_finishers' => 0.90,
+        'closest_finish' => 0.90,
+        'grid_to_win_climb' => 0.90,
+        'win_drought_ended' => 0.85,
+        'age_record' => 0.85,
+        'shortest_race' => 0.85,
+        'disqualification' => 0.80,
+        'podium_drought_ended' => 0.75,
+        'dominant_win' => 0.75,
+        'curious_retirement' => 0.75,
+        'most_retirements' => 0.75,
+        'start_milestone' => 0.70,
+        'slowest_pit_stop' => 0.70,
+    ],
+
+    'default_type_weight' => 0.80,
+
+    /*
+    |--------------------------------------------------------------------------
     | Fewest starters
     |--------------------------------------------------------------------------
     |

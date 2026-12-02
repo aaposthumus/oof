@@ -160,7 +160,7 @@ class ReviewDecisionsTest extends TestCase
     {
         return [
             'edited' => [['story' => 'Gethin won by a hair.']],
-            'published' => [['status' => HistoricMomentStatus::Published]],
+            'published' => [['is_verified' => true, 'status' => HistoricMomentStatus::Published]],
         ];
     }
 

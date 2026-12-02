@@ -26,9 +26,15 @@ class MomentCandidatesTable
     {
         return $table
             ->modifyQueryUsing(fn (Builder $query) => $query->with(['round.season', 'driver', 'excavationRun']))
-            ->defaultSort('score', 'desc')
+            ->defaultSort(fn (Builder $query): Builder => $query->orderByComparableScore())
             ->columns([
+                TextColumn::make('comparable_score')
+                    ->label('Score')
+                    ->tooltip('Comparable across types: the type percentile times the type weight.')
+                    ->numeric(1)
+                    ->sortable(),
                 TextColumn::make('score')
+                    ->label('Type percentile')
                     ->numeric(1)
                     ->sortable(),
                 TextColumn::make('type')
@@ -82,7 +88,7 @@ class MomentCandidatesTable
                     ->options(collect([90, 80, 70, 60, 50, 40])->mapWithKeys(fn (int $score) => [$score => "{$score}+"])->all())
                     ->query(fn (Builder $query, array $data): Builder => $query->when(
                         $data['value'] ?? null,
-                        fn (Builder $q, $score) => $q->where('score', '>=', $score),
+                        fn (Builder $q, $score) => $q->where('comparable_score', '>=', $score),
                     )),
             ])
             ->recordActions([
@@ -125,29 +131,37 @@ class MomentCandidatesTable
     }
 
     /**
-     * Accept, reject, block and reset to new, shared by the list rows and the
-     * detail page. Each shows only while it would change the status. Leaving
-     * accepted asks for confirmation when the historic moment stays.
+     * Accept, reject, block and reset to new, shared by the list rows, the
+     * detail page and the This week page. Each shows only while it would
+     * change the status. Leaving accepted asks for confirmation when the
+     * historic moment stays. Accepting opens the new moment, unless
+     * $openMomentOnAccept is false; $only limits the actions by name.
      *
+     * @param  list<string>|null  $only
      * @return array<int, Action>
      */
-    public static function reviewActions(): array
+    public static function reviewActions(bool $openMomentOnAccept = true, ?array $only = null): array
     {
-        return [
+        return collect([
             Action::make('accept')
                 ->label('Accept')
                 ->icon('heroicon-o-check')
                 ->color('success')
                 ->visible(fn (MomentCandidate $record): bool => $record->status !== MomentCandidateStatus::Accepted)
-                ->action(function (MomentCandidate $record, $livewire): void {
+                ->action(function (MomentCandidate $record, $livewire) use ($openMomentOnAccept): void {
                     $moment = $record->accept();
 
-                    $livewire->redirect(HistoricMomentResource::getUrl('edit', ['record' => $moment]));
+                    if ($openMomentOnAccept) {
+                        $livewire->redirect(HistoricMomentResource::getUrl('edit', ['record' => $moment]));
+                    }
                 }),
             self::statusAction('reject', 'Reject', 'heroicon-o-x-mark', 'gray', MomentCandidateStatus::Rejected),
             self::statusAction('block', 'Block', 'heroicon-o-no-symbol', 'danger', MomentCandidateStatus::Blocked, alwaysConfirm: true),
             self::statusAction('reset', 'Reset to new', 'heroicon-o-arrow-uturn-left', 'info', MomentCandidateStatus::New),
-        ];
+        ])
+            ->filter(fn (Action $action): bool => $only === null || in_array($action->getName(), $only, true))
+            ->values()
+            ->all();
     }
 
     private static function statusAction(string $name, string $label, string $icon, string $color, MomentCandidateStatus $status, bool $alwaysConfirm = false): Action

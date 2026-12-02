@@ -7,6 +7,7 @@ use App\Enums\MomentCandidateStatus;
 use App\Excavation\Support\EvidenceSummary;
 use Database\Factories\MomentCandidateFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,11 +16,13 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 /**
  * A possible historic moment found by an excavator, waiting for review. Its
  * type is the key of the excavator that found it. Its score is the percentile
- * rank (0-100, best = 100) of its raw score among all candidates of its type,
- * so candidates of different types can be compared; the raw score is kept in
- * the evidence as raw_score.
+ * rank (0-100, best = 100) of its raw score among all candidates of its type;
+ * the raw score is kept in the evidence as raw_score. The best of every type
+ * scores 100, so to compare across types use the comparable score: the
+ * percentile times the type's weight, ties going to the candidate that
+ * outranks more of its own type (see ExcavationRunner::rescore()).
  */
-#[Fillable(['excavation_run_id', 'type', 'round_id', 'driver_id', 'season_team_id', 'score', 'evidence', 'status', 'is_sensitive', 'sensitivity_note'])]
+#[Fillable(['excavation_run_id', 'type', 'round_id', 'driver_id', 'season_team_id', 'score', 'comparable_score', 'outranked', 'evidence', 'status', 'is_sensitive', 'sensitivity_note'])]
 class MomentCandidate extends Model
 {
     /** @use HasFactory<MomentCandidateFactory> */
@@ -34,10 +37,23 @@ class MomentCandidate extends Model
     {
         return [
             'score' => 'decimal:2',
+            'comparable_score' => 'decimal:2',
+            'outranked' => 'integer',
             'evidence' => 'array',
             'status' => MomentCandidateStatus::class,
             'is_sensitive' => 'boolean',
         ];
+    }
+
+    /**
+     * Best first across types: comparable score, then how many candidates of
+     * its own type it outranks, then the oldest.
+     *
+     * @param  Builder<self>  $query
+     */
+    public function scopeOrderByComparableScore(Builder $query): void
+    {
+        $query->orderByDesc('comparable_score')->orderByDesc('outranked')->orderBy('id');
     }
 
     /**
