@@ -17,8 +17,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * A person marks it verified after checking its title and story against the
  * facts; only a verified moment can be published. A story drafted by Claude
  * (StoryDrafter) records the model and time, and always starts unverified.
+ * The draft notes are facts the editor supplies for Claude to use.
  */
-#[Fillable(['moment_candidate_id', 'round_id', 'date', 'title', 'story', 'tags', 'era', 'status', 'is_verified', 'drafted_by_model', 'drafted_at'])]
+#[Fillable(['moment_candidate_id', 'round_id', 'date', 'title', 'draft_notes', 'story', 'tags', 'era', 'status', 'is_verified', 'drafted_by_model', 'drafted_at'])]
 class HistoricMoment extends Model
 {
     /** @use HasFactory<HistoricMomentFactory> */

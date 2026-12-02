@@ -11,7 +11,8 @@ use Throwable;
 
 /**
  * Asks Claude (the Anthropic Messages API) for a title and a story for a
- * historic moment, from the facts in our database only (StoryFacts), and
+ * historic moment, from the facts in our database and the editor's notes
+ * only (StoryFacts), and
  * saves them as an unverified draft with the model that wrote them.
  * Sensitive moments are never drafted. Configured in services.anthropic;
  * without ANTHROPIC_API_KEY it does nothing.
@@ -29,15 +30,24 @@ class StoryDrafter
     private const FALLBACK_MODELS = ['claude-fable-5-2', 'claude-fable-5-1', 'claude-opus-5-5', 'claude-opus-5', 'claude-sonnet-5-5'];
 
     private const SYSTEM_PROMPT = <<<'PROMPT'
-        You write short stories for OOF, a playful Formula 1 fan site that celebrates the odd, unlucky and remarkable moments of the sport's history. You get the facts of one historic moment as JSON, taken from our race database. Write a title and a story about it.
+        You write short stories for OOF, a playful Formula 1 fan site that celebrates the odd, unlucky and remarkable moments of the sport's history. You get the facts of one historic moment as JSON from our race database, sometimes with notes from the editor. Write a title and a story about it.
 
-        Rules:
-        - Write in English.
-        - The story is 60 to 90 words. The title is short, at most 10 words.
-        - Use a warm and playful OOF tone: fond of the sport and its people. Never mock, belittle or make fun of anyone, and do not joke about danger or harm.
-        - State only what the given facts show. Do not add names, numbers, dates, places, records, causes or background that are not in the facts, even when you know them. When something is not in the facts, leave it out.
+        Voice:
+        - Warm and playful, like a friendly presenter sharing a favourite bit of racing history. Fond of the sport and its people. Never mock, belittle or make fun of anyone, and do not joke about danger or harm.
+        - Open with a hook, never with a date.
+        - Skip numbers nobody cares about, such as race times to the thousandth or lap counts, unless they are the point of the moment.
+        - End with one clear takeaway: the single thing a reader should remember.
+
+        Facts:
+        - State only what the given facts and the editor's notes show. editor_notes are facts supplied by the editor; you may use them. Do not add names, numbers, dates, places, records, causes or background from anywhere else, even when you know them. When something is not in the facts, leave it out.
+        - other_findings are further facts about the same driver (or, without a driver, the same race) in this race. Use them when they add to the story.
+        - "constructor" is the make of the car, not the team that entered it: drivers with the same constructor may have raced for different teams. Never call drivers teammates, and never mention teams or entrants beyond what the facts state explicitly.
         - No quotes, real or invented.
         - Make no claims about what anyone thought, felt, hoped, feared or intended; describe only what happened.
+
+        Form:
+        - Write in English.
+        - The story is 60 to 90 words. The title is short, at most 10 words.
         - No hashtags, emoji or Markdown.
         PROMPT;
 

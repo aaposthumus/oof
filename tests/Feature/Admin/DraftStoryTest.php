@@ -174,9 +174,49 @@ class DraftStoryTest extends TestCase
                 && $request['fallbacks'] === 'default'
                 && $request['output_config']['format']['schema']['required'] === ['title', 'story']
                 && ! isset($request['temperature'])
-                && Str::containsAll($request['system'], ['English', '60 to 90 words', 'never mock', 'State only what the given facts show', 'No quotes', 'thought, felt'], ignoreCase: true)
+                && Str::containsAll($request['system'], ['English', '60 to 90 words', 'never mock', 'State only what the given facts and the editor', 'No quotes', 'thought, felt', 'Open with a hook', 'one clear takeaway'], ignoreCase: true)
                 && Str::containsAll($facts, ['2005 United States Grand Prix', '2005-06-19', 'Indianapolis Motor Speedway', 'Fewest starters', '6 of 20 started', '"entries": 20', 'Michael Schumacher', 'Ferrari'])
                 && ! Str::contains($facts, ['raw_score', 'Injured']);
+        });
+    }
+
+    public function test_the_prompt_forbids_calling_drivers_teammates_and_gives_constructors_not_teams(): void
+    {
+        $this->fakeClaude();
+
+        app(StoryDrafter::class)->draft($this->moment());
+
+        Http::assertSent(fn (Request $request): bool => Str::contains($request['system'], 'Never call drivers teammates, and never mention teams or entrants beyond what the facts state explicitly.')
+            && Str::contains($request['messages'][0]['content'], '"constructor": "Ferrari"')
+            && ! Str::contains($request['messages'][0]['content'], '"team"'));
+    }
+
+    public function test_same_round_findings_for_the_driver_age_and_editor_notes_reach_the_request(): void
+    {
+        $this->fakeClaude();
+        $round = $this->round(1959, 9, ['name' => 'United States Grand Prix', 'date' => '1959-12-12']);
+        $mclaren = Driver::factory()->create(['given_name' => 'Bruce', 'family_name' => 'McLaren', 'date_of_birth' => '1937-08-30']);
+        $trintignant = Driver::factory()->create(['given_name' => 'Maurice', 'family_name' => 'Trintignant']);
+        $win = MomentCandidate::factory()->create(['type' => 'first_time_winner', 'round_id' => $round->id, 'driver_id' => $mclaren->id, 'evidence' => ['start_number' => 14, 'career_wins' => 4, 'one_hit_wonder' => false, 'raw_score' => 50]]);
+        MomentCandidate::factory()->create(['type' => 'age_record', 'round_id' => $round->id, 'driver_id' => $mclaren->id, 'evidence' => ['records' => 'youngest winner', 'age_years' => 22, 'best_rank' => 1, 'best_record' => 'youngest winner']]);
+        MomentCandidate::factory()->create(['type' => 'start_milestone', 'round_id' => $round->id, 'driver_id' => $mclaren->id, 'is_sensitive' => true, 'evidence' => ['start_number' => 100, 'first_to_reach' => false, 'drivers_before' => 3]]);
+        MomentCandidate::factory()->create(['type' => 'curious_retirement', 'round_id' => $round->id, 'driver_id' => $trintignant->id, 'evidence' => ['status' => 'Out of fuel', 'classified' => false, 'laps_completed' => 41, 'status_count_in_history' => 9]]);
+        MomentCandidate::factory()->create(['type' => 'fewest_finishers', 'round_id' => $round->id, 'evidence' => ['running' => 4, 'starters' => 19]]);
+        $moment = $win->accept();
+
+        Livewire::test(EditHistoricMoment::class, ['record' => $moment->getRouteKey()])
+            ->fillForm(['draft_notes' => 'Founded the McLaren team in 1963.'])
+            ->callAction('draftStory')
+            ->assertNotified('Story drafted');
+
+        $this->assertSame('Founded the McLaren team in 1963.', $moment->fresh()->draft_notes);
+        Http::assertSent(function (Request $request): bool {
+            $facts = json_decode(Str::after($request['messages'][0]['content'], "\n\n"), true);
+
+            return $facts['moment']['driver'] === 'Bruce McLaren'
+                && $facts['moment']['driver_age_on_the_day'] === '22 years and 104 days'
+                && array_column($facts['other_findings'], 'summary') === ['Youngest winner, aged 22']
+                && $facts['editor_notes'] === 'Founded the McLaren team in 1963.';
         });
     }
 

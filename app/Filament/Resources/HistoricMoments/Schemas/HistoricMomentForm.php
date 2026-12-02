@@ -34,6 +34,11 @@ class HistoricMomentForm
                     ->required()
                     ->maxLength(255)
                     ->columnSpanFull(),
+                Textarea::make('draft_notes')
+                    ->label('Notes for the draft')
+                    ->rows(3)
+                    ->helperText('Facts you add for Claude, for example "Founded the McLaren team in 1963". Draft story may use them; they are not published.')
+                    ->columnSpanFull(),
                 Textarea::make('story')
                     ->rows(12)
                     ->dehydrateStateUsing(fn (?string $state): string => $state ?? '')
