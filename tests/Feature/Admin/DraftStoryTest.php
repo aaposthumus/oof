@@ -193,7 +193,7 @@ class DraftStoryTest extends TestCase
         ]) && ! Str::contains($request['system'], 'End with one clear takeaway'));
     }
 
-    public function test_the_prompt_forbids_calling_drivers_teammates_and_gives_constructors_not_teams(): void
+    public function test_the_prompt_forbids_teammates_and_overtakes_and_gives_constructors_not_teams(): void
     {
         $this->fakeClaude();
 
@@ -201,7 +201,8 @@ class DraftStoryTest extends TestCase
 
         Http::assertSent(fn (Request $request): bool => Str::contains($request['system'], 'Never call drivers teammates, and never mention teams or entrants beyond what the facts state explicitly.')
             && Str::contains($request['messages'][0]['content'], '"constructor": "Ferrari"')
-            && ! Str::contains($request['messages'][0]['content'], '"team"'));
+            && ! Str::contains($request['messages'][0]['content'], '"team"')
+            && Str::contains($request['system'], 'Never turn places gained into passes or overtakes ("passed nine cars"); say "climbed from tenth" or "gained nine places".'));
     }
 
     public function test_same_round_findings_for_the_driver_age_and_editor_notes_reach_the_request(): void

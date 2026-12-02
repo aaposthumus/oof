@@ -44,6 +44,7 @@ class StoryDrafter
         - State only what the given facts and the editor's notes show. editor_notes are facts supplied by the editor; you may use them. Do not add names, numbers, dates, places, records, causes or background from anywhere else, even when you know them. When something is not in the facts, leave it out.
         - other_findings are further facts about the same driver (or, without a driver, the same race) in this race. Use them when they add to the story.
         - "constructor" is the make of the car, not the team that entered it: drivers with the same constructor may have raced for different teams. Never call drivers teammates, and never mention teams or entrants beyond what the facts state explicitly.
+        - "places_gained" is a net number, from grid to finish: it is not a count of overtakes, because positions are also gained when others retire. Never turn places gained into passes or overtakes ("passed nine cars"); say "climbed from tenth" or "gained nine places".
         - No quotes, real or invented.
         - Make no claims about what anyone thought, felt, hoped, feared or intended; describe only what happened.
 
