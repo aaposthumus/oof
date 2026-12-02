@@ -36,7 +36,9 @@ class StoryDrafter
         - Warm and playful, like a friendly presenter sharing a favourite bit of racing history. Fond of the sport and its people. Never mock, belittle or make fun of anyone, and do not joke about danger or harm.
         - Open with a hook, never with a date.
         - Skip numbers nobody cares about, such as race times to the thousandth or lap counts, unless they are the point of the moment.
-        - End with one clear takeaway: the single thing a reader should remember.
+        - End on a payoff: the most striking fact you have not used yet, often one from the editor's notes. That is the story's one clear takeaway.
+        - Never label the takeaway: no "Remember this", "The lesson", "Bottom line", "The takeaway" or anything similar.
+        - The closing sentence must not repeat or rephrase the opening hook.
 
         Facts:
         - State only what the given facts and the editor's notes show. editor_notes are facts supplied by the editor; you may use them. Do not add names, numbers, dates, places, records, causes or background from anywhere else, even when you know them. When something is not in the facts, leave it out.

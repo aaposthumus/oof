@@ -75,4 +75,31 @@ class AgeRecordExcavatorTest extends TestCase
         $this->assertStringNotContainsString('pole', $records[$young->id] ?? '');
         $this->assertSame(1, $records->filter(fn (string $record) => str_contains($record, 'pole'))->count());
     }
+
+    public function test_records_whether_a_race_set_the_record_at_the_time_and_until_when(): void
+    {
+        $win = fn (int $year, int $round, string $born): array => [
+            $driver = Driver::factory()->create(['date_of_birth' => $born]),
+            $this->createRaceWith(Season::firstOrCreate(['year' => $year]), $round, [[$driver, Result::factory()->classified(1)->fromGrid(2)]]),
+        ];
+
+        [$first] = $win(1950, 1, '1910-01-01');
+        [$broken, $brokenRace] = $win(1951, 1, '1921-01-01');
+        [$slower] = $win(1952, 1, '1917-01-01');
+        [$sameSeason] = $win(1960, 1, '1935-01-01');
+        [$standing] = $win(1960, 2, '1936-01-01');
+
+        $candidates = app(AgeRecordExcavator::class)->dig(new DigParameters)->keyBy('driverId');
+
+        $this->assertSame($brokenRace->id, $candidates[$broken->id]->roundId);
+        $this->assertSame('', $candidates[$broken->id]->evidence['records']);
+        $this->assertSame('youngest winner ever at the time, a record until 1960; youngest podium finisher ever at the time, a record until 1960', $candidates[$broken->id]->evidence['record_at_the_time']);
+        $this->assertSame(50.0, $candidates[$broken->id]->score);
+        $this->assertStringStartsWith('youngest winner ever at the time, a record until later that season', $candidates[$sameSeason->id]->evidence['record_at_the_time']);
+        $this->assertStringStartsWith('youngest winner ever at the time, still the record', $candidates[$standing->id]->evidence['record_at_the_time']);
+        $this->assertSame(150.0, $candidates[$standing->id]->score);
+        $this->assertNull($candidates[$first->id]->evidence['record_at_the_time'], 'The first race ever sets no record at the time.');
+        $this->assertSame('oldest winner #1, oldest podium finisher #1', $candidates[$first->id]->evidence['records']);
+        $this->assertFalse($candidates->has($slower->id));
+    }
 }

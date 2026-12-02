@@ -174,10 +174,23 @@ class DraftStoryTest extends TestCase
                 && $request['fallbacks'] === 'default'
                 && $request['output_config']['format']['schema']['required'] === ['title', 'story']
                 && ! isset($request['temperature'])
-                && Str::containsAll($request['system'], ['English', '60 to 90 words', 'never mock', 'State only what the given facts and the editor', 'No quotes', 'thought, felt', 'Open with a hook', 'one clear takeaway'], ignoreCase: true)
+                && Str::containsAll($request['system'], ['English', '60 to 90 words', 'never mock', 'State only what the given facts and the editor', 'No quotes', 'thought, felt', 'Open with a hook', 'End on a payoff'], ignoreCase: true)
                 && Str::containsAll($facts, ['2005 United States Grand Prix', '2005-06-19', 'Indianapolis Motor Speedway', 'Fewest starters', '6 of 20 started', '"entries": 20', 'Michael Schumacher', 'Ferrari'])
                 && ! Str::contains($facts, ['raw_score', 'Injured']);
         });
+    }
+
+    public function test_the_prompt_asks_for_an_unlabelled_payoff_that_does_not_repeat_the_hook(): void
+    {
+        $this->fakeClaude();
+
+        app(StoryDrafter::class)->draft($this->moment());
+
+        Http::assertSent(fn (Request $request): bool => Str::containsAll($request['system'], [
+            'End on a payoff: the most striking fact you have not used yet, often one from the editor\'s notes.',
+            'Never label the takeaway: no "Remember this", "The lesson", "Bottom line"',
+            'The closing sentence must not repeat or rephrase the opening hook.',
+        ]) && ! Str::contains($request['system'], 'End with one clear takeaway'));
     }
 
     public function test_the_prompt_forbids_calling_drivers_teammates_and_gives_constructors_not_teams(): void
@@ -198,7 +211,7 @@ class DraftStoryTest extends TestCase
         $mclaren = Driver::factory()->create(['given_name' => 'Bruce', 'family_name' => 'McLaren', 'date_of_birth' => '1937-08-30']);
         $trintignant = Driver::factory()->create(['given_name' => 'Maurice', 'family_name' => 'Trintignant']);
         $win = MomentCandidate::factory()->create(['type' => 'first_time_winner', 'round_id' => $round->id, 'driver_id' => $mclaren->id, 'evidence' => ['start_number' => 14, 'career_wins' => 4, 'one_hit_wonder' => false, 'raw_score' => 50]]);
-        MomentCandidate::factory()->create(['type' => 'age_record', 'round_id' => $round->id, 'driver_id' => $mclaren->id, 'evidence' => ['records' => 'youngest winner', 'age_years' => 22, 'best_rank' => 1, 'best_record' => 'youngest winner']]);
+        MomentCandidate::factory()->create(['type' => 'age_record', 'round_id' => $round->id, 'driver_id' => $mclaren->id, 'evidence' => ['records' => 'youngest winner #6', 'record_at_the_time' => 'youngest winner ever at the time, a record until 2003', 'age_years' => 22, 'best_rank' => 6, 'best_record' => 'youngest winner']]);
         MomentCandidate::factory()->create(['type' => 'start_milestone', 'round_id' => $round->id, 'driver_id' => $mclaren->id, 'is_sensitive' => true, 'evidence' => ['start_number' => 100, 'first_to_reach' => false, 'drivers_before' => 3]]);
         MomentCandidate::factory()->create(['type' => 'curious_retirement', 'round_id' => $round->id, 'driver_id' => $trintignant->id, 'evidence' => ['status' => 'Out of fuel', 'classified' => false, 'laps_completed' => 41, 'status_count_in_history' => 9]]);
         MomentCandidate::factory()->create(['type' => 'fewest_finishers', 'round_id' => $round->id, 'evidence' => ['running' => 4, 'starters' => 19]]);
@@ -215,7 +228,8 @@ class DraftStoryTest extends TestCase
 
             return $facts['moment']['driver'] === 'Bruce McLaren'
                 && $facts['moment']['driver_age_on_the_day'] === '22 years and 104 days'
-                && array_column($facts['other_findings'], 'summary') === ['Youngest winner, aged 22']
+                && array_column($facts['other_findings'], 'summary') === ['Youngest winner #6; youngest winner ever at the time, a record until 2003, aged 22']
+                && $facts['other_findings'][0]['evidence']['record_at_the_time'] === 'youngest winner ever at the time, a record until 2003'
                 && $facts['editor_notes'] === 'Founded the McLaren team in 1963.';
         });
     }

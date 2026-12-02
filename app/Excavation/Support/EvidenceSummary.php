@@ -65,7 +65,7 @@ final class EvidenceSummary
             'dominant_win' => self::dominantSummary($evidence),
             'closest_finish' => 'Won by '.self::seconds($evidence['gap_ms'], 3)." s from {$evidence['runner_up']}",
             'title_decider' => "{$evidence['champion']} champion by ".self::points($evidence['final_margin'])." over {$evidence['runner_up']}".($evidence['lead_change'] ? ", {$evidence['leader_before_final']} led before the final race" : ''),
-            'age_record' => Str::ucfirst($evidence['records']).", aged {$evidence['age_years']}",
+            'age_record' => Str::ucfirst(collect([$evidence['records'], $evidence['record_at_the_time'] ?? null])->filter()->implode('; ')).", aged {$evidence['age_years']}",
             'start_milestone' => self::ordinal($evidence['start_number']).' start'.($evidence['first_to_reach'] ? ' (first driver to reach it)' : ''),
             'slowest_pit_stop' => 'Stop of '.self::seconds($evidence['duration_ms'], 1).' s ('.round($evidence['ratio'], 1).'× a typical stop) on lap '.$evidence['lap'],
             default => self::fallbackSummary($evidence),
@@ -98,7 +98,11 @@ final class EvidenceSummary
             'title_decider' => $evidence['lead_change']
                 ? "{$evidence['champion']} took the title from {$evidence['leader_before_final']} in the final race"
                 : "{$evidence['champion']} won the title by ".self::points($evidence['final_margin']),
-            'age_record' => self::driverName($candidate).' became the '.($evidence['best_rank'] === 1 ? "{$evidence['best_record']} ever" : self::ordinal($evidence['best_rank']).'-'.$evidence['best_record']).", aged {$evidence['age_years']}",
+            'age_record' => self::driverName($candidate).' became the '.match (true) {
+                $evidence['best_rank'] === 1 => "{$evidence['best_record']} ever",
+                $evidence['records'] === '' => "{$evidence['best_record']} ever at the time",
+                default => self::ordinal($evidence['best_rank']).'-'.$evidence['best_record'],
+            }.", aged {$evidence['age_years']}",
             'start_milestone' => self::driverName($candidate).' made their '.self::ordinal($evidence['start_number']).' start'.($evidence['first_to_reach'] ? ', the first driver to get there' : ''),
             'slowest_pit_stop' => self::driverName($candidate).' spent '.self::seconds($evidence['duration_ms'], 1).' seconds in the pit lane',
             default => Str::lower(self::typeLabel($candidate->type)),

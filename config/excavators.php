@@ -319,12 +319,15 @@ return [
     | pole and podium. Pole is qualifying position 1 where qualifying data
     | exists, otherwise grid 1, but never on a shared car (both drivers get
     | the car's grid). Raw score: 100 × (top − rank + 1) / top, the best of
-    | the records set in that race.
+    | the records set in that race, plus record_at_the_time_bonus when that
+    | race set the record at the time (beating everyone in every earlier
+    | race). Such a record is a candidate even outside the top.
     |
     */
 
     'age_record' => [
         'top' => 10,
+        'record_at_the_time_bonus' => 50,
     ],
 
     /*
