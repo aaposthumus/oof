@@ -31,6 +31,12 @@ Schedule::command('oof:dig')
     ->withoutOverlapping()
     ->appendOutputTo(storage_path('logs/dig.log'));
 
+// OOF Classics scores, from the candidates of the 04:50 dig and the awards of the 04:50 achievements run.
+Schedule::command('oof:classics:score')
+    ->dailyAt('05:20')
+    ->withoutOverlapping()
+    ->appendOutputTo(storage_path('logs/classics.log'));
+
 // After normalize at :30: sessions with new data, pending awards that have become final,
 // and what was decided on an older catalogue version or before a surprise window changed.
 Schedule::command('oof:achievements --changed --stale')

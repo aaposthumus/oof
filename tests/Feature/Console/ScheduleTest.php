@@ -19,6 +19,14 @@ class ScheduleTest extends TestCase
         $this->assertSame('30 * * * *', $normalize->expression);
     }
 
+    public function test_scores_classics_once_a_day_after_the_dig(): void
+    {
+        $classics = collect(app(Schedule::class)->events())->sole(fn (Event $event) => str_contains($event->command, 'oof:classics:score'));
+
+        $this->assertSame('20 5 * * *', $classics->expression);
+        $this->assertTrue($classics->withoutOverlapping);
+    }
+
     public function test_imports_openf1_hourly_after_the_jolpica_import_and_before_normalizing(): void
     {
         $import = collect(app(Schedule::class)->events())->sole(fn (Event $event) => str_contains($event->command, 'oof:import --source=openf1'));

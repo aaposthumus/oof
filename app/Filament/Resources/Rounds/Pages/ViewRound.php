@@ -4,8 +4,10 @@ namespace App\Filament\Resources\Rounds\Pages;
 
 use App\Filament\Resources\Rounds\RoundResource;
 use App\Models\Round;
+use Filament\Actions\Action;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Support\Facades\FilamentView;
+use Filament\Support\Icons\Heroicon;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Contracts\Support\Htmlable;
 
@@ -57,6 +59,31 @@ class ViewRound extends ViewRecord
             ->groupBy(fn (Round $round) => $round->season->year)
             ->map(fn ($rounds) => $rounds->mapWithKeys(fn (Round $round) => [$round->id => "R{$round->round_number} ".($round->short_name ?? $round->name)])->all())
             ->all();
+    }
+
+    /**
+     * Exclude the round from OOF Classics, or include it again.
+     */
+    protected function getHeaderActions(): array
+    {
+        return [
+            Action::make('excludeFromClassics')
+                ->label('Exclude from Classics')
+                ->icon(Heroicon::OutlinedNoSymbol)
+                ->color('gray')
+                ->visible(fn (Round $record): bool => ! $record->is_excluded_from_classics)
+                ->requiresConfirmation()
+                ->modalDescription('The race is no longer offered on the OOF Classics page.')
+                ->action(fn (Round $record) => $record->update(['is_excluded_from_classics' => true]))
+                ->successNotificationTitle('Excluded from Classics'),
+            Action::make('includeInClassics')
+                ->label('Include in Classics')
+                ->icon(Heroicon::OutlinedTrophy)
+                ->color('gray')
+                ->visible(fn (Round $record): bool => $record->is_excluded_from_classics)
+                ->action(fn (Round $record) => $record->update(['is_excluded_from_classics' => false]))
+                ->successNotificationTitle('Included in Classics again'),
+        ];
     }
 
     public function getTitle(): string|Htmlable
