@@ -10,6 +10,7 @@ use App\Models\ClassicRace;
 use App\Models\MomentCandidate;
 use Carbon\CarbonImmutable;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Forms\Components\DatePicker;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
@@ -17,6 +18,8 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Query\Builder as QueryBuilder;
+use Illuminate\Support\Facades\DB;
 
 class ClassicRacesTable
 {
@@ -42,10 +45,17 @@ class ClassicRacesTable
                     ->label('#')
                     ->rowIndex(),
                 TextColumn::make('round.season.year')
-                    ->label('Year'),
+                    ->label('Year')
+                    ->sortable(query: fn (Builder $query, string $direction): Builder => $query
+                        ->orderBy(self::seasonYear(), $direction)
+                        ->orderBy(self::roundDate())
+                        ->orderBy('classic_races.id')),
                 TextColumn::make('round.name')
                     ->label('Race')
                     ->searchable()
+                    ->sortable(query: fn (Builder $query, string $direction): Builder => $query
+                        ->orderBy(self::roundDate(), $direction)
+                        ->orderBy('classic_races.id'))
                     ->description(fn (ClassicRace $record): string => $record->round->date->format('j M Y')),
                 TextColumn::make('score')
                     ->label('Classics score')
@@ -84,7 +94,10 @@ class ClassicRacesTable
                         default => $query->where('status', $data['value']),
                     }),
             ])
-            ->recordActions(self::classicsActions())
+            ->recordActions([
+                self::pickAction(),
+                ActionGroup::make(self::followUpActions()),
+            ])
             ->recordUrl(fn (ClassicRace $record): string => ClassicRaceResource::getUrl('view', ['record' => $record]))
             ->emptyStateHeading('No races to offer')
             ->emptyStateDescription('Score the races (Score again, or oof:classics:score), or loosen the filters.')
@@ -93,20 +106,37 @@ class ClassicRacesTable
     }
 
     /**
-     * Pick for Classics, mark used, put back and exclude, for the list and the detail view.
+     * Pick for Classics, mark used, put back and exclude, side by side on the detail view.
      *
      * @return list<Action>
      */
     public static function classicsActions(): array
     {
+        return [self::pickAction(), ...self::followUpActions()];
+    }
+
+    /**
+     * The main action, shown as a button on each row.
+     */
+    public static function pickAction(): Action
+    {
+        return Action::make('pick')
+            ->label('Pick for Classics')
+            ->icon(Heroicon::OutlinedStar)
+            ->color('success')
+            ->visible(fn (ClassicRace $record): bool => $record->isAvailable() && $record->exclusionReason() === null)
+            ->action(fn (ClassicRace $record) => $record->pick(auth()->user()))
+            ->successNotificationTitle('Picked for Classics');
+    }
+
+    /**
+     * Mark used, put back and exclude: in the "..." menu of each row.
+     *
+     * @return list<Action>
+     */
+    public static function followUpActions(): array
+    {
         return [
-            Action::make('pick')
-                ->label('Pick for Classics')
-                ->icon(Heroicon::OutlinedStar)
-                ->color('success')
-                ->visible(fn (ClassicRace $record): bool => $record->isAvailable() && $record->exclusionReason() === null)
-                ->action(fn (ClassicRace $record) => $record->pick(auth()->user()))
-                ->successNotificationTitle('Picked for Classics'),
             Action::make('markUsed')
                 ->label('Mark used')
                 ->icon(Heroicon::OutlinedCheckCircle)
@@ -139,6 +169,25 @@ class ClassicRacesTable
                 ->action(fn (ClassicRace $record) => $record->round->update(['is_excluded_from_classics' => true]))
                 ->successNotificationTitle('Excluded from Classics'),
         ];
+    }
+
+    /**
+     * The year of the race's season, to sort by.
+     */
+    private static function seasonYear(): QueryBuilder
+    {
+        return DB::table('seasons')
+            ->join('rounds', 'rounds.season_id', '=', 'seasons.id')
+            ->whereColumn('rounds.id', 'classic_races.round_id')
+            ->select('seasons.year');
+    }
+
+    /**
+     * The date of the race, to sort by.
+     */
+    private static function roundDate(): QueryBuilder
+    {
+        return DB::table('rounds')->whereColumn('rounds.id', 'classic_races.round_id')->select('rounds.date');
     }
 
     /**

@@ -90,6 +90,57 @@ class ClassicsPageTest extends TestCase
             ->assertTableColumnStateSet('platinum_awards', 1, $race);
     }
 
+    /**
+     * @param  array<string, mixed>  $attributes
+     */
+    private function classicOn(string $date, string $name, array $attributes = []): ClassicRace
+    {
+        $round = Round::factory()->for(Season::firstOrCreate(['year' => (int) substr($date, 0, 4)]))->create(['name' => $name, 'date' => $date]);
+
+        return ClassicRace::factory()->for($round)->create($attributes);
+    }
+
+    public function test_the_year_column_sorts_both_ways_with_races_of_a_year_in_calendar_order(): void
+    {
+        $monza1971 = $this->classicOn('1971-09-05', 'Italian Grand Prix', ['score' => 90]);
+        $monaco1950 = $this->classicOn('1950-05-21', 'Monaco Grand Prix', ['score' => 10]);
+        $hungary2006 = $this->classicOn('2006-08-06', 'Hungarian Grand Prix', ['score' => 50]);
+        $silverstone1950 = $this->classicOn('1950-05-13', 'British Grand Prix', ['score' => 80]);
+        $spain1971 = $this->classicOn('1971-04-18', 'Spanish Grand Prix', ['score' => 20]);
+
+        Livewire::test(ListClassicRaces::class)
+            ->sortTable('round.season.year')
+            ->assertCanSeeTableRecords([$silverstone1950, $monaco1950, $spain1971, $monza1971, $hungary2006], inOrder: true)
+            ->sortTable('round.season.year', 'desc')
+            ->assertCanSeeTableRecords([$hungary2006, $spain1971, $monza1971, $silverstone1950, $monaco1950], inOrder: true);
+    }
+
+    public function test_the_race_column_sorts_by_date(): void
+    {
+        $late = $this->classicOn('1976-10-24', 'Japanese Grand Prix', ['score' => 10]);
+        $early = $this->classicOn('1976-01-25', 'Brazilian Grand Prix', ['score' => 90]);
+        $middle = $this->classicOn('1982-08-15', 'Austrian Grand Prix', ['score' => 50]);
+
+        Livewire::test(ListClassicRaces::class)
+            ->sortTable('round.name')
+            ->assertCanSeeTableRecords([$early, $late, $middle], inOrder: true)
+            ->sortTable('round.name', 'desc')
+            ->assertCanSeeTableRecords([$middle, $late, $early], inOrder: true);
+    }
+
+    public function test_pick_is_a_row_button_and_the_other_actions_sit_in_its_menu(): void
+    {
+        $race = $this->classic(1976, attributes: ['status' => ClassicStatus::Picked, 'picked_at' => now(), 'picked_by' => $this->admin->id]);
+
+        Livewire::test(ListClassicRaces::class)
+            ->assertTableActionVisible('markUsed', $race)
+            ->assertTableActionVisible('unpick', $race)
+            ->assertTableActionVisible('exclude', $race)
+            ->assertSee('Mark used')
+            ->assertSee('Put back')
+            ->assertSee('Exclude');
+    }
+
     public function test_it_filters_by_decade(): void
     {
         $seventies = $this->classic(1976);
