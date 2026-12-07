@@ -1742,7 +1742,7 @@ return [
             'side' => 'glory',
             'tier' => null,
             'score_category' => 'driver',
-            'description' => 'Fastest single pit stop of the season, races and sprints, for the team; Grands Prix with less than 80% of pit visits timed are left out, and a season needs at least half of its Grands Prix timed.',
+            'description' => 'Fastest single pit stop of the season, races and sprints, for the team; stops that ended a race left out; Grands Prix with less than 80% of pit visits timed are left out, and a season needs at least half of its Grands Prix timed.',
             'supersedes' => [],
             'sessions' => ['race', 'sprint'],
             'stacks' => false,
@@ -1750,7 +1750,7 @@ return [
             'scope' => 'season',
             'withheld_on_sensitive_weekends' => false,
             'trigger' => [
-                'type' => 'aggregate', 'source' => 'facts', 'fact' => 'pit_stop', 'where' => [['stop_millis', '>=', 1_500], ['rejoined', '=', true]],
+                'type' => 'aggregate', 'source' => 'facts', 'fact' => 'pit_stop', 'where' => [['stop_millis', '>=', 1_500], ['rejoined', '=', true], ['retirement_stop', '!=', true]],
                 'group' => 'team', 'measure' => 'stop_millis', 'reduce' => 'min', 'pick' => 'min',
                 'ties' => 'share', 'value_format' => 'seconds',
                 'coverage' => ['in' => 'race', 'at_least' => 0.8, 'season_at_least' => 0.5, 'detail' => '{left_out} {left_out:race|races} without full timing data'],
@@ -1878,7 +1878,7 @@ return [
             'scope' => 'season',
             'withheld_on_sensitive_weekends' => false,
             'trigger' => [
-                'type' => 'aggregate', 'source' => 'facts', 'fact' => 'pit_stop', 'where' => [['stop_millis', '>=', 1_500], ['rejoined', '=', true]],
+                'type' => 'aggregate', 'source' => 'facts', 'fact' => 'pit_stop', 'where' => [['stop_millis', '>=', 1_500], ['rejoined', '=', true], ['retirement_stop', '!=', true]],
                 'group' => 'team', 'measure' => 'stop_millis', 'reduce' => 'max', 'pick' => 'max',
                 'ties' => 'share', 'value_format' => 'seconds',
                 'coverage' => ['in' => 'race', 'at_least' => 0.8, 'season_at_least' => 0.5, 'detail' => '{left_out} {left_out:race|races} without full timing data'],

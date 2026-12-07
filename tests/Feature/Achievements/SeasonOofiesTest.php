@@ -246,6 +246,35 @@ class SeasonOofiesTest extends TestCase
         $this->assertSame([$blue->id], $this->awards('slow_food')->pluck('season_team_id')->all());
     }
 
+    public function test_a_retirement_stop_is_never_the_seasons_slowest(): void
+    {
+        [$red, $blue, [$redOne, $blueOne, $redTwo]] = $this->pitStopSeason();
+        // Stopped on lap 24, completed lap 25, then retired: the car rejoined, but the stop ended its race.
+        DriverEntry::query()->whereKey($redOne->id)->first()->result->update(['laps_completed' => 25, 'position' => null, 'position_text' => 'R', 'is_classified' => false, 'status' => 'Retired']);
+        $this->stop($redOne, 51_600, 24);
+        $this->stop($blueOne, 4_000);
+        $this->stop($redTwo, 3_000);
+
+        $this->runSeason(2025);
+
+        $slowest = $this->awards('slow_food')->sole();
+        $this->assertSame([$blue->id, '4.0 s'], [$slowest->season_team_id, $slowest->detail]);
+    }
+
+    public function test_a_retirement_stop_is_never_the_seasons_fastest(): void
+    {
+        [$red, $blue, [$redOne, $blueOne, $redTwo]] = $this->pitStopSeason();
+        DriverEntry::query()->whereKey($redOne->id)->first()->result->update(['laps_completed' => 25, 'position' => null, 'position_text' => 'R', 'is_classified' => false, 'status' => 'Retired']);
+        $this->stop($redOne, 1_900, 24);
+        $this->stop($blueOne, 2_200);
+        $this->stop($redTwo, 2_500);
+
+        $this->runSeason(2025);
+
+        $fastest = $this->awards('fastest_food')->sole();
+        $this->assertSame([$blue->id, '2.2 s'], [$fastest->season_team_id, $fastest->detail]);
+    }
+
     public function test_the_food_awards_wait_for_a_season_whose_races_are_measured_well_enough(): void
     {
         [, , [$redOne, $blueOne, $redTwo]] = $this->pitStopSeason();
