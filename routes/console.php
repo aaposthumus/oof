@@ -20,6 +20,14 @@ Schedule::command('oof:import --source=openf1')
     ->withoutOverlapping(240)
     ->appendOutputTo(storage_path('logs/import-openf1.log'));
 
+// OpenF1 fills in pit stop times weeks late, after the responses went final: midweek, the pit data of the
+// last 8 weeks' races and sprints that are not fully timed is fetched again and normalized, before the :50
+// achievements run re-decides what changed. 03:35 UTC is 04:35 in Amsterdam in winter, 05:35 in summer.
+Schedule::command('oof:import:stop-times')
+    ->weeklyOn(3, '03:35')
+    ->withoutOverlapping(120)
+    ->appendOutputTo(storage_path('logs/stop-times.log'));
+
 Schedule::command('oof:normalize --laps')
     ->hourlyAt(30)
     ->withoutOverlapping()

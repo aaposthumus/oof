@@ -33,6 +33,8 @@ class SeasonFinaleTest extends TestCase
     {
         parent::setUp();
 
+        // Before the fixtures are stamped, so the hourly runs never see them as newer than the run.
+        Date::setTestNow('2026-11-01 12:00:00');
         $this->catalogue();
         $this->drivers = Driver::factory()->count(3)->create()->all();
     }

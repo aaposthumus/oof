@@ -183,6 +183,20 @@ class Importer
             return $stored;
         }
 
+        return $this->fetch($request);
+    }
+
+    /**
+     * Fetch one response and store it, whatever is stored already (the late
+     * stop times re-fetch the pit endpoint of sessions that went final).
+     */
+    public function refetch(OpenF1Request $request): RawResponse
+    {
+        return $this->fetch($request);
+    }
+
+    private function fetch(OpenF1Request $request): RawResponse
+    {
         $response = $this->client->get($request);
         $rows = OpenF1Client::rows($response);
 
