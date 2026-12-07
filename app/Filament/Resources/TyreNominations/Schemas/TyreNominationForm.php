@@ -29,6 +29,7 @@ class TyreNominationForm
                         ->get()
                         ->mapWithKeys(fn (Round $round) => [$round->id => self::roundLabel($round)])
                         ->all())
+                    ->default(fn (): ?int => request()->integer('round') ?: null)
                     ->helperText('Rounds without a nomination, from 2023 (C-numbers before 2023 meant other compounds).')
                     ->disabledOn('edit'),
                 self::compound('hard', 'Hard (white)'),

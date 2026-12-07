@@ -949,6 +949,7 @@ What is actually built and running, as opposed to plans elsewhere in this doc.
 - Moment candidates: sorted by score, filters, readable evidence, sensitive badge; the sensitivity note shows first on the detail page.
 - Every decision is reversible: Accept, Reject, Block and Reset to new. Accepting creates a draft historic moment; resetting deletes an untouched draft and keeps an edited one after confirmation.
 - Historic moments (draft or published), moment sensitivities, excavation runs (read-only) and a dashboard.
+- **Rule: every manual step comes with a dashboard task.** Anything that needs a person (an award given by hand, a review queue, a decision, a season to close, a pick) gets a task type in `app/Filament/Tasks/Types`: one class with the rule for when it is due and when it is done, worked out from the data. The Tasks widget at the top of the dashboard shows each open task with why it is due and a link to the page where it is done (or the command, when there is no page), grouped as overdue, due this week and later. A task disappears once done; it can be snoozed, or dismissed with a reason where that is a decision (Built Different "not needed"). No hand-kept to-do lists: a new manual step is not finished until its task type and tests exist.
 
 **Excavators (17)**
 
