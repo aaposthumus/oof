@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\AwardScope;
 use Database\Factories\SeasonFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -64,5 +65,15 @@ class Season extends Model
     public function seasonDrivers(): HasMany
     {
         return $this->hasMany(SeasonDriver::class);
+    }
+
+    /**
+     * The awards decided over the whole season: the Oofies and Frequent Flyer.
+     *
+     * @return HasMany<AchievementAward, $this>
+     */
+    public function seasonAwards(): HasMany
+    {
+        return $this->hasMany(AchievementAward::class)->where('scope', AwardScope::Season);
     }
 }
