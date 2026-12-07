@@ -213,6 +213,7 @@ class SeasonInfolist
             ! $achievement->is_enabled => 'Switched off in the catalogue',
             ! $achievement->countsIn($year) => "Counts from {$achievement->firstSeason()}",
             $year < $achievement->available_from => "No data before {$achievement->available_from}",
+            $achievement->is_manual => 'Awarded by hand',
             ! $isDecided => 'Season awards not decided yet',
             default => null,
         };

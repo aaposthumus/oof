@@ -3,7 +3,9 @@
 namespace Tests\Feature\Admin;
 
 use App\Enums\AwardScope;
+use App\Enums\AwardSource;
 use App\Enums\AwardStatus;
+use App\Enums\RecipientType;
 use App\Filament\Resources\OofscoreStandings\OofscoreStandingResource;
 use App\Filament\Resources\OofscoreStandings\Pages\ListOofscoreStandings;
 use App\Filament\Resources\Seasons\Pages\ListSeasons;
@@ -89,6 +91,47 @@ class SeasonsTest extends TestCase
             ->assertSeeInOrder(['Like a Metronome', 'No winner']);
     }
 
+    public function test_fastest_food_is_awarded_changed_and_removed_by_hand(): void
+    {
+        $season = $this->round(2025, 1)->season;
+        [$red, $blue] = SeasonTeam::factory()->count(2)->create(['season_id' => $season->id]);
+        $page = Livewire::test(ViewSeason::class, ['record' => $season->id])
+            ->assertActionHidden('editFastestFood')
+            ->assertActionHidden('removeFastestFood');
+
+        $page->callAction('awardFastestFood', ['season_team_id' => $red->id, 'detail' => '1.91 s · Lawson, Qatar GP'])
+            ->assertHasNoActionErrors()
+            ->assertSee('1.91 s · Lawson, Qatar GP')
+            ->assertActionHidden('awardFastestFood');
+
+        $award = AchievementAward::query()->sole();
+        $this->assertSame(
+            ['fastest_food', AwardScope::Season, "season:{$season->id}", RecipientType::Team, $red->id, $red->team_id, AwardStatus::Final, AwardSource::Manual],
+            [$award->achievement->key, $award->scope, $award->context_key, $award->recipient_type, $award->season_team_id, $award->team_id, $award->status, $award->source],
+        );
+
+        $page->callAction('editFastestFood', ['season_team_id' => $blue->id, 'detail' => '1.89 s'])->assertHasNoActionErrors();
+
+        $award->refresh();
+        $this->assertSame([$blue->id, $blue->team_id, '1.89 s', AwardStatus::Final], [$award->season_team_id, $award->team_id, $award->detail, $award->status]);
+
+        $page->callAction('removeFastestFood')->assertActionVisible('awardFastestFood');
+
+        $this->assertSame(0, AchievementAward::query()->count());
+    }
+
+    public function test_fastest_food_takes_only_a_team_of_the_season_and_a_detail(): void
+    {
+        $season = $this->round(2025, 1)->season;
+        $otherTeam = SeasonTeam::factory()->create(['season_id' => $this->round(2024, 1)->season_id]);
+
+        Livewire::test(ViewSeason::class, ['record' => $season->id])
+            ->callAction('awardFastestFood', ['season_team_id' => $otherTeam->id, 'detail' => null])
+            ->assertHasActionErrors(['season_team_id', 'detail']);
+
+        $this->assertSame(0, AchievementAward::query()->count());
+    }
+
     public function test_a_season_without_awards_lists_every_season_achievement_as_not_decided(): void
     {
         $season = $this->round(2025, 1)->season;
@@ -110,7 +153,8 @@ class SeasonsTest extends TestCase
         Livewire::test(ViewSeason::class, ['record' => $season->id])
             ->assertSee('No OOFscore for this season')
             ->assertSeeInOrder(['Homebody', 'Counts from 2023'])
-            ->assertSeeInOrder(['Fastest Food', 'No data before 2024']);
+            ->assertSeeInOrder(['Fastest Food', 'Awarded by hand'])
+            ->assertSeeInOrder(['Slow Food', 'Counts from 2023']);
     }
 
     public function test_shows_the_champion_most_collected_and_a_link_to_the_final_standings(): void

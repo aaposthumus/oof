@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\AchievementAwards\Pages;
 
 use App\Achievements\WithheldOnSensitiveWeekend;
+use App\Enums\AwardScope;
 use App\Enums\AwardStatus;
 use App\Filament\Resources\AchievementAwards\AchievementAwardResource;
 use App\Models\Achievement;
@@ -38,7 +39,7 @@ class ListAchievementAwards extends ListRecords
                 ->schema([
                     Select::make('achievement_id')
                         ->label('Achievement')
-                        ->options(fn (): array => Achievement::query()->where('is_manual', true)->where('is_enabled', true)->orderBy('name')->pluck('name', 'id')->all())
+                        ->options(fn (): array => Achievement::query()->where('is_manual', true)->where('scope', AwardScope::Session)->where('is_enabled', true)->orderBy('name')->pluck('name', 'id')->all())
                         ->required(),
                     Select::make('race_session_id')
                         ->label('Session')

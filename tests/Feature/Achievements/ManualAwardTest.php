@@ -83,6 +83,13 @@ class ManualAwardTest extends TestCase
         AchievementAward::awardByHand($this->builtDifferent(), $other, User::factory()->create(), 'Fine.');
     }
 
+    public function test_a_season_award_is_never_given_to_a_car(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        AchievementAward::awardByHand(Achievement::firstWhere('key', 'fastest_food'), $this->car, User::factory()->create(), 'No.');
+    }
+
     public function test_only_a_manual_achievement_is_awarded_by_hand_and_only_once_per_car(): void
     {
         AchievementAward::awardByHand($this->builtDifferent(), $this->car, User::factory()->create(), 'Fine.');

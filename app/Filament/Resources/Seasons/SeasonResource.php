@@ -16,7 +16,8 @@ use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * A read-only look at who won each season's awards.
+ * Who won each season's awards. Read-only, except for the season award given
+ * by hand (Fastest Food), awarded on a season's page.
  */
 class SeasonResource extends Resource
 {

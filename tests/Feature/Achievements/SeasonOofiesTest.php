@@ -7,6 +7,7 @@ use App\Achievements\OofScoreStandings;
 use App\Enums\AchievementShelf;
 use App\Enums\RecipientType;
 use App\Enums\SessionType;
+use App\Models\Achievement;
 use App\Models\AchievementAward;
 use App\Models\Driver;
 use App\Models\DriverEntry;
@@ -17,6 +18,7 @@ use App\Models\PitLaneVisit;
 use App\Models\RaceSession;
 use App\Models\Season;
 use App\Models\SeasonTeam;
+use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\Concerns\BuildsSessions;
@@ -217,7 +219,7 @@ class SeasonOofiesTest extends TestCase
         PitLaneVisit::factory()->create(['race_session_id' => $car->race_session_id, 'driver_number' => $car->car_number, 'driver_entry_id' => $car->id, 'lap_number' => $lap, 'entered_at' => '2025-01-01 20:'.(10 + $lap).':00', 'stop_duration_millis' => $stationary, 'lane_duration_millis' => 22_000]);
     }
 
-    public function test_fastest_and_slow_food_go_to_the_team_with_the_single_fastest_and_slowest_stop(): void
+    public function test_slow_food_goes_to_the_team_with_the_single_slowest_stop_and_fastest_food_is_never_detected(): void
     {
         [$red, $blue, [$redOne, $blueOne, $redTwo, $blueTwo]] = $this->pitStopSeason();
         $this->stop($redOne, 2_300);
@@ -228,10 +230,29 @@ class SeasonOofiesTest extends TestCase
 
         $this->runSeason(2025);
 
-        $fastest = $this->awards('fastest_food')->sole();
-        $this->assertSame([RecipientType::Team, $blue->id, '2.1 s'], [$fastest->recipient_type, $fastest->season_team_id, $fastest->detail]);
+        $this->assertCount(0, $this->awards('fastest_food'));
         $slowest = $this->awards('slow_food')->sole();
-        $this->assertSame([$red->id, '9.4 s'], [$slowest->season_team_id, $slowest->detail]);
+        $this->assertSame([RecipientType::Team, $red->id, '9.4 s'], [$slowest->recipient_type, $slowest->season_team_id, $slowest->detail]);
+    }
+
+    public function test_a_fastest_food_awarded_by_hand_survives_every_run(): void
+    {
+        [$red, , [$redOne, $blueOne]] = $this->pitStopSeason();
+        $this->stop($redOne, 2_300);
+        $this->stop($blueOne, 2_100);
+        $award = AchievementAward::awardSeasonByHand(Achievement::firstWhere('key', 'fastest_food'), $red, User::factory()->create(), '1.91 s · Lawson, Qatar GP');
+        $stored = $award->fresh()->getAttributes();
+
+        $this->runSeason(2025);
+        $this->artisan('oof:achievements', ['--season' => [2025]])->assertSuccessful();
+        $this->artisan('oof:achievements', ['--changed' => true, '--stale' => true])->assertSuccessful();
+        config(['achievements.engine_version' => 'changed']);
+        $this->artisan('oof:achievements', ['--stale' => true])->expectsOutputToContain('1 seasons')->assertSuccessful();
+        $this->artisan('oof:oofscore')->assertSuccessful();
+
+        $this->assertSame($stored, $this->awards('fastest_food')->sole()->getAttributes());
+        $this->assertCount(1, $this->awards('slow_food'));
+        $this->assertNull($award->fresh()->round_id, 'Without a round it never reaches the OOFscore.');
     }
 
     public function test_slow_food_leaves_out_a_stop_the_car_never_rejoined_from(): void
@@ -261,21 +282,7 @@ class SeasonOofiesTest extends TestCase
         $this->assertSame([$blue->id, '4.0 s'], [$slowest->season_team_id, $slowest->detail]);
     }
 
-    public function test_a_retirement_stop_is_never_the_seasons_fastest(): void
-    {
-        [$red, $blue, [$redOne, $blueOne, $redTwo]] = $this->pitStopSeason();
-        DriverEntry::query()->whereKey($redOne->id)->first()->result->update(['laps_completed' => 25, 'position' => null, 'position_text' => 'R', 'is_classified' => false, 'status' => 'Retired']);
-        $this->stop($redOne, 1_900, 24);
-        $this->stop($blueOne, 2_200);
-        $this->stop($redTwo, 2_500);
-
-        $this->runSeason(2025);
-
-        $fastest = $this->awards('fastest_food')->sole();
-        $this->assertSame([$blue->id, '2.2 s'], [$fastest->season_team_id, $fastest->detail]);
-    }
-
-    public function test_the_food_awards_wait_for_a_season_whose_races_are_measured_well_enough(): void
+    public function test_slow_food_waits_for_a_season_whose_races_are_measured_well_enough(): void
     {
         [, , [$redOne, $blueOne, $redTwo]] = $this->pitStopSeason();
         $this->stop($redOne, 2_300);
@@ -286,7 +293,6 @@ class SeasonOofiesTest extends TestCase
 
         $this->runSeason(2025);
 
-        $this->assertCount(0, $this->awards('fastest_food'));
         $this->assertCount(0, $this->awards('slow_food'));
     }
 
@@ -329,29 +335,25 @@ class SeasonOofiesTest extends TestCase
 
     public function test_a_race_without_full_timing_data_is_left_out_for_every_team_and_the_detail_says_so(): void
     {
-        [$red, $blue, $cars] = $this->tenRaces([3]);
-        // In the poorly timed race red had the quickest and the slowest stop of the season.
-        $this->stop($cars[3][0], 1_900, 10);
+        [$red, , $cars] = $this->tenRaces([3]);
+        // In the poorly timed race red had the slowest stop of the season.
         $this->stop($cars[3][0], 12_000, 40);
 
         $this->runSeason(2025);
 
-        $fastest = $this->awards('fastest_food')->sole();
-        $this->assertSame([$blue->id, '2.6 s · 1 race without full timing data'], [$fastest->season_team_id, $fastest->detail]);
-        $this->assertStringContainsString('Left out without full timing data: Round 3 Race.', $fastest->evidence['note']);
         $slowest = $this->awards('slow_food')->sole();
         $this->assertSame([$red->id, '3.0 s · 1 race without full timing data'], [$slowest->season_team_id, $slowest->detail]);
+        $this->assertStringContainsString('Left out without full timing data: Round 3 Race.', $slowest->evidence['note']);
     }
 
     public function test_a_season_with_half_of_its_grands_prix_fully_timed_is_decided(): void
     {
-        [$red, $blue] = $this->tenRaces([2, 4, 6, 8, 10]);
+        [$red] = $this->tenRaces([2, 4, 6, 8, 10]);
 
         $this->runSeason(2025);
 
-        $fastest = $this->awards('fastest_food')->sole();
-        $this->assertSame([$blue->id, '2.6 s · 5 races without full timing data'], [$fastest->season_team_id, $fastest->detail]);
-        $this->assertSame([$red->id], $this->awards('slow_food')->pluck('season_team_id')->all());
+        $slowest = $this->awards('slow_food')->sole();
+        $this->assertSame([$red->id, '3.0 s · 5 races without full timing data'], [$slowest->season_team_id, $slowest->detail]);
     }
 
     public function test_a_season_with_fewer_than_half_of_its_grands_prix_fully_timed_gives_nothing(): void
@@ -360,8 +362,7 @@ class SeasonOofiesTest extends TestCase
 
         $this->runSeason(2025);
 
-        $this->assertCount(0, $this->awards('fastest_food'), '4 of 10 Grands Prix timed: below half.');
-        $this->assertCount(0, $this->awards('slow_food'));
+        $this->assertCount(0, $this->awards('slow_food'), '4 of 10 Grands Prix timed: below half.');
     }
 
     public function test_perfect_attendance_needs_points_in_every_grand_prix(): void

@@ -462,7 +462,7 @@ class AchievementAward extends Model
     {
         $entry->loadMissing('raceSession');
 
-        if (! $achievement->is_manual || ! in_array($entry->raceSession->type->value, $achievement->session_types, true)) {
+        if (! $achievement->is_manual || $achievement->scope !== AwardScope::Session || ! in_array($entry->raceSession->type->value, $achievement->session_types, true)) {
             throw new InvalidArgumentException("{$achievement->name} is not awarded by hand in this session.");
         }
 
@@ -488,6 +488,64 @@ class AchievementAward extends Model
             'decided_by' => $user->id,
             'decided_at' => now(),
             'decision_note' => $note,
+        ]);
+    }
+
+    /**
+     * Award a manual season achievement (Fastest Food) by hand to a team of
+     * the season, final at once and decided by the person, so the engine
+     * keeps it. One per season: change it with updateSeasonAwardByHand().
+     *
+     * @throws InvalidArgumentException
+     */
+    public static function awardSeasonByHand(Achievement $achievement, SeasonTeam $seasonTeam, User $user, string $detail): self
+    {
+        if (! $achievement->is_manual || $achievement->scope !== AwardScope::Season) {
+            throw new InvalidArgumentException("{$achievement->name} is not a season award given by hand.");
+        }
+
+        if (self::query()->where('achievement_id', $achievement->id)->where('context_key', "season:{$seasonTeam->season_id}")->exists()) {
+            throw new InvalidArgumentException("{$achievement->name} was already awarded in this season.");
+        }
+
+        return self::create([
+            'scope' => AwardScope::Season,
+            'season_id' => $seasonTeam->season_id,
+            'recipient_type' => RecipientType::Team,
+            'season_team_id' => $seasonTeam->id,
+            'achievement_id' => $achievement->id,
+            'instance_key' => 'manual',
+            'event_key' => "manual:season:{$seasonTeam->season_id}",
+            'detail' => $detail,
+            'source' => AwardSource::Manual,
+            'evidence' => ['source' => 'manual', 'note' => $detail],
+            'confidence' => AwardConfidence::High,
+            'status' => AwardStatus::Final,
+            'decided_by' => $user->id,
+            'decided_at' => now(),
+        ]);
+    }
+
+    /**
+     * Change the team or detail of a season award given by hand. It is final
+     * again, also after it was suppressed.
+     *
+     * @throws InvalidArgumentException
+     */
+    public function updateSeasonAwardByHand(SeasonTeam $seasonTeam, User $user, string $detail): void
+    {
+        if ($this->source !== AwardSource::Manual || $this->scope !== AwardScope::Season || $seasonTeam->season_id !== $this->season_id) {
+            throw new InvalidArgumentException('Only a season award given by hand can be changed, to a team of its season.');
+        }
+
+        $this->update([
+            'season_team_id' => $seasonTeam->id,
+            'detail' => $detail,
+            'evidence' => ['source' => 'manual', 'note' => $detail],
+            'status' => AwardStatus::Final,
+            'decided_by' => $user->id,
+            'decided_at' => now(),
+            'decision_note' => null,
         ]);
     }
 

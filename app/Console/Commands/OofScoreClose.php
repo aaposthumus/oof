@@ -29,7 +29,7 @@ class OofScoreClose extends Command
     protected $description = 'Close a finished season: fetch its late pit stop times and re-decide, show the timing per Grand Prix, then rebuild its OOFscore a last time and freeze its standings and points';
 
     /**
-     * The share of pit visits a Grand Prix needs timed to count for the Food awards.
+     * The share of pit visits a Grand Prix needs timed to count for Slow Food.
      */
     private const TIMED_ENOUGH = 0.8;
 
@@ -90,7 +90,7 @@ class OofScoreClose extends Command
     }
 
     /**
-     * The pit visits timed per Grand Prix, as Fastest Food and Slow Food judge them.
+     * The pit visits timed per Grand Prix, as Slow Food judges them.
      */
     private function showTiming(Season $season, LateStopTimes $stopTimes): void
     {
@@ -106,7 +106,7 @@ class OofScoreClose extends Command
         ])->all());
 
         if ($short->isNotEmpty()) {
-            $this->components->warn("{$short->count()} of {$coverage->count()} Grands Prix have less than 80% of their pit visits timed: the Food awards leave them out.");
+            $this->components->warn("{$short->count()} of {$coverage->count()} Grands Prix have less than 80% of their pit visits timed: Slow Food leaves them out.");
         }
     }
 }

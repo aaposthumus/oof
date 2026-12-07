@@ -151,7 +151,7 @@ class LateStopTimesTest extends TestCase
     {
         $this->catalogue();
         $race = $this->openF1Session(1, '2026-11-08', 11500, [null, null]);
-        [$first, $second] = DriverEntry::query()->where('race_session_id', $race->id)->orderBy('car_number')->get()->all();
+        [, $second] = DriverEntry::query()->where('race_session_id', $race->id)->orderBy('car_number')->get()->all();
 
         // The first hourly run after the race is final decides it, and the season, without stop times.
         Date::setTestNow('2026-11-09 16:50:00');
@@ -166,7 +166,7 @@ class LateStopTimesTest extends TestCase
         Date::setTestNow('2026-11-18 03:50:00');
         $this->artisan('oof:achievements', ['--changed' => true, '--stale' => true])->expectsOutputToContain('1 sessions, 1 weekends, 1 seasons')->assertSuccessful();
 
-        $this->assertSame(['fastest_food' => $first->season_team_id, 'slow_food' => $second->season_team_id], $this->foodAwards()->all());
+        $this->assertSame(['slow_food' => $second->season_team_id], $this->foodAwards()->all());
 
         // The week after, nothing changed: nothing is decided again.
         Date::setTestNow('2026-11-18 04:50:00');

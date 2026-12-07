@@ -1744,6 +1744,25 @@ Implementation:
   - 2024 stays without (6 of 24 races timed). 2023 is before the timing data (the Food
     awards start in 2024). 2026 is not final yet.
 
+**Fastest Food is awarded by hand (7 December 2026).**
+
+Decided by the owner: Fastest Food comes from the official DHL Fastest Pit Stop Award,
+like Built Different never from the engine. This replaces its pit stop rules above and in
+Phase 12; Slow Food keeps them all and is unchanged.
+
+- Trigger `manual`. A manual achievement goes to a driver in a session, or to a team for
+  a season.
+- In the CMS: Seasons, open a season, then "Award Fastest Food" (team and detail, e.g.
+  "1.91 s · Lawson, Qatar GP"), "Edit Fastest Food" or "Remove Fastest Food". One per
+  season, any season, closed ones included.
+- `AchievementAward::awardSeasonByHand()` stores it final, source `manual`, decided by
+  the person, so no engine run changes or removes it.
+- As before, it never counts in the OOFscore (a season award of a team) or in Most
+  Collected and Rarest Award (they read session and weekend awards).
+- Migration `make_fastest_food_manual`: marks the achievement manual, writes the new
+  description and removes the awards the engine had given it, in every season.
+- Golden master (2024 and 2025): one missing, the 2025 McLaren award; nothing else.
+
 **Phase 12f: stamp framing. Done.**
 
 - `App\Achievements\Stamps\StampArt` (GD, no new dependency), settings in

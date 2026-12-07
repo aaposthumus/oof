@@ -16,7 +16,8 @@ use InvalidArgumentException;
  * season trigger. A declarative trigger gives its detections the entry's
  * recipient; a team achievement needs a match, count, extreme or aggregate
  * trigger (an aggregate one grouped by team). A
- * manual trigger (awarded by hand only) finds nothing.
+ * manual trigger (awarded by hand only: to a driver in a session, or to a
+ * team for a season) finds nothing.
  */
 class TriggerFactory
 {
@@ -59,12 +60,14 @@ class TriggerFactory
             throw new InvalidArgumentException("[{$key}]: a weekend achievement names the session it is decided after (decided_after).");
         }
 
-        if (($definition['type'] === 'aggregate') !== ($entry['scope'] === 'season')) {
+        $isManual = $definition['type'] === 'manual';
+
+        if (! $isManual && ($definition['type'] === 'aggregate') !== ($entry['scope'] === 'season')) {
             throw new InvalidArgumentException("[{$key}]: the season scope takes an aggregate trigger, and an aggregate trigger the season scope.");
         }
 
-        if ($definition['type'] === 'manual' && ($recipient !== RecipientType::Driver || $entry['scope'] !== 'session')) {
-            throw new InvalidArgumentException("[{$key}]: a manual achievement goes to a driver in a session.");
+        if ($isManual && ! in_array([$recipient, $entry['scope']], [[RecipientType::Driver, 'session'], [RecipientType::Team, 'season']], true)) {
+            throw new InvalidArgumentException("[{$key}]: a manual achievement goes to a driver in a session, or to a team for a season.");
         }
 
         if ($recipient === RecipientType::Team && $definition['type'] === 'custom') {
