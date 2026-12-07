@@ -166,6 +166,21 @@ class ImporterTest extends TestCase
         $this->assertSame(0, $this->requestsFor('laps', 11380));
     }
 
+    public function test_refreshes_only_the_endpoints_asked_for(): void
+    {
+        $this->travelTo('2026-10-26 12:00:00');
+        $this->fakeOpenF1([$this->openF1Session(11396, 'Race', '2026-10-25T22:00:00+00:00')]);
+        app(Importer::class)->import([2026]);
+
+        // Weeks later OpenF1 has filled in stop times: only the pit endpoint is fetched again.
+        $this->travelTo('2026-12-07 12:00:00');
+        app(Importer::class)->import([2026], refresh: true, endpoints: ['pit']);
+
+        $this->assertSame(2, $this->requestsFor('pit', 11396));
+        $this->assertSame(1, $this->requestsFor('laps', 11396));
+        $this->assertTrue(RawResponse::firstWhere('request_key', 'openf1:pit:11396')->fetched_at->isSameDay('2026-12-07'));
+    }
+
     public function test_dry_run_counts_requests_without_fetching(): void
     {
         Http::preventStrayRequests();

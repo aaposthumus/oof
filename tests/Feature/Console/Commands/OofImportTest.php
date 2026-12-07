@@ -50,5 +50,7 @@ class OofImportTest extends TestCase
         $this->artisan('oof:import', ['--source' => 'ergast'])->assertFailed();
         $this->artisan('oof:import', ['--source' => 'openf1', '--laps' => true])->assertFailed();
         $this->artisan('oof:import', ['--meeting' => 1297])->assertFailed();
+        $this->artisan('oof:import', ['--endpoint' => ['pit']])->assertFailed();
+        $this->artisan('oof:import', ['--source' => 'openf1', '--endpoint' => ['car_data']])->assertFailed();
     }
 }

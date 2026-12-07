@@ -25,6 +25,7 @@ class OofImport extends Command
         {--from= : First season to import}
         {--to= : Last season to import}
         {--meeting= : OpenF1 only: only import the sessions of this meeting key}
+        {--endpoint=* : OpenF1 only: only fetch these session endpoints, e.g. pit (with --refresh, to pick up data OpenF1 filled in late)}
         {--laps : Jolpica only: also import lap times (1996 onwards), a long extra step}
         {--only-laps : Jolpica only: only import lap times}
         {--recent-laps : Jolpica only: also the lap times of the races of the current season (the hourly run, for laps led)}
@@ -57,8 +58,16 @@ class OofImport extends Command
             return self::FAILURE;
         }
 
-        if ($source !== 'openf1' && $this->option('meeting') !== null) {
-            $this->components->error('--meeting is an OpenF1 option: use it with --source=openf1.');
+        if ($source !== 'openf1' && ($this->option('meeting') !== null || $this->option('endpoint') !== [])) {
+            $this->components->error('--meeting and --endpoint are OpenF1 options: use them with --source=openf1.');
+
+            return self::FAILURE;
+        }
+
+        $unknownEndpoints = array_diff($this->option('endpoint'), [...config('openf1.session_endpoints'), 'starting_grid']);
+
+        if ($unknownEndpoints !== []) {
+            $this->components->error('Unknown OpenF1 endpoint ['.implode(', ', $unknownEndpoints).']. Available: '.implode(', ', [...config('openf1.session_endpoints'), 'starting_grid']).'.');
 
             return self::FAILURE;
         }
@@ -112,6 +121,7 @@ class OofImport extends Command
             refresh: (bool) $this->option('refresh'),
             dryRun: (bool) $this->option('dry-run'),
             onFetch: fn (OpenF1Request $request) => $this->line("  fetched <info>{$request->requestKey()}</info>"),
+            endpoints: $this->option('endpoint'),
         );
 
         if ($this->option('dry-run')) {

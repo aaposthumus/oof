@@ -1723,7 +1723,9 @@ Decided by the owner on 22 November 2026: keep the 80% bar, but per race.
 
 - A race with less than 80% of its pit visits timed is left out of Fastest Food and
   Slow Food entirely, for every team.
-- A season is awarded when at least 90% of its races pass.
+- A season is awarded when at least 90% of its races pass. Changed on 7 December 2026:
+  at least half of its Grands Prix (`season_at_least` 0.5), after OpenF1 filled in 2026
+  stop times late (re-fetch with `oof:import --source=openf1 --refresh --endpoint=pit`).
 - The detail says when races were left out ("2.1 s · 2 races without full timing
   data"), and the evidence note names them.
 

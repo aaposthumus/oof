@@ -250,6 +250,7 @@ class SeasonOofiesTest extends TestCase
     {
         [, , [$redOne, $blueOne, $redTwo]] = $this->pitStopSeason();
         $this->stop($redOne, 2_300);
+        $this->stop($redOne, null, 35);                            // the first race: one of two visits measured
         $this->stop($blueOne, 2_500);
         $this->stop($redTwo, 2_400);
         $this->stop($redTwo, null, 35);                            // the second race: one of two visits measured
@@ -313,13 +314,24 @@ class SeasonOofiesTest extends TestCase
         $this->assertSame([$red->id, '3.0 s · 1 race without full timing data'], [$slowest->season_team_id, $slowest->detail]);
     }
 
-    public function test_a_season_needs_ninety_percent_of_its_races_fully_timed(): void
+    public function test_a_season_with_half_of_its_grands_prix_fully_timed_is_decided(): void
     {
-        $this->tenRaces([3, 7]);
+        [$red, $blue] = $this->tenRaces([2, 4, 6, 8, 10]);
 
         $this->runSeason(2025);
 
-        $this->assertCount(0, $this->awards('fastest_food'), '8 of 10 races timed: below 90%.');
+        $fastest = $this->awards('fastest_food')->sole();
+        $this->assertSame([$blue->id, '2.6 s · 5 races without full timing data'], [$fastest->season_team_id, $fastest->detail]);
+        $this->assertSame([$red->id], $this->awards('slow_food')->pluck('season_team_id')->all());
+    }
+
+    public function test_a_season_with_fewer_than_half_of_its_grands_prix_fully_timed_gives_nothing(): void
+    {
+        $this->tenRaces([1, 2, 4, 6, 8, 10]);
+
+        $this->runSeason(2025);
+
+        $this->assertCount(0, $this->awards('fastest_food'), '4 of 10 Grands Prix timed: below half.');
         $this->assertCount(0, $this->awards('slow_food'));
     }
 

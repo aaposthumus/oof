@@ -29,6 +29,7 @@ class Importer
     /**
      * @param  list<int>  $years  Seasons to import; empty for every season from the first OpenF1 has
      * @param  int|null  $meetingKey  Only fetch the sessions of this meeting
+     * @param  list<string>  $endpoints  Only fetch these session endpoints (season listings are always kept up to date); empty for all
      * @param  bool  $dryRun  Count the requests that would be made without fetching
      * @param  (Closure(OpenF1Request): void)|null  $onFetch  Called after each fetched request
      * @return array{fetched: int, skipped: int, planned: int, unknown_seasons: int}
@@ -39,6 +40,7 @@ class Importer
         bool $refresh = false,
         bool $dryRun = false,
         ?Closure $onFetch = null,
+        array $endpoints = [],
     ): array {
         $this->dryRun = $dryRun;
         $this->refresh = $refresh;
@@ -61,7 +63,7 @@ class Importer
             }
 
             foreach ($this->endedSessions($sessions->payload, $meetingKey) as $session) {
-                foreach ($this->endpointsFor($session) as $endpoint) {
+                foreach ($this->endpointsFor($session, $endpoints) as $endpoint) {
                     $extraMoments = $endpoint === 'starting_grid' ? $this->gridRefetchMoments($session, $sessions->payload) : [];
                     $this->ensureSessionData(OpenF1Request::forSession($endpoint, $session), $session, $extraMoments);
                 }
@@ -90,9 +92,10 @@ class Importer
 
     /**
      * @param  array<string, mixed>  $session
+     * @param  list<string>  $only  Only these endpoints; empty for all
      * @return list<string>
      */
-    private function endpointsFor(array $session): array
+    private function endpointsFor(array $session, array $only = []): array
     {
         $endpoints = config('openf1.session_endpoints');
 
@@ -100,7 +103,7 @@ class Importer
             $endpoints[] = 'starting_grid';
         }
 
-        return $endpoints;
+        return $only === [] ? $endpoints : array_values(array_intersect($endpoints, $only));
     }
 
     /**
