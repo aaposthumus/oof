@@ -1856,9 +1856,31 @@ Decided by the owner the same day, after that first version:
   garage repairs of Hülkenberg (Dutch sprint) and Stroll (Australia) no longer count.
   OOFscore Champions unchanged (points move by -10 to +20); Most Collected changes in
   every season through Fine Dining and Table for One counts.
-- Found on the way, not changed: seven 2026 Table for One awards are red flag waits
-  (Monaco, Netherlands, Mexico City, 26 to 38 minutes in the pit lane). OpenF1's pit
-  `date` is the end of the visit, so `PitStops` looks for the red flag too late.
+- Found on the way: seven 2026 Table for One awards are red flag waits (Monaco,
+  Netherlands, Mexico City, 26 to 38 minutes in the pit lane). OpenF1's pit `date` is
+  the end of the visit, so `PitStops` looked for the red flag too late. Fixed below.
+
+**Table for One: one definition of a red flag wait (8 December 2026).**
+
+- `App\Achievements\Support\RedFlagWaits`: a stop on the lap of a red flag message or
+  the lap before or after. `PitStops` (Table for One) and `PitLaneTimes` (Slow Food,
+  Fine Dining) both use it. The old window (a red flag from five minutes before
+  OpenF1's pit date to after it) is gone; every timed visit of 2023 to 2026 has a lap.
+  A visit without a lap falls back to its real start, the date minus the pit lane time.
+- Re-decided on the local data (2023 to 2026): 19 Table for One awards removed, 3 added.
+  - Removed, red flag waits (the seven): Monaco 2026 Hadjar, Gasly, Piastri;
+    Netherlands 2026 Bottas, Pérez; Mexico City 2026 Hadjar, Verstappen.
+  - Removed, released from the red flag queue at the restart (the car sat stationary in
+    the pit lane until the restart, so its visit starts within seconds of it): Monaco
+    2026 Albon, Alonso, Hülkenberg, Lindblad, Ocon, Sainz, Pérez; Mexico City 2026
+    Hirakawa, Lawson, Sainz, Albon; São Paulo 2024 Zhou.
+  - Pérez (Monaco 2026) and Albon (Mexico City 2026) keep their real stop, now one award
+    each instead of ×2.
+  - Added: Hülkenberg, São Paulo 2024, 6.1 s on lap 29, a real stop that began a minute
+    before the red flag. The old five-minute look-back left it out.
+  - Knock-on: Most Collected 2026, Pérez's Table for One ×8 to ×7. OOFscore: 2024
+    Hülkenberg +10, Zhou -5; 2026 fourteen drivers move by up to -20 points (Pérez
+    960 to 955 at P2). No champion changes.
 
 **Phase 12f: stamp framing. Done.**
 

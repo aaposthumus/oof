@@ -8,8 +8,10 @@ use App\RaceControl\MessageType;
 use Illuminate\Support\Collection;
 
 /**
- * Pit stops with OpenF1's stationary time. A stop that served a penalty, or
- * a car waiting in the pit lane under a red flag, is not a slow stop.
+ * Pit stops with OpenF1's stationary time (Table for One). A stop that
+ * served a penalty, or a car waiting in the pit lane under a red flag (one
+ * definition with Slow Food and Fine Dining: RedFlagWaits), is not a slow
+ * stop.
  */
 class PitStops
 {
@@ -20,17 +22,34 @@ class PitStops
     {
         $served = $data->messagesOfType(MessageType::PenaltyServed);
         $redFlags = $data->messagesOfType(MessageType::RedFlag);
+        $redFlagLaps = RedFlagWaits::laps($data);
 
         return $data->pitVisits()
             ->filter(fn (PitLaneVisit $visit) => $visit->stop_duration_millis !== null && $visit->driver_entry_id !== null)
-            ->reject(function (PitLaneVisit $visit) use ($served, $redFlags) {
+            ->reject(function (PitLaneVisit $visit) use ($served, $redFlags, $redFlagLaps) {
                 $from = $visit->entered_at->copy()->subSeconds(10);
                 $to = $visit->entered_at->copy()->addMilliseconds(($visit->lane_duration_millis ?? $visit->stop_duration_millis) + 120_000);
 
                 return $served->contains(fn (ClassifiedMessage $message) => in_array($visit->driver_entry_id, $message->entryIds, true) && $message->message->issued_at->between($from, $to))
-                    || $redFlags->contains(fn (ClassifiedMessage $message) => $message->message->issued_at->between($visit->entered_at->copy()->subMinutes(5), $to));
+                    || ($visit->lap_number !== null
+                        ? RedFlagWaits::covers($redFlagLaps, $visit->lap_number)
+                        : self::waitedFrom($visit, $redFlags));
             })
             ->values();
+    }
+
+    /**
+     * Without a lap: whether a red flag came out from five minutes before the
+     * visit began to its end. OpenF1's pit date is the end of the visit, so
+     * it began a pit lane time earlier.
+     *
+     * @param  Collection<int, ClassifiedMessage>  $redFlags
+     */
+    private static function waitedFrom(PitLaneVisit $visit, Collection $redFlags): bool
+    {
+        $began = $visit->entered_at->copy()->subMilliseconds($visit->lane_duration_millis ?? $visit->stop_duration_millis);
+
+        return $redFlags->contains(fn (ClassifiedMessage $message) => $message->message->issued_at->between($began->copy()->subMinutes(5), $visit->entered_at));
     }
 
     /**

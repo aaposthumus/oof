@@ -19,8 +19,8 @@ use Illuminate\Support\Collection;
  * wherever both exist).
  *
  * Countable leaves out what is no slow service:
- * - a stop under a red flag: on the lap of a red flag message or the lap
- *   before or after (the message carries the leader's lap);
+ * - a red flag wait (RedFlagWaits): on the lap of a red flag message or the
+ *   lap before or after;
  * - a stop that served a penalty: a car's first stop on or after the lap of
  *   each time, stop-go or drive-through penalty it was given (a time
  *   penalty is served at the next stop, if there is one);
@@ -50,11 +50,8 @@ final class PitLaneTimes
     public static function countable(SessionData $data): Collection
     {
         $stops = self::stops($data);
-        $redFlagLaps = $data->messagesOfType(MessageType::RedFlag)
-            ->map(fn (ClassifiedMessage $message) => $message->message->lap_number)
-            ->filter(fn (?int $lap) => $lap !== null)
-            ->values();
-        $raced = $stops->reject(fn (PitLaneTime $stop) => $redFlagLaps->contains(fn (int $lap) => abs($stop->lap - $lap) <= 1))->values();
+        $redFlagLaps = RedFlagWaits::laps($data);
+        $raced = $stops->reject(fn (PitLaneTime $stop) => RedFlagWaits::covers($redFlagLaps, $stop->lap))->values();
         $served = self::penaltyStops($data, $raced);
 
         return $raced

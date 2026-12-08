@@ -195,6 +195,26 @@ class SessionDetectorsTest extends TestCase
         $this->assertCount(0, $this->detect('table_for_one', $sprint));
     }
 
+    public function test_a_red_flag_wait_is_never_a_table_for_one_but_a_slow_stop_after_the_restart_is(): void
+    {
+        $race = $this->raceSession();
+        $leader = $this->car($race, 44);
+        $lapped = $this->car($race, 16);
+        $slow = $this->car($race, 81);
+        $this->message($race, 'RED FLAG', ['lap_number' => 30, 'flag' => 'RED', 'category' => 'Flag']);
+        $this->message($race, 'RACE WILL RESUME AT 21:00', ['lap_number' => 31]);
+        // OpenF1's pit date is the end of the visit: these waits end half an hour after the red flag.
+        foreach ([[$leader, 44, 30], [$lapped, 16, 29]] as [$car, $number, $lap]) {
+            PitLaneVisit::factory()->create(['race_session_id' => $race->id, 'driver_number' => $number, 'driver_entry_id' => $car->id, 'lap_number' => $lap, 'entered_at' => '2024-05-05 20:35:00', 'stop_duration_millis' => 40_000, 'lane_duration_millis' => 1_900_000]);
+        }
+        // A real slow stop one lap after the restart lap.
+        $realStop = PitLaneVisit::factory()->create(['race_session_id' => $race->id, 'driver_number' => 81, 'driver_entry_id' => $slow->id, 'lap_number' => 32, 'entered_at' => '2024-05-05 20:41:00', 'stop_duration_millis' => 9_000, 'lane_duration_millis' => 31_000]);
+
+        $tableForOne = $this->detect('table_for_one', $race)->sole();
+
+        $this->assertSame(["pit:{$realStop->id}", '9.0 s'], [$tableForOne->eventKey, $tableForOne->detail]);
+    }
+
     public function test_a_stop_that_served_a_penalty_is_not_a_slow_stop(): void
     {
         $race = $this->raceSession();
