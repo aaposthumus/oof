@@ -56,6 +56,7 @@ class OofAchievements extends Command
         'results' => 'driver_entry_id',
         'qualifying_results' => 'driver_entry_id',
         'lap_times' => 'driver_entry_id',
+        'pit_stops' => 'driver_entry_id',
     ];
 
     /**

@@ -10,6 +10,7 @@ use App\Enums\SessionType;
 use App\Models\DriverEntry;
 use App\Models\LapTime;
 use App\Models\PitLaneVisit;
+use App\Models\PitStop;
 use App\Models\Position;
 use App\Models\RaceControlMessage;
 use App\Models\RaceSession;
@@ -71,6 +72,17 @@ class SessionData
     public function type(): SessionType
     {
         return $this->session->type;
+    }
+
+    /**
+     * The round's short name, with the session type unless it is the Grand
+     * Prix: "Canada", "Canada sprint".
+     */
+    public function shortName(): string
+    {
+        $name = $this->session->round->short_name;
+
+        return $this->type() === SessionType::Race ? $name : $name.' '.mb_strtolower($this->type()->label());
     }
 
     public function year(): int
@@ -256,6 +268,17 @@ class SessionData
     public function startingGrid(): Collection
     {
         return $this->loaded['starting_grid'] ??= StartingGridSlot::query()->where('race_session_id', $this->session->id)->orderBy('position')->get();
+    }
+
+    /**
+     * Jolpica's pit stops of the session's cars (Grands Prix only, from
+     * 2011), by lap: the lap and the time from pit entry to pit exit.
+     *
+     * @return Collection<int, PitStop>
+     */
+    public function pitStops(): Collection
+    {
+        return $this->loaded['pit_stops'] ??= PitStop::query()->whereIn('driver_entry_id', $this->entries->keys())->orderBy('lap')->orderBy('stop')->get();
     }
 
     /**

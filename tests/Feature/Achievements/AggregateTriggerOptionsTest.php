@@ -15,6 +15,7 @@ use App\Models\DriverEntry;
 use App\Models\DriverStanding;
 use App\Models\MomentSensitivity;
 use App\Models\PitLaneVisit;
+use App\Models\PitStop;
 use App\Models\RaceSession;
 use App\Models\Season;
 use App\Models\SeasonTeam;
@@ -203,24 +204,24 @@ class AggregateTriggerOptionsTest extends TestCase
         $this->assertEqualsCanonicalizing([$alice->id, $bob->id], $this->awards('most_retirements')->pluck('driver_id')->all());
     }
 
-    public function test_coverage_gives_nothing_unless_every_race_is_measured_well_enough(): void
+    public function test_coverage_gives_nothing_unless_every_race_is_measured_and_names_what_it_left_out(): void
     {
-        $this->addSeasonAward('quickest_measured_stop', ['fact' => 'pit_stop', 'group' => 'team', 'measure' => 'stop_millis', 'reduce' => 'min', 'pick' => 'min', 'coverage' => ['in' => 'race', 'at_least' => 0.8]], 'team');
-        $first = $this->race(1);
+        $this->addSeasonAward('most_time_lost', ['fact' => 'pit_time_lost', 'group' => 'team', 'measure' => 'lost_millis', 'reduce' => 'max', 'pick' => 'max', 'coverage' => ['in' => ['race', 'sprint'], 'at_least' => 1, 'detail' => 'not measured: {left_out_names}'], 'detail' => '{lost_time} · {driver}, {race}'], 'team');
+        $first = $this->race(1, ['short_name' => 'Bahrain']);
         $car = $this->finish($first, 1, Driver::factory()->create(), 1);
-        $this->stop($first, $car, 2_300);
-        $final = $this->race(2);
-        $other = $this->finish($final, 1, Driver::factory()->create(), 1);
-        $this->stop($final, $other, 2_500, 10);
-        $this->stop($final, $other, null, 30);
+        PitStop::create(['driver_entry_id' => $car->id, 'stop' => 1, 'lap' => 20, 'duration_millis' => 22_000]);
+        PitStop::create(['driver_entry_id' => $car->id, 'stop' => 2, 'lap' => 30, 'duration_millis' => 25_000]);
+        $final = $this->race(2, ['short_name' => 'Jeddah']);
+        $this->finish($final, 1, Driver::factory()->create(), 1);
 
         $this->runSeason();
-        $this->assertCount(0, $this->awards('quickest_measured_stop'));
+        $this->assertCount(0, $this->awards('most_time_lost'), 'Jeddah has no pit data: one of two races measured.');
 
-        PitLaneVisit::query()->whereNull('stop_duration_millis')->update(['stop_duration_millis' => 2_800]);
+        config(['achievement_catalogue.achievements.most_time_lost.trigger.coverage.season_at_least' => 0]);
         $this->runSeason();
 
-        $this->assertSame($car->season_team_id, $this->awards('quickest_measured_stop')->sole()->season_team_id);
+        $award = $this->awards('most_time_lost')->sole();
+        $this->assertSame([$car->season_team_id, "+1.5 s · {$car->driver->family_name}, Bahrain · not measured: Jeddah"], [$award->season_team_id, $award->detail]);
     }
 
     public function test_a_pit_stop_knows_whether_the_car_rejoined(): void

@@ -30,7 +30,7 @@ and 4 for the design, and "Working notes" at the end.
 | 12b | Engine extensions for the new achievements | Done, 21 November 2026 |
 | 12c | Race-weekend glory: Early Bird (pole), Early Chick, Fun Size, Purple Patch, Encore, In Tandem, Hometown Hero | Done, 21 November 2026 (then: official poles, one definition of pole, 22 November; pole from the starting grid and Clipped Wings, 1 December) |
 | 12d | OOF: Bubble Burst, Dropped the Baton | Done, 22 November 2026 |
-| 12e | Fourteen season Oofies | Done, 22 November 2026 (then: Food coverage per race) |
+| 12e | Fourteen season Oofies | Done, 22 November 2026 (then: Food coverage per race; Slow Food on time lost, 8 December) |
 | 12f | Stamp framing service, CMS preview, preview command | Done, 22 November 2026 (then: equal visual weight, background removal) |
 | 12g | Backfill and report | Done, 22 November 2026 |
 
@@ -404,6 +404,7 @@ come from general knowledge of the Ergast data, not from this database.
 | High Five, Perfect Ten, Drive-Thru, Red Light Green Light | OpenF1 race control, penalties | 2023 | Post-session penalties are missing |
 | Called the Tow Truck, Whole Class Detention | OpenF1 race control: deployment plus a single-car message just before | 2023 | Inferred, always reviewed |
 | Table for One, Fine Dining | OpenF1 pit, stationary time | 2023 nominally | Stationary time is filled for only a small share of visits; "penalty served" exists only from 2025 |
+| Slow Food | Jolpica pit stops (pit lane time; OpenF1 pit lane time in sprints), OpenF1 race control | 2023 (Jolpica from 2011) | Jolpica has no sprint pit stops; complete for every Grand Prix of 2023 to 2026 |
 | Holding the Door, By a Whisker, Mirror Match | Jolpica qualifying times; OpenF1 session results for sprint qualifying | 2006 (knockout format, check) | |
 | Economy Class | Same, plus team form before the round | 2006 | Q1 exits need the knockout format |
 | Deleted Scene | OpenF1 deletions with a time, plus the Q3 time | 2023 | From 2024 most deletions carry no time, so it undercounts |
@@ -1385,7 +1386,9 @@ step for the art. The plan as approved, with the owner's decisions:
   - Fastest Food and Slow Food (decided): OpenF1 stationary time through
     `PitStops::countable`, leaving out stops the car never rejoined from and values under
     1.5 s. Awarded only in a season where every race has stationary times for at least 80%
-    of its pit visits; on the local data only 2025 passes.
+    of its pit visits; on the local data only 2025 passes. (Changed afterwards: Fastest
+    Food is awarded by hand, and Slow Food measures time lost from Jolpica; see the
+    sections of 7 and 8 December 2026 below.)
   - Places gained and lost: positive per race, classified finishers only, summed.
   - Homebody leaves out retirements on sensitive rounds.
 - These are the first team achievements that ship (decision 3 is replaced). A driver
@@ -1444,6 +1447,8 @@ achievement that exists only in the test.
   - `coverage: [in, at_least]`: nothing unless every session of that type is measured
     well enough. Read from a provider that implements `MeasuresCoverage`; pit stops give
     the share of visits with a stationary time (decision 3: Fastest Food and Slow Food).
+    (Changed afterwards: only Slow Food's `pit_time_lost` measures coverage now, 1 or 0
+    per race or sprint, and the option names what it left out.)
   - Source `championship`: the final drivers' standings with position, points, wins and
     Grand Prix podiums (`SeasonData::championship()`; the Indianapolis 500 podiums count,
     as in the record) (Always the Bridesmaid).
@@ -1748,7 +1753,8 @@ Implementation:
 
 Decided by the owner: Fastest Food comes from the official DHL Fastest Pit Stop Award,
 like Built Different never from the engine. This replaces its pit stop rules above and in
-Phase 12; Slow Food keeps them all and is unchanged.
+Phase 12; Slow Food keeps them all and is unchanged. (Changed the next day: see "Slow
+Food measures time lost".)
 
 - Trigger `manual`. A manual achievement goes to a driver in a session, or to a team for
   a season.
@@ -1762,6 +1768,62 @@ Phase 12; Slow Food keeps them all and is unchanged.
 - Migration `make_fastest_food_manual`: marks the achievement manual, writes the new
   description and removes the awards the engine had given it, in every season.
 - Golden master (2024 and 2025): one missing, the 2025 McLaren award; nothing else.
+
+**Slow Food measures time lost (8 December 2026).**
+
+Decided by the owner: Slow Food reads Jolpica's pit stop durations, which are complete,
+instead of OpenF1's stationary time, which is rounded to tenths and was missing for 9 of
+23 Grands Prix of 2026. This replaces its OpenF1 rules and its coverage gate above.
+
+- Measure: the time a stop lost against a normal stop of the same race, its time in the
+  pit lane minus the race's median pit lane time, so the length of the pit lane does not
+  matter. The season's largest time lost wins, for the team; a tie is shared.
+- Sprints: Jolpica has no sprint pit stops (checked: none for any sprint of 2023 to
+  2026), so a sprint stop is OpenF1's pit lane time, which equals Jolpica's duration to
+  the tenth on every linked stop. A sprint has one to six stops, too few for a median
+  (Miami 2026 had one; São Paulo 2025's median was a red flag wait), so it is measured
+  against its Grand Prix's median: the same pit lane.
+- Left out (`App\Achievements\Support\PitLaneTimes`):
+  - a stop under a red flag: on the lap of a red flag message or the lap before or
+    after (the message carries the leader's lap; laps, as early 2023 stops have no
+    OpenF1 timestamp);
+  - a stop that served a penalty: a car's first stop on or after the lap of each time,
+    stop-go or drive-through penalty it was given. Jolpica lists drive-throughs and
+    stop-gos as stops, and a time penalty is served at the next stop (it showed as
+    exactly +5 or +10 s); the "penalty served" message is no help, as it can come many
+    laps later;
+  - a retirement stop: the car retired without racing another full lap (one that
+    neither starts nor ends in the pit lane). This widens the old rule (stop on the last
+    lap or the one before) to Pérez in Japan 2023, who parked for 41 minutes, came out
+    to serve a penalty and retired.
+- A long repair after which the car raced on counts: it is a real stop.
+- Coverage: a race without Jolpica pit stops (a sprint without OpenF1 data) is left out
+  and named in the detail ("· no pit data: Monaco"); it never holds the season back
+  (`season_at_least` 0). The aggregate option `coverage` takes a list of session types
+  and `{left_out_names}`.
+- Detail: "+46.2 s · Gasly, Canada sprint" (time lost, driver, race), from the stop that
+  decides the group: with `reduce` min or max the templates read that fact's attributes.
+  From a minute up the time reads "+17:42.6".
+- Fact `pit_time_lost` (`PitTimeLostFacts`), data source `jolpica_pit_stops`; Jolpica
+  pit stop changes now re-decide a round under `--changed`. `PitStopFacts` no longer
+  measures coverage (nothing reads it). `oof:oofscore:close` still shows OpenF1's
+  timing per Grand Prix (Table for One and Fine Dining read it) and names the Grands
+  Prix without Jolpica pit stops instead of the 80% warning.
+- Description by migration `update_slow_food_description_time_lost`, only where still
+  seeded.
+- Re-decided on the local data:
+
+  | Season | Before | After |
+  |---|---|---|
+  | 2023 | none (the OpenF1 rule started in 2024) | Mercedes, "+1:04.8 · Russell, Canada" |
+  | 2024 | none (6 of 24 races timed) | Aston Martin, "+1:10.3 · Stroll, China" |
+  | 2025 | Haas, "29.0 s · 2 races without full timing data" | Haas, "+26.4 s · Bearman, Emilia Romagna" |
+  | 2026 | Alpine, "48.8 s · 9 races without full timing data" | Audi, "+20:52.3 · Hülkenberg, Netherlands sprint" |
+
+  Every winning stop was checked against the lap times: a slow lap with the stop, then
+  laps at race pace. Hülkenberg's was a 21-minute repair in the Dutch sprint, after which
+  he raced one lap to the flag (unclassified); next in 2026 is Stroll in Australia,
+  "+17:42.6", a garage repair after which he raced on to the flag.
 
 **Phase 12f: stamp framing. Done.**
 

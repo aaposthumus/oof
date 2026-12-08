@@ -15,6 +15,7 @@ use App\Models\DriverStanding;
 use App\Models\LapTime;
 use App\Models\MomentSensitivity;
 use App\Models\PitLaneVisit;
+use App\Models\PitStop;
 use App\Models\RaceSession;
 use App\Models\Season;
 use App\Models\SeasonTeam;
@@ -26,8 +27,8 @@ use Tests\TestCase;
 
 /**
  * The fourteen season Oofies of Phase 12e, each on a tiny season: ties
- * shared, minimums, the every-Grand-Prix rules with a missed round, the
- * coverage gate of the pit stop awards, Always the Bridesmaid by the
+ * shared, minimums, the every-Grand-Prix rules with a missed round, Slow
+ * Food's time lost and the races it names, Always the Bridesmaid by the
  * standings, the OOF side absent before 2023 and the glory side present in
  * 1990.
  */
@@ -195,13 +196,16 @@ class SeasonOofiesTest extends TestCase
     }
 
     /**
-     * Two races of 2025, a red and a blue car with measured stops.
+     * Two races of 2025, Monaco and Canada, each with a red and a blue car
+     * that finish 50 laps.
      *
      * @return array{0: SeasonTeam, 1: SeasonTeam, 2: list<DriverEntry>}
      */
     private function pitStopSeason(): array
     {
         $races = [$this->race(2025, 1), $this->race(2025, 2)];
+        $races[0]->round->update(['short_name' => 'Monaco']);
+        $races[1]->round->update(['short_name' => 'Canada']);
         $red = SeasonTeam::factory()->create(['season_id' => $races[0]->round->season_id]);
         $blue = SeasonTeam::factory()->create(['season_id' => $races[0]->round->season_id]);
         $cars = [];
@@ -214,32 +218,36 @@ class SeasonOofiesTest extends TestCase
         return [$red, $blue, $cars];
     }
 
-    private function stop(DriverEntry $car, ?int $stationary, int $lap = 20): void
+    private function pitStop(DriverEntry $car, int $lap, int $millis): void
     {
-        PitLaneVisit::factory()->create(['race_session_id' => $car->race_session_id, 'driver_number' => $car->car_number, 'driver_entry_id' => $car->id, 'lap_number' => $lap, 'entered_at' => '2025-01-01 20:'.(10 + $lap).':00', 'stop_duration_millis' => $stationary, 'lane_duration_millis' => 22_000]);
+        PitStop::create(['driver_entry_id' => $car->id, 'stop' => PitStop::query()->where('driver_entry_id', $car->id)->count() + 1, 'lap' => $lap, 'duration_millis' => $millis]);
     }
 
-    public function test_slow_food_goes_to_the_team_with_the_single_slowest_stop_and_fastest_food_is_never_detected(): void
+    public function test_slow_food_is_the_most_time_lost_against_the_races_median_stop_and_fastest_food_is_never_detected(): void
     {
         [$red, $blue, [$redOne, $blueOne, $redTwo, $blueTwo]] = $this->pitStopSeason();
-        $this->stop($redOne, 2_300);
-        $this->stop($blueOne, 2_100);
-        $this->stop($blueOne, 1_200, 30);                          // below 1.5 s: a glitch
-        $this->stop($redTwo, 9_400);
-        $this->stop($blueTwo, 3_000);
+        // Monaco's long pit lane: median 30.2 s, blue's 40.0 s stop loses 9.8 s.
+        $this->pitStop($redOne, 20, 30_000);
+        $this->pitStop($blueOne, 20, 30_200);
+        $this->pitStop($blueOne, 30, 40_000);
+        // Canada's short one: median 18.4 s, red's 33.0 s stop loses 14.6 s.
+        $this->pitStop($redTwo, 20, 18_000);
+        $this->pitStop($blueTwo, 20, 18_400);
+        $this->pitStop($redTwo, 30, 33_000);
 
         $this->runSeason(2025);
 
         $this->assertCount(0, $this->awards('fastest_food'));
         $slowest = $this->awards('slow_food')->sole();
-        $this->assertSame([RecipientType::Team, $red->id, '9.4 s'], [$slowest->recipient_type, $slowest->season_team_id, $slowest->detail]);
+        $this->assertSame([RecipientType::Team, $red->id], [$slowest->recipient_type, $slowest->season_team_id]);
+        $this->assertSame("+14.6 s · {$redTwo->driver->family_name}, Canada", $slowest->detail);
     }
 
     public function test_a_fastest_food_awarded_by_hand_survives_every_run(): void
     {
         [$red, , [$redOne, $blueOne]] = $this->pitStopSeason();
-        $this->stop($redOne, 2_300);
-        $this->stop($blueOne, 2_100);
+        $this->pitStop($redOne, 20, 22_000);
+        $this->pitStop($blueOne, 20, 25_000);
         $award = AchievementAward::awardSeasonByHand(Achievement::firstWhere('key', 'fastest_food'), $red, User::factory()->create(), '1.91 s · Lawson, Qatar GP');
         $stored = $award->fresh()->getAttributes();
 
@@ -255,114 +263,85 @@ class SeasonOofiesTest extends TestCase
         $this->assertNull($award->fresh()->round_id, 'Without a round it never reaches the OOFscore.');
     }
 
-    public function test_slow_food_leaves_out_a_stop_the_car_never_rejoined_from(): void
+    public function test_slow_food_leaves_out_stops_under_a_red_flag_and_stops_that_served_a_penalty(): void
     {
-        [$red, $blue, [$redOne, $blueOne]] = $this->pitStopSeason();
-        DriverEntry::query()->whereKey($redOne->id)->first()->result->update(['laps_completed' => 30, 'position' => null, 'position_text' => 'R', 'is_classified' => false, 'status' => 'Gearbox']);
-        $this->stop($redOne, 40_000, 30);
-        $this->stop($blueOne, 4_000);
-
-        $this->runSeason(2025);
-
-        $this->assertSame([$blue->id], $this->awards('slow_food')->pluck('season_team_id')->all());
-    }
-
-    public function test_a_retirement_stop_is_never_the_seasons_slowest(): void
-    {
-        [$red, $blue, [$redOne, $blueOne, $redTwo]] = $this->pitStopSeason();
-        // Stopped on lap 24, completed lap 25, then retired: the car rejoined, but the stop ended its race.
-        DriverEntry::query()->whereKey($redOne->id)->first()->result->update(['laps_completed' => 25, 'position' => null, 'position_text' => 'R', 'is_classified' => false, 'status' => 'Retired']);
-        $this->stop($redOne, 51_600, 24);
-        $this->stop($blueOne, 4_000);
-        $this->stop($redTwo, 3_000);
+        [, $blue, [$redOne, $blueOne, $redTwo, $blueTwo]] = $this->pitStopSeason();
+        $race = $redOne->raceSession;
+        $this->message($race, 'FIA STEWARDS: 5 SECOND TIME PENALTY FOR CAR 1 (RED) - CAUSING A COLLISION', ['lap_number' => 10]);
+        $this->pitStop($redOne, 15, 35_000);                       // served the time penalty
+        $this->message($race, 'FIA STEWARDS: 10 SECOND STOP/GO PENALTY FOR CAR 2 (BLU) - UNSAFE RELEASE', ['lap_number' => 25]);
+        $this->pitStop($blueOne, 26, 40_000);                      // the stop-go
+        $this->message($race, 'RED FLAG', ['lap_number' => 40, 'flag' => 'RED', 'category' => 'Flag']);
+        $this->pitStop($redOne, 40, 1_500_000);                    // waiting in the pit lane
+        $this->pitStop($blueOne, 39, 1_400_000);                   // a lap behind the leader
+        $this->pitStop($redOne, 30, 22_000);
+        $this->pitStop($blueOne, 20, 22_000);
+        $this->pitStop($blueOne, 35, 26_000);
+        $this->pitStop($redTwo, 20, 22_000);
+        $this->pitStop($blueTwo, 20, 22_000);
 
         $this->runSeason(2025);
 
         $slowest = $this->awards('slow_food')->sole();
-        $this->assertSame([$blue->id, '4.0 s'], [$slowest->season_team_id, $slowest->detail]);
+        $this->assertSame([$blue->id, "+4.0 s · {$blueOne->driver->family_name}, Monaco"], [$slowest->season_team_id, $slowest->detail]);
     }
 
-    public function test_slow_food_waits_for_a_season_whose_races_are_measured_well_enough(): void
+    public function test_slow_food_leaves_out_a_stop_the_car_never_raced_on_from_but_counts_a_long_repair(): void
     {
-        [, , [$redOne, $blueOne, $redTwo]] = $this->pitStopSeason();
-        $this->stop($redOne, 2_300);
-        $this->stop($redOne, null, 35);                            // the first race: one of two visits measured
-        $this->stop($blueOne, 2_500);
-        $this->stop($redTwo, 2_400);
-        $this->stop($redTwo, null, 35);                            // the second race: one of two visits measured
+        [, $blue, [$redOne, $blueOne, $redTwo, $blueTwo]] = $this->pitStopSeason();
+        // Red parked in the garage on lap 13, came out to serve a penalty on lap 14 and retired after lap 15: no racing lap after either stop.
+        $redOne->result->update(['laps_completed' => 15, 'position' => null, 'position_text' => 'R', 'is_classified' => false, 'status' => 'Retired']);
+        $this->pitStop($redOne, 13, 2_400_000);
+        $this->pitStop($redOne, 14, 30_000);
+        // Blue was repaired for ten minutes on lap 10 and raced on to the flag.
+        $this->pitStop($blueOne, 10, 600_000);
+        $this->pitStop($blueOne, 25, 22_000);
+        $this->pitStop($blueOne, 35, 22_200);
+        $this->pitStop($blueOne, 45, 22_100);
+        $this->pitStop($redTwo, 20, 22_000);
+        $this->pitStop($blueTwo, 20, 22_400);
 
         $this->runSeason(2025);
 
-        $this->assertCount(0, $this->awards('slow_food'));
+        $slowest = $this->awards('slow_food')->sole();
+        $this->assertSame([$blue->id, "+9:37.9 · {$blueOne->driver->family_name}, Monaco"], [$slowest->season_team_id, $slowest->detail]);
     }
 
-    /**
-     * Ten races of 2025 with a red and a blue car, each with one timed stop
-     * (red 3.0 s, blue 2.6 s); the races named get an extra untimed visit
-     * for both cars, so only a third of their visits is timed.
-     *
-     * @param  list<int>  $poorlyTimed  Round numbers
-     * @return array{0: SeasonTeam, 1: SeasonTeam, 2: array<int, array{0: DriverEntry, 1: DriverEntry}>}
-     */
-    private function tenRaces(array $poorlyTimed): array
+    public function test_a_race_without_jolpica_pit_data_is_named_and_the_season_is_still_decided(): void
     {
-        $red = SeasonTeam::factory()->create(['season_id' => Season::firstOrCreate(['year' => 2025])->id]);
-        $blue = SeasonTeam::factory()->create(['season_id' => $red->season_id]);
-        $cars = [];
+        [$red, , [$redOne, $blueOne]] = $this->pitStopSeason();
+        $this->pitStop($redOne, 20, 25_000);
+        $this->pitStop($blueOne, 20, 22_000);
+        $this->pitStop($blueOne, 30, 22_400);
 
-        foreach (range(1, 9) as $roundNumber) {
-            $race = $this->race(2025, $roundNumber);
-            $cars[$roundNumber] = [$this->finish($race, 1, Driver::factory()->create(), 1, team: $red), $this->finish($race, 2, Driver::factory()->create(), 2, team: $blue)];
+        $this->runSeason(2025);
+
+        $slowest = $this->awards('slow_food')->sole();
+        $this->assertSame([$red->id, "+2.6 s · {$redOne->driver->family_name}, Monaco · no pit data: Canada"], [$slowest->season_team_id, $slowest->detail]);
+        $this->assertStringContainsString('Left out as not measured: Round 2 Race.', $slowest->evidence['note']);
+    }
+
+    public function test_a_sprint_stop_is_measured_from_openf1_against_its_grand_prixs_median(): void
+    {
+        [$red, , [$redOne, $blueOne, $redTwo, $blueTwo]] = $this->pitStopSeason();
+        $sprint = $this->raceSession(SessionType::Sprint, $redOne->raceSession->round);
+        $sprint->update(['achievements_checked_at' => now()]);
+        $redSprint = $this->finish($sprint, 1, $redOne->driver, 1, ['laps_completed' => 19], $redOne->seasonTeam);
+        $blueSprint = $this->finish($sprint, 2, $blueOne->driver, 2, ['laps_completed' => 19], $blueOne->seasonTeam);
+        foreach ([[$redSprint, 60_000, '20:20:00'], [$blueSprint, 60_000, '20:21:00']] as [$car, $lane, $at]) {
+            PitLaneVisit::factory()->create(['race_session_id' => $sprint->id, 'driver_number' => $car->car_number, 'driver_entry_id' => $car->id, 'lap_number' => 10, 'entered_at' => "2025-01-01 {$at}", 'lane_duration_millis' => $lane, 'stop_duration_millis' => null]);
         }
-
-        // The tenth race, in October, so the round numbers stay single digits in the dates.
-        $race = $this->raceSession(SessionType::Race, $this->round(2025, 10, ['date' => '2025-10-01']));
-        $race->update(['achievements_checked_at' => now()]);
-        $cars[10] = [$this->finish($race, 1, Driver::factory()->create(), 1, team: $red), $this->finish($race, 2, Driver::factory()->create(), 2, team: $blue)];
-
-        foreach ($cars as $roundNumber => [$redCar, $blueCar]) {
-            $this->stop($redCar, 3_000);
-            $this->stop($blueCar, 2_600);
-
-            if (in_array($roundNumber, $poorlyTimed, true)) {
-                $this->stop($redCar, null, 35);
-                $this->stop($blueCar, null, 35);
-            }
-        }
-
-        return [$red, $blue, $cars];
-    }
-
-    public function test_a_race_without_full_timing_data_is_left_out_for_every_team_and_the_detail_says_so(): void
-    {
-        [$red, , $cars] = $this->tenRaces([3]);
-        // In the poorly timed race red had the slowest stop of the season.
-        $this->stop($cars[3][0], 12_000, 40);
+        PitLaneVisit::query()->where('driver_entry_id', $blueSprint->id)->update(['lane_duration_millis' => 23_000]);
+        $this->pitStop($redOne, 20, 22_000);
+        $this->pitStop($blueOne, 20, 22_000);
+        $this->pitStop($redTwo, 20, 22_000);
+        $this->pitStop($blueTwo, 20, 24_000);
 
         $this->runSeason(2025);
 
+        // The sprint's own median would be 41.5 s; the Grand Prix's normal stop is 22.0 s.
         $slowest = $this->awards('slow_food')->sole();
-        $this->assertSame([$red->id, '3.0 s · 1 race without full timing data'], [$slowest->season_team_id, $slowest->detail]);
-        $this->assertStringContainsString('Left out without full timing data: Round 3 Race.', $slowest->evidence['note']);
-    }
-
-    public function test_a_season_with_half_of_its_grands_prix_fully_timed_is_decided(): void
-    {
-        [$red] = $this->tenRaces([2, 4, 6, 8, 10]);
-
-        $this->runSeason(2025);
-
-        $slowest = $this->awards('slow_food')->sole();
-        $this->assertSame([$red->id, '3.0 s · 5 races without full timing data'], [$slowest->season_team_id, $slowest->detail]);
-    }
-
-    public function test_a_season_with_fewer_than_half_of_its_grands_prix_fully_timed_gives_nothing(): void
-    {
-        $this->tenRaces([1, 2, 4, 6, 8, 10]);
-
-        $this->runSeason(2025);
-
-        $this->assertCount(0, $this->awards('slow_food'), '4 of 10 Grands Prix timed: below half.');
+        $this->assertSame([$red->id, "+38.0 s · {$redOne->driver->family_name}, Monaco sprint"], [$slowest->season_team_id, $slowest->detail]);
     }
 
     public function test_perfect_attendance_needs_points_in_every_grand_prix(): void

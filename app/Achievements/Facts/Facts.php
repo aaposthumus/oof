@@ -28,6 +28,7 @@ class Facts
         'qualifying_result' => Providers\QualifyingResultFacts::class,
         'qualifying_order' => Providers\QualifyingOrderFacts::class,
         'pit_stop' => Providers\PitStopFacts::class,
+        'pit_time_lost' => Providers\PitTimeLostFacts::class,
         'qualifying_knockout' => Providers\QualifyingKnockoutFacts::class,
         'lap_count' => Providers\LapCountFacts::class,
         'safety_car_period' => Providers\SafetyCarPeriodFacts::class,

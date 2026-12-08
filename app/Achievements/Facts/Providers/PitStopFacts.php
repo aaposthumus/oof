@@ -6,7 +6,6 @@ use App\Achievements\Facts\DataSource;
 use App\Achievements\Facts\Fact;
 use App\Achievements\Facts\FactEvidence;
 use App\Achievements\Facts\FactProvider;
-use App\Achievements\Facts\MeasuresCoverage;
 use App\Achievements\SessionData;
 use App\Achievements\Support\Finish;
 use App\Achievements\Support\PitStops;
@@ -24,10 +23,8 @@ use Illuminate\Support\Collection;
  * stop's lap or the next one, as timing can record a retirement a lap late;
  * a long repair stop the car raced on from is not one; null without a
  * result).
- *
- * Coverage: the share of the session's pit visits with a stationary time.
  */
-class PitStopFacts implements FactProvider, MeasuresCoverage
+class PitStopFacts implements FactProvider
 {
     public function sources(): array
     {
@@ -64,13 +61,6 @@ class PitStopFacts implements FactProvider, MeasuresCoverage
                 evidence: FactEvidence::rows('openf1', [PitStops::row($visit)]),
             ))
             ->values();
-    }
-
-    public function coverage(SessionData $data): ?float
-    {
-        $visits = $data->pitVisits()->filter(fn (PitLaneVisit $visit) => $visit->driver_entry_id !== null);
-
-        return $visits->isEmpty() ? null : $visits->whereNotNull('stop_duration_millis')->count() / $visits->count();
     }
 
     private static function rejoined(PitLaneVisit $visit, SessionData $data): ?bool

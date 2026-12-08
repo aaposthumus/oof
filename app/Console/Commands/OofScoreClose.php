@@ -4,9 +4,13 @@ namespace App\Console\Commands;
 
 use App\Achievements\OofScoreStandings;
 use App\Achievements\SeasonNotClosable;
+use App\Enums\SessionType;
+use App\Models\PitStop;
+use App\Models\Round;
 use App\Models\Season;
 use App\OpenF1\LateStopTimes;
 use Illuminate\Console\Command;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 
@@ -27,11 +31,6 @@ class OofScoreClose extends Command
      * @var string
      */
     protected $description = 'Close a finished season: fetch its late pit stop times and re-decide, show the timing per Grand Prix, then rebuild its OOFscore a last time and freeze its standings and points';
-
-    /**
-     * The share of pit visits a Grand Prix needs timed to count for Slow Food.
-     */
-    private const TIMED_ENOUGH = 0.8;
 
     /**
      * Execute the console command.
@@ -90,12 +89,16 @@ class OofScoreClose extends Command
     }
 
     /**
-     * The pit visits timed per Grand Prix, as Slow Food judges them.
+     * The pit visits OpenF1 timed per Grand Prix (Table for One and Fine
+     * Dining read its stop times), and the Grands Prix without Jolpica pit
+     * stops, which Slow Food names in its detail.
      */
     private function showTiming(Season $season, LateStopTimes $stopTimes): void
     {
         $coverage = $stopTimes->grandPrixCoverage($season);
-        $short = $coverage->filter(fn (array $row) => $row['visits'] > 0 && $row['timed'] / $row['visits'] < self::TIMED_ENOUGH);
+        $withoutPitStops = $coverage->pluck('round')->reject(fn (Round $round) => PitStop::query()
+            ->whereHas('driverEntry.raceSession', fn (Builder $session) => $session->where('round_id', $round->id)->where('type', SessionType::Race))
+            ->exists());
 
         $this->table(['Round', 'Grand Prix', 'Pit visits', 'Timed', 'Share'], $coverage->map(fn (array $row) => [
             $row['round']->round_number,
@@ -105,8 +108,8 @@ class OofScoreClose extends Command
             $row['visits'] === 0 ? '-' : round(100 * $row['timed'] / $row['visits']).'%',
         ])->all());
 
-        if ($short->isNotEmpty()) {
-            $this->components->warn("{$short->count()} of {$coverage->count()} Grands Prix have less than 80% of their pit visits timed: Slow Food leaves them out.");
+        if ($withoutPitStops->isNotEmpty()) {
+            $this->components->warn("{$withoutPitStops->count()} of {$coverage->count()} Grands Prix have no Jolpica pit stops, so Slow Food names them as without pit data: {$withoutPitStops->pluck('name')->implode(', ')}.");
         }
     }
 }

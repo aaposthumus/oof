@@ -4,6 +4,7 @@ namespace App\Achievements\Triggers;
 
 use App\Achievements\Detection;
 use App\Achievements\Facts\Conditions;
+use App\Achievements\Facts\DataSource;
 use App\Achievements\Facts\Fact;
 use App\Achievements\Facts\FactEvidence;
 use App\Achievements\Facts\Facts;
@@ -43,7 +44,9 @@ use InvalidArgumentException;
  * - measure: count, or an attribute (facts: reduced per group; standings
  *   and championship: compared, e.g. position or points)
  * - reduce: with source facts and an attribute measure, how a group's
- *   values become one: sum (default), min or max (one stop as the measure)
+ *   values become one: sum (default), min or max (one stop as the measure;
+ *   the templates then also read the attributes of that one fact, e.g.
+ *   Slow Food's {driver} and {race})
  * - pick: all (every group), max or min
  * - at_least: the smallest value that can win
  * - tie_break: with source facts, an attribute summed per group that
@@ -59,13 +62,15 @@ use InvalidArgumentException;
  * - skip_sensitive_rounds: with source facts, true to leave out the
  *   sessions of sensitive rounds (Homebody does not count a retirement the
  *   weekend's own award is withheld for)
- * - coverage: with source facts, [in => session type, at_least => share,
- *   season_at_least => share, detail => template] (see MeasuresCoverage): a
- *   session of that type measured below at_least is left out entirely, for
- *   every group; the season gives nothing unless at least season_at_least of
- *   those sessions pass (1, every one, by default); the detail template,
- *   with {left_out} the number left out, is added to the award's detail
- *   when any were (the pit stop awards)
+ * - coverage: with source facts, [in => session type or list of them,
+ *   at_least => share, season_at_least => share, detail => template] (see
+ *   MeasuresCoverage): a session of those types measured below at_least is
+ *   left out entirely, for every group; the season gives nothing unless at
+ *   least season_at_least of those sessions pass (1, every one, by default;
+ *   0 never holds a season back); the detail template, with {left_out} the
+ *   number left out and {left_out_names} their short names ("Monaco, Canada
+ *   sprint"), is added to the award's detail when any were (Slow Food: the
+ *   races without pit data)
  * - value_format: seconds, to show a value in milliseconds as "2.1 s" in
  *   the templates (the pit stop awards)
  * - to: group (the group's driver or team, or nobody for season and
@@ -178,8 +183,8 @@ final class AggregateTrigger implements SeasonTrigger
         }
 
         $coverage = $this->definition['coverage'];
-        $type = SessionType::from($coverage['in']);
-        $judged = $this->readSessions($season)->filter(fn (SessionData $data) => $data->type() === $type)->values();
+        $types = array_map(fn (string $type) => SessionType::from($type), (array) $coverage['in']);
+        $judged = $this->readSessions($season)->filter(fn (SessionData $data) => in_array($data->type(), $types, true))->values();
         $this->leftOut = $judged->filter(fn (SessionData $data) => ($provider->coverage($data) ?? 1.0) < $coverage['at_least'])->values();
 
         return $judged->isEmpty() || ($judged->count() - $this->leftOut->count()) / $judged->count() >= ($coverage['season_at_least'] ?? 1.0);
@@ -297,6 +302,7 @@ final class AggregateTrigger implements SeasonTrigger
     {
         $first = $group['items']->first();
         $achievement = $first['achievement'] ?? null;
+        $source = $this->sourceFact($group);
         $values = [
             'value' => ($this->definition['value_format'] ?? null) === 'seconds' ? PitStops::seconds((int) $group['value']) : $group['value'],
             'count' => $group['items']->count(),
@@ -306,13 +312,16 @@ final class AggregateTrigger implements SeasonTrigger
         $instance = $contestKey !== '' ? $contestKey : ($this->definition['group'] === 'achievement' ? $group['key'] : 'season');
         $fact = new Fact('aggregate', null, $instance, "season:{$instance}", [], FactEvidence::rows($this->evidenceSource(), []));
         $instanceKey = isset($this->definition['instance']) ? Template::render($this->definition['instance'], $fact, $values) : $instance;
-        $note = Template::render($this->definition['note'] ?? null, $fact, $values);
-        $detail = Template::render($this->definition['detail'] ?? null, $fact, $values);
+        $note = Template::render($this->definition['note'] ?? null, $source ?? $fact, $values);
+        $detail = Template::render($this->definition['detail'] ?? null, $source ?? $fact, $values);
 
         if ($this->leftOut->isNotEmpty()) {
             $sessions = $this->leftOut->map(fn (SessionData $data) => "Round {$data->session->round->round_number} {$data->type()->label()}")->implode(', ');
-            $note = trim(($note ?? '').' Left out without full timing data: '.$sessions.'.');
-            $leftOut = Template::render($this->definition['coverage']['detail'] ?? null, $fact, ['left_out' => $this->leftOut->count()]);
+            $note = trim(($note ?? '').' Left out as not measured: '.$sessions.'.');
+            $leftOut = Template::render($this->definition['coverage']['detail'] ?? null, $fact, [
+                'left_out' => $this->leftOut->count(),
+                'left_out_names' => $this->leftOut->map(fn (SessionData $data) => $data->shortName())->implode(', '),
+            ]);
             $detail = $leftOut === null ? $detail : implode(' · ', array_filter([$detail, $leftOut]));
         }
 
@@ -377,10 +386,29 @@ final class AggregateTrigger implements SeasonTrigger
         return FactEvidence::rows($this->evidenceSource(), $rows, $note)->render();
     }
 
+    /**
+     * With reduce min or max, the fact whose value is the group's: the one
+     * stop that decides it. Null for a sum or a count.
+     *
+     * @param  array{key: string, items: Collection<int, array<string, mixed>>, value: int|float, tie: int|float}  $group
+     */
+    private function sourceFact(array $group): ?Fact
+    {
+        if ($this->definition['source'] !== 'facts' || ! in_array($this->definition['reduce'] ?? 'sum', ['min', 'max'], true)) {
+            return null;
+        }
+
+        return $group['items']->first(fn (array $item) => $item['value'] === $group['value'])['fact'] ?? null;
+    }
+
     private function evidenceSource(): string
     {
         return match ($this->definition['source']) {
-            'facts' => $this->facts->provider($this->definition['fact'])->sources()[0]->value === 'openf1_race_control' ? 'race_control' : 'openf1',
+            'facts' => match ($this->facts->provider($this->definition['fact'])->sources()[0]) {
+                DataSource::OpenF1RaceControl => 'race_control',
+                DataSource::JolpicaPitStops => 'jolpica',
+                default => 'openf1',
+            },
             'awards' => 'awards',
             'standings' => 'oofscore',
             'championship' => 'jolpica',
@@ -434,6 +462,7 @@ final class AggregateTrigger implements SeasonTrigger
                     'tie' => isset($this->definition['tie_break']) ? $fact->get($this->definition['tie_break']) : 0,
                     'session_id' => $data->session->id,
                     'session' => "Round {$data->session->round->round_number} {$data->type()->label()}",
+                    'fact' => $fact,
                 ]))->values(),
             'awards' => $season->finalAwards()
                 ->filter(fn (AchievementAward $award) => $award->driver_id !== null

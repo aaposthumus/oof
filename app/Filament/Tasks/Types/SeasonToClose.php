@@ -14,7 +14,8 @@ use Illuminate\Support\Collection;
  * A finished season is closed by hand with oof:oofscore:close, which
  * fetches late pit stop times once more and freezes the OOFscore. Due for
  * every season of the OOF shelf two weeks after its last race (OpenF1 fills
- * in stop times late), done once closed.
+ * in the stop times of Table for One and Fine Dining late; Slow Food reads
+ * Jolpica's pit lane times and does not wait for them), done once closed.
  *
  * @extends TaskType<Season>
  */

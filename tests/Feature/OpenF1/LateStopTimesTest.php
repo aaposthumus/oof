@@ -156,7 +156,7 @@ class LateStopTimesTest extends TestCase
         // The first hourly run after the race is final decides it, and the season, without stop times.
         Date::setTestNow('2026-11-09 16:50:00');
         $this->artisan('oof:achievements', ['--changed' => true, '--stale' => true])->expectsOutputToContain('1 sessions, 1 weekends, 1 seasons')->assertSuccessful();
-        $this->assertSame(0, $this->foodAwards()->count());
+        $this->assertSame(0, $this->pitStopAwards()->count());
 
         // Ten days later OpenF1 has filled them in.
         $this->openF1Answers($race, [2_300, 3_400]);
@@ -166,7 +166,7 @@ class LateStopTimesTest extends TestCase
         Date::setTestNow('2026-11-18 03:50:00');
         $this->artisan('oof:achievements', ['--changed' => true, '--stale' => true])->expectsOutputToContain('1 sessions, 1 weekends, 1 seasons')->assertSuccessful();
 
-        $this->assertSame(['slow_food' => $second->season_team_id], $this->foodAwards()->all());
+        $this->assertSame(['fine_dining' => $second->id], $this->pitStopAwards()->all());
 
         // The week after, nothing changed: nothing is decided again.
         Date::setTestNow('2026-11-18 04:50:00');
@@ -184,7 +184,7 @@ class LateStopTimesTest extends TestCase
         $this->artisan('oof:oofscore:close', ['season' => 2026])
             ->expectsOutputToContain('1 of 2 visits timed (was 0)')
             ->expectsTable(['Round', 'Grand Prix', 'Pit visits', 'Timed', 'Share'], [[1, 'Miami Grand Prix', 2, 2, '100%'], [2, 'Miami Grand Prix', 2, 1, '50%']])
-            ->expectsOutputToContain('1 of 2 Grands Prix have less than 80% of their pit visits timed')
+            ->expectsOutputToContain('2 of 2 Grands Prix have no Jolpica pit stops, so Slow Food names them as without pit data: Miami Grand Prix, Miami Grand Prix.')
             ->expectsConfirmation('Close 2026? Its OOFscore and award points are frozen for good.', 'no')
             ->assertFailed();
 
@@ -202,15 +202,15 @@ class LateStopTimesTest extends TestCase
     }
 
     /**
-     * @return Collection<string, int> The season team of each Food award
+     * @return Collection<string, int> The driver entry of each award that reads OpenF1's stop times
      */
-    private function foodAwards(): Collection
+    private function pitStopAwards(): Collection
     {
         return AchievementAward::query()
             ->with('achievement')
-            ->whereHas('achievement', fn (Builder $query) => $query->whereIn('key', ['fastest_food', 'slow_food']))
+            ->whereHas('achievement', fn (Builder $query) => $query->whereIn('key', ['table_for_one', 'fine_dining']))
             ->get()
-            ->mapWithKeys(fn (AchievementAward $award) => [$award->achievement->key => $award->season_team_id])
+            ->mapWithKeys(fn (AchievementAward $award) => [$award->achievement->key => $award->driver_entry_id])
             ->sortKeys();
     }
 }

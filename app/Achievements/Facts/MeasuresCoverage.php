@@ -6,10 +6,10 @@ use App\Achievements\SessionData;
 
 /**
  * A fact provider whose facts exist only where the data measured them, and
- * that can say how much of a session it measured (pit stops: the share of
- * pit visits with a stationary time). A season aggregate can require a
- * minimum coverage in every session it reads (option coverage), so a season
- * measured only in places gives nothing rather than a doubtful winner.
+ * that can say how much of a session it measured (time lost in the pits: 1
+ * when the race has its pit data, 0 when it has none). A season aggregate
+ * can require a minimum coverage in every session it reads (option
+ * coverage) and name the sessions it had to leave out.
  */
 interface MeasuresCoverage
 {
