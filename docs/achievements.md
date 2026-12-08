@@ -31,7 +31,7 @@ awarded once per instance; otherwise once per driver per session.
 | Good Boy | Lapped twice or more | Silver |
 | Blue Carpet | Shown 8 or more blue flags in one race | Bronze |
 | Table for One | Pit stop longer than 5 seconds stationary | Bronze |
-| Fine Dining | Slowest pit stop of the whole weekend, sprint included | Bronze |
+| Fine Dining | Most time lost in a pit stop of the whole weekend, sprint included | Bronze |
 | Meatball Sub | Black flag with orange circle ("meatball flag"); stacks | Platinum |
 | Outside the Lines | 2 or more lap times deleted for track limits in one race or sprint | Bronze |
 | Teacher's Stare | Black-and-white warning flag in a race or qualifying, for any reason (track limits, driving slowly, etc.) | Silver |

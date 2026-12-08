@@ -159,14 +159,14 @@ class LateStopTimesTest extends TestCase
         $this->assertSame(0, $this->pitStopAwards()->count());
 
         // Ten days later OpenF1 has filled them in.
-        $this->openF1Answers($race, [2_300, 3_400]);
+        $this->openF1Answers($race, [2_300, 6_400]);
         Date::setTestNow('2026-11-18 03:35:00');
         $this->artisan('oof:import:stop-times')->expectsOutputToContain('2 stop times added.')->assertSuccessful();
 
         Date::setTestNow('2026-11-18 03:50:00');
         $this->artisan('oof:achievements', ['--changed' => true, '--stale' => true])->expectsOutputToContain('1 sessions, 1 weekends, 1 seasons')->assertSuccessful();
 
-        $this->assertSame(['fine_dining' => $second->id], $this->pitStopAwards()->all());
+        $this->assertSame(['table_for_one' => $second->id], $this->pitStopAwards()->all());
 
         // The week after, nothing changed: nothing is decided again.
         Date::setTestNow('2026-11-18 04:50:00');
@@ -202,13 +202,13 @@ class LateStopTimesTest extends TestCase
     }
 
     /**
-     * @return Collection<string, int> The driver entry of each award that reads OpenF1's stop times
+     * @return Collection<string, int> The driver entry of each Table for One (it reads OpenF1's stop times)
      */
     private function pitStopAwards(): Collection
     {
         return AchievementAward::query()
             ->with('achievement')
-            ->whereHas('achievement', fn (Builder $query) => $query->whereIn('key', ['table_for_one', 'fine_dining']))
+            ->whereHas('achievement', fn (Builder $query) => $query->where('key', 'table_for_one'))
             ->get()
             ->mapWithKeys(fn (AchievementAward $award) => [$award->achievement->key => $award->driver_entry_id])
             ->sortKeys();

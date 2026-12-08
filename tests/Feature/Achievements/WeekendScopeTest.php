@@ -8,6 +8,7 @@ use App\Enums\SessionType;
 use App\Models\Achievement;
 use App\Models\DriverEntry;
 use App\Models\PitLaneVisit;
+use App\Models\PitStop;
 use App\Models\RaceSession;
 use App\Models\Result;
 use App\Models\Round;
@@ -179,24 +180,35 @@ class WeekendScopeTest extends TestCase
         $this->assertCount(0, $this->awards('overtime'));
     }
 
-    public function test_fine_dining_takes_the_slowest_stop_of_race_and_sprint_and_replaces_its_table_for_one(): void
+    private function pitStop(DriverEntry $car, int $lap, int $millis): PitStop
+    {
+        return PitStop::create(['driver_entry_id' => $car->id, 'stop' => PitStop::query()->where('driver_entry_id', $car->id)->count() + 1, 'lap' => $lap, 'duration_millis' => $millis]);
+    }
+
+    public function test_fine_dining_takes_the_most_time_lost_of_race_and_sprint_and_replaces_its_table_for_one(): void
     {
         $race = $this->raceSession();
         $sprint = $this->raceSession(SessionType::Sprint, $race->round);
         $car = $this->car($race, 44);
+        $other = $this->car($race, 16);
         $sprintCar = $this->car($sprint, 44, null, $car->driver);
-        $raceStop = PitLaneVisit::factory()->create(['race_session_id' => $race->id, 'driver_number' => 44, 'driver_entry_id' => $car->id, 'entered_at' => '2024-05-05 20:20:00', 'stop_duration_millis' => 6_200, 'lane_duration_millis' => 25_000]);
-        $sprintStop = PitLaneVisit::factory()->create(['race_session_id' => $sprint->id, 'driver_number' => 44, 'driver_entry_id' => $sprintCar->id, 'entered_at' => '2024-05-04 16:20:00', 'stop_duration_millis' => 8_100, 'lane_duration_millis' => 27_000]);
+        // The race: a normal stop is 22.0 s, car 44 loses 3.0 s (6.2 s stationary, a Table for One).
+        $raceStop = $this->pitStop($car, 20, 25_000);
+        $this->pitStop($other, 20, 22_000);
+        $this->pitStop($other, 30, 22_000);
+        $raceVisit = PitLaneVisit::factory()->create(['race_session_id' => $race->id, 'driver_number' => 44, 'driver_entry_id' => $car->id, 'pit_stop_id' => $raceStop->id, 'lap_number' => 20, 'entered_at' => '2024-05-05 20:20:00', 'stop_duration_millis' => 6_200, 'lane_duration_millis' => 25_000]);
+        // The sprint: 30.0 s in the pit lane, 8.0 s lost against the Grand Prix's normal stop.
+        $sprintVisit = PitLaneVisit::factory()->create(['race_session_id' => $sprint->id, 'driver_number' => 44, 'driver_entry_id' => $sprintCar->id, 'lap_number' => 10, 'entered_at' => '2024-05-04 16:20:00', 'stop_duration_millis' => 8_100, 'lane_duration_millis' => 30_000]);
 
         $this->runRound($race->round);
 
         $fineDining = $this->awards('fine_dining')->sole();
-        $this->assertSame("pit:{$sprintStop->id}", $fineDining->event_key);
-        $this->assertSame('8.1 s', $fineDining->detail);
+        $this->assertSame("pit:{$sprintVisit->id}", $fineDining->event_key);
+        $this->assertSame('+8.0 s · Great Britain sprint', $fineDining->detail);
         $this->assertSame($race->id, $fineDining->race_session_id);
         $this->assertSame($car->id, $fineDining->driver_entry_id);
         // The sprint's slow stop is Fine Dining now; the race's slow stop stays a Table for One.
-        $this->assertSame(["pit:{$raceStop->id}"], $this->awards('table_for_one')->pluck('event_key')->all());
+        $this->assertSame(["pit:{$raceVisit->id}"], $this->awards('table_for_one')->pluck('event_key')->all());
     }
 
     /**
@@ -218,33 +230,40 @@ class WeekendScopeTest extends TestCase
         $finisher = $this->car($race, 44);
         Result::factory()->retired('Retired')->for($retiree)->create(['laps_completed' => 25]);
         $this->resultFor($finisher, ['laps_completed' => 57]);
+        $this->pitStop($retiree, 10, 22_000);
+        $this->pitStop($retiree, $stopLap, 79_000);
         PitLaneVisit::factory()->create(['race_session_id' => $race->id, 'driver_number' => 18, 'driver_entry_id' => $retiree->id, 'lap_number' => $stopLap, 'entered_at' => '2024-05-05 20:20:00', 'stop_duration_millis' => 51_600, 'lane_duration_millis' => 79_000]);
-        $countingStop = PitLaneVisit::factory()->create(['race_session_id' => $race->id, 'driver_number' => 44, 'driver_entry_id' => $finisher->id, 'lap_number' => 30, 'entered_at' => '2024-05-05 20:40:00', 'stop_duration_millis' => 7_400, 'lane_duration_millis' => 26_000]);
+        $this->pitStop($finisher, 10, 22_000);
+        $countingStop = $this->pitStop($finisher, 30, 26_000);
 
         $this->runRound($race->round);
 
         $fineDining = $this->awards('fine_dining')->sole();
-        $this->assertSame("pit:{$countingStop->id}", $fineDining->event_key);
+        $this->assertSame("pit_stop:{$countingStop->id}", $fineDining->event_key);
         $this->assertSame($finisher->id, $fineDining->driver_entry_id);
-        $this->assertSame('7.4 s', $fineDining->detail);
+        $this->assertSame('+4.0 s · Great Britain', $fineDining->detail);
         $this->assertCount(0, $this->awards('table_for_one'));
     }
 
-    public function test_a_long_repair_stop_the_car_raced_on_from_still_counts_for_fine_dining(): void
+    public function test_a_repair_at_the_box_counts_for_fine_dining_but_a_garage_visit_of_more_than_five_minutes_does_not(): void
     {
         $race = $this->raceSession();
         $repaired = $this->car($race, 18);
+        $garaged = $this->car($race, 7);
         $other = $this->car($race, 44);
         $this->resultFor($repaired, ['laps_completed' => 55, 'status' => '+2 Laps']);
+        $this->resultFor($garaged, ['laps_completed' => 50, 'status' => '+7 Laps']);
         $this->resultFor($other, ['laps_completed' => 57]);
-        $repairStop = PitLaneVisit::factory()->create(['race_session_id' => $race->id, 'driver_number' => 18, 'driver_entry_id' => $repaired->id, 'lap_number' => 24, 'entered_at' => '2024-05-05 20:20:00', 'stop_duration_millis' => 95_000, 'lane_duration_millis' => 120_000]);
-        PitLaneVisit::factory()->create(['race_session_id' => $race->id, 'driver_number' => 44, 'driver_entry_id' => $other->id, 'lap_number' => 30, 'entered_at' => '2024-05-05 20:40:00', 'stop_duration_millis' => 7_400, 'lane_duration_millis' => 26_000]);
+        $repairStop = $this->pitStop($repaired, 24, 120_000);       // +1:38.0: a new nose at the box
+        $this->pitStop($garaged, 30, 400_000);                      // +6:18.0: a garage repair
+        foreach ([[$repaired, 10], [$garaged, 10], [$other, 10], [$other, 30], [$other, 45]] as [$car, $lap]) {
+            $this->pitStop($car, $lap, 22_000);
+        }
 
         $this->runRound($race->round);
 
         $fineDining = $this->awards('fine_dining')->sole();
-        $this->assertSame("pit:{$repairStop->id}", $fineDining->event_key);
-        $this->assertSame('95.0 s', $fineDining->detail);
+        $this->assertSame(["pit_stop:{$repairStop->id}", '+1:38.0 · Great Britain'], [$fineDining->event_key, $fineDining->detail]);
     }
 
     public function test_nothing_to_see_here_counts_a_weekend_award(): void

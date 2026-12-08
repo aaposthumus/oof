@@ -89,9 +89,9 @@ class OofScoreClose extends Command
     }
 
     /**
-     * The pit visits OpenF1 timed per Grand Prix (Table for One and Fine
-     * Dining read its stop times), and the Grands Prix without Jolpica pit
-     * stops, which Slow Food names in its detail.
+     * The pit visits OpenF1 timed per Grand Prix (Table for One reads its
+     * stop times), and the Grands Prix without Jolpica pit stops, which Slow
+     * Food names in its detail and Fine Dining cannot judge.
      */
     private function showTiming(Season $season, LateStopTimes $stopTimes): void
     {

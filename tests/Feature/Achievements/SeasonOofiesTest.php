@@ -286,25 +286,56 @@ class SeasonOofiesTest extends TestCase
         $this->assertSame([$blue->id, "+4.0 s · {$blueOne->driver->family_name}, Monaco"], [$slowest->season_team_id, $slowest->detail]);
     }
 
-    public function test_slow_food_leaves_out_a_stop_the_car_never_raced_on_from_but_counts_a_long_repair(): void
+    public function test_slow_food_leaves_out_a_stop_the_car_never_raced_on_from_and_a_garage_visit_but_counts_a_repair_at_the_box(): void
     {
         [, $blue, [$redOne, $blueOne, $redTwo, $blueTwo]] = $this->pitStopSeason();
         // Red parked in the garage on lap 13, came out to serve a penalty on lap 14 and retired after lap 15: no racing lap after either stop.
         $redOne->result->update(['laps_completed' => 15, 'position' => null, 'position_text' => 'R', 'is_classified' => false, 'status' => 'Retired']);
         $this->pitStop($redOne, 13, 2_400_000);
         $this->pitStop($redOne, 14, 30_000);
-        // Blue was repaired for ten minutes on lap 10 and raced on to the flag.
-        $this->pitStop($blueOne, 10, 600_000);
+        // Blue lost four minutes being repaired on lap 10 and raced on to the flag.
+        $this->pitStop($blueOne, 10, 262_150);
         $this->pitStop($blueOne, 25, 22_000);
         $this->pitStop($blueOne, 35, 22_200);
         $this->pitStop($blueOne, 45, 22_100);
         $this->pitStop($redTwo, 20, 22_000);
         $this->pitStop($blueTwo, 20, 22_400);
+        $this->pitStop($redTwo, 30, 500_000);                      // +7:58 in the garage: no pit stop
 
         $this->runSeason(2025);
 
         $slowest = $this->awards('slow_food')->sole();
-        $this->assertSame([$blue->id, "+9:37.9 · {$blueOne->driver->family_name}, Monaco"], [$slowest->season_team_id, $slowest->detail]);
+        $this->assertSame([$blue->id, "+4:00.0 · {$blueOne->driver->family_name}, Monaco"], [$slowest->season_team_id, $slowest->detail]);
+    }
+
+    public function test_the_seasons_slow_food_is_always_one_of_its_fine_dining_stops(): void
+    {
+        [, , [$redOne, $blueOne, $redTwo, $blueTwo]] = $this->pitStopSeason();
+        $sprint = $this->raceSession(SessionType::Sprint, $redOne->raceSession->round);
+        $redSprint = $this->finish($sprint, 1, $redOne->driver, 1, ['laps_completed' => 19], $redOne->seasonTeam);
+        PitLaneVisit::factory()->create(['race_session_id' => $sprint->id, 'driver_number' => 1, 'driver_entry_id' => $redSprint->id, 'lap_number' => 10, 'entered_at' => '2025-01-01 20:20:00', 'lane_duration_millis' => 31_000]);
+        foreach ([[$redOne, 20, 22_000], [$blueOne, 20, 22_200], [$blueOne, 30, 40_000], [$redTwo, 20, 18_000], [$blueTwo, 20, 18_400], [$redTwo, 30, 51_000], [$blueTwo, 35, 700_000]] as [$car, $lap, $millis]) {
+            $this->pitStop($car, $lap, $millis);
+        }
+
+        foreach ([$redOne, $redTwo] as $car) {
+            $this->runRound($car->raceSession->round, CarbonImmutable::parse('2025-12-31'));
+        }
+        $this->runSeason(2025);
+
+        // Monaco: blue +17.8 s beats the sprint's +8.8 s; Canada: red +32.6 s, blue's +11:21.6 is a garage visit.
+        $this->assertEqualsCanonicalizing(['+17.8 s · Monaco', '+32.6 s · Canada'], $this->awards('fine_dining')->pluck('detail')->all());
+        $slowest = $this->awards('slow_food')->sole();
+        $this->assertSame("+32.6 s · {$redTwo->driver->family_name}, Canada", $slowest->detail);
+
+        foreach ($this->awards('slow_food') as $award) {
+            [$lost, $rest] = explode(' · ', $award->detail, 2);
+            [$driver, $race] = explode(', ', $rest, 2);
+            $this->assertTrue(
+                $this->awards('fine_dining')->contains(fn (AchievementAward $fineDining) => $fineDining->driver?->family_name === $driver && $fineDining->detail === "{$lost} · {$race}"),
+                "Slow Food {$award->detail} is no Fine Dining stop.",
+            );
+        }
     }
 
     public function test_a_race_without_jolpica_pit_data_is_named_and_the_season_is_still_decided(): void

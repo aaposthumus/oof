@@ -26,13 +26,22 @@ use Illuminate\Support\Collection;
  *   penalty is served at the next stop, if there is one);
  * - a retirement stop: the car retired without racing another full lap, one
  *   that neither starts nor ends in the pit lane.
+ * The fact provider also leaves out a garage repair: more than GARAGE_MILLIS
+ * lost against a normal stop.
  *
  * A normal stop is the median pit lane time of the countable stops of the
- * Grand Prix. A sprint has too few stops for a median of its own, so it
+ * Grand Prix, garage visits left out. A sprint has too few stops for a median of its own, so it
  * takes its Grand Prix's: the same pit lane.
  */
 final class PitLaneTimes
 {
+    /**
+     * More time lost than this is a garage repair, not a pit stop: it never
+     * counts (Slow Food, Fine Dining). Nose and wing changes at the box lose
+     * a minute or two.
+     */
+    public const GARAGE_MILLIS = 300_000;
+
     private const PENALTIES = [MessageType::TimePenalty, MessageType::StopGoPenalty, MessageType::DriveThroughPenalty];
 
     /**
@@ -65,9 +74,23 @@ final class PitLaneTimes
             return $grandPrix === null ? null : self::normal($grandPrix);
         }
 
-        $median = self::countable($data)->map(fn (PitLaneTime $stop) => $stop->laneMillis)->median();
+        $lanes = self::countable($data)->map(fn (PitLaneTime $stop) => $stop->laneMillis);
+        $median = $lanes->median();
 
-        return $median === null ? null : (int) round($median);
+        if ($median === null) {
+            return null;
+        }
+
+        // A garage visit is no normal stop either: take the median again without them.
+        return (int) round($lanes->reject(fn (int $lane) => $lane - $median > self::GARAGE_MILLIS)->median());
+    }
+
+    /**
+     * Whether the stop lost more than a pit stop can: a garage repair.
+     */
+    public static function isGarageVisit(PitLaneTime $stop, int $normal): bool
+    {
+        return $stop->laneMillis - $normal > self::GARAGE_MILLIS;
     }
 
     /**
@@ -115,7 +138,7 @@ final class PitLaneTimes
         if ($data->type() === SessionType::Sprint) {
             return $data->pitVisits()
                 ->filter(fn (PitLaneVisit $visit) => $visit->driver_entry_id !== null && $visit->lap_number !== null && $visit->lane_duration_millis !== null)
-                ->map(fn (PitLaneVisit $visit) => new PitLaneTime("openf1:{$visit->id}", $visit->driver_entry_id, $visit->lap_number, $visit->lane_duration_millis, 'openf1', [
+                ->map(fn (PitLaneVisit $visit) => new PitLaneTime("openf1:{$visit->id}", "pit:{$visit->id}", $visit->driver_entry_id, $visit->lap_number, $visit->lane_duration_millis, 'openf1', [
                     'pit_lane_visit_id' => $visit->id,
                     'car' => $visit->driver_number,
                     'lap' => $visit->lap_number,
@@ -125,9 +148,11 @@ final class PitLaneTimes
                 ->values();
         }
 
+        $visits = $data->pitVisits()->whereNotNull('pit_stop_id')->keyBy('pit_stop_id');
+
         return $data->pitStops()
             ->filter(fn (PitStop $stop) => $stop->duration_millis !== null)
-            ->map(fn (PitStop $stop) => new PitLaneTime("jolpica:{$stop->id}", $stop->driver_entry_id, $stop->lap, $stop->duration_millis, 'jolpica', [
+            ->map(fn (PitStop $stop) => new PitLaneTime("jolpica:{$stop->id}", $visits->has($stop->id) ? "pit:{$visits->get($stop->id)->id}" : "pit_stop:{$stop->id}", $stop->driver_entry_id, $stop->lap, $stop->duration_millis, 'jolpica', [
                 'pit_stop_id' => $stop->id,
                 'stop' => $stop->stop,
                 'lap' => $stop->lap,

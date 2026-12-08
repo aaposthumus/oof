@@ -180,7 +180,7 @@ class SessionDetectorsTest extends TestCase
         $this->assertCount(0, $this->detect('holding_the_door', $qualifying));
     }
 
-    public function test_slow_stops_by_measured_stationary_time_only(): void
+    public function test_table_for_one_reads_measured_stationary_time_only(): void
     {
         $race = $this->raceSession();
         $sprint = $this->raceSession(SessionType::Sprint, $race->round);
@@ -191,10 +191,8 @@ class SessionDetectorsTest extends TestCase
         PitLaneVisit::factory()->create(['race_session_id' => $sprint->id, 'driver_number' => 44, 'driver_entry_id' => $sprintCar->id, 'entered_at' => '2024-05-04 16:20:00', 'stop_duration_millis' => 3_000, 'lane_duration_millis' => 22_000]);
 
         $this->assertSame('6.2 s', $this->detect('table_for_one', $race)->sole()->detail);
+        $this->assertSame("pit:{$slow->id}", $this->detect('table_for_one', $race)->sole()->eventKey);
         $this->assertCount(0, $this->detect('table_for_one', $sprint));
-        // Fine Dining reads the whole weekend, whichever of its sessions it is found from.
-        $this->assertSame("pit:{$slow->id}", $this->detect('fine_dining', $race)->sole()->eventKey);
-        $this->assertSame("pit:{$slow->id}", $this->detect('fine_dining', $sprint)->sole()->eventKey);
     }
 
     public function test_a_stop_that_served_a_penalty_is_not_a_slow_stop(): void

@@ -403,8 +403,8 @@ come from general knowledge of the Ergast data, not from this database.
 | Sunday Driver | OpenF1 race control, maximum delta time noted | 2023 | |
 | High Five, Perfect Ten, Drive-Thru, Red Light Green Light | OpenF1 race control, penalties | 2023 | Post-session penalties are missing |
 | Called the Tow Truck, Whole Class Detention | OpenF1 race control: deployment plus a single-car message just before | 2023 | Inferred, always reviewed |
-| Table for One, Fine Dining | OpenF1 pit, stationary time | 2023 nominally | Stationary time is filled for only a small share of visits; "penalty served" exists only from 2025 |
-| Slow Food | Jolpica pit stops (pit lane time; OpenF1 pit lane time in sprints), OpenF1 race control | 2023 (Jolpica from 2011) | Jolpica has no sprint pit stops; complete for every Grand Prix of 2023 to 2026 |
+| Table for One (Fine Dining until 8 December 2026) | OpenF1 pit, stationary time | 2023 nominally | Stationary time is filled for only a small share of visits; "penalty served" exists only from 2025 |
+| Slow Food, Fine Dining (from 8 December 2026) | Jolpica pit stops (pit lane time; OpenF1 pit lane time in sprints), OpenF1 race control | 2023 (Jolpica from 2011) | Jolpica has no sprint pit stops; complete for every Grand Prix of 2023 to 2026 |
 | Holding the Door, By a Whisker, Mirror Match | Jolpica qualifying times; OpenF1 session results for sprint qualifying | 2006 (knockout format, check) | |
 | Economy Class | Same, plus team form before the round | 2006 | Q1 exits need the knockout format |
 | Deleted Scene | OpenF1 deletions with a time, plus the Q3 time | 2023 | From 2024 most deletions carry no time, so it undercounts |
@@ -1807,11 +1807,9 @@ instead of OpenF1's stationary time, which is rounded to tenths and was missing 
 - Fact `pit_time_lost` (`PitTimeLostFacts`), data source `jolpica_pit_stops`; Jolpica
   pit stop changes now re-decide a round under `--changed`. `PitStopFacts` no longer
   measures coverage (nothing reads it). `oof:oofscore:close` still shows OpenF1's
-  timing per Grand Prix (Table for One and Fine Dining read it) and names the Grands
-  Prix without Jolpica pit stops instead of the 80% warning.
-- Description by migration `update_slow_food_description_time_lost`, only where still
-  seeded.
-- Re-decided on the local data:
+  timing per Grand Prix (Table for One reads it) and names the Grands Prix without
+  Jolpica pit stops instead of the 80% warning.
+- Re-decided on the local data (first version, before the garage cut-off below):
 
   | Season | Before | After |
   |---|---|---|
@@ -1824,6 +1822,43 @@ instead of OpenF1's stationary time, which is rounded to tenths and was missing 
   laps at race pace. Hülkenberg's was a 21-minute repair in the Dutch sprint, after which
   he raced one lap to the flag (unclassified); next in 2026 is Stroll in Australia,
   "+17:42.6", a garage repair after which he raced on to the flag.
+
+Decided by the owner the same day, after that first version:
+
+- Garage cut-off: a stop that lost more than 5:00 against a normal stop is a garage
+  repair, not a pit stop (`PitLaneTimes::GARAGE_MILLIS`). It never counts for Slow Food
+  or Fine Dining, and it is left out of the race median (taken once to find them, then
+  again without them). Nose and wing changes at the box still count.
+- Fine Dining moves to time lost, exactly like Slow Food: the same fact
+  (`pit_time_lost`), sprints against their Grand Prix's median, the same exclusions.
+  Every weekend from 2023 can have one (the fact gates a weekend on Jolpica pit stops
+  only: early 2023 races have no OpenF1 pit data). Ties are now shared, so the season's
+  Slow Food is always one of its weekends' Fine Dining stops (tested). Detail
+  "+8.0 s · Canada sprint". A Jolpica stop takes the event key of its OpenF1 visit
+  (`pit:<visit>`), so Fine Dining still replaces a Table for One on the same stop;
+  without one it is `pit_stop:<Jolpica stop>`.
+- Table for One is unchanged (OpenF1 stationary time over 5 s). Its awards still move
+  with the cascade when Fine Dining picks another stop.
+- Tier: Fine Dining stays Bronze because it is one per weekend by design; the "missing
+  data" note now applies to Table for One only.
+- Descriptions of both by migration `update_pit_food_descriptions_time_lost`, only where
+  still seeded.
+- Re-decided on the local data (2023 to 2026, every scope):
+
+  | Season | Slow Food | Fine Dining awards | Fine Dining, another driver than before |
+  |---|---|---|---|
+  | 2023 | Mercedes, "+1:04.8 · Russell, Canada" | 0 → 22 | (none before) |
+  | 2024 | Aston Martin, "+1:10.3 · Stroll, China" | 6 → 24 | 4 of 6 |
+  | 2025 | Haas, "+26.4 s · Bearman, Emilia Romagna" | 24 → 24 | 7 |
+  | 2026 | Red Bull, "+2:09.9 · Hadjar, Canada sprint" | 23 → 23 | 11 |
+
+  Hadjar's sprint stop: 2:35 in the pit lane, a 240 s lap, then laps at race pace. The
+  garage repairs of Hülkenberg (Dutch sprint) and Stroll (Australia) no longer count.
+  OOFscore Champions unchanged (points move by -10 to +20); Most Collected changes in
+  every season through Fine Dining and Table for One counts.
+- Found on the way, not changed: seven 2026 Table for One awards are red flag waits
+  (Monaco, Netherlands, Mexico City, 26 to 38 minutes in the pit lane). OpenF1's pit
+  `date` is the end of the visit, so `PitStops` looks for the red flag too late.
 
 **Phase 12f: stamp framing. Done.**
 
@@ -2250,8 +2285,9 @@ penalty, started P6). Official statistics credit pole to the driver who starts f
   seasons take the new snapshot and their OOFscore is rebuilt. Then run the seasons again
   for the season awards.
 - Deliberate exceptions (in `docs/oof-concept.md` and the catalogue): penalty stamps follow
-  severity (High Five, Perfect Ten, Drive-Thru, Red Light, Green Light); Table for One and
-  Fine Dining stay Bronze (missing stop-time data); practice awards capped at Bronze
+  severity (High Five, Perfect Ten, Drive-Thru, Red Light, Green Light); Table for One
+  stays Bronze (missing stop-time data) and Fine Dining stays Bronze (one per weekend by
+  design; its data is complete since 8 December 2026); practice awards capped at Bronze
   (Practice Makes Imperfect, Overtime). Called the Tow Truck and Whole Class Detention match
   once review candidates are counted.
 

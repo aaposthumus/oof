@@ -35,8 +35,9 @@ use App\Achievements\Triggers\Custom\ToTheRescue;
 | Tiers follow the frequency rule (awards per race weekend, 2023 to 2026:
 | 1 or more Bronze, 0.25 or more Silver, 0.05 or more Gold, below that
 | Platinum), with three deliberate exceptions (1 December 2026, see
-| docs/oof-concept.md): penalty stamps follow severity; Table for One and
-| Fine Dining stay Bronze; practice awards are capped at Bronze. A tier
+| docs/oof-concept.md): penalty stamps follow severity; Table for One stays
+| Bronze (missing stop-time data; Fine Dining, one per weekend by design, is
+| Bronze by the rule); practice awards are capped at Bronze. A tier
 | change for an existing row needs a migration (the CMS owns the tier).
 |
 | Scope: session (decided per session, in the sessions listed), weekend
@@ -895,9 +896,9 @@ return [
             'name' => 'Fine Dining',
             'section' => 'race',
             'shelf' => 'oof',
-            'tier' => 'bronze', // stays Bronze: missing stop-time data holds the count down; real rate about 1 per weekend
+            'tier' => 'bronze', // stays Bronze: one per weekend by design
             'score_category' => 'reliability',
-            'description' => 'Slowest pit stop of the whole weekend, sprint included.',
+            'description' => 'Most time lost in a pit stop of the whole weekend, sprint included: its time in the pit lane against the race\'s median stop (a sprint against its Grand Prix); stops under a red flag, that served a penalty or that ended a race, and garage repairs of more than five minutes lost, left out.',
             'supersedes' => ['table_for_one'],
             'sessions' => ['race', 'sprint'],
             'stacks' => false,
@@ -906,9 +907,9 @@ return [
             'decided_after' => 'race',
             'withheld_on_sensitive_weekends' => false,
             'trigger' => [
-                'type' => 'extreme', 'fact' => 'pit_stop', 'where' => [['retirement_stop', '!=', true]],
-                'measure' => 'stop_millis', 'pick' => 'max', 'ties' => 'none',
-                'detail' => '{stop_time}', 'note' => 'The slowest measured stop of the weekend, leaving out a stop the car retired on.',
+                'type' => 'extreme', 'fact' => 'pit_time_lost',
+                'measure' => 'lost_millis', 'pick' => 'max', 'ties' => 'share',
+                'detail' => '{lost_time} · {race}', 'note' => 'The most time lost against a normal stop of the race over the weekend, leaving out red flag, penalty, retirement and garage stops.',
             ],
         ],
 
@@ -1864,7 +1865,7 @@ return [
             'side' => 'oof',
             'tier' => null,
             'score_category' => 'driver',
-            'description' => 'Most time lost in a single pit stop of the season, races and sprints, for the team: its time in the pit lane against the race\'s median stop (a sprint against its Grand Prix); stops under a red flag, that served a penalty or that ended a race left out.',
+            'description' => 'Most time lost in a single pit stop of the season, races and sprints, for the team: its time in the pit lane against the race\'s median stop (a sprint against its Grand Prix); stops under a red flag, that served a penalty or that ended a race, and garage repairs of more than five minutes lost, left out. Always one of the season\'s Fine Dining stops.',
             'supersedes' => [],
             'sessions' => ['race', 'sprint'],
             'stacks' => false,
