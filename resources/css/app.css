@@ -7,3 +7,312 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* Site header: charcoal bar, speed lines behind the logo label, kerb underneath. */
+@layer components {
+    .site-header {
+        --site-charcoal: #2a2724;
+        --site-cream: #f3e6c9;
+        --site-white: #fffcf5;
+        --site-mustard: #dda735;
+        --site-brick: #b4503d;
+
+        position: relative;
+        z-index: 40;
+        font-family: var(--font-figtree, 'Figtree'), ui-sans-serif, system-ui, sans-serif;
+        font-weight: 700;
+    }
+
+    .site-header__bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+        padding: 0 16px 0 20px;
+        background: var(--site-charcoal);
+    }
+
+    /*
+     * Holds the label and takes all free space up to the menu, so the
+     * speed lines can run from the screen edge to just before the menu.
+     */
+    .site-header__brand {
+        --site-bar-padding-left: 20px;
+        --site-band-gap: 24px;
+        --site-menu-inset: 6px;
+
+        position: relative;
+        flex: 1 0 auto;
+        display: flex;
+        align-items: center;
+    }
+
+    /*
+     * One band from the screen edge, behind the label, to 24 px before the
+     * menu's visible text. The menu's own padding (--site-menu-inset) counts
+     * towards those 24 px.
+     */
+    .site-header__speed-lines {
+        position: absolute;
+        top: 50%;
+        left: calc(-1 * var(--site-bar-padding-left));
+        right: calc(var(--site-band-gap) - var(--site-menu-inset));
+        height: 18px;
+        transform: translateY(-50%);
+        background: linear-gradient(
+            to bottom,
+            var(--site-mustard) 0 4px,
+            transparent 4px 7px,
+            var(--site-brick) 7px 11px,
+            transparent 11px 14px,
+            var(--site-cream) 14px 18px
+        );
+    }
+
+    .site-header__home {
+        position: relative;
+        z-index: 1;
+        flex: none;
+        display: block;
+        line-height: 0;
+    }
+
+    .site-header__logo {
+        display: block;
+        height: 42px;
+        width: auto;
+        aspect-ratio: 600 / 228;
+    }
+
+    .site-header__nav {
+        display: none;
+    }
+
+    .site-header__menu {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .site-header__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px;
+        font-size: 19px;
+        line-height: 1;
+        color: var(--site-white);
+        cursor: pointer;
+    }
+
+    .site-header__icon {
+        flex: none;
+        width: 26px;
+        height: 26px;
+    }
+
+    .site-header__caret {
+        width: 12px;
+        height: 12px;
+        margin-left: -3px;
+        transition: transform 150ms ease;
+    }
+
+    .site-header__link[aria-expanded='true'] .site-header__caret {
+        transform: rotate(180deg);
+    }
+
+    .site-header__history {
+        position: relative;
+    }
+
+    .site-header__dropdown {
+        position: absolute;
+        top: 64px;
+        right: 0;
+        width: 260px;
+        padding: 10px 6px;
+        background: var(--site-charcoal);
+        border-radius: 0 0 8px 8px;
+        box-shadow: 0 10px 24px rgba(42, 39, 36, 0.3);
+    }
+
+    .site-header__dropdown-link {
+        display: block;
+        padding: 10px 14px;
+        font-size: 17px;
+        line-height: 1.2;
+        color: var(--site-white);
+    }
+
+    .site-header__toggle {
+        padding: 12px 6px;
+        font-size: 18px;
+        line-height: 1;
+        color: var(--site-white);
+        cursor: pointer;
+    }
+
+    .site-header__kerb {
+        height: 10px;
+        background: repeating-linear-gradient(
+            90deg,
+            #b4503d 0 28px,
+            rgba(42, 39, 36, 0.28) 28px 30px,
+            #f3e6c9 30px 58px,
+            rgba(42, 39, 36, 0.18) 58px 60px
+        );
+        box-shadow: 0 2px 0 rgba(42, 39, 36, 0.16);
+    }
+
+    /* The panel below the kerb: icon pattern on charcoal, chequered finish at the bottom. */
+    .site-header__panel {
+        display: flex;
+        flex: 1 0 auto;
+        flex-direction: column;
+        padding-top: 12px;
+        background-color: var(--site-charcoal);
+        background-image: var(--site-menu-pattern);
+        background-repeat: repeat;
+        background-size: 150px 105px;
+        background-position: -5px -5px;
+    }
+
+    .site-header__panel-menu {
+        padding: 0 24px;
+        margin-bottom: 32px;
+    }
+
+    .site-header__panel-finish {
+        margin-top: auto;
+    }
+
+    .site-header__panel-chequers {
+        height: 28px;
+        background: conic-gradient(#2a2724 25%, #f3e6c9 0 50%, #2a2724 0 75%, #f3e6c9 0) 0 0 / 28px 28px;
+    }
+
+    /* Mustard, brick and cream, 7 px each with 4 px gaps; 6 px charcoal above, 24 px below. */
+    .site-header__panel-stripes {
+        height: 59px;
+        background: linear-gradient(
+            to bottom,
+            var(--site-charcoal) 0 6px,
+            var(--site-mustard) 6px 13px,
+            var(--site-charcoal) 13px 17px,
+            var(--site-brick) 17px 24px,
+            var(--site-charcoal) 24px 28px,
+            var(--site-cream) 28px 35px,
+            var(--site-charcoal) 35px
+        );
+    }
+
+    .site-header__panel-link {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 14px 4px;
+        font-size: 22px;
+        line-height: 1;
+        color: var(--site-white);
+    }
+
+    .site-header__panel-link .site-header__icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .site-header__panel-submenu {
+        margin-left: 45px;
+        padding-left: 16px;
+        border-left: 2px solid #4a4540;
+    }
+
+    .site-header__panel-sublink {
+        display: block;
+        padding: 10px 0;
+        font-size: 19px;
+        line-height: 1.2;
+        color: var(--site-white);
+    }
+
+    .site-header :is(a, button):hover,
+    .site-header .is-active {
+        color: var(--site-mustard);
+    }
+
+    .site-header :is(a, button):focus-visible {
+        outline: 2px solid var(--site-mustard);
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+
+    /* Open mobile menu: the whole header becomes a full-screen charcoal panel. */
+    .site-header.is-open {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        background: var(--site-charcoal);
+    }
+
+    .site-header.is-open > .site-header__bar,
+    .site-header.is-open > .site-header__kerb {
+        flex: none;
+    }
+
+    @media (width >= 80rem) {
+        .site-header__bar {
+            height: 88px;
+            padding: 0 120px;
+        }
+
+        .site-header__brand {
+            --site-bar-padding-left: 120px;
+            --site-menu-inset: 10px;
+        }
+
+        .site-header__speed-lines {
+            height: 23px;
+            background: linear-gradient(
+                to bottom,
+                var(--site-mustard) 0 5px,
+                transparent 5px 9px,
+                var(--site-brick) 9px 14px,
+                transparent 14px 18px,
+                var(--site-cream) 18px 23px
+            );
+        }
+
+        .site-header__logo {
+            height: 56px;
+        }
+
+        .site-header__nav {
+            display: block;
+        }
+
+        .site-header__toggle,
+        .site-header__panel {
+            display: none;
+        }
+
+        .site-header__kerb {
+            height: 16px;
+            background: repeating-linear-gradient(
+                90deg,
+                #b4503d 0 46px,
+                rgba(42, 39, 36, 0.28) 46px 48px,
+                #f3e6c9 48px 94px,
+                rgba(42, 39, 36, 0.18) 94px 96px
+            );
+            box-shadow:
+                inset 0 2px 0 rgba(255, 252, 245, 0.18),
+                0 2px 0 rgba(42, 39, 36, 0.16),
+                0 4px 6px rgba(42, 39, 36, 0.08);
+        }
+    }
+}
