@@ -12,15 +12,13 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body {{ $attributes }}>
+    <body {{ $attributes->merge(['class' => 'font-sans']) }}>
         <x-site-header />
 
         <main>
             {{ $slot }}
         </main>
 
-        @isset($footer)
-            {{ $footer }}
-        @endisset
+        <x-site-footer />
     </body>
 </html>
