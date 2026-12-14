@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OOF privacy page · design reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Figtree:wght@400;500;600;700;800&family=Shantell+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#E7E0D2;color:#2A2724;font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#A8473A;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:#2A2724}
+*{box-sizing:border-box}
+</style>
+</head>
+<body style="margin:0;padding:40px;background:#E7E0D2">
+<!-- Design reference only: site header and footer are left out (use the site components). -->
+
+
+
+<section style="padding:64px;display:flex;gap:64px;align-items:flex-start">
+
+<div id="27a" style="display:grid;gap:14px;justify-items:start">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">27a</span><span style="font-weight:700;color:#5E564D">Privacy · desktop 1440</span></div>
+<div data-screen-label="Privacy desktop" style="position:relative;isolation:isolate;width:1440px;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+
+  <!-- site header goes here -->
+
+  <div style="position:relative;padding:88px 120px 112px;display:grid;grid-template-columns:300px minmax(0,760px);gap:96px;align-items:start">
+    <img src="footprints/footprints-race-gag.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:30px;width:560px;height:auto;z-index:-1;pointer-events:none;opacity:.4">
+    <nav style="display:grid;gap:4px;padding-top:150px">
+      <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5E564D;margin-bottom:8px">On this page</span>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;font-weight:700;font-size:16px;padding:8px 12px;border-radius:6px;display:flex;gap:10px;align-items:center" style-hover="background:#F3E6C9;color:#2A2724"><span style="width:26px;height:26px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 1.5px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:12px">1</span>Who we are</a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;font-weight:700;font-size:16px;padding:8px 12px;border-radius:6px;display:flex;gap:10px;align-items:center" style-hover="background:#F3E6C9;color:#2A2724"><span style="width:26px;height:26px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 1.5px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:12px">2</span>What we collect</a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;font-weight:700;font-size:16px;padding:8px 12px;border-radius:6px;display:flex;gap:10px;align-items:center" style-hover="background:#F3E6C9;color:#2A2724"><span style="width:26px;height:26px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 1.5px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:12px">3</span>Why we collect it</a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;font-weight:700;font-size:16px;padding:8px 12px;border-radius:6px;display:flex;gap:10px;align-items:center" style-hover="background:#F3E6C9;color:#2A2724"><span style="width:26px;height:26px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 1.5px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:12px">4</span>How long we keep it</a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;font-weight:700;font-size:16px;padding:8px 12px;border-radius:6px;display:flex;gap:10px;align-items:center" style-hover="background:#F3E6C9;color:#2A2724"><span style="width:26px;height:26px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 1.5px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:12px">5</span>Cookies and your choices</a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;font-weight:700;font-size:16px;padding:8px 12px;border-radius:6px;display:flex;gap:10px;align-items:center" style-hover="background:#F3E6C9;color:#2A2724"><span style="width:26px;height:26px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 1.5px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:12px">6</span>Questions</a>
+      
+    </nav>
+    <article style="display:grid;gap:48px">
+      <div style="display:grid;gap:18px">
+        <span style="font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Privacy</span>
+        <h1 style="margin:0;font-family:'Titan One';font-weight:400;font-size:64px;line-height:1">What we keep, and why.</h1>
+        <p style="margin:0;font-size:20px;line-height:1.6;color:#5E564D">We collect as little as we can. This page lists all of it. <span style="font-size:15px">Last updated: 14 December 2026.</span></p>
+      </div>
+      
+        <section style="display:grid;gap:16px;padding-top:28px;border-top:2px solid #E4DAC6">
+          <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:30px;line-height:1.1;display:flex;gap:14px;align-items:center"><span style="width:40px;height:40px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-size:17px">1</span>Who we are</h2>
+          <p style="margin:0;font-size:18px;line-height:1.7">theoofone.com is a non-commercial fan site. You can reach us at privacy@theoofone.com.</p>
+          
+          
+          
+        </section>
+      
+        <section style="display:grid;gap:16px;padding-top:28px;border-top:2px solid #E4DAC6">
+          <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:30px;line-height:1.1;display:flex;gap:14px;align-items:center"><span style="width:40px;height:40px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-size:17px">2</span>What we collect</h2>
+          <p style="margin:0;font-size:18px;line-height:1.7">Three things, and nothing else.</p>
+          
+            <div style="display:grid;gap:10px">
+              
+                <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:16px 20px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:baseline">
+                  <span style="font-weight:800;font-size:17px">Server logs</span>
+                  <span style="font-size:17px;line-height:1.55;color:#5E564D">IP address, browser, page requested and time. Collected automatically by our host for every visit.</span>
+                </div>
+              
+                <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:16px 20px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:baseline">
+                  <span style="font-weight:800;font-size:17px">Contact form</span>
+                  <span style="font-size:17px;line-height:1.55;color:#5E564D">Your email address, topic, message and, if you give it, your name.</span>
+                </div>
+              
+                <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:16px 20px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:baseline">
+                  <span style="font-weight:800;font-size:17px">Cloudflare Turnstile</span>
+                  <span style="font-size:17px;line-height:1.55;color:#5E564D">A check that the contact form is sent by a person. Cloudflare processes technical data about your browser for this.</span>
+                </div>
+              
+            </div>
+          
+          
+          
+        </section>
+      
+        <section style="display:grid;gap:16px;padding-top:28px;border-top:2px solid #E4DAC6">
+          <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:30px;line-height:1.1;display:flex;gap:14px;align-items:center"><span style="width:40px;height:40px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-size:17px">3</span>Why we collect it</h2>
+          <p style="margin:0;font-size:18px;line-height:1.7">Server logs keep the site running and safe. Contact form messages let us answer you. Turnstile keeps spam out of the inbox. We never sell data or use it for advertising.</p>
+          
+          
+          
+        </section>
+      
+        <section style="display:grid;gap:16px;padding-top:28px;border-top:2px solid #E4DAC6">
+          <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:30px;line-height:1.1;display:flex;gap:14px;align-items:center"><span style="width:40px;height:40px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-size:17px">4</span>How long we keep it</h2>
+          <p style="margin:0;font-size:18px;line-height:1.7"></p>
+          
+            <div style="display:grid;gap:10px">
+              
+                <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:16px 20px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:baseline">
+                  <span style="font-weight:800;font-size:17px">Server logs</span>
+                  <span style="font-size:17px;line-height:1.55;color:#5E564D">14 days</span>
+                </div>
+              
+                <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:16px 20px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:baseline">
+                  <span style="font-weight:800;font-size:17px">Contact messages</span>
+                  <span style="font-size:17px;line-height:1.55;color:#5E564D">Until answered, then 6 months</span>
+                </div>
+              
+                <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:16px 20px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:baseline">
+                  <span style="font-weight:800;font-size:17px">Turnstile</span>
+                  <span style="font-size:17px;line-height:1.55;color:#5E564D">Not stored by us</span>
+                </div>
+              
+            </div>
+          
+          
+          
+        </section>
+      
+        <section style="display:grid;gap:16px;padding-top:28px;border-top:2px solid #E4DAC6">
+          <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:30px;line-height:1.1;display:flex;gap:14px;align-items:center"><span style="width:40px;height:40px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-size:17px">5</span>Cookies and your choices</h2>
+          <p style="margin:0;font-size:18px;line-height:1.7">We only use the cookies the site needs to work, such as keeping the contact form secure. There are no analytics or advertising cookies. You can ask us to see, correct or delete anything you sent through the contact form.</p>
+          
+          
+          
+        </section>
+      
+        <section style="display:grid;gap:16px;padding-top:28px;border-top:2px solid #E4DAC6">
+          <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:30px;line-height:1.1;display:flex;gap:14px;align-items:center"><span style="width:40px;height:40px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-size:17px">6</span>Questions</h2>
+          <p style="margin:0;font-size:18px;line-height:1.7">If anything on this page is unclear, write to us. You can also file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>
+          
+          
+          
+            <a href="#" style="font-weight:800;font-size:18px">Go to the contact page →</a>
+          
+        </section>
+      
+    </article>
+  </div>
+
+  <!-- site footer goes here -->
+</div>
+</div>
+
+<div id="27b" style="display:grid;gap:14px;justify-items:start">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">27b</span><span style="font-weight:700;color:#5E564D">Privacy · mobile 390</span></div>
+<div data-screen-label="Privacy mobile" style="position:relative;isolation:isolate;width:390px;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+  <!-- site header goes here -->
+
+  <article style="position:relative;padding:36px 20px 56px;display:grid;gap:32px">
+    <img src="footprints/footprints-race-gag.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:10px;width:280px;height:auto;z-index:-1;pointer-events:none;opacity:.4">
+    <div style="display:grid;gap:14px">
+      <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Privacy</span>
+      <h1 style="margin:0;font-family:'Titan One';font-weight:400;font-size:38px;line-height:1.02">What we keep, and why.</h1>
+      <p style="margin:0;font-size:16px;line-height:1.6;color:#5E564D">We collect as little as we can. This page lists all of it. <span style="font-size:13px">Last updated: 14 December 2026.</span></p>
+    </div>
+    
+      <section style="display:grid;gap:12px;padding-top:22px;border-top:2px solid #E4DAC6">
+        <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:23px;line-height:1.1;display:flex;gap:10px;align-items:center"><span style="width:32px;height:32px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-size:14px">1</span>Who we are</h2>
+        <p style="margin:0;font-size:16px;line-height:1.65">theoofone.com is a non-commercial fan site. You can reach us at privacy@theoofone.com.</p>
+        
+        
+        
+      </section>
+    
+      <section style="display:grid;gap:12px;padding-top:22px;border-top:2px solid #E4DAC6">
+        <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:23px;line-height:1.1;display:flex;gap:10px;align-items:center"><span style="width:32px;height:32px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-size:14px">2</span>What we collect</h2>
+        <p style="margin:0;font-size:16px;line-height:1.65">Three things, and nothing else.</p>
+        
+          <div style="display:grid;gap:8px">
+            
+              <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:12px 14px;display:grid;gap:4px">
+                <span style="font-weight:800;font-size:15px">Server logs</span>
+                <span style="font-size:15px;line-height:1.5;color:#5E564D">IP address, browser, page requested and time. Collected automatically by our host for every visit.</span>
+              </div>
+            
+              <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:12px 14px;display:grid;gap:4px">
+                <span style="font-weight:800;font-size:15px">Contact form</span>
+                <span style="font-size:15px;line-height:1.5;color:#5E564D">Your email address, topic, message and, if you give it, your name.</span>
+              </div>
+            
+              <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:12px 14px;display:grid;gap:4px">
+                <span style="font-weight:800;font-size:15px">Cloudflare Turnstile</span>
+                <span style="font-size:15px;line-height:1.5;color:#5E564D">A check that the contact form is sent by a person. Cloudflare processes technical data about your browser for this.</span>
+              </div>
+            
+          </div>
+        
+        
+        
+      </section>
+    
+      <section style="display:grid;gap:12px;padding-top:22px;border-top:2px solid #E4DAC6">
+        <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:23px;line-height:1.1;display:flex;gap:10px;align-items:center"><span style="width:32px;height:32px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-size:14px">3</span>Why we collect it</h2>
+        <p style="margin:0;font-size:16px;line-height:1.65">Server logs keep the site running and safe. Contact form messages let us answer you. Turnstile keeps spam out of the inbox. We never sell data or use it for advertising.</p>
+        
+        
+        
+      </section>
+    
+      <section style="display:grid;gap:12px;padding-top:22px;border-top:2px solid #E4DAC6">
+        <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:23px;line-height:1.1;display:flex;gap:10px;align-items:center"><span style="width:32px;height:32px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-size:14px">4</span>How long we keep it</h2>
+        <p style="margin:0;font-size:16px;line-height:1.65"></p>
+        
+          <div style="display:grid;gap:8px">
+            
+              <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:12px 14px;display:grid;gap:4px">
+                <span style="font-weight:800;font-size:15px">Server logs</span>
+                <span style="font-size:15px;line-height:1.5;color:#5E564D">14 days</span>
+              </div>
+            
+              <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:12px 14px;display:grid;gap:4px">
+                <span style="font-weight:800;font-size:15px">Contact messages</span>
+                <span style="font-size:15px;line-height:1.5;color:#5E564D">Until answered, then 6 months</span>
+              </div>
+            
+              <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:12px 14px;display:grid;gap:4px">
+                <span style="font-weight:800;font-size:15px">Turnstile</span>
+                <span style="font-size:15px;line-height:1.5;color:#5E564D">Not stored by us</span>
+              </div>
+            
+          </div>
+        
+        
+        
+      </section>
+    
+      <section style="display:grid;gap:12px;padding-top:22px;border-top:2px solid #E4DAC6">
+        <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:23px;line-height:1.1;display:flex;gap:10px;align-items:center"><span style="width:32px;height:32px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-size:14px">5</span>Cookies and your choices</h2>
+        <p style="margin:0;font-size:16px;line-height:1.65">We only use the cookies the site needs to work, such as keeping the contact form secure. There are no analytics or advertising cookies. You can ask us to see, correct or delete anything you sent through the contact form.</p>
+        
+        
+        
+      </section>
+    
+      <section style="display:grid;gap:12px;padding-top:22px;border-top:2px solid #E4DAC6">
+        <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:23px;line-height:1.1;display:flex;gap:10px;align-items:center"><span style="width:32px;height:32px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-size:14px">6</span>Questions</h2>
+        <p style="margin:0;font-size:16px;line-height:1.65">If anything on this page is unclear, write to us. You can also file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>
+        
+        
+        
+          <a href="#" style="font-weight:800;font-size:16px">Go to the contact page →</a>
+        
+      </section>
+    
+  </article>
+
+  <!-- site footer goes here -->
+</div>
+</div>
+
+</section>
+
+</body>
+</html>

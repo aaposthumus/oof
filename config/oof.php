@@ -21,6 +21,35 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Privacy page
+    |--------------------------------------------------------------------------
+    |
+    | The name of whoever runs the site, shown under "Who we are" when set,
+    | and the date the page was last changed (Y-m-d).
+    |
+    */
+
+    'privacy' => [
+        'owner_name' => env('OOF_PRIVACY_OWNER_NAME', ''),
+        'updated_at' => env('OOF_PRIVACY_UPDATED_AT', '2026-12-14'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Analytics
+    |--------------------------------------------------------------------------
+    |
+    | Whether the site uses Google Analytics. For now this only changes what
+    | the privacy page says; loading Analytics comes later.
+    |
+    */
+
+    'analytics' => [
+        'enabled' => (bool) env('OOF_ANALYTICS_ENABLED', false),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Social links
     |--------------------------------------------------------------------------
     |

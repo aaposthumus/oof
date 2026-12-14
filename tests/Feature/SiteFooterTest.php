@@ -64,13 +64,18 @@ class SiteFooterTest extends TestCase
 
     public function test_legal_links_use_named_routes_when_they_exist(): void
     {
-        Route::get('/test-privacy', fn (): string => 'privacy')->name('privacy');
-        Route::getRoutes()->refreshNameLookups();
-
         $html = Blade::render('<x-site-footer />');
 
-        $this->assertStringContainsString('href="'.url('/test-privacy').'" class="site-footer__legal-link">Privacy', $html);
+        $this->assertStringContainsString('href="'.url('/privacy').'" class="site-footer__legal-link">Privacy', $html);
         $this->assertStringContainsString('href="#" class="site-footer__legal-link">Contact', $html);
         $this->assertStringContainsString('href="#" class="site-footer__legal-link">Cookie settings', $html);
+
+        Route::get('/test-contact', fn (): string => 'contact')->name('contact');
+        Route::getRoutes()->refreshNameLookups();
+
+        $this->assertStringContainsString(
+            'href="'.url('/test-contact').'" class="site-footer__legal-link">Contact',
+            Blade::render('<x-site-footer />'),
+        );
     }
 }
