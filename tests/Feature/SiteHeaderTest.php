@@ -10,6 +10,8 @@ class SiteHeaderTest extends TestCase
 {
     public function test_home_page_shows_the_menu_in_order(): void
     {
+        config(['oof.site_live' => true]);
+
         $response = $this->get('/');
 
         $response->assertOk();

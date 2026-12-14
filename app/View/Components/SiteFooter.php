@@ -2,6 +2,7 @@
 
 namespace App\View\Components;
 
+use App\Support\SocialLinks;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Route;
 use Illuminate\View\Component;
@@ -31,14 +32,10 @@ class SiteFooter extends Component
      */
     public function socialLinks(): array
     {
-        /** @var list<array{label: string, url: string, enabled: bool}> $links */
-        $links = config('oof.social_links', []);
-
-        return collect($links)
-            ->filter(fn (array $link): bool => $link['enabled'])
-            ->map(fn (array $link): array => ['label' => $link['label'], 'url' => $link['url']])
-            ->values()
-            ->all();
+        return array_map(
+            fn (array $link): array => ['label' => $link['label'], 'url' => $link['url']],
+            SocialLinks::enabled(),
+        );
     }
 
     /**

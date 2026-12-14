@@ -1,11 +1,10 @@
 <?php
 
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\StampArtController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', HomeController::class)->name('home');
 
 // Achievement art framed for the stamp window, for the CMS (admins only).
 Route::get('/_nimda/stamps/{achievement:key}.png', [StampArtController::class, 'show'])->name('stamps.show');

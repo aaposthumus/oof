@@ -1,4 +1,5 @@
 import './site-header';
+import './countdown';
 
 /**
  * Images that Blade shows through Vite::asset(). Exported so the bundler keeps them in the manifest.

@@ -3,6 +3,19 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/*
+ * Shared desktop content width: the design is 1440 px wide with 120 px side
+ * padding, so content is at most 1200 px wide, centred. --site-gutter is the
+ * side padding that does this: 120 px up to 1440 px, more on wider screens.
+ * Its percentage resolves against the element that uses it, so use it only
+ * as padding on a full-width element.
+ */
+:root {
+    --site-content-max: 1200px;
+    --site-gutter-min: 120px;
+    --site-gutter: max(var(--site-gutter-min), calc((100% - var(--site-content-max)) / 2));
+}
+
 @theme {
     --font-sans: var(--font-figtree, 'Figtree'), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
@@ -267,11 +280,15 @@
     @media (width >= 80rem) {
         .site-header__bar {
             height: 88px;
-            padding: 0 120px;
+            padding: 0 var(--site-gutter);
         }
 
         .site-header__brand {
-            --site-bar-padding-left: 120px;
+            /*
+             * The bar's side padding, from the viewport width: the band may run past
+             * the screen edge (a scrollbar makes 100vw slightly wider), never short of it.
+             */
+            --site-bar-padding-left: max(var(--site-gutter-min), calc((100vw - var(--site-content-max)) / 2));
             --site-menu-inset: 10px;
         }
 
@@ -492,7 +509,7 @@
                 'legal legal legal';
             column-gap: 48px;
             row-gap: 0;
-            padding: 48px 120px 0;
+            padding: 48px var(--site-gutter) 0;
         }
 
         .site-footer__logo {
@@ -529,6 +546,568 @@
 
         .site-footer__legal-menu {
             gap: 24px;
+        }
+    }
+}
+
+/* Pre-launch holding page: hero with the logo disc, the cardboard box and the countdown. */
+@layer components {
+    .holding-page {
+        --holding-charcoal: #2a2724;
+        --holding-mustard: #dda735;
+        --holding-brick: #b4503d;
+        --holding-cream: #f3e6c9;
+        --holding-red: #a8473a;
+        --holding-soft: #5e564d;
+        --holding-titan: var(--font-titan-one, 'Titan One'), ui-sans-serif, system-ui, sans-serif;
+        --holding-shantell: var(--font-shantell-sans, 'Shantell Sans'), ui-sans-serif, system-ui, sans-serif;
+
+        background: #f6f1e6;
+        color: var(--holding-charcoal);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .holding-hero,
+    .holding-reveal {
+        line-height: normal;
+    }
+
+    .holding-eyebrow {
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--holding-red);
+        font-size: 11px;
+    }
+
+    /* Hero */
+    .holding-hero {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        justify-items: center;
+        gap: 28px;
+        padding: 56px 24px 48px;
+        text-align: center;
+    }
+
+    /* Centred on the 170 px disc: 56 px padding + 85 px - half the band's 43 px. */
+    .holding-hero__band {
+        position: absolute;
+        top: 120px;
+        left: 0;
+        right: 0;
+        display: grid;
+        gap: 5px;
+    }
+
+    .holding-hero__band > span {
+        height: 11px;
+    }
+
+    .holding-hero__band > span:nth-child(1) {
+        background: var(--holding-mustard);
+    }
+
+    .holding-hero__band > span:nth-child(2) {
+        background: var(--holding-brick);
+    }
+
+    .holding-hero__band > span:nth-child(3) {
+        background: var(--holding-charcoal);
+    }
+
+    /* The logo disc: charcoal circle, three stripes across the middle, label on top. */
+    .holding-disc {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 170px;
+        height: 170px;
+        overflow: hidden;
+        border-radius: 50%;
+        background: var(--holding-charcoal);
+        box-shadow:
+            0 2.3px 0 rgba(0, 0, 0, 0.3),
+            0 7.7px 15.5px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Stripes 6% of the disc each with 3% gaps, as on the round logo. */
+    .holding-disc__stripes {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 24%;
+        transform: translateY(-50%);
+        background: linear-gradient(
+            to bottom,
+            var(--holding-mustard) 0 25%,
+            transparent 25% 37.5%,
+            var(--holding-brick) 37.5% 62.5%,
+            transparent 62.5% 75%,
+            var(--holding-cream) 75% 100%
+        );
+    }
+
+    .holding-disc__label {
+        position: relative;
+        display: block;
+        width: 78%;
+        height: auto;
+    }
+
+    .holding-hero__text {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: 14px;
+    }
+
+    .holding-hero__domain {
+        display: none;
+    }
+
+    .holding-hero__title {
+        font-family: var(--holding-titan);
+        font-weight: 400;
+        font-size: 32px;
+        line-height: 1.02;
+    }
+
+    /* Box and countdown (mobile at 85% of the reference sizes) */
+    .holding-reveal {
+        display: grid;
+        gap: 31px;
+        padding: 48px 20px 41px;
+    }
+
+    .holding-box {
+        position: relative;
+        display: grid;
+        place-items: end center;
+        height: 212.5px;
+    }
+
+    .holding-box__shadow {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 255px;
+        height: 13.6px;
+        margin-left: -127.5px;
+        border-radius: 50%;
+        background: rgba(42, 39, 36, 0.14);
+    }
+
+    .holding-box__body {
+        position: relative;
+        width: 246.5px;
+        height: 178.5px;
+        margin-bottom: 5.1px;
+        transform: rotate(-1.5deg);
+    }
+
+    .holding-box__lid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 27.2px;
+        background: #c99d6c;
+        border-radius: 2.55px 2.55px 0 0;
+        box-shadow: inset 0 -1.7px 0 rgba(60, 35, 10, 0.18);
+    }
+
+    .holding-box__front {
+        position: absolute;
+        top: 27.2px;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: #b88a5b;
+        background-image: repeating-linear-gradient(90deg, rgba(60, 35, 10, 0.07) 0 2px, transparent 2px 6px);
+        border-radius: 0 0 2.55px 2.55px;
+        box-shadow: 0 2.55px 0 rgba(42, 39, 36, 0.22);
+    }
+
+    .holding-box__tape {
+        position: absolute;
+        top: -6.8px;
+        left: 50%;
+        width: 40.8px;
+        height: 76.5px;
+        margin-left: -20.4px;
+        background: rgba(232, 214, 170, 0.9);
+        clip-path: polygon(4% 0, 96% 3%, 100% 100%, 52% 96%, 0 100%);
+    }
+
+    .holding-box__note {
+        position: absolute;
+        top: 81.6px;
+        left: 23.8px;
+        display: grid;
+        padding: 8.5px 11.9px;
+        background: #fffcf5;
+        text-align: left;
+        transform: rotate(-3deg);
+        box-shadow: 0 1.7px 0 rgba(42, 39, 36, 0.15);
+    }
+
+    .holding-box__note-label {
+        font-size: 7.65px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--holding-soft);
+    }
+
+    .holding-box__note-text {
+        font-family: var(--holding-shantell);
+        font-weight: 600;
+        font-size: 14.45px;
+        line-height: 1.2;
+    }
+
+    .holding-box__fragile {
+        display: none;
+    }
+
+    .holding-box__stamp {
+        position: absolute;
+        top: 40.8px;
+        right: 15.3px;
+        display: grid;
+        place-items: center;
+        width: 39.1px;
+        height: 39.1px;
+        border: 1.7px solid rgba(168, 71, 58, 0.55);
+        border-radius: 50%;
+        font-family: var(--holding-titan);
+        font-size: 7.65px;
+        line-height: 1.1;
+        text-align: center;
+        color: rgba(168, 71, 58, 0.7);
+        transform: rotate(12deg);
+    }
+
+    .holding-reveal__content {
+        display: grid;
+    }
+
+    .holding-reveal__heading {
+        display: grid;
+        gap: 12px;
+    }
+
+    .holding-eyebrow--reveal {
+        font-size: 10.2px;
+        letter-spacing: 0.14em;
+    }
+
+    .holding-reveal__title {
+        font-family: var(--holding-titan);
+        font-weight: 400;
+        font-size: 25.5px;
+        line-height: 1;
+    }
+
+    .holding-tiles {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6.8px;
+        margin-top: 12px;
+    }
+
+    .holding-tile {
+        padding: 8.5px 0 6.8px;
+        text-align: center;
+        background: var(--holding-cream);
+        border-radius: 5.1px;
+        box-shadow: 0 1.7px 0 #cdb98e;
+    }
+
+    .holding-tile__value {
+        display: block;
+        font-family: var(--holding-titan);
+        font-size: 23.8px;
+        line-height: 1;
+    }
+
+    .holding-tile__label {
+        display: block;
+        font-size: 8.5px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--holding-soft);
+    }
+
+    .holding-social {
+        display: grid;
+        gap: 10px;
+        margin-top: 31px;
+    }
+
+    .holding-social__intro {
+        font-family: var(--holding-shantell);
+        font-weight: 600;
+        font-size: 16px;
+        color: var(--holding-soft);
+    }
+
+    .holding-social__list {
+        display: grid;
+        gap: 10px;
+    }
+
+    .holding-social__button {
+        --holding-button: #3a3632;
+        --holding-button-edge: #1a1816;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        color: #fbf3e2;
+        text-decoration: none;
+        background: var(--holding-button);
+        border-radius: 8px;
+        box-shadow: 0 4px 0 var(--holding-button-edge);
+    }
+
+    .holding-social__button--instagram {
+        --holding-button: #9a5f72;
+        --holding-button-edge: #6e3f50;
+    }
+
+    .holding-social__button--facebook {
+        --holding-button: #56688f;
+        --holding-button-edge: #3a4a6b;
+    }
+
+    .holding-social__button:hover {
+        transform: translateY(-1px);
+    }
+
+    .holding-social__button:active {
+        transform: translateY(4px);
+        box-shadow: none;
+    }
+
+    .holding-social__button:focus-visible {
+        outline: 2px solid var(--holding-charcoal);
+        outline-offset: 3px;
+    }
+
+    .holding-social__name {
+        font-weight: 800;
+        font-size: 18px;
+    }
+
+    .holding-social__handle {
+        font-family: var(--holding-shantell);
+        font-weight: 400;
+        font-size: 14px;
+    }
+
+    @media (width >= 80rem) {
+        .holding-eyebrow {
+            font-size: 13px;
+        }
+
+        .holding-hero {
+            gap: 24px;
+            padding: 48px var(--site-gutter) 32px;
+        }
+
+        /*
+         * Same place on the disc as in the reference (starting 49% down the
+         * disc, in its lower half), scaled with the 240 px disc: 48 px + 117.5 px.
+         */
+        .holding-hero__band {
+            top: 165.5px;
+            gap: 8px;
+        }
+
+        .holding-hero__band > span {
+            height: 16px;
+        }
+
+        /* The reference's 380 px disc scaled to 240 px, shadow included. */
+        .holding-disc {
+            width: 240px;
+            height: 240px;
+            box-shadow:
+                0 2.5px 0 rgba(0, 0, 0, 0.3),
+                0 8.8px 19px rgba(0, 0, 0, 0.25);
+        }
+
+        .holding-hero__text {
+            gap: 14px;
+        }
+
+        .holding-hero__domain {
+            display: inline;
+        }
+
+        .holding-hero__title {
+            font-size: 56px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .holding-reveal {
+            grid-template-columns: 360px minmax(0, 1fr);
+            align-items: center;
+            gap: 64px;
+            padding: 40px var(--site-gutter) 64px;
+        }
+
+        /* The box at 75% of the reference. */
+        .holding-box {
+            height: 315px;
+        }
+
+        .holding-box__shadow {
+            width: 330px;
+            height: 18px;
+            margin-left: -165px;
+        }
+
+        .holding-box__body {
+            width: 315px;
+            height: 240px;
+            margin-bottom: 7.5px;
+        }
+
+        .holding-box__lid {
+            height: 34.5px;
+            border-radius: 3px 3px 0 0;
+            box-shadow: inset 0 -2.25px 0 rgba(60, 35, 10, 0.18);
+        }
+
+        .holding-box__front {
+            top: 34.5px;
+            border-radius: 0 0 3px 3px;
+            box-shadow:
+                0 2.25px 0 rgba(42, 39, 36, 0.22),
+                0 6px 13.5px rgba(42, 39, 36, 0.12);
+        }
+
+        .holding-box__tape {
+            top: -7.5px;
+            width: 52.5px;
+            height: 97.5px;
+            margin-left: -26.25px;
+        }
+
+        .holding-box__note {
+            top: 105px;
+            left: 46.5px;
+            gap: 3px;
+            padding: 12px 16.5px;
+            box-shadow: 0 1.5px 0 rgba(42, 39, 36, 0.15);
+        }
+
+        .holding-box__note-label {
+            font-size: 8.25px;
+        }
+
+        .holding-box__note-text {
+            font-size: 18px;
+        }
+
+        .holding-box__fragile {
+            position: absolute;
+            right: 21px;
+            bottom: 18px;
+            display: block;
+            font-family: var(--holding-titan);
+            font-size: 11.25px;
+            letter-spacing: 0.08em;
+            color: rgba(42, 39, 36, 0.55);
+            transform: rotate(-1deg);
+        }
+
+        .holding-box__stamp {
+            top: 52.5px;
+            right: 27px;
+            width: 48px;
+            height: 48px;
+            border-width: 2.25px;
+            font-size: 9px;
+        }
+
+        .holding-reveal__heading {
+            gap: 8px;
+        }
+
+        .holding-eyebrow--reveal {
+            font-size: 13px;
+        }
+
+        .holding-reveal__title {
+            font-size: 40px;
+        }
+
+        /* Tiles 92 px wide (the reference's 120 px scaled by 0.77), spacing to match. */
+        .holding-tiles {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .holding-tile {
+            width: 92px;
+            padding: 14px 0 11px;
+            border-radius: 6px;
+            box-shadow: 0 2.3px 0 #cdb98e;
+        }
+
+        .holding-tile__value {
+            font-size: 42px;
+        }
+
+        .holding-tile__label {
+            margin-top: 3px;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+        }
+
+        .holding-social {
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .holding-social__intro {
+            font-size: 16px;
+        }
+
+        /* Each button is a third of the row, whatever the number of buttons, from the left. */
+        .holding-social__list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .holding-social__list > li {
+            flex: 0 0 calc((100% - 2 * 12px) / 3);
+            min-width: 0;
+        }
+
+        .holding-social__button {
+            display: grid;
+            gap: 2px;
+            padding: 14px 20px;
+        }
+
+        .holding-social__name {
+            font-size: 17px;
+        }
+
+        .holding-social__handle {
+            font-size: 14px;
         }
     }
 }

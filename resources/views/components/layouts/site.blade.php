@@ -1,4 +1,4 @@
-@props(['title' => null])
+@props(['title' => null, 'header' => true])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -13,7 +13,9 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body {{ $attributes->merge(['class' => 'font-sans']) }}>
-        <x-site-header />
+        @if ($header)
+            <x-site-header />
+        @endif
 
         <main>
             {{ $slot }}
