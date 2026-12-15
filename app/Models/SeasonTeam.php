@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['season_id', 'team_id', 'jolpica_constructor_id', 'name', 'nationality', 'colour_override', 'openf1_colour', 'secondary_colour'])]
+#[Fillable(['season_id', 'team_id', 'jolpica_constructor_id', 'name', 'nationality', 'colour_override', 'openf1_colour', 'secondary_colour_override'])]
 class SeasonTeam extends Model
 {
     /** @use HasFactory<SeasonTeamFactory> */
@@ -40,6 +40,19 @@ class SeasonTeam extends Model
     public function colour(): ?string
     {
         return $this->colour_override ?? ($this->openf1_colour === null ? null : TeamColour::mute($this->openf1_colour));
+    }
+
+    /**
+     * The colour of the team's rings and bars on the cream page, and the
+     * rule that chose it (TeamColour::forPage); null without a team colour.
+     *
+     * @return array{colour: string, rule: string, contrast: float}|null
+     */
+    public function pageColour(): ?array
+    {
+        $colour = $this->colour();
+
+        return $colour === null ? null : TeamColour::forPage($colour, $this->secondary_colour_override);
     }
 
     /**

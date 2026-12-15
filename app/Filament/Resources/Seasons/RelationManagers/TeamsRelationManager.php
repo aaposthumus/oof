@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Seasons\RelationManagers;
 
 use App\Models\SeasonTeam;
+use App\Support\TeamColour;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -12,8 +13,10 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
 /**
- * The season's teams and their colour on the site (headshot rings,
- * leaderboard bars): OpenF1's colour, muted, unless one is set by hand here.
+ * The season's teams and their colours on the site (headshot rings,
+ * leaderboard bars): OpenF1's colour, muted, unless one is set by hand here;
+ * the second colour, or the team colour darkened, where the team colour is
+ * too light on the cream page. "On the site" and "Why" show which.
  */
 class TeamsRelationManager extends RelationManager
 {
@@ -33,12 +36,42 @@ class TeamsRelationManager extends RelationManager
     {
         return $schema
             ->components([
-                ColorPicker::make('colour_override')
+                self::colourField('colour_override')
                     ->label('Colour set by hand')
-                    ->helperText('Takes precedence over OpenF1\'s colour, shown as it is (not muted). Leave empty to use OpenF1\'s colour.')
-                    ->regex('/^#[0-9a-fA-F]{6}$/')
-                    ->dehydrateStateUsing(fn (?string $state): ?string => $state === null || $state === '' ? null : strtoupper($state)),
+                    ->helperText('Takes precedence over OpenF1\'s colour, shown as it is (not muted). Leave empty to use OpenF1\'s colour.'),
+                self::colourField('secondary_colour_override')
+                    ->label('Second colour')
+                    ->helperText('Used for rings and bars when the team colour has less than 3:1 contrast against the cream page.'),
             ]);
+    }
+
+    /**
+     * Which rule chose the colour on the site, with the contrast against the
+     * cream page: "Team colour 4.2:1", "Second colour (team colour 1.1:1)",
+     * "Darkened (team colour 2.1:1)".
+     */
+    public static function rule(SeasonTeam $team): ?string
+    {
+        $page = $team->pageColour();
+
+        if ($page === null) {
+            return null;
+        }
+
+        $teamContrast = number_format(TeamColour::contrast($team->colour()), 1).':1';
+
+        return match ($page['rule']) {
+            TeamColour::RULE_SECOND => "Second colour (team colour {$teamContrast})",
+            TeamColour::RULE_DARKENED => "Darkened (team colour {$teamContrast})",
+            default => "Team colour {$teamContrast}",
+        };
+    }
+
+    private static function colourField(string $name): ColorPicker
+    {
+        return ColorPicker::make($name)
+            ->regex('/^#[0-9a-fA-F]{6}$/')
+            ->dehydrateStateUsing(fn (?string $state): ?string => $state === null || $state === '' ? null : strtoupper($state));
     }
 
     public function table(Table $table): Table
@@ -49,12 +82,25 @@ class TeamsRelationManager extends RelationManager
             ->paginated(false)
             ->columns([
                 TextColumn::make('name')->label('Team'),
-                ColorColumn::make('shown')
+                ColorColumn::make('used')
                     ->label('On the site')
+                    ->tooltip('Rings and bars')
+                    ->state(fn (SeasonTeam $record): ?string => $record->pageColour()['colour'] ?? null),
+                TextColumn::make('rule')
+                    ->label('Why')
+                    ->state(fn (SeasonTeam $record): ?string => self::rule($record))
+                    ->badge()
+                    ->color(fn (SeasonTeam $record): string => ($record->pageColour()['rule'] ?? TeamColour::RULE_TEAM) === TeamColour::RULE_TEAM ? 'gray' : 'warning')
+                    ->placeholder('No colour'),
+                ColorColumn::make('team_colour')
+                    ->label('Team colour')
                     ->state(fn (SeasonTeam $record): ?string => $record->colour()),
                 ColorColumn::make('openf1_colour')->label('OpenF1'),
                 TextColumn::make('colour_override')
                     ->label('Set by hand')
+                    ->placeholder('—'),
+                TextColumn::make('secondary_colour_override')
+                    ->label('Second colour')
                     ->placeholder('—'),
             ])
             ->recordActions([

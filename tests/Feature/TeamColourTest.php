@@ -73,6 +73,67 @@ class TeamColourTest extends TestCase
         $this->assertNull($other->refresh()->openf1_colour);
     }
 
+    public function test_contrast_is_measured_against_the_cream_page(): void
+    {
+        $this->assertEqualsWithDelta(1.0, TeamColour::contrast('#F6F1E6'), 0.001);
+        $this->assertEqualsWithDelta(1.01, TeamColour::contrast('#EDF1F8'), 0.01);
+        $this->assertEqualsWithDelta(16.76, TeamColour::contrast('#111111'), 0.01);
+    }
+
+    public function test_a_team_colour_with_three_to_one_contrast_is_used_as_it_is(): void
+    {
+        $this->assertSame(
+            ['colour' => '#DC0000', 'rule' => TeamColour::RULE_TEAM],
+            array_intersect_key(TeamColour::forPage('#DC0000', '#FFD100'), ['colour' => 0, 'rule' => 0]),
+        );
+    }
+
+    public function test_a_light_team_colour_gives_way_to_the_second_colour(): void
+    {
+        $page = TeamColour::forPage('#EDF1F8', '#1E5BC6');
+
+        $this->assertSame('#1E5BC6', $page['colour']);
+        $this->assertSame(TeamColour::RULE_SECOND, $page['rule']);
+    }
+
+    public function test_without_a_second_colour_the_team_colour_is_darkened_just_enough(): void
+    {
+        $page = TeamColour::forPage('#88D1C3');
+
+        $this->assertSame(TeamColour::RULE_DARKENED, $page['rule']);
+        $this->assertGreaterThanOrEqual(3.0, $page['contrast']);
+        $this->assertLessThan(3.05, $page['contrast']);
+        $this->assertEqualsWithDelta(3.0, TeamColour::contrast($page['colour']), 0.05);
+    }
+
+    public function test_a_second_colour_that_is_too_light_too_is_skipped_for_darkening(): void
+    {
+        $page = TeamColour::forPage('#00A19C', '#C0C5CA');
+
+        $this->assertSame(TeamColour::RULE_DARKENED, $page['rule']);
+        $this->assertNotSame('#C0C5CA', $page['colour']);
+        $this->assertGreaterThanOrEqual(3.0, $page['contrast']);
+    }
+
+    public function test_darkening_keeps_the_hue(): void
+    {
+        $darkened = TeamColour::darkenTo('#FF8000', 3.0);
+
+        [$red, $green, $blue] = array_map('hexdec', str_split(ltrim($darkened, '#'), 2));
+        $this->assertGreaterThan($green, $red);
+        $this->assertSame(0, $blue);
+        $this->assertGreaterThanOrEqual(3.0, TeamColour::contrast($darkened));
+    }
+
+    public function test_season_team_page_colour_uses_its_second_colour_set_by_hand(): void
+    {
+        $team = SeasonTeam::factory()->create(['colour_override' => '#F7F0EC', 'secondary_colour_override' => '#D7263D']);
+
+        $this->assertSame(['colour' => '#D7263D', 'rule' => TeamColour::RULE_SECOND], array_intersect_key($team->pageColour(), ['colour' => 0, 'rule' => 0]));
+        $this->assertSame('#F7F0EC', $team->colour());
+        $this->assertNull(SeasonTeam::factory()->create()->pageColour());
+    }
+
     private function car(SeasonTeam $team, Round $round, string $date, string $colour): void
     {
         OpenF1SessionDriver::factory()->create([

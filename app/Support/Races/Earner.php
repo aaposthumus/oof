@@ -26,7 +26,7 @@ class Earner
 
     public static function of(AchievementAward $award): self
     {
-        $colour = $award->seasonTeam?->colour() ?? self::NEUTRAL_COLOUR;
+        $colour = $award->seasonTeam?->pageColour()['colour'] ?? self::NEUTRAL_COLOUR;
 
         return match ($award->recipient_type) {
             RecipientType::Team => new self(

@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
  * that season (the one most of its cars carried; on a tie the latest),
  * softened by one muting rule to fit the paper palette. A colour set by hand
  * in the CMS (season_teams.colour_override) takes precedence, as it is.
+ * Rings and bars use forPage(), which keeps them visible on the cream page.
  */
 class TeamColour
 {
@@ -21,6 +22,96 @@ class TeamColour
     public const float SATURATION_KEPT = 0.82;
 
     public const float LIGHTER_BY = 0.05;
+
+    /**
+     * The site's cream page background, and the contrast against it a ring
+     * or bar needs (WCAG 2 contrast ratio for graphics).
+     */
+    public const string PAGE_BACKGROUND = '#F6F1E6';
+
+    public const float MIN_CONTRAST = 3.0;
+
+    public const string RULE_TEAM = 'team';
+
+    public const string RULE_SECOND = 'second';
+
+    public const string RULE_DARKENED = 'darkened';
+
+    /**
+     * The colour of a team's rings and bars on the cream page: the team
+     * colour with at least 3:1 contrast against the page; else its second
+     * colour, if that has 3:1; else the team colour darkened just enough to
+     * reach 3:1. Text colours do not go through this.
+     *
+     * @return array{colour: string, rule: string, contrast: float} Contrast of the colour used
+     */
+    public static function forPage(string $colour, ?string $second = null): array
+    {
+        if (self::contrast($colour) >= self::MIN_CONTRAST) {
+            return ['colour' => $colour, 'rule' => self::RULE_TEAM, 'contrast' => self::contrast($colour)];
+        }
+
+        if ($second !== null && self::contrast($second) >= self::MIN_CONTRAST) {
+            return ['colour' => $second, 'rule' => self::RULE_SECOND, 'contrast' => self::contrast($second)];
+        }
+
+        $darkened = self::darkenTo($colour, self::MIN_CONTRAST);
+
+        return ['colour' => $darkened, 'rule' => self::RULE_DARKENED, 'contrast' => self::contrast($darkened)];
+    }
+
+    /**
+     * WCAG 2 contrast ratio of a colour against the page (or another colour).
+     */
+    public static function contrast(string $colour, string $against = self::PAGE_BACKGROUND): float
+    {
+        $lighter = max(self::luminance($colour), self::luminance($against));
+        $darker = min(self::luminance($colour), self::luminance($against));
+
+        return ($lighter + 0.05) / ($darker + 0.05);
+    }
+
+    /**
+     * The colour with its lightness lowered just enough to reach the
+     * contrast (hue and saturation kept), to within a hundredth of a step.
+     */
+    public static function darkenTo(string $colour, float $contrast): string
+    {
+        [$hue, $saturation, $lightness] = self::toHsl($colour);
+        $low = 0.0;
+        $high = $lightness;
+
+        for ($step = 0; $step < 24; $step++) {
+            $middle = ($low + $high) / 2;
+
+            if (self::contrast(self::fromHsl($hue, $saturation, $middle)) >= $contrast) {
+                $low = $middle;
+            } else {
+                $high = $middle;
+            }
+        }
+
+        // Rounding to whole RGB values can land a hair under: step down until it holds.
+        $result = self::fromHsl($hue, $saturation, $low);
+
+        while (self::contrast($result) < $contrast && $low > 0) {
+            $low = max(0.0, $low - 0.002);
+            $result = self::fromHsl($hue, $saturation, $low);
+        }
+
+        return $result;
+    }
+
+    private static function luminance(string $colour): float
+    {
+        [$red, $green, $blue] = array_map(function (string $pair): float {
+            $channel = hexdec($pair) / 255;
+
+            return $channel <= 0.04045 ? $channel / 12.92 : (($channel + 0.055) / 1.055) ** 2.4;
+        }, str_split(ltrim($colour, '#'), 2));
+
+        return 0.2126 * $red + 0.7152 * $green + 0.0722 * $blue;
+    }
 
     /**
      * Soften a colour: slightly less saturation, a touch lighter.

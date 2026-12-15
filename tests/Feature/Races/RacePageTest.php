@@ -162,19 +162,28 @@ class RacePageTest extends TestCase
         $response = $this->get('/races/2027/monaco')->assertOk();
 
         $response->assertSee('style="--headshot-ring: #DC0000"', false);
-        $response->assertSee('style="--headshot-ring: #16dbbd"', false);
+        $response->assertSee('style="--headshot-ring: #109d88"', false);
+    }
+
+    public function test_a_near_white_team_rings_in_its_second_colour(): void
+    {
+        $award = $this->stampFor(Achievement::factory()->create(), $this->monaco);
+        $award->seasonTeam->update(['colour_override' => '#EDF1F8', 'secondary_colour_override' => '#1E5BC6']);
+        $this->travelTo('2027-06-01');
+
+        $this->get('/races/2027/monaco')->assertOk()->assertSee('style="--headshot-ring: #1E5BC6"', false);
     }
 
     public function test_leaderboard_bars_take_the_team_colour_of_the_weekend(): void
     {
         $driver = Driver::factory()->create();
-        $team = SeasonTeam::factory()->create(['season_id' => $this->monaco->season_id, 'colour_override' => '#FF8000']);
+        $team = SeasonTeam::factory()->create(['season_id' => $this->monaco->season_id, 'colour_override' => '#FF8000', 'secondary_colour_override' => '#1A1A1A']);
         DriverEntry::factory()->for($this->sessionOf($this->monaco, SessionType::Race))->create(['driver_id' => $driver->id, 'season_team_id' => $team->id, 'car_number' => 4]);
         OofscoreStanding::factory()->create(['season_id' => $this->monaco->season_id, 'round_id' => $this->monaco->id, 'driver_id' => $driver->id, 'points' => 40]);
         $this->travelTo('2027-06-01');
 
         $response = $this->get('/races/2027/monaco')->assertOk();
 
-        $response->assertSee('<li class="leader-row" style="--leader-colour: #FF8000">', false);
+        $response->assertSee('<li class="leader-row" style="--leader-colour: #1A1A1A">', false);
     }
 }

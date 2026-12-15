@@ -57,7 +57,7 @@ class WeekendLeaderboard
                         'driver:'.$standing->driver_id,
                         PublicNickname::for($standing->driver, $round->date),
                         $entry?->car_number ?? $standing->driver->permanent_number,
-                        $entry?->seasonTeam?->colour() ?? Earner::NEUTRAL_COLOUR,
+                        $entry?->seasonTeam?->pageColour()['colour'] ?? Earner::NEUTRAL_COLOUR,
                         Artwork::driverHeadshot($standing->driver),
                     );
 
