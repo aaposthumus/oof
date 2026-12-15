@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PrivacyController;
@@ -7,6 +8,8 @@ use App\Http\Controllers\StampArtController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+
+Route::get('/about', AboutController::class)->middleware('site.live')->name('about');
 
 Route::get('/privacy', PrivacyController::class)->name('privacy');
 

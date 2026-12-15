@@ -16,10 +16,9 @@
         </div>
 
         <div class="contact-panel">
-            <div class="contact-tape" aria-hidden="true"></div>
-
             @if ($sent)
                 <div class="contact-card contact-sent" role="status">
+                    <x-tape size="medium" />
                     <span class="contact-sent__check" aria-hidden="true">✓</span>
                     <h2 class="contact-sent__title">Thanks, it's in the post.</h2>
                     <p class="contact-sent__text">Your message has been sent. We'll reply to the email address you gave us.</p>
@@ -27,6 +26,7 @@
                 </div>
             @else
                 <form method="POST" action="{{ route('contact.store') }}" class="contact-card contact-form" novalidate>
+                    <x-tape size="medium" />
                     @csrf
 
                     @error('form')

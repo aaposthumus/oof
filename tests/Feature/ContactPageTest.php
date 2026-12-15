@@ -36,6 +36,8 @@ class ContactPageTest extends TestCase
         $response->assertSee('<footer class="site-footer">', false);
         $response->assertDontSee('aria-current="page"', false);
         $response->assertSee('Drop us a note.');
+        $response->assertSeeInOrder(['class="contact-card contact-form"', 'class="tape tape--medium"'], false);
+        $this->assertSame(1, substr_count($response->getContent(), 'data-tape'));
         $response->assertSee('Did we get a number wrong? Got an idea we need to hear? Or did someone just go OOF and you have to tell somebody? Write to us. We read every note and reply by email.', false);
         $response->assertSee('placeholder="Which round, what happened, what looks off?"', false);
         $response->assertSee('action="'.route('contact.store').'"', false);

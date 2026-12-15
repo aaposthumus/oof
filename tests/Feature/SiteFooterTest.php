@@ -24,10 +24,11 @@ class SiteFooterTest extends TestCase
         $html = Blade::render('<x-site-footer />');
 
         $this->assertStringContainsString('href="https://www.instagram.com/oof.one"', $html);
+        $this->assertStringContainsString('href="https://www.threads.net/@oof.one"', $html);
         $this->assertStringNotContainsString('facebook.com', $html);
-        $this->assertStringNotContainsString('threads.net', $html);
         $this->assertStringNotContainsString('TikTok', $html);
-        $this->assertSame(1, substr_count($html, 'class="site-footer__social-link"'));
+        $this->assertStringNotContainsString('YouTube', $html);
+        $this->assertSame(2, substr_count($html, 'class="site-footer__social-link"'));
     }
 
     public function test_enabled_social_links_keep_their_configured_order_and_open_in_a_new_tab(): void

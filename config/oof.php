@@ -65,10 +65,11 @@ return [
     | Social links
     |--------------------------------------------------------------------------
     |
-    | The social networks the site footer and the holding page link to, in
-    | the order they are shown. Only enabled links appear; both lay out any
-    | number from one to five. The handle is shown on the holding page's
-    | buttons and left out when empty.
+    | The social networks the site footer, the holding page and the About
+    | page link to, in the order they are shown. Only enabled links appear;
+    | all three lay out any number of them. The handle is shown on the
+    | holding page's buttons and the About page, and left out when empty.
+    | Facebook stays off until the Page exists.
     |
     */
 
@@ -77,7 +78,8 @@ return [
         ['label' => 'Facebook', 'url' => 'https://www.facebook.com/theoofone', 'handle' => '/theoofone', 'enabled' => false],
         ['label' => 'TikTok', 'url' => '#', 'handle' => '', 'enabled' => false],
         ['label' => 'X', 'url' => '#', 'handle' => '', 'enabled' => false],
-        ['label' => 'Threads', 'url' => 'https://www.threads.net/@oof.one', 'handle' => '@oof.one', 'enabled' => false],
+        ['label' => 'Threads', 'url' => 'https://www.threads.net/@oof.one', 'handle' => '@oof.one', 'enabled' => true],
+        ['label' => 'YouTube', 'url' => '#', 'handle' => '', 'enabled' => false],
     ],
 
 ];

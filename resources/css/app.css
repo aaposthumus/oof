@@ -16,6 +16,76 @@
     --site-gutter: max(var(--site-gutter-min), calc((100% - var(--site-content-max)) / 2));
 }
 
+/*
+ * Social platform colours: muted takes on each platform's own colour, for
+ * buttons with cream text (#fbf3e2, at least 4.5:1) and a darker edge
+ * underneath. A platform without its own colour uses the default dark
+ * button, which Threads also uses.
+ */
+:root {
+    --social-default: #3a3632;
+    --social-default-edge: #1a1816;
+    --social-instagram: #9a5f72;
+    --social-instagram-edge: #6e3f50;
+    --social-facebook: #56688f;
+    --social-facebook-edge: #3a4a6b;
+    --social-threads: #3a3632;
+    --social-threads-edge: #1a1816;
+    --social-youtube: #9c524b;
+    --social-youtube-edge: #6f3530;
+}
+
+/*
+ * Tape (the x-tape component): one strip of tape centred on the top edge of
+ * its card. The card must be positioned (position: relative). Sizes: small
+ * for small cards, medium for panels, large for the polaroid; medium and
+ * large have torn ends.
+ */
+@layer components {
+    .tape {
+        position: absolute;
+        top: calc(var(--tape-height) / -2);
+        left: 50%;
+        z-index: 1;
+        width: var(--tape-width);
+        height: var(--tape-height);
+        margin-left: calc(var(--tape-width) / -2);
+        background: rgba(232, 214, 170, 0.92);
+        transform: rotate(-3deg);
+        pointer-events: none;
+    }
+
+    .tape--small {
+        --tape-width: 56px;
+        --tape-height: 18px;
+    }
+
+    .tape--medium {
+        --tape-width: 80px;
+        --tape-height: 22px;
+    }
+
+    .tape--large {
+        --tape-width: 110px;
+        --tape-height: 30px;
+
+        clip-path: polygon(3% 0, 97% 6%, 100% 94%, 4% 100%, 0 50%);
+    }
+
+    @media (width >= 80rem) {
+        .tape--small {
+            --tape-width: 70px;
+            --tape-height: 22px;
+        }
+
+        .tape--medium {
+            --tape-width: 120px;
+            --tape-height: 30px;
+            clip-path: polygon(3% 0, 97% 6%, 100% 94%, 4% 100%, 0 50%);
+        }
+    }
+}
+
 @theme {
     --font-sans: var(--font-figtree, 'Figtree'), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
@@ -862,8 +932,8 @@
     }
 
     .holding-social__button {
-        --holding-button: #3a3632;
-        --holding-button-edge: #1a1816;
+        --holding-button: var(--social-default);
+        --holding-button-edge: var(--social-default-edge);
 
         display: flex;
         align-items: center;
@@ -877,13 +947,23 @@
     }
 
     .holding-social__button--instagram {
-        --holding-button: #9a5f72;
-        --holding-button-edge: #6e3f50;
+        --holding-button: var(--social-instagram);
+        --holding-button-edge: var(--social-instagram-edge);
     }
 
     .holding-social__button--facebook {
-        --holding-button: #56688f;
-        --holding-button-edge: #3a4a6b;
+        --holding-button: var(--social-facebook);
+        --holding-button-edge: var(--social-facebook-edge);
+    }
+
+    .holding-social__button--threads {
+        --holding-button: var(--social-threads);
+        --holding-button-edge: var(--social-threads-edge);
+    }
+
+    .holding-social__button--youtube {
+        --holding-button: var(--social-youtube);
+        --holding-button-edge: var(--social-youtube-edge);
     }
 
     .holding-social__button:hover {
@@ -1507,19 +1587,8 @@
         padding: 14px 16px 56px;
     }
 
-    .contact-tape {
-        position: absolute;
-        top: 4px;
-        left: 50%;
-        z-index: 1;
-        width: 80px;
-        height: 22px;
-        margin-left: -40px;
-        background: rgba(232, 214, 170, 0.92);
-        transform: rotate(-3deg);
-    }
-
     .contact-card {
+        position: relative;
         background: var(--contact-paper);
         border-radius: 8px;
         box-shadow: 0 2px 0 rgba(42, 39, 36, 0.1);
@@ -1768,14 +1837,6 @@
             padding: 0;
         }
 
-        .contact-tape {
-            top: -12px;
-            width: 120px;
-            height: 30px;
-            margin-left: -60px;
-            clip-path: polygon(3% 0, 97% 6%, 100% 94%, 4% 100%, 0 50%);
-        }
-
         .contact-card {
             box-shadow:
                 0 2px 0 rgba(42, 39, 36, 0.1),
@@ -1871,6 +1932,808 @@
         .contact-sent__link {
             margin-top: 6px;
             font-size: 17px;
+        }
+    }
+}
+
+/* About page: hero with the polaroid, how it works, the OOFscore, follow along, credits, disclaimer. */
+@layer components {
+    .about-page {
+        --about-charcoal: #2a2724;
+        --about-cream: #f3e6c9;
+        --about-paper: #fffcf5;
+        --about-soft: #5e564d;
+        --about-red: #a8473a;
+        --about-mustard: #dda735;
+        --about-light: #fbf3e2;
+        --about-band: #efe8da;
+        --about-line: #e4dac6;
+        --about-dash: #cdbfa4;
+        --about-bronze: #b07a57;
+        --about-silver: #a3aeb8;
+        --about-gold: #c79d48;
+        --about-platinum: linear-gradient(125deg, #cfdccb 0 22%, #e8cfd6 22% 44%, #cfd5e6 44% 63%, #eeddb8 63% 82%, #d9e5df 82%);
+        --about-titan: var(--font-titan-one, 'Titan One'), ui-sans-serif, system-ui, sans-serif;
+        --about-shantell: var(--font-shantell-sans, 'Shantell Sans'), ui-sans-serif, system-ui, sans-serif;
+
+        background: #f6f1e6;
+        color: var(--about-charcoal);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* Own stacking context, so the footprints (z-index -1) sit behind the content but on the page. */
+    .about {
+        position: relative;
+        isolation: isolate;
+        line-height: normal;
+    }
+
+    .about-footprints {
+        position: absolute;
+        top: 10px;
+        left: 0;
+        z-index: -1;
+        width: 300px;
+        height: auto;
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    .about-eyebrow {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--about-red);
+    }
+
+    .about-heading {
+        font-family: var(--about-titan);
+        font-weight: 400;
+        font-size: 30px;
+        line-height: 1;
+    }
+
+    .about-heading--small {
+        font-size: 28px;
+    }
+
+    .about-link {
+        color: var(--about-red);
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+    }
+
+    .about-link:hover {
+        color: var(--about-charcoal);
+    }
+
+    .about :is(a):focus-visible {
+        outline: 2px solid var(--about-charcoal);
+        outline-offset: 3px;
+        border-radius: 6px;
+    }
+
+    .about-hero {
+        position: relative;
+        display: grid;
+        gap: 16px;
+        padding: 36px 20px 44px;
+    }
+
+    .about-hero__text {
+        display: grid;
+        gap: 16px;
+    }
+
+    .about-hero__title {
+        font-family: var(--about-titan);
+        font-weight: 400;
+        font-size: 38px;
+        line-height: 1.02;
+        text-wrap: balance;
+    }
+
+    .about-hero__lead {
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--about-soft);
+        text-wrap: pretty;
+    }
+
+    /* Desktop only, as in the design. */
+    .about-polaroid {
+        display: none;
+    }
+
+    .about-steps {
+        display: grid;
+        gap: 20px;
+        padding: 0 16px 48px;
+    }
+
+    .about-steps > .about-heading {
+        margin: 0 4px;
+    }
+
+    .about-steps__list {
+        display: grid;
+        gap: 20px;
+    }
+
+    .about-step {
+        position: relative;
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr);
+        align-items: start;
+        gap: 14px;
+        padding: 20px 18px;
+        background: var(--about-paper);
+        border-radius: 8px;
+        box-shadow: 0 2px 0 rgba(42, 39, 36, 0.1);
+    }
+
+    .about-step:nth-child(4n + 1) {
+        transform: rotate(-0.4deg);
+    }
+
+    .about-step:nth-child(4n + 2) {
+        transform: rotate(0.3deg);
+    }
+
+    .about-step:nth-child(4n + 3) {
+        transform: rotate(-0.2deg);
+    }
+
+    .about-step:nth-child(4n + 4) {
+        transform: rotate(0.45deg);
+    }
+
+    .about-step__number {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        font-family: var(--about-titan);
+        font-size: 19px;
+        background: var(--about-cream);
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 2px var(--about-charcoal);
+    }
+
+    .about-step__body {
+        display: grid;
+        gap: 6px;
+    }
+
+    .about-step__title {
+        font-family: var(--about-titan);
+        font-weight: 400;
+        font-size: 19px;
+        line-height: 1.1;
+    }
+
+    .about-step__text {
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--about-soft);
+    }
+
+    .about-score {
+        display: grid;
+        gap: 26px;
+        padding: 44px 16px 48px;
+        background: var(--about-band);
+    }
+
+    .about-score__rules {
+        display: grid;
+        gap: 14px;
+    }
+
+    .about-score__rules > .about-eyebrow,
+    .about-score__rules > .about-heading {
+        margin: 0 4px;
+    }
+
+    .about-score__rules > .about-heading {
+        margin-bottom: 4px;
+    }
+
+    .about-rules {
+        display: grid;
+        gap: 14px;
+    }
+
+    .about-rule {
+        display: grid;
+        justify-items: start;
+        gap: 8px;
+        padding: 14px 16px;
+        background: var(--about-paper);
+        border-radius: 8px;
+        box-shadow: 0 2px 0 rgba(42, 39, 36, 0.08);
+    }
+
+    .about-rule__badge {
+        padding: 4px 8px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-align: center;
+        text-transform: uppercase;
+        border-radius: 4px;
+    }
+
+    .about-rule__badge--oof {
+        color: var(--about-light);
+        background: var(--about-red);
+    }
+
+    .about-rule__badge--glory {
+        color: var(--about-cream);
+        background: var(--about-charcoal);
+    }
+
+    .about-rule__badge--safety-car {
+        color: var(--about-charcoal);
+        background: var(--about-mustard);
+    }
+
+    .about-rule__text {
+        font-size: 15px;
+        line-height: 1.45;
+    }
+
+    .about-points {
+        display: grid;
+        gap: 2px;
+        padding: 18px 18px 16px;
+        background: var(--about-paper);
+        border-radius: 8px;
+        box-shadow: 0 2px 0 rgba(42, 39, 36, 0.1);
+    }
+
+    .about-points__head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--about-charcoal);
+    }
+
+    .about-points__title {
+        font-family: var(--about-titan);
+        font-weight: 400;
+        font-size: 19px;
+        line-height: 1.1;
+    }
+
+    .about-points__by {
+        display: none;
+    }
+
+    .about-points__table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .about-points__row {
+        border-bottom: 1px solid var(--about-line);
+    }
+
+    .about-points__tier {
+        padding: 10px 0;
+        font-weight: 800;
+        font-size: 16px;
+        text-align: left;
+    }
+
+    .about-points__tier-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .about-points__swatch {
+        flex: none;
+        width: 26px;
+        height: 32px;
+        margin-right: 4px;
+        border-radius: 2px;
+        box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 6px var(--about-paper);
+    }
+
+    .about-points__swatch--bronze {
+        background: var(--about-bronze);
+    }
+
+    .about-points__swatch--silver {
+        background: var(--about-silver);
+    }
+
+    .about-points__swatch--gold {
+        background: var(--about-gold);
+    }
+
+    .about-points__swatch--platinum {
+        background: var(--about-platinum);
+    }
+
+    .about-points__value {
+        padding: 10px 0;
+        font-family: var(--about-titan);
+        font-size: 22px;
+        text-align: right;
+    }
+
+    .about-points__notes {
+        display: grid;
+        gap: 6px;
+        margin-top: 8px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--about-soft);
+    }
+
+    .about-more {
+        display: grid;
+        gap: 40px;
+        padding: 44px 16px 0;
+    }
+
+    .about-follow,
+    .about-credits {
+        display: grid;
+        align-content: start;
+        gap: 12px;
+    }
+
+    .about-follow > .about-heading,
+    .about-credits > .about-heading {
+        margin: 0 4px 4px;
+    }
+
+    .about-follow__list,
+    .about-credits__list {
+        display: grid;
+        gap: 12px;
+    }
+
+    .about-follow__link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 52px;
+        padding: 0 16px;
+        color: var(--about-charcoal);
+        text-decoration: none;
+        background: var(--about-paper);
+        border-radius: 8px;
+        box-shadow: 0 2px 0 rgba(42, 39, 36, 0.1);
+    }
+
+    .about-follow__link:hover {
+        background: var(--about-cream);
+    }
+
+    .about-follow__name {
+        font-weight: 800;
+        font-size: 16px;
+    }
+
+    .about-follow__handle {
+        font-size: 13px;
+        color: var(--about-soft);
+    }
+
+    .about-credit {
+        display: grid;
+        align-content: start;
+        gap: 6px;
+        padding: 16px 18px;
+        background: var(--about-paper);
+        border-radius: 8px;
+        box-shadow: 0 2px 0 rgba(42, 39, 36, 0.1);
+    }
+
+    .about-credit__name {
+        font-family: var(--about-titan);
+        font-size: 19px;
+        line-height: 1.1;
+        color: var(--about-charcoal);
+        text-decoration: none;
+        justify-self: start;
+    }
+
+    .about-credit__name:hover {
+        color: var(--about-red);
+    }
+
+    .about-credit__use {
+        font-size: 15px;
+        line-height: 1.45;
+        color: var(--about-soft);
+    }
+
+    .about-credit__licence {
+        justify-self: start;
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    .about-closing {
+        display: grid;
+        gap: 22px;
+        padding: 40px 16px 48px;
+    }
+
+    .about-disclaimer {
+        display: grid;
+        justify-items: start;
+        gap: 10px;
+        padding: 18px;
+        border: 2px dashed var(--about-dash);
+        border-radius: 8px;
+    }
+
+    .about-disclaimer__badge {
+        padding: 5px 9px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--about-light);
+        background: var(--about-red);
+        border-radius: 4px;
+    }
+
+    .about-disclaimer__text {
+        font-size: 15px;
+        line-height: 1.55;
+    }
+
+    .about-closing__contact {
+        margin: 0 4px;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    .about-closing__link {
+        font-weight: 800;
+    }
+
+    @media (width >= 80rem) {
+        .about-footprints {
+            top: 30px;
+            width: 680px;
+        }
+
+        .about-eyebrow {
+            font-size: 14px;
+        }
+
+        .about-heading {
+            font-size: 48px;
+        }
+
+        .about-heading--small {
+            font-size: 40px;
+        }
+
+        .about-hero {
+            grid-template-columns: minmax(0, 1fr) 400px;
+            align-items: center;
+            gap: 96px;
+            padding: 88px var(--site-gutter) 96px;
+        }
+
+        .about-hero__text {
+            gap: 22px;
+        }
+
+        .about-hero__title {
+            font-size: 72px;
+            line-height: 1;
+        }
+
+        .about-hero__lead {
+            max-width: 640px;
+            font-size: 21px;
+        }
+
+        .about-polaroid {
+            position: relative;
+            display: block;
+        }
+
+        .about-polaroid__backing {
+            position: absolute;
+            inset: 18px -14px -14px 18px;
+            background: var(--about-cream);
+            border-radius: 6px;
+            transform: rotate(3deg);
+        }
+
+        .about-polaroid__photo {
+            position: relative;
+            padding: 14px 14px 52px;
+            background: var(--about-paper);
+            border-radius: 6px;
+            box-shadow:
+                0 2px 0 rgba(42, 39, 36, 0.1),
+                0 6px 14px rgba(42, 39, 36, 0.1);
+            transform: rotate(-1.5deg);
+        }
+
+        .about-polaroid__picture {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 1;
+            background: var(--about-charcoal);
+            border-radius: 2px;
+        }
+
+        .about-polaroid__label {
+            display: block;
+            width: 78%;
+            height: auto;
+        }
+
+        .about-polaroid__caption {
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            font-family: var(--about-shantell);
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--about-soft);
+        }
+
+        .about-steps {
+            gap: 36px;
+            padding: 0 var(--site-gutter) 104px;
+        }
+
+        .about-steps > .about-heading {
+            margin: 0;
+        }
+
+        .about-steps__list {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 28px;
+        }
+
+        .about-step {
+            grid-template-columns: none;
+            align-content: start;
+            gap: 14px;
+            padding: 34px 26px 30px;
+            box-shadow:
+                0 2px 0 rgba(42, 39, 36, 0.1),
+                0 4px 10px rgba(42, 39, 36, 0.07);
+        }
+
+        .about-step:nth-child(4n + 1) {
+            transform: rotate(-0.8deg);
+        }
+
+        .about-step:nth-child(4n + 2) {
+            transform: rotate(0.6deg);
+        }
+
+        .about-step:nth-child(4n + 3) {
+            transform: rotate(-0.4deg);
+        }
+
+        .about-step:nth-child(4n + 4) {
+            transform: rotate(0.9deg);
+        }
+
+        .about-step__number {
+            width: 52px;
+            height: 52px;
+            font-size: 24px;
+            box-shadow:
+                inset 0 0 0 2px var(--about-charcoal),
+                0 2px 0 rgba(42, 39, 36, 0.15);
+        }
+
+        .about-step__body {
+            gap: 14px;
+        }
+
+        .about-step__title {
+            font-size: 24px;
+            line-height: 1.08;
+        }
+
+        .about-step__text {
+            font-size: 17px;
+            line-height: 1.55;
+        }
+
+        .about-score {
+            grid-template-columns: minmax(0, 1fr) 520px;
+            align-items: start;
+            gap: 88px;
+            padding: 96px var(--site-gutter);
+        }
+
+        .about-score__rules {
+            gap: 22px;
+        }
+
+        .about-score__rules > .about-eyebrow,
+        .about-score__rules > .about-heading {
+            margin: 0;
+        }
+
+        .about-rules {
+            margin-top: 8px;
+        }
+
+        .about-rule {
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: center;
+            gap: 16px;
+            padding: 18px 22px;
+        }
+
+        .about-rule__badge {
+            min-width: 96px;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .about-rule__text {
+            font-size: 18px;
+        }
+
+        .about-points {
+            gap: 6px;
+            padding: 30px 32px;
+            box-shadow:
+                0 2px 0 rgba(42, 39, 36, 0.1),
+                0 4px 10px rgba(42, 39, 36, 0.07);
+        }
+
+        .about-points__head {
+            padding-bottom: 12px;
+        }
+
+        .about-points__title {
+            font-size: 24px;
+        }
+
+        .about-points__by {
+            display: inline;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--about-soft);
+        }
+
+        .about-points__tier {
+            padding: 14px 0;
+            font-size: 19px;
+        }
+
+        .about-points__tier-label {
+            gap: 16px;
+        }
+
+        .about-points__swatch {
+            width: 36px;
+            height: 44px;
+            margin-right: 8px;
+            border-radius: 3px;
+            box-shadow: inset 0 0 0 6px transparent, inset 0 0 0 8px var(--about-paper);
+        }
+
+        .about-points__value {
+            padding: 14px 0;
+            font-size: 28px;
+        }
+
+        .about-points__notes {
+            gap: 6px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .about-more {
+            grid-template-columns: 400px minmax(0, 1fr);
+            align-items: start;
+            gap: 88px;
+            padding: 96px var(--site-gutter);
+        }
+
+        .about-more--credits-only {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .about-follow,
+        .about-credits {
+            gap: 20px;
+        }
+
+        .about-follow > .about-heading,
+        .about-credits > .about-heading {
+            margin: 0;
+        }
+
+        .about-follow__list {
+            gap: 10px;
+        }
+
+        .about-follow__link {
+            min-height: 0;
+            padding: 14px 18px;
+        }
+
+        .about-follow__name {
+            font-size: 18px;
+        }
+
+        .about-follow__handle {
+            font-size: 15px;
+        }
+
+        .about-credits__list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .about-credit {
+            gap: 8px;
+            padding: 22px 24px;
+        }
+
+        .about-credit__name {
+            font-size: 22px;
+        }
+
+        .about-credit__use {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .about-credit__licence {
+            font-size: 15px;
+        }
+
+        .about-closing {
+            gap: 28px;
+            padding: 0 var(--site-gutter) 104px;
+        }
+
+        .about-disclaimer {
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: center;
+            justify-items: stretch;
+            gap: 24px;
+            padding: 28px 32px;
+        }
+
+        .about-disclaimer__badge {
+            justify-self: start;
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+
+        .about-disclaimer__text {
+            font-size: 18px;
+        }
+
+        .about-closing__contact {
+            margin: 0;
+            font-size: 20px;
         }
     }
 }

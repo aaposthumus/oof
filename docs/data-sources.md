@@ -9,7 +9,7 @@ Credit lines for posts live in config (`attribution` in `config/jolpica.php`,
 
 | Source | Used for | Licence / terms | Credit on posts | Commercial use |
 |---|---|---|---|---|
-| Jolpica-F1 | Results, qualifying, grids, standings, laps since 1950 | Code Apache-2.0; data terms in its TERMS.md (not read: HTTP 503) | `Data: Jolpica-F1` | Not verified |
+| Jolpica-F1 | Results, qualifying, grids, standings, laps since 1950 | Data CC BY-NC-SA 4.0 (TERMS.md); code Apache-2.0 | `Data: Jolpica-F1` | **No, without a licence from Jolpica** |
 | OpenF1 | Session data from 2023: laps, stints, weather, race control, starting grid | CC BY-NC-SA 4.0, "non-commercial fan engagement" | `Data: OpenF1` (not required, appreciated) | **No, without a licence from OpenF1** |
 | MET Norway Locationforecast | Forecast for the race start | NLOD 2.0 and CC BY 4.0 | `Weather forecast: MET Norway` | Yes, free |
 | ARIS dataset | Pirelli tyre nominations 2023 to 2026 R14 | MIT | Copyright notice kept with the data | Yes |
@@ -21,10 +21,15 @@ Credit lines for posts live in config (`attribution` in `config/jolpica.php`,
 
 - **What:** the Ergast-compatible F1 history API, https://api.jolpi.ca/ergast/f1
   (`app/Jolpica`, `config/jolpica.php`).
-- **Licence:** the code is Apache-2.0 (https://github.com/jolpica/jolpica-f1).
-  The API's terms of use are in
-  https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md, which returned
-  HTTP 503 when checked; read it before commercial use.
+- **Licence:** the data is CC BY-NC-SA 4.0. The API's terms of use
+  (https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md, last updated
+  5 December 2026, read on 15 December 2026) say: "The data is licensed
+  under Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+  International (CC BY-NC-SA 4.0)." The API is free for non-commercial use;
+  commercial use needs a licence from Jolpica (admin@jolpi.ca), and reselling
+  the data without written consent and a commercial licence is prohibited.
+  Jolpica may change these terms. The code is Apache-2.0
+  (https://github.com/jolpica/jolpica-f1).
 - **Credit:** `Data: Jolpica-F1`.
 - **Limits:** a custom User-Agent; about 4 requests a second and 500 an hour.
 
