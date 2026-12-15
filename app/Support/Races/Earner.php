@@ -11,7 +11,10 @@ use App\Models\AchievementAward;
  */
 class Earner
 {
-    private const string NEUTRAL_COLOUR = '#5e564d';
+    /**
+     * For an earner whose team has no colour.
+     */
+    public const string NEUTRAL_COLOUR = '#5e564d';
 
     public function __construct(
         public readonly string $key,
@@ -23,7 +26,7 @@ class Earner
 
     public static function of(AchievementAward $award): self
     {
-        $colour = $award->seasonTeam?->primary_colour ?? self::NEUTRAL_COLOUR;
+        $colour = $award->seasonTeam?->colour() ?? self::NEUTRAL_COLOUR;
 
         return match ($award->recipient_type) {
             RecipientType::Team => new self(

@@ -3,6 +3,7 @@
 namespace App\Support\Races;
 
 use App\Models\AchievementAward;
+use App\Models\DriverEntry;
 use App\Models\OofscoreStanding;
 use App\Models\Round;
 use Illuminate\Support\Collection;
@@ -39,12 +40,26 @@ class WeekendLeaderboard
             ? collect()
             : OofscoreStanding::query()->where('round_id', $previousRoundId)->pluck('points', 'driver_id');
 
+        $entries = DriverEntry::query()
+            ->whereIn('race_session_id', $round->raceSessions()->select('id'))
+            ->whereIn('driver_id', $after->pluck('driver_id'))
+            ->with('seasonTeam')
+            ->get()
+            ->keyBy('driver_id');
+
         return $after
-            ->map(function (OofscoreStanding $standing) use ($before, $roundAwards, $round): array {
+            ->map(function (OofscoreStanding $standing) use ($before, $roundAwards, $round, $entries): array {
                 $award = $roundAwards->first(fn (AchievementAward $award): bool => $award->driver_id === $standing->driver_id);
+                $entry = $entries->get($standing->driver_id);
                 $earner = $award !== null
                     ? Earner::of($award)
-                    : new Earner('driver:'.$standing->driver_id, PublicNickname::for($standing->driver, $round->date), $standing->driver->permanent_number, '#5e564d', Artwork::driverHeadshot($standing->driver));
+                    : new Earner(
+                        'driver:'.$standing->driver_id,
+                        PublicNickname::for($standing->driver, $round->date),
+                        $entry?->car_number ?? $standing->driver->permanent_number,
+                        $entry?->seasonTeam?->colour() ?? Earner::NEUTRAL_COLOUR,
+                        Artwork::driverHeadshot($standing->driver),
+                    );
 
                 return ['earner' => $earner, 'points' => round((float) $standing->points - (float) ($before[$standing->driver_id] ?? 0), 2)];
             })

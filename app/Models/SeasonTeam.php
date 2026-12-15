@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\RecipientType;
+use App\Support\TeamColour;
 use Database\Factories\SeasonTeamFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['season_id', 'team_id', 'jolpica_constructor_id', 'name', 'nationality', 'primary_colour', 'secondary_colour'])]
+#[Fillable(['season_id', 'team_id', 'jolpica_constructor_id', 'name', 'nationality', 'colour_override', 'openf1_colour', 'secondary_colour'])]
 class SeasonTeam extends Model
 {
     /** @use HasFactory<SeasonTeamFactory> */
@@ -30,6 +31,15 @@ class SeasonTeam extends Model
     public function team(): BelongsTo
     {
         return $this->belongsTo(Team::class);
+    }
+
+    /**
+     * The team's colour this season: the colour set by hand, else OpenF1's
+     * colour muted to the paper palette, else null.
+     */
+    public function colour(): ?string
+    {
+        return $this->colour_override ?? ($this->openf1_colour === null ? null : TeamColour::mute($this->openf1_colour));
     }
 
     /**

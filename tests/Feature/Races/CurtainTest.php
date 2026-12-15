@@ -40,7 +40,7 @@ class CurtainTest extends TestCase
         $this->assertTrue(FlagWaver::isRevealed($weekend, CarbonImmutable::parse('2027-05-30 16:20:00', 'UTC')));
     }
 
-    public function test_closed_curtain_shows_only_the_flag_on_its_pole(): void
+    public function test_closed_curtain_hides_the_flag_waver(): void
     {
         $this->weekend(2027, 8, '2027-05-30');
         $this->travelTo('2027-05-30 17:00:00');
@@ -48,7 +48,6 @@ class CurtainTest extends TestCase
         $response = $this->get('/races/2027/monaco')->assertOk();
 
         $response->assertSee('<div class="curtain-stage" data-curtain>', false);
-        $response->assertSee('curtain-stage__flag', false);
         $response->assertDontSee('curtain-stage__reveal', false);
         $response->assertSee('Revealed after the race.');
     }

@@ -10,6 +10,7 @@ use App\Models\RawResponse;
 use App\Models\Round;
 use App\Models\Season;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -119,6 +120,39 @@ class ImporterTest extends TestCase
         app(Importer::class)->import([2026]);
 
         $this->assertSame(2, $this->requestsTo('2026/1/driverstandings.json'));
+    }
+
+    public function test_season_list_is_fetched_daily_until_it_lists_next_season(): void
+    {
+        $this->travelTo('2026-12-10 12:00:00');
+        $this->fakeJolpica([2026 => [1 => '2026-03-08']]);
+
+        app(Importer::class)->import();
+        $this->travelTo('2026-12-10 18:00:00');
+        app(Importer::class)->import();
+        $this->assertSame(1, $this->requestsTo('seasons.json'));
+
+        // Jolpica publishes the 2027 calendar; a fresh fake, so the requests below are counted afresh.
+        $this->travelTo('2026-12-11 13:00:00');
+        Http::swap(new Factory);
+        $this->fakeJolpica([2026 => [1 => '2026-03-08'], 2027 => [1 => '2027-03-07', 2 => '2027-03-21']]);
+        app(Importer::class)->import();
+
+        $this->assertSame(1, $this->requestsTo('seasons.json'));
+        $this->assertSame(1, $this->requestsTo('2027/races.json'));
+        $this->assertCount(2, RawResponse::firstWhere('request_key', 'jolpica:races:2027:-:0')->payload['MRData']['RaceTable']['Races']);
+    }
+
+    public function test_season_list_that_lists_next_season_is_final_for_the_year(): void
+    {
+        $this->travelTo('2026-12-10 12:00:00');
+        $this->fakeJolpica([2026 => [1 => '2026-03-08'], 2027 => [1 => '2027-03-07']]);
+
+        app(Importer::class)->import();
+        $this->travelTo('2026-12-20 12:00:00');
+        app(Importer::class)->import();
+
+        $this->assertSame(1, $this->requestsTo('seasons.json'));
     }
 
     public function test_does_not_request_rounds_that_have_not_taken_place(): void

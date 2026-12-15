@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Seasons;
 
 use App\Filament\Resources\Seasons\Pages\ListSeasons;
 use App\Filament\Resources\Seasons\Pages\ViewSeason;
+use App\Filament\Resources\Seasons\RelationManagers\TeamsRelationManager;
 use App\Filament\Resources\Seasons\Schemas\SeasonInfolist;
 use App\Filament\Resources\Seasons\Tables\SeasonsTable;
 use App\Models\Season;
@@ -17,7 +18,7 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Who won each season's awards. Read-only, except for the season award given
- * by hand (Fastest Food), awarded on a season's page.
+ * by hand (Fastest Food), awarded on a season's page, and the teams' colours.
  */
 class SeasonResource extends Resource
 {
@@ -45,6 +46,13 @@ class SeasonResource extends Resource
     public static function canCreate(): bool
     {
         return false;
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            TeamsRelationManager::class,
+        ];
     }
 
     public static function getPages(): array

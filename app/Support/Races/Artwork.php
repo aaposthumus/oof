@@ -34,11 +34,6 @@ class Artwork
         return self::image('flag-wavers', self::circuitName($round->circuit), 'flag-waver · '.TrackTime::place($round), 'The '.TrackTime::place($round).' flag-waver');
     }
 
-    public static function flagOnPole(Round $round): ArtImage
-    {
-        return self::image('flag-wavers', self::circuitName($round->circuit).'--flag', 'flag on its pole · '.TrackTime::place($round), '');
-    }
-
     public static function driverHeadshot(Driver $driver): ArtImage
     {
         return self::image('headshots', str_replace('_', '-', $driver->jolpica_driver_id), 'headshot', '');

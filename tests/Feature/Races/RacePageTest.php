@@ -7,9 +7,11 @@ use App\Enums\AwardStatus;
 use App\Enums\SessionType;
 use App\Models\Achievement;
 use App\Models\Driver;
+use App\Models\DriverEntry;
 use App\Models\DriverNickname;
 use App\Models\OofscoreStanding;
 use App\Models\Round;
+use App\Models\SeasonTeam;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\Concerns\BuildsRaceWeekends;
 use Tests\TestCase;
@@ -147,5 +149,32 @@ class RacePageTest extends TestCase
         $response->assertSeeInOrder(['Weekend leaderboard', '+60', '+50', '+40', '+30', '+20']);
         $response->assertDontSee('<span class="leader-row__points">+10</span>', false);
         $response->assertSee('Season leaderboard →');
+    }
+
+    public function test_headshot_rings_take_the_team_colour(): void
+    {
+        $byHand = $this->stampFor(Achievement::factory()->create(), $this->monaco);
+        $byHand->seasonTeam->update(['colour_override' => '#DC0000', 'openf1_colour' => '#ED1131']);
+        $fromOpenF1 = $this->stampFor(Achievement::factory()->create(), $this->monaco);
+        $fromOpenF1->seasonTeam->update(['openf1_colour' => '#00D7B6']);
+        $this->travelTo('2027-06-01');
+
+        $response = $this->get('/races/2027/monaco')->assertOk();
+
+        $response->assertSee('style="--headshot-ring: #DC0000"', false);
+        $response->assertSee('style="--headshot-ring: #16dbbd"', false);
+    }
+
+    public function test_leaderboard_bars_take_the_team_colour_of_the_weekend(): void
+    {
+        $driver = Driver::factory()->create();
+        $team = SeasonTeam::factory()->create(['season_id' => $this->monaco->season_id, 'colour_override' => '#FF8000']);
+        DriverEntry::factory()->for($this->sessionOf($this->monaco, SessionType::Race))->create(['driver_id' => $driver->id, 'season_team_id' => $team->id, 'car_number' => 4]);
+        OofscoreStanding::factory()->create(['season_id' => $this->monaco->season_id, 'round_id' => $this->monaco->id, 'driver_id' => $driver->id, 'points' => 40]);
+        $this->travelTo('2027-06-01');
+
+        $response = $this->get('/races/2027/monaco')->assertOk();
+
+        $response->assertSee('<li class="leader-row" style="--leader-colour: #FF8000">', false);
     }
 }

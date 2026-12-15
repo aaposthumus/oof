@@ -189,6 +189,17 @@ class DriverMatcherTest extends TestCase
         $this->assertSame('Cadillac', $herta->team_name);
     }
 
+    public function test_stores_the_matched_teams_openf1_colour(): void
+    {
+        $this->austinRace();
+        $this->normalizeOpenF1(DriversNormalizer::class, 'drivers_11389');
+
+        $practice = RaceSession::firstWhere('openf1_session_key', 11389);
+        $mclaren = OpenF1SessionDriver::where('race_session_id', $practice->id)->where('team_name', 'McLaren')->whereNotNull('season_team_id')->firstOrFail()->seasonTeam;
+
+        $this->assertSame('#F47600', $mclaren->openf1_colour);
+    }
+
     public function test_creates_a_qualifying_entry_jolpica_lacks_with_the_team_of_the_race_entry(): void
     {
         $race = $this->austinRace();

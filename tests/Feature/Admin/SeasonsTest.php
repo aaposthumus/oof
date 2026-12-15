@@ -10,6 +10,7 @@ use App\Filament\Resources\OofscoreStandings\OofscoreStandingResource;
 use App\Filament\Resources\OofscoreStandings\Pages\ListOofscoreStandings;
 use App\Filament\Resources\Seasons\Pages\ListSeasons;
 use App\Filament\Resources\Seasons\Pages\ViewSeason;
+use App\Filament\Resources\Seasons\RelationManagers\TeamsRelationManager;
 use App\Filament\Resources\Seasons\SeasonResource;
 use App\Models\Achievement;
 use App\Models\AchievementAward;
@@ -186,6 +187,38 @@ class SeasonsTest extends TestCase
             ->test(ListOofscoreStandings::class)
             ->assertCanSeeTableRecords([$earlier])
             ->assertCanNotSeeTableRecords([$later]);
+    }
+
+    public function test_season_page_lists_team_colours_and_sets_one_by_hand(): void
+    {
+        $season = $this->round(2026, 1)->season;
+        $ferrari = SeasonTeam::factory()->for($season)->create(['name' => 'Ferrari', 'openf1_colour' => '#ED1131']);
+        $mclaren = SeasonTeam::factory()->for($season)->create(['name' => 'McLaren', 'openf1_colour' => '#F47600', 'colour_override' => '#FF8000']);
+        $elsewhere = SeasonTeam::factory()->create(['name' => 'Elsewhere']);
+
+        Livewire::test(TeamsRelationManager::class, ['ownerRecord' => $season, 'pageClass' => ViewSeason::class])
+            ->assertCanSeeTableRecords([$ferrari, $mclaren], inOrder: true)
+            ->assertCanNotSeeTableRecords([$elsewhere])
+            ->assertTableColumnStateSet('shown', '#de3a52', $ferrari)
+            ->assertTableColumnStateSet('shown', '#FF8000', $mclaren)
+            ->callTableAction('edit', $ferrari, ['colour_override' => '#dc0000'])
+            ->assertHasNoTableActionErrors()
+            ->callTableAction('edit', $mclaren, ['colour_override' => null])
+            ->assertHasNoTableActionErrors();
+
+        $this->assertSame('#DC0000', $ferrari->refresh()->colour_override);
+        $this->assertNull($mclaren->refresh()->colour_override);
+        $this->assertSame('#DC0000', $ferrari->colour());
+    }
+
+    public function test_a_colour_set_by_hand_must_be_a_hex_colour(): void
+    {
+        $season = $this->round(2026, 1)->season;
+        $team = SeasonTeam::factory()->for($season)->create(['name' => 'Ferrari']);
+
+        Livewire::test(TeamsRelationManager::class, ['ownerRecord' => $season, 'pageClass' => ViewSeason::class])
+            ->callTableAction('edit', $team, ['colour_override' => 'red'])
+            ->assertHasTableActionErrors(['colour_override']);
     }
 
     public function test_the_dropdown_goes_to_another_season(): void

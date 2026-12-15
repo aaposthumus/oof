@@ -51,7 +51,7 @@ class Importer
         $this->onFetch = $onFetch;
         $this->report = ['fetched' => 0, 'skipped' => 0, 'planned' => 0];
 
-        $seasonPages = $this->ensureAllPages(new JolpicaRequest('seasons'), now()->startOfYear());
+        $seasonPages = $this->ensureAllPages(new JolpicaRequest('seasons'), fn (RawResponse $stored) => $this->seasonListFinalSince($stored));
         $years = $years ?: $this->listedSeasons($seasonPages);
 
         $schedules = [];
@@ -193,7 +193,7 @@ class Importer
      * @param  list<RawResponse>  $pages
      * @return list<int>
      */
-    private function listedSeasons(array $pages): array
+    private function listedSeasons(array $pages, bool $fallback = true): array
     {
         $years = [];
 
@@ -203,8 +203,26 @@ class Importer
             }
         }
 
+        if (! $fallback) {
+            return $years;
+        }
+
         // A dry run before the first import has no stored season list to go by.
         return $years ?: range(config('jolpica.first_season'), now()->year);
+    }
+
+    /**
+     * The season list is final for the year once it lists next season, so
+     * a new calendar is picked up as soon as Jolpica publishes it (it lists
+     * a season once its schedule is in). Until then it is fetched again
+     * once a day. A page without next season (on a list longer than one
+     * page, every page but the last) is fetched again daily too.
+     */
+    private function seasonListFinalSince(RawResponse $stored): CarbonImmutable
+    {
+        $listsNextSeason = in_array(now()->year + 1, $this->listedSeasons([$stored], fallback: false), true);
+
+        return $listsNextSeason ? now()->startOfYear()->toImmutable() : now()->subDay()->toImmutable();
     }
 
     private function finalSince(CarbonInterface $raceDate): CarbonImmutable

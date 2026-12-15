@@ -9,12 +9,14 @@ use App\Normalizers\Normalizer;
 use App\Normalizers\OpenF1\Support\DriverMatcher;
 use App\Normalizers\OpenF1\Support\OpenF1Resolver;
 use App\Normalizers\OpenF1\Support\SessionEntryLinker;
+use App\Support\TeamColour;
 use Illuminate\Support\Facades\Log;
 
 /**
  * Records the cars of an OpenF1 session and matches each to a driver, team
  * and driver entry. Unmatched cars are kept with what OpenF1 says about them,
- * and the session's other OpenF1 rows are linked to the matched entries.
+ * and the session's other OpenF1 rows are linked to the matched entries. The
+ * matched teams' OpenF1 colours are brought up to date (TeamColour).
  */
 class DriversNormalizer implements Normalizer
 {
@@ -42,10 +44,15 @@ class DriversNormalizer implements Normalizer
         }
 
         $numbers = [];
+        $seasonTeamIds = [];
 
         foreach ($payload as $row) {
             $match = $this->matcher->match($session, $row);
             $numbers[] = (int) $row['driver_number'];
+
+            if ($match->seasonTeam !== null) {
+                $seasonTeamIds[] = $match->seasonTeam->id;
+            }
 
             OpenF1SessionDriver::updateOrCreate(['race_session_id' => $session->id, 'driver_number' => $row['driver_number']], [
                 'name_acronym' => $row['name_acronym'] ?? null,
@@ -71,6 +78,8 @@ class DriversNormalizer implements Normalizer
         OpenF1SessionDriver::where('race_session_id', $session->id)->whereNotIn('driver_number', $numbers)->delete();
 
         $this->linker->relink($session);
+
+        TeamColour::syncFromOpenF1(array_values(array_unique($seasonTeamIds)));
     }
 
     /**

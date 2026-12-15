@@ -115,10 +115,6 @@
                             <span class="curtain-stage__reveal">
                                 <x-art :image="$flagWaver['image']" :width="800" sizes="(width >= 80rem) 560px, 90vw" class="curtain-stage__image" />
                             </span>
-                        @else
-                            <span class="curtain-stage__flag">
-                                <x-art :image="$flagWaver['flag']" :width="240" alt="" class="curtain-stage__flag-image" />
-                            </span>
                         @endif
                         <span class="curtain-stage__rod" aria-hidden="true"></span>
                         <span class="curtain curtain--left" aria-hidden="true"></span>

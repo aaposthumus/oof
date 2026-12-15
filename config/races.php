@@ -61,7 +61,6 @@ return [
     |   backdrops/<circuit>.png         circuit backdrop (polaroids, hero)
     |   dioramas/<circuit>.png          track diorama
     |   flag-wavers/<circuit>.png       the flag-waver, revealed after the race
-    |   flag-wavers/<circuit>--flag.png the flag on its pole, above the curtain
     |   headshots/<driver>.png          driver headshot (round frame)
     |   headshots/team--<team>.png      team headshot, for team stamps
     |   headshots/safety-car.png        the Safety Car's headshot
