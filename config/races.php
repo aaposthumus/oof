@@ -1,0 +1,122 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Seasons
+    |--------------------------------------------------------------------------
+    |
+    | /races shows the current season; /races/{year} the archive seasons from
+    | first_archive_season up to the one before the current season. Earlier
+    | seasons give a 404 (the OOFscore counts from 2023).
+    |
+    | A stamp not yet unlocked in the current season shows as a lock on the
+    | archive pages (no name, no art).
+    |
+    */
+
+    'current_season' => (int) env('OOF_CURRENT_SEASON', 2027),
+
+    'first_archive_season' => 2023,
+
+    /*
+    | The headline and intro of the Races page, written once per season.
+    */
+
+    'seasons' => [
+        2027 => ['headline' => 'Twenty-four weekends, one glue stick.', 'intro' => 'Each finished round has its own page with every stamp earned that weekend.'],
+        2026 => ['headline' => 'Twenty-three weekends, one glue stick.', 'intro' => 'Each finished round has its own page with every stamp earned that weekend.'],
+        2025 => ['headline' => 'Twenty-four weekends, one glue stick.', 'intro' => 'Each finished round has its own page with every stamp earned that weekend.'],
+        2024 => ['headline' => 'Twenty-four weekends, one glue stick.', 'intro' => 'Each finished round has its own page with every stamp earned that weekend.'],
+        2023 => ['headline' => 'Twenty-two weekends, one glue stick.', 'intro' => 'Each finished round has its own page with every stamp earned that weekend.'],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Flag-waver
+    |--------------------------------------------------------------------------
+    |
+    | The curtain opens when the round's flag-waver post is published
+    | (rounds.flag_waver_posted_at); without one, this many hours after the
+    | race ends. names: the flag-waver's name per circuit (Jolpica circuitId),
+    | shown on its label once revealed; none yet.
+    |
+    */
+
+    'flag_waver' => [
+        'reveal_after_hours' => 2,
+        'names' => [],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Artwork
+    |--------------------------------------------------------------------------
+    |
+    | Images are looked up by name under this folder; a missing one shows a
+    | placeholder in the same frame. Served resized as WebP (widths below),
+    | cached under cache_path.
+    |
+    |   backdrops/<circuit>.png         circuit backdrop (polaroids, hero)
+    |   dioramas/<circuit>.png          track diorama
+    |   flag-wavers/<circuit>.png       the flag-waver, revealed after the race
+    |   flag-wavers/<circuit>--flag.png the flag on its pole, above the curtain
+    |   headshots/<driver>.png          driver headshot (round frame)
+    |   headshots/team--<team>.png      team headshot, for team stamps
+    |   headshots/safety-car.png        the Safety Car's headshot
+    |
+    | <circuit> is the Jolpica circuitId and <driver> the Jolpica driverId,
+    | in kebab case (albert_park: albert-park); <team> is the team's slug.
+    |
+    */
+
+    'art_path' => resource_path('images/origami'),
+
+    'art_cache_path' => storage_path('app/private/art'),
+
+    'art_widths' => [120, 240, 480, 800, 1280],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Track time zones
+    |--------------------------------------------------------------------------
+    |
+    | Per Jolpica circuitId, for the no-JavaScript fallback ("15:00 local
+    | time, Monaco"). A circuit missing here falls back to UTC.
+    |
+    */
+
+    'circuit_timezones' => [
+        'albert_park' => 'Australia/Melbourne',
+        'americas' => 'America/Chicago',
+        'bahrain' => 'Asia/Bahrain',
+        'baku' => 'Asia/Baku',
+        'catalunya' => 'Europe/Madrid',
+        'hungaroring' => 'Europe/Budapest',
+        'imola' => 'Europe/Rome',
+        'interlagos' => 'America/Sao_Paulo',
+        'istanbul' => 'Europe/Istanbul',
+        'jeddah' => 'Asia/Riyadh',
+        'losail' => 'Asia/Qatar',
+        'madring' => 'Europe/Madrid',
+        'marina_bay' => 'Asia/Singapore',
+        'miami' => 'America/New_York',
+        'monaco' => 'Europe/Monaco',
+        'monza' => 'Europe/Rome',
+        'portimao' => 'Europe/Lisbon',
+        'red_bull_ring' => 'Europe/Vienna',
+        'ricard' => 'Europe/Paris',
+        'rodriguez' => 'America/Mexico_City',
+        'sepang' => 'Asia/Kuala_Lumpur',
+        'shanghai' => 'Asia/Shanghai',
+        'silverstone' => 'Europe/London',
+        'spa' => 'Europe/Brussels',
+        'suzuka' => 'Asia/Tokyo',
+        'vegas' => 'America/Los_Angeles',
+        'villeneuve' => 'America/Toronto',
+        'yas_marina' => 'Asia/Dubai',
+        'zandvoort' => 'Europe/Amsterdam',
+    ],
+
+];

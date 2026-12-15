@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * never derived from the circuit it was held at. A round can be excluded
  * from OOF Classics by hand (is_excluded_from_classics).
  */
-#[Fillable(['season_id', 'round_number', 'circuit_id', 'name', 'short_name', 'country_name', 'country_code', 'jolpica_race_name', 'openf1_meeting_key', 'date', 'time', 'wikipedia_url', 'is_excluded_from_classics'])]
+#[Fillable(['season_id', 'round_number', 'circuit_id', 'name', 'short_name', 'country_name', 'country_code', 'jolpica_race_name', 'openf1_meeting_key', 'date', 'time', 'wikipedia_url', 'is_excluded_from_classics', 'flag_waver_posted_at'])]
 class Round extends Model
 {
     /** @use HasFactory<RoundFactory> */
@@ -31,6 +31,7 @@ class Round extends Model
         return [
             'date' => 'date',
             'is_excluded_from_classics' => 'boolean',
+            'flag_waver_posted_at' => 'datetime',
         ];
     }
 

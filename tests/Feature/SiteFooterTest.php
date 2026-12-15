@@ -28,7 +28,7 @@ class SiteFooterTest extends TestCase
         $this->assertStringNotContainsString('facebook.com', $html);
         $this->assertStringNotContainsString('TikTok', $html);
         $this->assertStringNotContainsString('YouTube', $html);
-        $this->assertSame(2, substr_count($html, 'class="site-footer__social-link"'));
+        $this->assertSame(2, substr_count($html, 'class="site-footer__social-link site-footer__social-link--'));
     }
 
     public function test_enabled_social_links_keep_their_configured_order_and_open_in_a_new_tab(): void
@@ -43,7 +43,7 @@ class SiteFooterTest extends TestCase
 
         $html = Blade::render('<x-site-footer />');
 
-        preg_match_all('/<a [^>]*class="site-footer__social-link"[^>]*>([^<]+)<\/a>/', $html, $links);
+        preg_match_all('/<a [^>]*class="site-footer__social-link [^"]*"[^>]*>([^<]+)<\/a>/', $html, $links);
 
         $this->assertSame(['Instagram', 'TikTok', 'Threads'], $links[1]);
 
@@ -69,5 +69,28 @@ class SiteFooterTest extends TestCase
         $this->assertStringContainsString('href="'.url('/privacy').'" class="site-footer__legal-link">Privacy', $html);
         $this->assertStringContainsString('href="'.url('/contact').'" class="site-footer__legal-link">Contact', $html);
         $this->assertStringContainsString('href="#" class="site-footer__legal-link">Cookie settings', $html);
+    }
+
+    public function test_social_buttons_carry_their_platform_colour(): void
+    {
+        $html = Blade::render('<x-site-footer />');
+
+        $this->assertStringContainsString('class="site-footer__social-link site-footer__social-link--instagram"', $html);
+        $this->assertStringContainsString('class="site-footer__social-link site-footer__social-link--threads"', $html);
+
+        $css = file_get_contents(resource_path('css/app.css'));
+
+        foreach (['instagram', 'facebook', 'threads', 'youtube'] as $platform) {
+            $this->assertMatchesRegularExpression('/\.site-footer__social-link--'.$platform.' \{[^}]*background: var\(--social-'.$platform.'\)/', $css);
+        }
+    }
+
+    public function test_logo_goes_to_the_home_page_before_launch_and_to_the_root_once_live(): void
+    {
+        config(['oof.site_live' => false]);
+        $this->assertStringContainsString('<a href="'.route('home-page').'" class="site-footer__home">', Blade::render('<x-site-footer />'));
+
+        config(['oof.site_live' => true]);
+        $this->assertStringContainsString('<a href="'.url('/').'" class="site-footer__home">', Blade::render('<x-site-footer />'));
     }
 }

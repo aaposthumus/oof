@@ -3,7 +3,7 @@
     <div class="site-footer__stripes" aria-hidden="true"></div>
 
     <div class="site-footer__content">
-        <a href="{{ url('/') }}" class="site-footer__home">
+        <a href="{{ $homeUrl() }}" class="site-footer__home">
             <img
                 src="{{ Vite::asset('resources/images/ui/oof-label.png') }}"
                 alt="OOF!"
@@ -24,7 +24,7 @@
             <ul class="site-footer__social">
                 @foreach ($socialLinks() as $link)
                     <li>
-                        <a href="{{ $link['url'] }}" class="site-footer__social-link" target="_blank" rel="noopener">{{ $link['label'] }}</a>
+                        <a href="{{ $link['url'] }}" class="site-footer__social-link site-footer__social-link--{{ $link['key'] }}" target="_blank" rel="noopener">{{ $link['label'] }}</a>
                     </li>
                 @endforeach
             </ul>

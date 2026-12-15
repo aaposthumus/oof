@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOF Race v2: design reference</title>
+<!-- Static reference exported from the Claude Design canvas "OOF style foundations", page "OOF Race v2".
+     Loops and conditions resolved with the design's sample data; the design's own header, kerb and footer removed.
+     Names, stamps, numbers and images are PLACEHOLDERS from the design (e.g. "Rarest Award" does not exist);
+     the build prompt says what the real data is. Each frame is labelled with its state. -->
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Figtree:wght@400;500;600;700;800&family=Shantell+Sans:wght@400;600;700&display=swap" rel="stylesheet"><style>
+html,body{margin:0;background:#E7E0D2;color:#2A2724;font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#A8473A;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:#2A2724}
+*{box-sizing:border-box}
+</style></head><body>
+
+
+
+<section style="padding:64px;display:flex;gap:64px;align-items:flex-start">
+
+<div style="display:grid;gap:64px;align-content:start">
+
+<div id="24a" style="display:grid;gap:14px;justify-items:start">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">24a</span><span style="font-weight:700;color:#5E564D">Race page · Round 8 Monaco · after the race · desktop 1440</span></div>
+<div data-screen-label="Race desktop" style="position:relative;isolation:isolate;width:1440px;zoom:1;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+
+  <!-- hero -->
+  <div style="position:relative;padding:32px 120px 104px">
+    <img src="footprints/footprints-race-gag.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:90px;width:680px;height:auto;z-index:-1;pointer-events:none;opacity:.5">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:48px">
+      <a href="#" style="text-decoration:none;color:#2A2724;background:#FFFCF5;border-radius:8px;padding:10px 18px 10px 10px;box-shadow:0 2px 0 rgba(42,39,36,.12),0 3px 8px rgba(42,39,36,.06);display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px"><span style="width:36px;height:36px;border-radius:50%;background:#2A2724;color:#F3E6C9;display:grid;place-items:center;font-size:18px">←</span><span><span style="color:#5E564D">Round 7</span> · Imola</span></a>
+      <a href="#" style="text-decoration:none;color:#2A2724;background:#FFFCF5;border-radius:8px;padding:10px 10px 10px 18px;box-shadow:0 2px 0 rgba(42,39,36,.12),0 3px 8px rgba(42,39,36,.06);display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px"><span><span style="color:#5E564D">Round 9</span> · Barcelona</span><span style="width:36px;height:36px;border-radius:50%;background:#2A2724;color:#F3E6C9;display:grid;place-items:center;font-size:18px">→</span></a>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 640px;gap:72px;align-items:center">
+      <div style="display:grid;gap:20px">
+        <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">
+          <span>Round</span>
+          <span style="width:38px;height:38px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:18px;letter-spacing:0;color:#2A2724">8</span>
+          <span>28–30 May 2027</span>
+        </div>
+        <h1 style="margin:0;font-family:'Titan One';font-weight:400;font-size:112px;line-height:.9">Monaco</h1>
+        <h2 style="margin:6px 0 0;font-family:'Titan One';font-weight:400;font-size:40px;line-height:1.05;text-wrap:balance">13 stamps, 7 drivers.</h2>
+        <p style="margin:0;font-size:20px;line-height:1.55;color:#5E564D;max-width:540px;text-wrap:pretty">No stamps in practice, 3 in qualifying and 10 in the race. Captain Anchor earned the stamp of the weekend.</p>
+      </div>
+      <div style="position:relative">
+        <div style="position:absolute;inset:18px -14px -14px 18px;background:#F3E6C9;border-radius:6px;transform:rotate(2.5deg)"></div>
+        <div style="position:relative;background:#FFFCF5;padding:12px 12px 48px;border-radius:6px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 6px 14px rgba(42,39,36,.10);transform:rotate(-1.2deg)">
+          <div style="height:460px;overflow:hidden;border-radius:2px"><img src="uploads/monaco.png" alt="Monaco circuit backdrop" style="width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block"></div>
+          <div style="position:absolute;left:18px;bottom:13px;font-family:'Shantell Sans';font-weight:600;font-size:18px;color:#5E564D">Monaco · Round 8</div>
+        </div>
+        <div style="position:absolute;top:-12px;left:34px;width:110px;height:30px;background:rgba(232,214,170,.9);transform:rotate(-6deg);clip-path:polygon(3% 0,97% 6%,100% 94%,4% 100%,0 50%)"></div>
+        <div style="position:absolute;top:-8px;right:26px;width:96px;height:30px;background:rgba(232,214,170,.9);transform:rotate(5deg);clip-path:polygon(0 6%,96% 0,100% 50%,97% 100%,3% 94%)"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- the track -->
+  <div style="background:#EFE8DA;padding:88px 120px 96px;display:grid;gap:32px">
+    <div style="display:grid;gap:8px"><span style="font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Circuit de Monaco</span><h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:48px;line-height:1">The track</h2></div>
+    <div style="position:relative;background:#B88A5B;background-image:repeating-linear-gradient(90deg,rgba(60,35,10,.06) 0 2px,transparent 2px 7px);border-radius:8px;padding:22px;box-shadow:0 3px 0 #8A6440,0 8px 20px rgba(42,39,36,.14)">
+      <div style="height:640px;border-radius:4px;background:repeating-linear-gradient(135deg,#F3E6C9 0 14px,#EBDCBC 14px 28px);display:grid;place-items:center"><span style="font-family:ui-monospace,monospace;font-size:15px;color:#5E564D">track diorama · Monaco</span></div>
+      <div style="position:absolute;top:-12px;left:60px;width:120px;height:30px;background:rgba(232,214,170,.92);transform:rotate(-4deg)"></div>
+      <div style="position:absolute;top:-12px;right:60px;width:120px;height:30px;background:rgba(232,214,170,.92);transform:rotate(4deg)"></div>
+    </div>
+  </div>
+  
+
+  <!-- flag-waver -->
+  <div style="padding:96px 120px;display:grid;grid-template-columns:minmax(0,1fr) 680px;gap:72px;align-items:center">
+    <div style="display:grid;gap:18px">
+      <span style="font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Chequered flag · Monaco</span>
+      <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:48px;line-height:1">The flag-waver</h2>
+      
+        <div style="display:grid;gap:14px;justify-items:start">
+          <span style="background:rgba(232,214,170,.95);padding:4px 16px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:24px">Harbour Gull</span>
+          <p style="margin:0;font-size:19px;line-height:1.55;color:#5E564D">Waved the chequered flag at the end of the race.</p>
+        </div>
+      
+      
+    </div>
+    <div style="position:relative;background:#FFFCF5;border-radius:8px;padding:16px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 6px 14px rgba(42,39,36,.10);transform:rotate(.8deg)">
+      <div style="position:relative;height:500px;border-radius:4px;overflow:hidden;background:#F3E6C9">
+        
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#F3E6C9 0 12px,#EBDCBC 12px 24px);display:grid;place-items:center"><span style="font-family:ui-monospace,monospace;font-size:14px;color:#5E564D;text-align:center;line-height:1.6">flag-waver illustration<br>animal holding a chequered flag</span></div>
+          <div style="position:absolute;left:0;right:0;top:52px;height:10px;background:#5E564D;box-shadow:0 2px 0 rgba(42,39,36,.25)"></div>
+          <div style="position:absolute;left:0;top:62px;bottom:0;width:86px;background:#B4503D;background-image:repeating-linear-gradient(90deg,rgba(42,39,36,.16) 0 3px,transparent 3px 14px,rgba(255,252,245,.12) 14px 17px,transparent 17px 26px);clip-path:polygon(0 0,100% 0,72% 55%,100% 100%,0 100%)"></div>
+          <div style="position:absolute;right:0;top:62px;bottom:0;width:86px;background:#B4503D;background-image:repeating-linear-gradient(90deg,rgba(42,39,36,.16) 0 3px,transparent 3px 14px,rgba(255,252,245,.12) 14px 17px,transparent 17px 26px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,28% 55%)"></div>
+        
+        
+      </div>
+      <div style="position:absolute;top:-12px;left:50%;margin-left:-55px;width:110px;height:28px;background:rgba(232,214,170,.92);transform:rotate(-3deg)"></div>
+    </div>
+  </div>
+
+  
+  <!-- stamp of the weekend -->
+  <div style="background:#EFE8DA;padding:96px 120px">
+    <div style="max-width:1000px;margin:0 auto;position:relative;background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);padding:40px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:48px;align-items:center">
+      <div style="position:absolute;top:-16px;left:40px;background:#2A2724;color:#DDA735;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:4px">Stamp of the weekend</div>
+      <div style="filter:drop-shadow(0 2px 0 rgba(42,39,36,.14)) drop-shadow(0 5px 8px rgba(42,39,36,.10));transform:rotate(-2deg)">
+        <div style="background:#C79D48;padding:14px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 6px,#000 6.5px) -8px -8px/16px 16px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 6px,#000 6.5px) -8px -8px/16px 16px">
+          <div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/red-light-green-light.png" alt="Red Light Green Light" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div>
+        </div>
+      </div>
+      <div style="display:grid;gap:18px">
+        <div style="font-family:'Titan One';font-size:48px;line-height:1.02">Red Light Green Light</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span style="font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:4px;background:#C79D48;color:#2A2724">Gold</span>
+          <span style="font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:4px;background:#A8473A;color:#FBF3E2">oof</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;margin-top:10px">
+          <div style="position:relative;width:96px;height:96px;flex:none;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #C7402F,0 3px 0 4px rgba(42,39,36,.12)">
+            <div style="position:absolute;inset:5px;border-radius:50%;overflow:hidden;background:#F3E6C9"><div style="width:100%;height:100%;background-image:url(uploads/pasted-1796926401722-0.png);background-size:210%;background-position:55% 12%;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+            <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:13px">87</span>
+          </div>
+          <span style="background:rgba(232,214,170,.95);padding:4px 16px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:22px">Captain Anchor</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- sessions -->
+  
+  <div style="padding:80px 120px 8px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start">
+    <div style="display:grid;gap:10px">
+      <span style="font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Friday · FP1–FP3</span>
+      <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:40px;line-height:1">Practice</h2>
+      <span style="font-size:16px;color:#5E564D">0 stamps</span>
+    </div>
+    <div>
+      
+        <div style="border:2px dashed #CDBFA4;border-radius:8px;padding:28px 28px;font-size:18px;font-weight:600;color:#5E564D">No stamps in this session.</div>
+      
+      
+    </div>
+  </div>
+  
+  <div style="padding:80px 120px 8px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start">
+    <div style="display:grid;gap:10px">
+      <span style="font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Saturday</span>
+      <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:40px;line-height:1">Qualifying</h2>
+      <span style="font-size:16px;color:#5E564D">3 stamps</span>
+    </div>
+    <div>
+      
+      
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+        
+          <div style="background:#FFFCF5;border-radius:8px;padding:20px 20px 26px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);display:grid;gap:22px;align-content:start">
+            <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center">
+              <div style="filter:drop-shadow(0 2px 0 rgba(42,39,36,.12));transform:rotate(-1.5deg)"><div style="background:linear-gradient(125deg,#CFDCCB 0 22%,#E8CFD6 22% 44%,#CFD5E6 44% 63%,#EEDDB8 63% 82%,#D9E5DF 82%);padding:7px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2.5px,#000 3px) -4px -4px/8px 8px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2.5px,#000 3px) -4px -4px/8px 8px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/rarest-award.png" alt="" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+              <div style="display:grid;gap:10px;justify-items:start">
+                <div style="font-family:'Titan One';font-size:22px;line-height:1.08">Rarest Award</div>
+                
+              </div>
+            </div>
+            <div style="display:flex;gap:14px;align-items:flex-start">
+              
+                <div style="display:grid;justify-items:center;gap:8px;width:76px">
+                  <div style="position:relative;width:60px;height:60px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #8A5A3C">
+                    <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                    
+                  </div>
+                  <span style="background:rgba(232,214,170,.95);padding:2px 8px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:13px;line-height:1.2;text-align:center">Pit Wall Pete</span>
+                </div>
+              
+              
+            </div>
+          </div>
+        
+          <div style="background:#FFFCF5;border-radius:8px;padding:20px 20px 26px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);display:grid;gap:22px;align-content:start">
+            <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center">
+              <div style="filter:drop-shadow(0 2px 0 rgba(42,39,36,.12));transform:rotate(-1.5deg)"><div style="background:#A3AEB8;padding:7px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2.5px,#000 3px) -4px -4px/8px 8px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2.5px,#000 3px) -4px -4px/8px 8px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/mirror-match.png" alt="" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+              <div style="display:grid;gap:10px;justify-items:start">
+                <div style="font-family:'Titan One';font-size:22px;line-height:1.08">Mirror Match</div>
+                <span style="font-family:'Titan One';font-size:18px;background:#2A2724;color:#F3E6C9;padding:3px 10px;border-radius:999px">×2</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:14px;align-items:flex-start">
+              
+                <div style="display:grid;justify-items:center;gap:8px;width:76px">
+                  <div style="position:relative;width:60px;height:60px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #2C3A66">
+                    <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9"><div style="width:100%;height:100%;background-image:url(uploads/pasted-1796926410724-0.png);background-size:200%;background-position:56% 12%;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                    
+                  </div>
+                  <span style="background:rgba(232,214,170,.95);padding:2px 8px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:13px;line-height:1.2;text-align:center">The Mane Event</span>
+                </div>
+              
+                <div style="display:grid;justify-items:center;gap:8px;width:76px">
+                  <div style="position:relative;width:60px;height:60px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #C7402F">
+                    <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9"><div style="width:100%;height:100%;background-image:url(uploads/pasted-1796926401722-0.png);background-size:210%;background-position:55% 12%;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                    
+                  </div>
+                  <span style="background:rgba(232,214,170,.95);padding:2px 8px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:13px;line-height:1.2;text-align:center">Captain Anchor</span>
+                </div>
+              
+              
+            </div>
+          </div>
+        
+      </div>
+      
+    </div>
+  </div>
+  
+  <div style="padding:80px 120px 8px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start">
+    <div style="display:grid;gap:10px">
+      <span style="font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Sunday</span>
+      <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:40px;line-height:1">Race</h2>
+      <span style="font-size:16px;color:#5E564D">10 stamps</span>
+    </div>
+    <div>
+      
+      
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+        
+          <div style="background:#FFFCF5;border-radius:8px;padding:20px 20px 26px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);display:grid;gap:22px;align-content:start">
+            <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center">
+              <div style="filter:drop-shadow(0 2px 0 rgba(42,39,36,.12));transform:rotate(-1.5deg)"><div style="background:#C79D48;padding:7px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2.5px,#000 3px) -4px -4px/8px 8px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2.5px,#000 3px) -4px -4px/8px 8px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/red-light-green-light.png" alt="" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+              <div style="display:grid;gap:10px;justify-items:start">
+                <div style="font-family:'Titan One';font-size:22px;line-height:1.08">Red Light Green Light</div>
+                
+              </div>
+            </div>
+            <div style="display:flex;gap:14px;align-items:flex-start">
+              
+                <div style="display:grid;justify-items:center;gap:8px;width:76px">
+                  <div style="position:relative;width:60px;height:60px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #C7402F">
+                    <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9"><div style="width:100%;height:100%;background-image:url(uploads/pasted-1796926401722-0.png);background-size:210%;background-position:55% 12%;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                    
+                  </div>
+                  <span style="background:rgba(232,214,170,.95);padding:2px 8px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:13px;line-height:1.2;text-align:center">Captain Anchor</span>
+                </div>
+              
+              
+            </div>
+          </div>
+        
+          <div style="background:#FFFCF5;border-radius:8px;padding:20px 20px 26px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);display:grid;gap:22px;align-content:start">
+            <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center">
+              <div style="filter:drop-shadow(0 2px 0 rgba(42,39,36,.12));transform:rotate(-1.5deg)"><div style="background:#B07A57;padding:7px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2.5px,#000 3px) -4px -4px/8px 8px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2.5px,#000 3px) -4px -4px/8px 8px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/turned-off-the-lights.png" alt="" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+              <div style="display:grid;gap:10px;justify-items:start">
+                <div style="font-family:'Titan One';font-size:22px;line-height:1.08">Turned Off the Lights</div>
+                <span style="font-family:'Titan One';font-size:18px;background:#2A2724;color:#F3E6C9;padding:3px 10px;border-radius:999px">×5</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:14px;align-items:flex-start">
+              
+                <div style="display:grid;justify-items:center;gap:8px;width:76px">
+                  <div style="position:relative;width:60px;height:60px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #6F8A4E">
+                    <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                    <span style="position:absolute;top:-8px;right:-12px;height:24px;padding:0 7px;border-radius:12px;background:#DDA735;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:12px">×2</span>
+                  </div>
+                  <span style="background:rgba(232,214,170,.95);padding:2px 8px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:13px;line-height:1.2;text-align:center">Slow Puncture</span>
+                </div>
+              
+                <div style="display:grid;justify-items:center;gap:8px;width:76px">
+                  <div style="position:relative;width:60px;height:60px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #6E5A8A">
+                    <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                    
+                  </div>
+                  <span style="background:rgba(232,214,170,.95);padding:2px 8px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:13px;line-height:1.2;text-align:center">Kerb Hopper</span>
+                </div>
+              
+                <div style="display:grid;justify-items:center;gap:8px;width:76px">
+                  <div style="position:relative;width:60px;height:60px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #4F7A94">
+                    <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                    
+                  </div>
+                  <span style="background:rgba(232,214,170,.95);padding:2px 8px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:13px;line-height:1.2;text-align:center">Late Braker</span>
+                </div>
+              
+              <span style="width:60px;height:60px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px #CDBFA4;display:grid;place-items:center;font-family:'Titan One';font-size:18px;color:#5E564D">+1</span>
+            </div>
+          </div>
+        
+          <div style="background:#FFFCF5;border-radius:8px;padding:20px 20px 26px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);display:grid;gap:22px;align-content:start">
+            <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center">
+              <div style="filter:drop-shadow(0 2px 0 rgba(42,39,36,.12));transform:rotate(-1.5deg)"><div style="background:#B07A57;padding:7px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2.5px,#000 3px) -4px -4px/8px 8px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2.5px,#000 3px) -4px -4px/8px 8px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/usual-suspect.png" alt="" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+              <div style="display:grid;gap:10px;justify-items:start">
+                <div style="font-family:'Titan One';font-size:22px;line-height:1.08">Usual Suspect</div>
+                <span style="font-family:'Titan One';font-size:18px;background:#2A2724;color:#F3E6C9;padding:3px 10px;border-radius:999px">×4</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:14px;align-items:flex-start">
+              
+                <div style="display:grid;justify-items:center;gap:8px;width:76px">
+                  <div style="position:relative;width:60px;height:60px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #6E5A8A">
+                    <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                    <span style="position:absolute;top:-8px;right:-12px;height:24px;padding:0 7px;border-radius:12px;background:#DDA735;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:12px">×2</span>
+                  </div>
+                  <span style="background:rgba(232,214,170,.95);padding:2px 8px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:13px;line-height:1.2;text-align:center">Kerb Hopper</span>
+                </div>
+              
+                <div style="display:grid;justify-items:center;gap:8px;width:76px">
+                  <div style="position:relative;width:60px;height:60px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #4F7A94">
+                    <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                    
+                  </div>
+                  <span style="background:rgba(232,214,170,.95);padding:2px 8px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:13px;line-height:1.2;text-align:center">Late Braker</span>
+                </div>
+              
+                <div style="display:grid;justify-items:center;gap:8px;width:76px">
+                  <div style="position:relative;width:60px;height:60px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #8A5A3C">
+                    <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                    
+                  </div>
+                  <span style="background:rgba(232,214,170,.95);padding:2px 8px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:13px;line-height:1.2;text-align:center">Pit Wall Pete</span>
+                </div>
+              
+              
+            </div>
+          </div>
+        
+      </div>
+      
+    </div>
+  </div>
+  
+
+  <!-- weekend leaderboard -->
+  <div style="margin-top:96px;background:#EFE8DA;padding:88px 120px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px">
+      <div style="display:grid;gap:8px"><span style="font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">OOFscore gained in Monaco</span><h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:44px;line-height:1">Weekend leaderboard</h2></div>
+      <a href="#" style="font-weight:800;font-size:17px">Season leaderboard →</a>
+    </div>
+    <div style="display:grid;gap:10px">
+      
+        <div style="display:grid;grid-template-columns:72px 72px 260px minmax(0,1fr) 100px;gap:16px;align-items:center;background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:14px 28px 14px 34px;position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:10px;background:#C7402F"></div>
+          <div style="justify-self:center;width:46px;height:46px;border-radius:50%;background:#DDA735;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:22px">1</div>
+          <div style="width:56px;height:56px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #C7402F;position:relative"><div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;background:#F3E6C9"><div style="width:100%;height:100%;background-image:url(uploads/pasted-1796926401722-0.png);background-size:210%;background-position:55% 12%;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-weight:800;font-size:20px">Captain Anchor</span><span style="width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:12px">87</span></div>
+          <div style="height:22px;background:#EFE8DA;border-radius:4px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(42,39,36,.08)"><div style="height:100%;width:100%;background-color:#B88A5B;background-image:repeating-linear-gradient(90deg,rgba(60,35,10,.10) 0 2px,transparent 2px 6px);box-shadow:inset 0 -3px 0 rgba(60,35,10,.18)"></div></div>
+          <div style="text-align:right;font-family:'Titan One';font-size:30px">+40</div>
+        </div>
+      
+        <div style="display:grid;grid-template-columns:72px 72px 260px minmax(0,1fr) 100px;gap:16px;align-items:center;background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:14px 28px 14px 34px;position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:10px;background:#6E5A8A"></div>
+          <div style="justify-self:center;width:46px;height:46px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:22px">2</div>
+          <div style="width:56px;height:56px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #6E5A8A;position:relative"><div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-weight:800;font-size:20px">Kerb Hopper</span><span style="width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:12px">31</span></div>
+          <div style="height:22px;background:#EFE8DA;border-radius:4px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(42,39,36,.08)"><div style="height:100%;width:88%;background-color:#B88A5B;background-image:repeating-linear-gradient(90deg,rgba(60,35,10,.10) 0 2px,transparent 2px 6px);box-shadow:inset 0 -3px 0 rgba(60,35,10,.18)"></div></div>
+          <div style="text-align:right;font-family:'Titan One';font-size:30px">+35</div>
+        </div>
+      
+        <div style="display:grid;grid-template-columns:72px 72px 260px minmax(0,1fr) 100px;gap:16px;align-items:center;background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:14px 28px 14px 34px;position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:10px;background:#6F8A4E"></div>
+          <div style="justify-self:center;width:46px;height:46px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:22px">3</div>
+          <div style="width:56px;height:56px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #6F8A4E;position:relative"><div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-weight:800;font-size:20px">Slow Puncture</span><span style="width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:12px">22</span></div>
+          <div style="height:22px;background:#EFE8DA;border-radius:4px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(42,39,36,.08)"><div style="height:100%;width:75%;background-color:#B88A5B;background-image:repeating-linear-gradient(90deg,rgba(60,35,10,.10) 0 2px,transparent 2px 6px);box-shadow:inset 0 -3px 0 rgba(60,35,10,.18)"></div></div>
+          <div style="text-align:right;font-family:'Titan One';font-size:30px">+30</div>
+        </div>
+      
+        <div style="display:grid;grid-template-columns:72px 72px 260px minmax(0,1fr) 100px;gap:16px;align-items:center;background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:14px 28px 14px 34px;position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:10px;background:#4F7A94"></div>
+          <div style="justify-self:center;width:46px;height:46px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:22px">4</div>
+          <div style="width:56px;height:56px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #4F7A94;position:relative"><div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-weight:800;font-size:20px">Late Braker</span><span style="width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:12px">14</span></div>
+          <div style="height:22px;background:#EFE8DA;border-radius:4px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(42,39,36,.08)"><div style="height:100%;width:63%;background-color:#B88A5B;background-image:repeating-linear-gradient(90deg,rgba(60,35,10,.10) 0 2px,transparent 2px 6px);box-shadow:inset 0 -3px 0 rgba(60,35,10,.18)"></div></div>
+          <div style="text-align:right;font-family:'Titan One';font-size:30px">+25</div>
+        </div>
+      
+        <div style="display:grid;grid-template-columns:72px 72px 260px minmax(0,1fr) 100px;gap:16px;align-items:center;background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:14px 28px 14px 34px;position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:10px;background:#B5833A"></div>
+          <div style="justify-self:center;width:46px;height:46px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:22px">5</div>
+          <div style="width:56px;height:56px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #B5833A;position:relative"><div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-weight:800;font-size:20px">Box Box Bob</span><span style="width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:12px">9</span></div>
+          <div style="height:22px;background:#EFE8DA;border-radius:4px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(42,39,36,.08)"><div style="height:100%;width:38%;background-color:#B88A5B;background-image:repeating-linear-gradient(90deg,rgba(60,35,10,.10) 0 2px,transparent 2px 6px);box-shadow:inset 0 -3px 0 rgba(60,35,10,.18)"></div></div>
+          <div style="text-align:right;font-family:'Titan One';font-size:30px">+15</div>
+        </div>
+      
+    </div>
+  </div>
+
+  </div>
+</div>
+
+<div id="24c" style="display:grid;gap:14px;justify-items:start">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">24c</span><span style="font-weight:700;color:#5E564D">Flag-waver before the race · curtain closed · desktop, shown at 50%</span></div>
+<div data-screen-label="Flag-waver closed desktop" style="position:relative;isolation:isolate;width:1440px;zoom:0.5;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+
+  <!-- flag-waver -->
+  <div style="padding:96px 120px;display:grid;grid-template-columns:minmax(0,1fr) 680px;gap:72px;align-items:center">
+    <div style="display:grid;gap:18px">
+      <span style="font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Chequered flag · Monaco</span>
+      <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:48px;line-height:1">The flag-waver</h2>
+      
+      
+        <p style="margin:0;font-size:19px;line-height:1.55;color:#5E564D">Revealed after the race. Lights out Sunday 30 May, 15:00.</p>
+      
+    </div>
+    <div style="position:relative;background:#FFFCF5;border-radius:8px;padding:16px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 6px 14px rgba(42,39,36,.10);transform:rotate(.8deg)">
+      <div style="position:relative;height:500px;border-radius:4px;overflow:hidden;background:#F3E6C9">
+        
+        
+          <div style="position:absolute;left:50%;top:44px;width:7px;height:120px;margin-left:-3px;background:#5E564D;border-radius:3px"></div>
+          <div style="position:absolute;left:50%;top:38px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#DDA735;box-shadow:inset 0 0 0 2px #2A2724"></div>
+          <div style="position:absolute;left:calc(50% + 4px);top:52px;width:120px;height:78px;background:conic-gradient(#2A2724 25%,#FFFCF5 0 50%,#2A2724 0 75%,#FFFCF5 0) 0 0/26px 26px;box-shadow:0 2px 0 rgba(42,39,36,.2);transform:skewY(-6deg);transform-origin:0 0;clip-path:polygon(0 0,100% 6%,96% 50%,100% 94%,0 100%)"></div>
+          <div style="position:absolute;left:0;right:0;top:150px;height:12px;background:#5E564D;box-shadow:0 2px 0 rgba(42,39,36,.25);z-index:1"></div>
+          <div style="position:absolute;left:0;width:50%;top:160px;bottom:0;background:#B4503D;background-image:repeating-linear-gradient(90deg,rgba(42,39,36,.16) 0 3px,transparent 3px 22px,rgba(255,252,245,.12) 22px 25px,transparent 25px 40px)"></div>
+          <div style="position:absolute;right:0;width:50%;top:160px;bottom:0;background:#B4503D;background-image:repeating-linear-gradient(90deg,rgba(42,39,36,.16) 0 3px,transparent 3px 22px,rgba(255,252,245,.12) 22px 25px,transparent 25px 40px);box-shadow:-2px 0 0 rgba(42,39,36,.3)"></div>
+          <div style="position:absolute;left:50%;bottom:28px;transform:translateX(-50%) rotate(-2deg);background:#FFFCF5;padding:8px 18px;border-radius:4px;box-shadow:0 2px 0 rgba(42,39,36,.2);font-family:'Shantell Sans';font-weight:600;font-size:18px;z-index:2">after the race</div>
+        
+      </div>
+      <div style="position:absolute;top:-12px;left:50%;margin-left:-55px;width:110px;height:28px;background:rgba(232,214,170,.92);transform:rotate(-3deg)"></div>
+    </div>
+  </div>
+
+  
+</div>
+</div>
+
+</div>
+
+<div style="display:grid;gap:64px;align-content:start">
+
+<div id="24b" style="display:grid;gap:14px;justify-items:start">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">24b</span><span style="font-weight:700;color:#5E564D">Race page · mobile 390</span></div>
+<div data-screen-label="Race mobile" style="position:relative;isolation:isolate;width:390px;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+  <div style="position:relative;padding:16px 20px 48px;display:grid;gap:14px">
+    <img src="footprints/footprints-race-gag.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:70px;width:300px;height:auto;z-index:-1;pointer-events:none;opacity:.5">
+    <div style="display:flex;justify-content:space-between;gap:8px;margin:0 -4px 14px">
+      <a href="#" style="text-decoration:none;color:#2A2724;background:#FFFCF5;border-radius:8px;height:44px;padding:0 12px 0 6px;box-shadow:0 2px 0 rgba(42,39,36,.12);display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><span style="width:32px;height:32px;border-radius:50%;background:#2A2724;color:#F3E6C9;display:grid;place-items:center">←</span>R7 Imola</a>
+      <a href="#" style="text-decoration:none;color:#2A2724;background:#FFFCF5;border-radius:8px;height:44px;padding:0 6px 0 12px;box-shadow:0 2px 0 rgba(42,39,36,.12);display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px">R9 Barcelona<span style="width:32px;height:32px;border-radius:50%;background:#2A2724;color:#F3E6C9;display:grid;place-items:center">→</span></a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A"><span>Round</span><span style="width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:15px;letter-spacing:0;color:#2A2724">8</span><span>28–30 May 2027</span></div>
+    <h1 style="margin:0;font-family:'Titan One';font-weight:400;font-size:64px;line-height:.92">Monaco</h1>
+    <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:26px;line-height:1.08">13 stamps, 7 drivers.</h2>
+    <p style="margin:0;font-size:16px;line-height:1.55;color:#5E564D">No stamps in practice, 3 in qualifying and 10 in the race. Captain Anchor earned the stamp of the weekend.</p>
+    <div style="position:relative;margin:14px 4px 0">
+      <div style="position:relative;background:#FFFCF5;padding:8px 8px 34px;border-radius:5px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 5px 12px rgba(42,39,36,.10);transform:rotate(-1deg)">
+        <div style="height:240px;overflow:hidden"><img src="uploads/monaco.png" alt="Monaco circuit backdrop" style="width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block"></div>
+        <div style="position:absolute;left:12px;bottom:8px;font-family:'Shantell Sans';font-weight:600;font-size:15px;color:#5E564D">Monaco · Round 8</div>
+      </div>
+      <div style="position:absolute;top:-10px;left:22px;width:76px;height:22px;background:rgba(232,214,170,.9);transform:rotate(-6deg)"></div>
+      <div style="position:absolute;top:-8px;right:18px;width:70px;height:22px;background:rgba(232,214,170,.9);transform:rotate(5deg)"></div>
+    </div>
+  </div>
+
+  <div style="background:#EFE8DA;padding:44px 12px 48px;display:grid;gap:20px">
+    <div style="padding:0 8px;display:grid;gap:6px"><span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Circuit de Monaco</span><h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:30px;line-height:1">The track</h2></div>
+    <div style="position:relative;background:#B88A5B;background-image:repeating-linear-gradient(90deg,rgba(60,35,10,.06) 0 2px,transparent 2px 7px);border-radius:6px;padding:10px;box-shadow:0 3px 0 #8A6440">
+      <div style="height:280px;border-radius:3px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center"><span style="font-family:ui-monospace,monospace;font-size:12px;color:#5E564D">track diorama · Monaco</span></div>
+      <div style="position:absolute;top:-9px;left:30px;width:70px;height:20px;background:rgba(232,214,170,.92);transform:rotate(-4deg)"></div>
+    </div>
+  </div>
+  
+
+  <div style="padding:48px 16px;display:grid;gap:22px">
+    <div style="padding:0 4px;display:grid;gap:8px">
+      <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Chequered flag · Monaco</span>
+      <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:30px;line-height:1">The flag-waver</h2>
+    </div>
+    <div style="position:relative;background:#FFFCF5;border-radius:6px;padding:10px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 5px 12px rgba(42,39,36,.10);transform:rotate(.6deg)">
+      <div style="position:relative;height:320px;border-radius:3px;overflow:hidden;background:#F3E6C9">
+        
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#5E564D;text-align:center;line-height:1.6">flag-waver illustration<br>animal holding a chequered flag</span></div>
+          <div style="position:absolute;left:0;right:0;top:34px;height:8px;background:#5E564D"></div>
+          <div style="position:absolute;left:0;top:42px;bottom:0;width:52px;background:#B4503D;background-image:repeating-linear-gradient(90deg,rgba(42,39,36,.16) 0 2px,transparent 2px 10px,rgba(255,252,245,.12) 10px 12px,transparent 12px 18px);clip-path:polygon(0 0,100% 0,72% 55%,100% 100%,0 100%)"></div>
+          <div style="position:absolute;right:0;top:42px;bottom:0;width:52px;background:#B4503D;background-image:repeating-linear-gradient(90deg,rgba(42,39,36,.16) 0 2px,transparent 2px 10px,rgba(255,252,245,.12) 10px 12px,transparent 12px 18px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,28% 55%)"></div>
+        
+        
+      </div>
+      <div style="position:absolute;top:-9px;left:50%;margin-left:-38px;width:76px;height:20px;background:rgba(232,214,170,.92);transform:rotate(-3deg)"></div>
+    </div>
+    
+      <div style="padding:0 4px;display:grid;gap:10px;justify-items:start"><span style="background:rgba(232,214,170,.95);padding:3px 14px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:19px">Harbour Gull</span><p style="margin:0;font-size:15px;line-height:1.5;color:#5E564D">Waved the chequered flag at the end of the race.</p></div>
+    
+    
+  </div>
+
+  
+  <div style="background:#EFE8DA;padding:44px 16px">
+    <div style="position:relative;background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10);padding:28px 18px 22px;display:grid;gap:16px">
+      <div style="position:absolute;top:-13px;left:16px;background:#2A2724;color:#DDA735;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:4px">Stamp of the weekend</div>
+      <div style="width:210px;justify-self:center;filter:drop-shadow(0 2px 0 rgba(42,39,36,.14));transform:rotate(-2deg)"><div style="background:#C79D48;padding:11px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 4.5px,#000 5px) -6px -6px/12px 12px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 4.5px,#000 5px) -6px -6px/12px 12px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/red-light-green-light.png" alt="Red Light Green Light" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+      <div style="font-family:'Titan One';font-size:28px;line-height:1.05">Red Light Green Light</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:#C79D48;color:#2A2724">Gold</span>
+        <span style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:#A8473A;color:#FBF3E2">oof</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:4px">
+        <div style="position:relative;width:64px;height:64px;flex:none;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #C7402F">
+          <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9"><div style="width:100%;height:100%;background-image:url(uploads/pasted-1796926401722-0.png);background-size:210%;background-position:55% 12%;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+          <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">87</span>
+        </div>
+        <span style="background:rgba(232,214,170,.95);padding:3px 12px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:17px">Captain Anchor</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div style="padding:44px 16px 0;display:grid;gap:14px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 8px;border-bottom:2px solid #2A2724">
+      <div style="display:grid;gap:4px"><span style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Friday · FP1–FP3</span><h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:28px;line-height:1">Practice</h2></div>
+      <span style="font-size:13px;color:#5E564D">0 stamps</span>
+    </div>
+    
+      <div style="border:2px dashed #CDBFA4;border-radius:8px;padding:18px;font-size:15px;font-weight:600;color:#5E564D">No stamps in this session.</div>
+    
+    
+  </div>
+  
+  <div style="padding:44px 16px 0;display:grid;gap:14px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 8px;border-bottom:2px solid #2A2724">
+      <div style="display:grid;gap:4px"><span style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Saturday</span><h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:28px;line-height:1">Qualifying</h2></div>
+      <span style="font-size:13px;color:#5E564D">3 stamps</span>
+    </div>
+    
+    
+    
+      <div style="background:#FFFCF5;border-radius:8px;padding:14px 14px 18px;box-shadow:0 2px 0 rgba(42,39,36,.10);display:grid;gap:16px">
+        <div style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center">
+          <div style="filter:drop-shadow(0 2px 0 rgba(42,39,36,.12));transform:rotate(-1.5deg)"><div style="background:linear-gradient(125deg,#CFDCCB 0 22%,#E8CFD6 22% 44%,#CFD5E6 44% 63%,#EEDDB8 63% 82%,#D9E5DF 82%);padding:5px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/rarest-award.png" alt="" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+          <div style="display:grid;gap:8px;justify-items:start"><div style="font-family:'Titan One';font-size:18px;line-height:1.1">Rarest Award</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          
+            <div style="display:grid;justify-items:center;gap:6px;width:72px">
+              <div style="position:relative;width:50px;height:50px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #8A5A3C">
+                <div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                
+              </div>
+              <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center">Pit Wall Pete</span>
+            </div>
+          
+          
+        </div>
+      </div>
+    
+      <div style="background:#FFFCF5;border-radius:8px;padding:14px 14px 18px;box-shadow:0 2px 0 rgba(42,39,36,.10);display:grid;gap:16px">
+        <div style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center">
+          <div style="filter:drop-shadow(0 2px 0 rgba(42,39,36,.12));transform:rotate(-1.5deg)"><div style="background:#A3AEB8;padding:5px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/mirror-match.png" alt="" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+          <div style="display:grid;gap:8px;justify-items:start"><div style="font-family:'Titan One';font-size:18px;line-height:1.1">Mirror Match</div><span style="font-family:'Titan One';font-size:15px;background:#2A2724;color:#F3E6C9;padding:2px 9px;border-radius:999px">×2</span></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          
+            <div style="display:grid;justify-items:center;gap:6px;width:72px">
+              <div style="position:relative;width:50px;height:50px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #2C3A66">
+                <div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;background:#F3E6C9"><div style="width:100%;height:100%;background-image:url(uploads/pasted-1796926410724-0.png);background-size:200%;background-position:56% 12%;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                
+              </div>
+              <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center">The Mane Event</span>
+            </div>
+          
+            <div style="display:grid;justify-items:center;gap:6px;width:72px">
+              <div style="position:relative;width:50px;height:50px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #C7402F">
+                <div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;background:#F3E6C9"><div style="width:100%;height:100%;background-image:url(uploads/pasted-1796926401722-0.png);background-size:210%;background-position:55% 12%;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                
+              </div>
+              <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center">Captain Anchor</span>
+            </div>
+          
+          
+        </div>
+      </div>
+    
+    
+  </div>
+  
+  <div style="padding:44px 16px 0;display:grid;gap:14px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 8px;border-bottom:2px solid #2A2724">
+      <div style="display:grid;gap:4px"><span style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Sunday</span><h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:28px;line-height:1">Race</h2></div>
+      <span style="font-size:13px;color:#5E564D">10 stamps</span>
+    </div>
+    
+    
+    
+      <div style="background:#FFFCF5;border-radius:8px;padding:14px 14px 18px;box-shadow:0 2px 0 rgba(42,39,36,.10);display:grid;gap:16px">
+        <div style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center">
+          <div style="filter:drop-shadow(0 2px 0 rgba(42,39,36,.12));transform:rotate(-1.5deg)"><div style="background:#C79D48;padding:5px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/red-light-green-light.png" alt="" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+          <div style="display:grid;gap:8px;justify-items:start"><div style="font-family:'Titan One';font-size:18px;line-height:1.1">Red Light Green Light</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          
+            <div style="display:grid;justify-items:center;gap:6px;width:72px">
+              <div style="position:relative;width:50px;height:50px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #C7402F">
+                <div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;background:#F3E6C9"><div style="width:100%;height:100%;background-image:url(uploads/pasted-1796926401722-0.png);background-size:210%;background-position:55% 12%;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                
+              </div>
+              <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center">Captain Anchor</span>
+            </div>
+          
+          
+        </div>
+      </div>
+    
+      <div style="background:#FFFCF5;border-radius:8px;padding:14px 14px 18px;box-shadow:0 2px 0 rgba(42,39,36,.10);display:grid;gap:16px">
+        <div style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center">
+          <div style="filter:drop-shadow(0 2px 0 rgba(42,39,36,.12));transform:rotate(-1.5deg)"><div style="background:#B07A57;padding:5px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/turned-off-the-lights.png" alt="" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+          <div style="display:grid;gap:8px;justify-items:start"><div style="font-family:'Titan One';font-size:18px;line-height:1.1">Turned Off the Lights</div><span style="font-family:'Titan One';font-size:15px;background:#2A2724;color:#F3E6C9;padding:2px 9px;border-radius:999px">×5</span></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          
+            <div style="display:grid;justify-items:center;gap:6px;width:72px">
+              <div style="position:relative;width:50px;height:50px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #6F8A4E">
+                <div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                <span style="position:absolute;top:-7px;right:-12px;height:22px;padding:0 6px;border-radius:11px;background:#DDA735;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">×2</span>
+              </div>
+              <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center">Slow Puncture</span>
+            </div>
+          
+            <div style="display:grid;justify-items:center;gap:6px;width:72px">
+              <div style="position:relative;width:50px;height:50px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #6E5A8A">
+                <div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                
+              </div>
+              <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center">Kerb Hopper</span>
+            </div>
+          
+            <div style="display:grid;justify-items:center;gap:6px;width:72px">
+              <div style="position:relative;width:50px;height:50px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #4F7A94">
+                <div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                
+              </div>
+              <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center">Late Braker</span>
+            </div>
+          
+          <span style="width:50px;height:50px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px #CDBFA4;display:grid;place-items:center;font-family:'Titan One';font-size:16px;color:#5E564D">+1</span>
+        </div>
+      </div>
+    
+      <div style="background:#FFFCF5;border-radius:8px;padding:14px 14px 18px;box-shadow:0 2px 0 rgba(42,39,36,.10);display:grid;gap:16px">
+        <div style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center">
+          <div style="filter:drop-shadow(0 2px 0 rgba(42,39,36,.12));transform:rotate(-1.5deg)"><div style="background:#B07A57;padding:5px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/usual-suspect.png" alt="" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+          <div style="display:grid;gap:8px;justify-items:start"><div style="font-family:'Titan One';font-size:18px;line-height:1.1">Usual Suspect</div><span style="font-family:'Titan One';font-size:15px;background:#2A2724;color:#F3E6C9;padding:2px 9px;border-radius:999px">×4</span></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          
+            <div style="display:grid;justify-items:center;gap:6px;width:72px">
+              <div style="position:relative;width:50px;height:50px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #6E5A8A">
+                <div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                <span style="position:absolute;top:-7px;right:-12px;height:22px;padding:0 6px;border-radius:11px;background:#DDA735;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">×2</span>
+              </div>
+              <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center">Kerb Hopper</span>
+            </div>
+          
+            <div style="display:grid;justify-items:center;gap:6px;width:72px">
+              <div style="position:relative;width:50px;height:50px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #4F7A94">
+                <div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                
+              </div>
+              <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center">Late Braker</span>
+            </div>
+          
+            <div style="display:grid;justify-items:center;gap:6px;width:72px">
+              <div style="position:relative;width:50px;height:50px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #8A5A3C">
+                <div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div>
+                
+              </div>
+              <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center">Pit Wall Pete</span>
+            </div>
+          
+          
+        </div>
+      </div>
+    
+    
+  </div>
+  
+
+  <div style="margin-top:48px;background:#EFE8DA;padding:44px 12px 48px">
+    <div style="padding:0 8px;display:grid;gap:6px;margin-bottom:18px"><span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">OOFscore gained in Monaco</span><h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:30px;line-height:1">Weekend leaderboard</h2></div>
+    <div style="display:grid;gap:8px">
+      
+        <div style="display:grid;grid-template-columns:34px 46px minmax(0,1fr) auto;gap:10px;align-items:center;background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:12px 14px 12px 18px;position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:7px;background:#C7402F"></div>
+          <div style="width:32px;height:32px;border-radius:50%;background:#DDA735;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:15px">1</div>
+          <div style="width:44px;height:44px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 2px #C7402F;position:relative"><div style="position:absolute;inset:2px;border-radius:50%;overflow:hidden;background:#F3E6C9"><div style="width:100%;height:100%;background-image:url(uploads/pasted-1796926401722-0.png);background-size:210%;background-position:55% 12%;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div></div>
+          <div style="display:grid;gap:6px;min-width:0"><span style="font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Captain Anchor</span><div style="height:12px;background:#EFE8DA;border-radius:3px;overflow:hidden"><div style="height:100%;width:100%;background-color:#B88A5B;background-image:repeating-linear-gradient(90deg,rgba(60,35,10,.10) 0 2px,transparent 2px 6px)"></div></div></div>
+          <div style="font-family:'Titan One';font-size:22px">+40</div>
+        </div>
+      
+        <div style="display:grid;grid-template-columns:34px 46px minmax(0,1fr) auto;gap:10px;align-items:center;background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:12px 14px 12px 18px;position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:7px;background:#6E5A8A"></div>
+          <div style="width:32px;height:32px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:15px">2</div>
+          <div style="width:44px;height:44px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 2px #6E5A8A;position:relative"><div style="position:absolute;inset:2px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div></div>
+          <div style="display:grid;gap:6px;min-width:0"><span style="font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Kerb Hopper</span><div style="height:12px;background:#EFE8DA;border-radius:3px;overflow:hidden"><div style="height:100%;width:88%;background-color:#B88A5B;background-image:repeating-linear-gradient(90deg,rgba(60,35,10,.10) 0 2px,transparent 2px 6px)"></div></div></div>
+          <div style="font-family:'Titan One';font-size:22px">+35</div>
+        </div>
+      
+        <div style="display:grid;grid-template-columns:34px 46px minmax(0,1fr) auto;gap:10px;align-items:center;background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:12px 14px 12px 18px;position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:7px;background:#6F8A4E"></div>
+          <div style="width:32px;height:32px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:15px">3</div>
+          <div style="width:44px;height:44px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 2px #6F8A4E;position:relative"><div style="position:absolute;inset:2px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div></div>
+          <div style="display:grid;gap:6px;min-width:0"><span style="font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Slow Puncture</span><div style="height:12px;background:#EFE8DA;border-radius:3px;overflow:hidden"><div style="height:100%;width:75%;background-color:#B88A5B;background-image:repeating-linear-gradient(90deg,rgba(60,35,10,.10) 0 2px,transparent 2px 6px)"></div></div></div>
+          <div style="font-family:'Titan One';font-size:22px">+30</div>
+        </div>
+      
+        <div style="display:grid;grid-template-columns:34px 46px minmax(0,1fr) auto;gap:10px;align-items:center;background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:12px 14px 12px 18px;position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:7px;background:#4F7A94"></div>
+          <div style="width:32px;height:32px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:15px">4</div>
+          <div style="width:44px;height:44px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 2px #4F7A94;position:relative"><div style="position:absolute;inset:2px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div></div>
+          <div style="display:grid;gap:6px;min-width:0"><span style="font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Late Braker</span><div style="height:12px;background:#EFE8DA;border-radius:3px;overflow:hidden"><div style="height:100%;width:63%;background-color:#B88A5B;background-image:repeating-linear-gradient(90deg,rgba(60,35,10,.10) 0 2px,transparent 2px 6px)"></div></div></div>
+          <div style="font-family:'Titan One';font-size:22px">+25</div>
+        </div>
+      
+        <div style="display:grid;grid-template-columns:34px 46px minmax(0,1fr) auto;gap:10px;align-items:center;background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.08);padding:12px 14px 12px 18px;position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:7px;background:#B5833A"></div>
+          <div style="width:32px;height:32px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:15px">5</div>
+          <div style="width:44px;height:44px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 2px #B5833A;position:relative"><div style="position:absolute;inset:2px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"><div style="width:100%;height:100%;background-image:none;background-size:;background-position:;background-repeat:no-repeat;mix-blend-mode:multiply"></div></div></div>
+          <div style="display:grid;gap:6px;min-width:0"><span style="font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Box Box Bob</span><div style="height:12px;background:#EFE8DA;border-radius:3px;overflow:hidden"><div style="height:100%;width:38%;background-color:#B88A5B;background-image:repeating-linear-gradient(90deg,rgba(60,35,10,.10) 0 2px,transparent 2px 6px)"></div></div></div>
+          <div style="font-family:'Titan One';font-size:22px">+15</div>
+        </div>
+      
+    </div>
+    <div style="padding:16px 8px 0"><a href="#" style="font-weight:800;font-size:15px">Season leaderboard →</a></div>
+  </div>
+
+  </div>
+</div>
+
+<div id="24d" style="display:grid;gap:14px;justify-items:start">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">24d</span><span style="font-weight:700;color:#5E564D">Flag-waver before the race · mobile</span></div>
+<div data-screen-label="Flag-waver closed mobile" style="position:relative;isolation:isolate;width:390px;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+  <div style="padding:48px 16px;display:grid;gap:22px">
+    <div style="padding:0 4px;display:grid;gap:8px">
+      <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Chequered flag · Monaco</span>
+      <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:30px;line-height:1">The flag-waver</h2>
+    </div>
+    <div style="position:relative;background:#FFFCF5;border-radius:6px;padding:10px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 5px 12px rgba(42,39,36,.10);transform:rotate(.6deg)">
+      <div style="position:relative;height:320px;border-radius:3px;overflow:hidden;background:#F3E6C9">
+        
+        
+          <div style="position:absolute;left:50%;top:30px;width:5px;height:80px;margin-left:-2px;background:#5E564D;border-radius:3px"></div>
+          <div style="position:absolute;left:50%;top:25px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#DDA735;box-shadow:inset 0 0 0 2px #2A2724"></div>
+          <div style="position:absolute;left:calc(50% + 3px);top:36px;width:80px;height:52px;background:conic-gradient(#2A2724 25%,#FFFCF5 0 50%,#2A2724 0 75%,#FFFCF5 0) 0 0/18px 18px;transform:skewY(-6deg);transform-origin:0 0;clip-path:polygon(0 0,100% 6%,96% 50%,100% 94%,0 100%)"></div>
+          <div style="position:absolute;left:0;right:0;top:100px;height:9px;background:#5E564D;z-index:1"></div>
+          <div style="position:absolute;left:0;width:50%;top:108px;bottom:0;background:#B4503D;background-image:repeating-linear-gradient(90deg,rgba(42,39,36,.16) 0 2px,transparent 2px 15px,rgba(255,252,245,.12) 15px 17px,transparent 17px 28px)"></div>
+          <div style="position:absolute;right:0;width:50%;top:108px;bottom:0;background:#B4503D;background-image:repeating-linear-gradient(90deg,rgba(42,39,36,.16) 0 2px,transparent 2px 15px,rgba(255,252,245,.12) 15px 17px,transparent 17px 28px);box-shadow:-2px 0 0 rgba(42,39,36,.3)"></div>
+          <div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%) rotate(-2deg);background:#FFFCF5;padding:5px 14px;border-radius:4px;font-family:'Shantell Sans';font-weight:600;font-size:15px;white-space:nowrap;z-index:2">after the race</div>
+        
+      </div>
+      <div style="position:absolute;top:-9px;left:50%;margin-left:-38px;width:76px;height:20px;background:rgba(232,214,170,.92);transform:rotate(-3deg)"></div>
+    </div>
+    
+    
+      <p style="margin:0 4px;font-size:15px;line-height:1.5;color:#5E564D">Revealed after the race. Lights out Sunday 30 May, 15:00.</p>
+    
+  </div>
+
+  
+</div>
+</div>
+
+</div>
+
+</section>
+
+</body></html>

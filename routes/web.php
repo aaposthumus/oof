@@ -1,10 +1,13 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\ArtController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PrivacyController;
+use App\Http\Controllers\RacesController;
 use App\Http\Controllers\StampArtController;
+use App\Http\Controllers\StampImageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -13,6 +16,16 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/home', [HomeController::class, 'page'])->middleware('site.live')->name('home-page');
 
 Route::get('/about', AboutController::class)->middleware('site.live')->name('about');
+
+Route::middleware('site.live')->group(function () {
+    Route::get('/races', [RacesController::class, 'index'])->name('races');
+    Route::get('/races/{year}', [RacesController::class, 'season'])->whereNumber('year')->name('races.season');
+    Route::get('/races/{year}/{slug}', [RacesController::class, 'show'])->whereNumber('year')->where('slug', '[a-z0-9-]+')->name('races.show');
+
+    // Artwork and stamp art of the public pages, resized to WebP.
+    Route::get('/art/{kind}/{width}/{name}.webp', ArtController::class)->whereNumber('width')->where('name', '[a-z0-9-]+')->name('art.show');
+    Route::get('/stamps/{achievement:key}/{width}.webp', StampImageController::class)->whereNumber('width')->name('stamps.public');
+});
 
 Route::get('/privacy', PrivacyController::class)->name('privacy');
 

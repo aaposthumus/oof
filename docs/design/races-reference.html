@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOF Races v2: design reference</title>
+<!-- Static reference exported from the Claude Design canvas "OOF style foundations", page "OOF Races v2".
+     Loops and conditions resolved with the design's sample data; the design's own header, kerb and footer removed.
+     Names, stamps, numbers and images are PLACEHOLDERS from the design (e.g. "Rarest Award" does not exist);
+     the build prompt says what the real data is. Each frame is labelled with its state. -->
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Figtree:wght@400;500;600;700;800&family=Shantell+Sans:wght@400;600;700&display=swap" rel="stylesheet"><style>
+html,body{margin:0;background:#E7E0D2;color:#2A2724;font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#A8473A;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:#2A2724}
+*{box-sizing:border-box}
+</style></head><body>
+
+
+
+<section style="padding:64px;display:flex;gap:64px;align-items:flex-start">
+
+<div style="display:grid;gap:64px;align-content:start">
+
+<div id="23a" style="display:grid;gap:14px;justify-items:start">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">23a</span><span style="font-weight:700;color:#5E564D">Races · after round 8 · desktop 1440</span></div>
+<div data-screen-label="Races desktop" style="position:relative;isolation:isolate;width:1440px;zoom:1;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+
+  <div style="position:relative;padding:72px 120px 48px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end">
+    <img src="footprints/footprints-race-gag.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:14px;width:640px;height:auto;z-index:-1;pointer-events:none;opacity:.5">
+    <div style="display:grid;gap:20px">
+      <span style="font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Races · 8 of 24 done</span>
+      <h1 style="margin:0;font-family:'Titan One';font-weight:400;font-size:72px;line-height:1;text-wrap:balance">Twenty-four weekends, one glue stick.</h1>
+      <p style="margin:0;font-size:20px;line-height:1.55;color:#5E564D;max-width:620px">Each finished round has its own page with every stamp earned that weekend.</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:4px;background:#FFFCF5;border-radius:6px;padding:4px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 3px 8px rgba(42,39,36,.06)">
+      <button aria-label="Previous season" style="width:40px;height:40px;border:0;border-radius:4px;background:transparent;font-size:18px;font-weight:800;color:#5E564D;cursor:pointer">‹</button>
+      <span style="font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5E564D;padding:0 2px">Season</span>
+      <span style="font-family:'Titan One';font-size:22px;padding:0 6px">2027</span>
+      <button aria-label="Next season" disabled style="width:40px;height:40px;border:0;border-radius:4px;background:transparent;font-size:18px;font-weight:800;color:#CDBFA4">›</button>
+    </div>
+  </div>
+
+  <div style="padding:16px 120px 72px">
+    
+    <div style="position:relative;background:#FFFCF5;border-radius:8px;border:3px solid #DDA735;box-shadow:0 3px 0 #9E7522,0 6px 14px rgba(42,39,36,.10);padding:34px 40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:36px;align-items:center">
+      <div style="position:absolute;top:-15px;left:36px;background:#DDA735;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:4px">Next up</div>
+      <span style="width:96px;height:96px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 3px #2A2724,0 3px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:44px">9</span>
+      <div style="display:grid;gap:8px"><div style="font-family:'Titan One';font-size:52px;line-height:1">Barcelona</div><div style="font-size:17px;color:#5E564D">Round 9 · 11–13 June 2027 · lights out Sunday 15:00</div></div>
+      <div style="display:grid;gap:10px">
+        <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Lights out in</span>
+        <div style="display:flex;gap:10px">
+          
+            <div style="background:#F3E6C9;border-radius:8px;padding:14px 0 10px;text-align:center;width:92px;box-shadow:0 3px 0 #CDB98E"><div style="font-family:'Titan One';font-size:44px;line-height:1">03</div><div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5E564D;margin-top:4px">days</div></div>
+          
+            <div style="background:#F3E6C9;border-radius:8px;padding:14px 0 10px;text-align:center;width:92px;box-shadow:0 3px 0 #CDB98E"><div style="font-family:'Titan One';font-size:44px;line-height:1">20</div><div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5E564D;margin-top:4px">hours</div></div>
+          
+            <div style="background:#F3E6C9;border-radius:8px;padding:14px 0 10px;text-align:center;width:92px;box-shadow:0 3px 0 #CDB98E"><div style="font-family:'Titan One';font-size:44px;line-height:1">14</div><div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5E564D;margin-top:4px">min</div></div>
+          
+            <div style="background:#F3E6C9;border-radius:8px;padding:14px 0 10px;text-align:center;width:92px;box-shadow:0 3px 0 #CDB98E"><div style="font-family:'Titan One';font-size:44px;line-height:1">52</div><div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5E564D;margin-top:4px">sec</div></div>
+          
+        </div>
+      </div>
+    </div>
+    
+    
+  </div>
+
+  
+  <div style="padding:8px 120px 88px;display:grid;gap:36px">
+    <div style="display:flex;align-items:baseline;gap:16px;border-bottom:2px solid #2A2724;padding-bottom:12px"><h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:40px;line-height:1">Finished</h2><span style="font-size:16px;color:#5E564D">rounds 8 to 1 · 79 stamps</span></div>
+    <div style="position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 36px;padding-top:14px">
+      <div aria-hidden="true" style="position:absolute;left:-120px;right:-120px;top:232px;height:36px;background:url(footprints/footprints-trail.png) 0 0/412px auto repeat-x;z-index:-1;pointer-events:none;opacity:.7"></div>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(1.1deg);transition:transform .12s">
+          <div style="background:#FFFCF5;padding:10px 10px 16px;border-radius:5px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 5px 12px rgba(42,39,36,.09);display:grid;gap:14px">
+            <div style="height:190px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center">
+              <img src="uploads/monaco.png" alt="Monaco circuit backdrop" style="width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block">
+              
+            </div>
+            <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:0 4px">
+              <span style="width:42px;height:42px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:19px">8</span>
+              <div style="display:grid;gap:3px"><div style="font-family:'Titan One';font-size:22px;line-height:1.05">Monaco</div><div style="font-size:14px;color:#5E564D">30 May · <strong style="color:#2A2724">13</strong> stamps</div></div>
+            </div>
+          </div>
+          <div style="position:absolute;top:-12px;left:50%;margin-left:-44px;width:88px;height:26px;background:rgba(232,214,170,.9);transform:rotate(-4deg);clip-path:polygon(3% 0,97% 6%,100% 94%,4% 100%,0 50%)"></div>
+          <div title="Stamp of the weekend: Red Light Green Light" style="position:absolute;top:150px;right:-12px;width:58px;transform:rotate(8deg);filter:drop-shadow(0 2px 0 rgba(42,39,36,.2))"><div style="background:#C79D48;padding:4px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/red-light-green-light.png" alt="Stamp of the weekend: Red Light Green Light" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(-0.6deg);transition:transform .12s">
+          <div style="background:#FFFCF5;padding:10px 10px 16px;border-radius:5px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 5px 12px rgba(42,39,36,.09);display:grid;gap:14px">
+            <div style="height:190px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center">
+              
+              <span style="font-family:ui-monospace,monospace;font-size:12px;color:#5E564D">circuit backdrop · Imola</span>
+            </div>
+            <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:0 4px">
+              <span style="width:42px;height:42px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:19px">7</span>
+              <div style="display:grid;gap:3px"><div style="font-family:'Titan One';font-size:22px;line-height:1.05">Imola</div><div style="font-size:14px;color:#5E564D">16 May · <strong style="color:#2A2724">9</strong> stamps</div></div>
+            </div>
+          </div>
+          <div style="position:absolute;top:-12px;left:50%;margin-left:-44px;width:88px;height:26px;background:rgba(232,214,170,.9);transform:rotate(5deg);clip-path:polygon(3% 0,97% 6%,100% 94%,4% 100%,0 50%)"></div>
+          <div title="Stamp of the weekend: Red Light Green Light" style="position:absolute;top:150px;right:-12px;width:58px;transform:rotate(8deg);filter:drop-shadow(0 2px 0 rgba(42,39,36,.2))"><div style="background:#C79D48;padding:4px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/red-light-green-light.png" alt="Stamp of the weekend: Red Light Green Light" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(0.8deg);transition:transform .12s">
+          <div style="background:#FFFCF5;padding:10px 10px 16px;border-radius:5px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 5px 12px rgba(42,39,36,.09);display:grid;gap:14px">
+            <div style="height:190px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center">
+              
+              <span style="font-family:ui-monospace,monospace;font-size:12px;color:#5E564D">circuit backdrop · Miami</span>
+            </div>
+            <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:0 4px">
+              <span style="width:42px;height:42px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:19px">6</span>
+              <div style="display:grid;gap:3px"><div style="font-family:'Titan One';font-size:22px;line-height:1.05">Miami</div><div style="font-size:14px;color:#5E564D">2 May · <strong style="color:#2A2724">12</strong> stamps</div></div>
+            </div>
+          </div>
+          <div style="position:absolute;top:-12px;left:50%;margin-left:-44px;width:88px;height:26px;background:rgba(232,214,170,.9);transform:rotate(-2deg);clip-path:polygon(3% 0,97% 6%,100% 94%,4% 100%,0 50%)"></div>
+          <div title="Stamp of the weekend: Rarest Award" style="position:absolute;top:150px;right:-12px;width:58px;transform:rotate(8deg);filter:drop-shadow(0 2px 0 rgba(42,39,36,.2))"><div style="background:linear-gradient(125deg,#CFDCCB 0 22%,#E8CFD6 22% 44%,#CFD5E6 44% 63%,#EEDDB8 63% 82%,#D9E5DF 82%);padding:4px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/rarest-award.png" alt="Stamp of the weekend: Rarest Award" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(-1.2deg);transition:transform .12s">
+          <div style="background:#FFFCF5;padding:10px 10px 16px;border-radius:5px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 5px 12px rgba(42,39,36,.09);display:grid;gap:14px">
+            <div style="height:190px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center">
+              
+              <span style="font-family:ui-monospace,monospace;font-size:12px;color:#5E564D">circuit backdrop · Shanghai</span>
+            </div>
+            <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:0 4px">
+              <span style="width:42px;height:42px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:19px">5</span>
+              <div style="display:grid;gap:3px"><div style="font-family:'Titan One';font-size:22px;line-height:1.05">Shanghai</div><div style="font-size:14px;color:#5E564D">18 Apr · <strong style="color:#2A2724">10</strong> stamps</div></div>
+            </div>
+          </div>
+          <div style="position:absolute;top:-12px;left:50%;margin-left:-44px;width:88px;height:26px;background:rgba(232,214,170,.9);transform:rotate(3deg);clip-path:polygon(3% 0,97% 6%,100% 94%,4% 100%,0 50%)"></div>
+          <div title="Stamp of the weekend: Usual Suspect" style="position:absolute;top:150px;right:-12px;width:58px;transform:rotate(8deg);filter:drop-shadow(0 2px 0 rgba(42,39,36,.2))"><div style="background:#B07A57;padding:4px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/usual-suspect.png" alt="Stamp of the weekend: Usual Suspect" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(1.1deg);transition:transform .12s">
+          <div style="background:#FFFCF5;padding:10px 10px 16px;border-radius:5px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 5px 12px rgba(42,39,36,.09);display:grid;gap:14px">
+            <div style="height:190px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center">
+              
+              <span style="font-family:ui-monospace,monospace;font-size:12px;color:#5E564D">circuit backdrop · Suzuka</span>
+            </div>
+            <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:0 4px">
+              <span style="width:42px;height:42px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:19px">4</span>
+              <div style="display:grid;gap:3px"><div style="font-family:'Titan One';font-size:22px;line-height:1.05">Suzuka</div><div style="font-size:14px;color:#5E564D">11 Apr · <strong style="color:#2A2724">8</strong> stamps</div></div>
+            </div>
+          </div>
+          <div style="position:absolute;top:-12px;left:50%;margin-left:-44px;width:88px;height:26px;background:rgba(232,214,170,.9);transform:rotate(-4deg);clip-path:polygon(3% 0,97% 6%,100% 94%,4% 100%,0 50%)"></div>
+          <div title="Stamp of the weekend: Turned Off the Lights" style="position:absolute;top:150px;right:-12px;width:58px;transform:rotate(8deg);filter:drop-shadow(0 2px 0 rgba(42,39,36,.2))"><div style="background:#B07A57;padding:4px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/turned-off-the-lights.png" alt="Stamp of the weekend: Turned Off the Lights" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(-0.6deg);transition:transform .12s">
+          <div style="background:#FFFCF5;padding:10px 10px 16px;border-radius:5px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 5px 12px rgba(42,39,36,.09);display:grid;gap:14px">
+            <div style="height:190px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center">
+              
+              <span style="font-family:ui-monospace,monospace;font-size:12px;color:#5E564D">circuit backdrop · Melbourne</span>
+            </div>
+            <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:0 4px">
+              <span style="width:42px;height:42px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:19px">3</span>
+              <div style="display:grid;gap:3px"><div style="font-family:'Titan One';font-size:22px;line-height:1.05">Melbourne</div><div style="font-size:14px;color:#5E564D">28 Mar · <strong style="color:#2A2724">11</strong> stamps</div></div>
+            </div>
+          </div>
+          <div style="position:absolute;top:-12px;left:50%;margin-left:-44px;width:88px;height:26px;background:rgba(232,214,170,.9);transform:rotate(5deg);clip-path:polygon(3% 0,97% 6%,100% 94%,4% 100%,0 50%)"></div>
+          <div title="Stamp of the weekend: Usual Suspect" style="position:absolute;top:150px;right:-12px;width:58px;transform:rotate(8deg);filter:drop-shadow(0 2px 0 rgba(42,39,36,.2))"><div style="background:#B07A57;padding:4px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/usual-suspect.png" alt="Stamp of the weekend: Usual Suspect" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(0.8deg);transition:transform .12s">
+          <div style="background:#FFFCF5;padding:10px 10px 16px;border-radius:5px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 5px 12px rgba(42,39,36,.09);display:grid;gap:14px">
+            <div style="height:190px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center">
+              
+              <span style="font-family:ui-monospace,monospace;font-size:12px;color:#5E564D">circuit backdrop · Jeddah</span>
+            </div>
+            <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:0 4px">
+              <span style="width:42px;height:42px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:19px">2</span>
+              <div style="display:grid;gap:3px"><div style="font-family:'Titan One';font-size:22px;line-height:1.05">Jeddah</div><div style="font-size:14px;color:#5E564D">21 Mar · <strong style="color:#2A2724">7</strong> stamps</div></div>
+            </div>
+          </div>
+          <div style="position:absolute;top:-12px;left:50%;margin-left:-44px;width:88px;height:26px;background:rgba(232,214,170,.9);transform:rotate(-2deg);clip-path:polygon(3% 0,97% 6%,100% 94%,4% 100%,0 50%)"></div>
+          <div title="Stamp of the weekend: Mirror Match" style="position:absolute;top:150px;right:-12px;width:58px;transform:rotate(8deg);filter:drop-shadow(0 2px 0 rgba(42,39,36,.2))"><div style="background:#A3AEB8;padding:4px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/mirror-match.png" alt="Stamp of the weekend: Mirror Match" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(-1.2deg);transition:transform .12s">
+          <div style="background:#FFFCF5;padding:10px 10px 16px;border-radius:5px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 5px 12px rgba(42,39,36,.09);display:grid;gap:14px">
+            <div style="height:190px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center">
+              
+              <span style="font-family:ui-monospace,monospace;font-size:12px;color:#5E564D">circuit backdrop · Bahrain</span>
+            </div>
+            <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:0 4px">
+              <span style="width:42px;height:42px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:19px">1</span>
+              <div style="display:grid;gap:3px"><div style="font-family:'Titan One';font-size:22px;line-height:1.05">Bahrain</div><div style="font-size:14px;color:#5E564D">14 Mar · <strong style="color:#2A2724">9</strong> stamps</div></div>
+            </div>
+          </div>
+          <div style="position:absolute;top:-12px;left:50%;margin-left:-44px;width:88px;height:26px;background:rgba(232,214,170,.9);transform:rotate(3deg);clip-path:polygon(3% 0,97% 6%,100% 94%,4% 100%,0 50%)"></div>
+          <div title="Stamp of the weekend: Turned Off the Lights" style="position:absolute;top:150px;right:-12px;width:58px;transform:rotate(8deg);filter:drop-shadow(0 2px 0 rgba(42,39,36,.2))"><div style="background:#B07A57;padding:4px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 2px,#000 2.5px) -3px -3px/6px 6px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/turned-off-the-lights.png" alt="Stamp of the weekend: Turned Off the Lights" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+    </div>
+  </div>
+
+  <div style="padding:0 120px 104px;display:grid;gap:24px">
+    <div style="display:flex;align-items:baseline;gap:16px;border-bottom:2px solid #CDBFA4;padding-bottom:12px"><h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:32px;line-height:1;color:#5E564D">Still to come</h2><span style="font-size:16px;color:#857B6F">rounds 10 to 24</span></div>
+    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px">
+      
+        <div style="background:#F6F1E6;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:15px;color:#857B6F">10</span>
+          <div style="display:grid;gap:1px"><span style="font-weight:700;font-size:16px;color:#5E564D">Montréal</span><span style="font-size:13px;color:#857B6F">27 Jun</span></div>
+        </div>
+      
+        <div style="background:#F6F1E6;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:15px;color:#857B6F">11</span>
+          <div style="display:grid;gap:1px"><span style="font-weight:700;font-size:16px;color:#5E564D">Spielberg</span><span style="font-size:13px;color:#857B6F">4 Jul</span></div>
+        </div>
+      
+        <div style="background:#F6F1E6;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:15px;color:#857B6F">12</span>
+          <div style="display:grid;gap:1px"><span style="font-weight:700;font-size:16px;color:#5E564D">Silverstone</span><span style="font-size:13px;color:#857B6F">18 Jul</span></div>
+        </div>
+      
+        <div style="background:#F6F1E6;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:15px;color:#857B6F">13</span>
+          <div style="display:grid;gap:1px"><span style="font-weight:700;font-size:16px;color:#5E564D">Spa</span><span style="font-size:13px;color:#857B6F">1 Aug</span></div>
+        </div>
+      
+        <div style="background:#F6F1E6;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:15px;color:#857B6F">14</span>
+          <div style="display:grid;gap:1px"><span style="font-weight:700;font-size:16px;color:#5E564D">Budapest</span><span style="font-size:13px;color:#857B6F">8 Aug</span></div>
+        </div>
+      
+        <div style="background:#F6F1E6;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:15px;color:#857B6F">15</span>
+          <div style="display:grid;gap:1px"><span style="font-weight:700;font-size:16px;color:#5E564D">Zandvoort</span><span style="font-size:13px;color:#857B6F">29 Aug</span></div>
+        </div>
+      
+        <div style="background:#F6F1E6;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:15px;color:#857B6F">16</span>
+          <div style="display:grid;gap:1px"><span style="font-weight:700;font-size:16px;color:#5E564D">Monza</span><span style="font-size:13px;color:#857B6F">5 Sep</span></div>
+        </div>
+      
+        <div style="background:#F6F1E6;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:15px;color:#857B6F">17</span>
+          <div style="display:grid;gap:1px"><span style="font-weight:700;font-size:16px;color:#5E564D">Baku</span><span style="font-size:13px;color:#857B6F">19 Sep</span></div>
+        </div>
+      
+        <div style="background:#F6F1E6;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:15px;color:#857B6F">18</span>
+          <div style="display:grid;gap:1px"><span style="font-weight:700;font-size:16px;color:#5E564D">Singapore</span><span style="font-size:13px;color:#857B6F">3 Oct</span></div>
+        </div>
+      
+        <div style="background:#F6F1E6;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:15px;color:#857B6F">19</span>
+          <div style="display:grid;gap:1px"><span style="font-weight:700;font-size:16px;color:#5E564D">Austin</span><span style="font-size:13px;color:#857B6F">24 Oct</span></div>
+        </div>
+      
+        <div style="background:#F6F1E6;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:15px;color:#857B6F">20</span>
+          <div style="display:grid;gap:1px"><span style="font-weight:700;font-size:16px;color:#5E564D">Mexico City</span><span style="font-size:13px;color:#857B6F">31 Oct</span></div>
+        </div>
+      
+        <div style="background:#F6F1E6;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:15px;color:#857B6F">21</span>
+          <div style="display:grid;gap:1px"><span style="font-weight:700;font-size:16px;color:#5E564D">São Paulo</span><span style="font-size:13px;color:#857B6F">14 Nov</span></div>
+        </div>
+      
+        <div style="background:#F6F1E6;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:15px;color:#857B6F">22</span>
+          <div style="display:grid;gap:1px"><span style="font-weight:700;font-size:16px;color:#5E564D">Las Vegas</span><span style="font-size:13px;color:#857B6F">21 Nov</span></div>
+        </div>
+      
+        <div style="background:#F6F1E6;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:15px;color:#857B6F">23</span>
+          <div style="display:grid;gap:1px"><span style="font-weight:700;font-size:16px;color:#5E564D">Lusail</span><span style="font-size:13px;color:#857B6F">28 Nov</span></div>
+        </div>
+      
+        <div style="background:#F6F1E6;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:15px;color:#857B6F">24</span>
+          <div style="display:grid;gap:1px"><span style="font-weight:700;font-size:16px;color:#5E564D">Abu Dhabi</span><span style="font-size:13px;color:#857B6F">5 Dec</span></div>
+        </div>
+      
+    </div>
+  </div>
+
+  </div>
+</div>
+
+<div id="23c" style="display:grid;gap:14px;justify-items:start">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">23c</span><span style="font-weight:700;color:#5E564D">Top spot during the Barcelona weekend (Saturday) · desktop, shown at 50%</span></div>
+<div data-screen-label="Races weekend desktop" style="position:relative;isolation:isolate;width:1440px;zoom:0.5;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+
+  <div style="position:relative;padding:72px 120px 48px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end">
+    <img src="footprints/footprints-race-gag.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:14px;width:640px;height:auto;z-index:-1;pointer-events:none;opacity:.5">
+    <div style="display:grid;gap:20px">
+      <span style="font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Races · 8 of 24 done</span>
+      <h1 style="margin:0;font-family:'Titan One';font-weight:400;font-size:72px;line-height:1;text-wrap:balance">Twenty-four weekends, one glue stick.</h1>
+      <p style="margin:0;font-size:20px;line-height:1.55;color:#5E564D;max-width:620px">Each finished round has its own page with every stamp earned that weekend.</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:4px;background:#FFFCF5;border-radius:6px;padding:4px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 3px 8px rgba(42,39,36,.06)">
+      <button aria-label="Previous season" style="width:40px;height:40px;border:0;border-radius:4px;background:transparent;font-size:18px;font-weight:800;color:#5E564D;cursor:pointer">‹</button>
+      <span style="font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5E564D;padding:0 2px">Season</span>
+      <span style="font-family:'Titan One';font-size:22px;padding:0 6px">2027</span>
+      <button aria-label="Next season" disabled style="width:40px;height:40px;border:0;border-radius:4px;background:transparent;font-size:18px;font-weight:800;color:#CDBFA4">›</button>
+    </div>
+  </div>
+
+  <div style="padding:16px 120px 72px">
+    
+    
+    <div style="position:relative;background:#FFFCF5;border-radius:8px;border:3px solid #B4503D;box-shadow:0 3px 0 #7E3326,0 6px 14px rgba(42,39,36,.10);padding:34px 40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:40px;align-items:center">
+      <div style="position:absolute;top:-15px;left:36px;background:#B4503D;color:#FFFCF5;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:4px">This weekend · Barcelona</div>
+      <span style="width:96px;height:96px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 3px #2A2724,0 3px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:44px">9</span>
+      <div style="display:grid;gap:12px">
+        <div style="font-family:'Titan One';font-size:52px;line-height:1">Barcelona</div>
+        <div style="display:flex;gap:8px">
+          <span style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:4px;background:#2A2724;color:#F3E6C9">Practice ✓</span>
+          <span style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:4px;background:#DDA735;color:#2A2724">Qualifying · today</span>
+          <span style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:4px;box-shadow:inset 0 0 0 2px #CDBFA4;color:#5E564D">Race · Sunday</span>
+        </div>
+      </div>
+      <div style="display:grid;justify-items:center;background:#F3E6C9;border-radius:8px;padding:14px 22px 10px;box-shadow:0 3px 0 #CDB98E"><div style="font-family:'Titan One';font-size:52px;line-height:1">4</div><div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5E564D;margin-top:4px">stamps so far</div></div>
+      <a href="#" style="text-decoration:none;font-weight:800;font-size:17px;color:#2A2724;background:#DDA735;border-radius:8px;padding:16px 22px;box-shadow:0 4px 0 #9E7522">Open the race page →</a>
+    </div>
+    
+  </div>
+
+  
+</div>
+</div>
+
+</div>
+
+<div style="display:grid;gap:64px;align-content:start">
+
+<div id="23b" style="display:grid;gap:14px;justify-items:start">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">23b</span><span style="font-weight:700;color:#5E564D">Races · mobile 390</span></div>
+<div data-screen-label="Races mobile" style="position:relative;isolation:isolate;width:390px;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+  <div style="position:relative;padding:28px 20px 28px;display:grid;gap:14px">
+    <img src="footprints/footprints-race-gag.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:10px;width:300px;height:auto;z-index:-1;pointer-events:none;opacity:.5">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">8 of 24 done</span>
+      <div style="display:flex;align-items:center;gap:2px;background:#FFFCF5;border-radius:6px;padding:2px;box-shadow:0 2px 0 rgba(42,39,36,.10)">
+        <button aria-label="Previous season" style="width:44px;height:40px;border:0;border-radius:4px;background:transparent;font-size:17px;font-weight:800;color:#5E564D">‹</button>
+        <span style="font-family:'Titan One';font-size:18px;padding:0 4px">2027</span>
+        <button aria-label="Next season" disabled style="width:44px;height:40px;border:0;border-radius:4px;background:transparent;font-size:17px;font-weight:800;color:#CDBFA4">›</button>
+      </div>
+    </div>
+    <h1 style="margin:0;font-family:'Titan One';font-weight:400;font-size:38px;line-height:1.02">Twenty-four weekends, one glue stick.</h1>
+    <p style="margin:0;font-size:16px;line-height:1.55;color:#5E564D">Each finished round has its own page with every stamp earned that weekend.</p>
+  </div>
+
+  <div style="padding:14px 16px 40px">
+    
+    <div style="position:relative;background:#FFFCF5;border-radius:8px;border:3px solid #DDA735;box-shadow:0 3px 0 #9E7522;padding:24px 16px 16px;display:grid;gap:16px">
+      <div style="position:absolute;top:-13px;left:14px;background:#DDA735;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:4px">Next up</div>
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:56px;height:56px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:26px">9</span><div><div style="font-family:'Titan One';font-size:30px;line-height:1">Barcelona</div><div style="font-size:13px;color:#5E564D;margin-top:4px">11–13 June · lights out Sun 15:00</div></div></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+        
+          <div style="background:#F3E6C9;border-radius:6px;padding:10px 0 8px;text-align:center;box-shadow:0 2px 0 #CDB98E"><div style="font-family:'Titan One';font-size:28px;line-height:1">03</div><div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#5E564D">days</div></div>
+        
+          <div style="background:#F3E6C9;border-radius:6px;padding:10px 0 8px;text-align:center;box-shadow:0 2px 0 #CDB98E"><div style="font-family:'Titan One';font-size:28px;line-height:1">20</div><div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#5E564D">hours</div></div>
+        
+          <div style="background:#F3E6C9;border-radius:6px;padding:10px 0 8px;text-align:center;box-shadow:0 2px 0 #CDB98E"><div style="font-family:'Titan One';font-size:28px;line-height:1">14</div><div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#5E564D">min</div></div>
+        
+          <div style="background:#F3E6C9;border-radius:6px;padding:10px 0 8px;text-align:center;box-shadow:0 2px 0 #CDB98E"><div style="font-family:'Titan One';font-size:28px;line-height:1">52</div><div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#5E564D">sec</div></div>
+        
+      </div>
+    </div>
+    
+    
+  </div>
+
+  
+  <div style="padding:0 16px 48px;display:grid;gap:22px">
+    <div style="display:flex;align-items:baseline;gap:10px;border-bottom:2px solid #2A2724;padding-bottom:8px"><h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:28px;line-height:1">Finished</h2><span style="font-size:13px;color:#5E564D">79 stamps</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px 14px;padding-top:8px">
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(1.1deg)">
+          <div style="background:#FFFCF5;padding:6px 6px 10px;border-radius:4px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 8px rgba(42,39,36,.08);display:grid;gap:8px">
+            <div style="height:108px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px);display:grid;place-items:center">
+              <img src="uploads/monaco.png" alt="Monaco circuit backdrop" style="width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block">
+              
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;padding:0 2px"><span style="width:28px;height:28px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:13px">8</span><div style="min-width:0"><div style="font-family:'Titan One';font-size:16px;line-height:1.05">Monaco</div><div style="font-size:11px;color:#5E564D">30 May · 13 stamps</div></div></div>
+          </div>
+          <div style="position:absolute;top:-8px;left:50%;margin-left:-30px;width:60px;height:18px;background:rgba(232,214,170,.9);transform:rotate(-4deg)"></div>
+          <div style="position:absolute;top:84px;right:-6px;width:38px;transform:rotate(8deg);filter:drop-shadow(0 1px 0 rgba(42,39,36,.2))"><div style="background:#C79D48;padding:3px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/red-light-green-light.png" alt="Stamp of the weekend: Red Light Green Light" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(-0.6deg)">
+          <div style="background:#FFFCF5;padding:6px 6px 10px;border-radius:4px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 8px rgba(42,39,36,.08);display:grid;gap:8px">
+            <div style="height:108px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px);display:grid;place-items:center">
+              
+              <span style="font-family:ui-monospace,monospace;font-size:10px;color:#5E564D">backdrop</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;padding:0 2px"><span style="width:28px;height:28px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:13px">7</span><div style="min-width:0"><div style="font-family:'Titan One';font-size:16px;line-height:1.05">Imola</div><div style="font-size:11px;color:#5E564D">16 May · 9 stamps</div></div></div>
+          </div>
+          <div style="position:absolute;top:-8px;left:50%;margin-left:-30px;width:60px;height:18px;background:rgba(232,214,170,.9);transform:rotate(5deg)"></div>
+          <div style="position:absolute;top:84px;right:-6px;width:38px;transform:rotate(8deg);filter:drop-shadow(0 1px 0 rgba(42,39,36,.2))"><div style="background:#C79D48;padding:3px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/red-light-green-light.png" alt="Stamp of the weekend: Red Light Green Light" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(0.8deg)">
+          <div style="background:#FFFCF5;padding:6px 6px 10px;border-radius:4px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 8px rgba(42,39,36,.08);display:grid;gap:8px">
+            <div style="height:108px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px);display:grid;place-items:center">
+              
+              <span style="font-family:ui-monospace,monospace;font-size:10px;color:#5E564D">backdrop</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;padding:0 2px"><span style="width:28px;height:28px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:13px">6</span><div style="min-width:0"><div style="font-family:'Titan One';font-size:16px;line-height:1.05">Miami</div><div style="font-size:11px;color:#5E564D">2 May · 12 stamps</div></div></div>
+          </div>
+          <div style="position:absolute;top:-8px;left:50%;margin-left:-30px;width:60px;height:18px;background:rgba(232,214,170,.9);transform:rotate(-2deg)"></div>
+          <div style="position:absolute;top:84px;right:-6px;width:38px;transform:rotate(8deg);filter:drop-shadow(0 1px 0 rgba(42,39,36,.2))"><div style="background:linear-gradient(125deg,#CFDCCB 0 22%,#E8CFD6 22% 44%,#CFD5E6 44% 63%,#EEDDB8 63% 82%,#D9E5DF 82%);padding:3px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/rarest-award.png" alt="Stamp of the weekend: Rarest Award" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(-1.2deg)">
+          <div style="background:#FFFCF5;padding:6px 6px 10px;border-radius:4px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 8px rgba(42,39,36,.08);display:grid;gap:8px">
+            <div style="height:108px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px);display:grid;place-items:center">
+              
+              <span style="font-family:ui-monospace,monospace;font-size:10px;color:#5E564D">backdrop</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;padding:0 2px"><span style="width:28px;height:28px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:13px">5</span><div style="min-width:0"><div style="font-family:'Titan One';font-size:16px;line-height:1.05">Shanghai</div><div style="font-size:11px;color:#5E564D">18 Apr · 10 stamps</div></div></div>
+          </div>
+          <div style="position:absolute;top:-8px;left:50%;margin-left:-30px;width:60px;height:18px;background:rgba(232,214,170,.9);transform:rotate(3deg)"></div>
+          <div style="position:absolute;top:84px;right:-6px;width:38px;transform:rotate(8deg);filter:drop-shadow(0 1px 0 rgba(42,39,36,.2))"><div style="background:#B07A57;padding:3px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/usual-suspect.png" alt="Stamp of the weekend: Usual Suspect" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(1.1deg)">
+          <div style="background:#FFFCF5;padding:6px 6px 10px;border-radius:4px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 8px rgba(42,39,36,.08);display:grid;gap:8px">
+            <div style="height:108px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px);display:grid;place-items:center">
+              
+              <span style="font-family:ui-monospace,monospace;font-size:10px;color:#5E564D">backdrop</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;padding:0 2px"><span style="width:28px;height:28px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:13px">4</span><div style="min-width:0"><div style="font-family:'Titan One';font-size:16px;line-height:1.05">Suzuka</div><div style="font-size:11px;color:#5E564D">11 Apr · 8 stamps</div></div></div>
+          </div>
+          <div style="position:absolute;top:-8px;left:50%;margin-left:-30px;width:60px;height:18px;background:rgba(232,214,170,.9);transform:rotate(-4deg)"></div>
+          <div style="position:absolute;top:84px;right:-6px;width:38px;transform:rotate(8deg);filter:drop-shadow(0 1px 0 rgba(42,39,36,.2))"><div style="background:#B07A57;padding:3px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/turned-off-the-lights.png" alt="Stamp of the weekend: Turned Off the Lights" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(-0.6deg)">
+          <div style="background:#FFFCF5;padding:6px 6px 10px;border-radius:4px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 8px rgba(42,39,36,.08);display:grid;gap:8px">
+            <div style="height:108px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px);display:grid;place-items:center">
+              
+              <span style="font-family:ui-monospace,monospace;font-size:10px;color:#5E564D">backdrop</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;padding:0 2px"><span style="width:28px;height:28px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:13px">3</span><div style="min-width:0"><div style="font-family:'Titan One';font-size:16px;line-height:1.05">Melbourne</div><div style="font-size:11px;color:#5E564D">28 Mar · 11 stamps</div></div></div>
+          </div>
+          <div style="position:absolute;top:-8px;left:50%;margin-left:-30px;width:60px;height:18px;background:rgba(232,214,170,.9);transform:rotate(5deg)"></div>
+          <div style="position:absolute;top:84px;right:-6px;width:38px;transform:rotate(8deg);filter:drop-shadow(0 1px 0 rgba(42,39,36,.2))"><div style="background:#B07A57;padding:3px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/usual-suspect.png" alt="Stamp of the weekend: Usual Suspect" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(0.8deg)">
+          <div style="background:#FFFCF5;padding:6px 6px 10px;border-radius:4px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 8px rgba(42,39,36,.08);display:grid;gap:8px">
+            <div style="height:108px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px);display:grid;place-items:center">
+              
+              <span style="font-family:ui-monospace,monospace;font-size:10px;color:#5E564D">backdrop</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;padding:0 2px"><span style="width:28px;height:28px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:13px">2</span><div style="min-width:0"><div style="font-family:'Titan One';font-size:16px;line-height:1.05">Jeddah</div><div style="font-size:11px;color:#5E564D">21 Mar · 7 stamps</div></div></div>
+          </div>
+          <div style="position:absolute;top:-8px;left:50%;margin-left:-30px;width:60px;height:18px;background:rgba(232,214,170,.9);transform:rotate(-2deg)"></div>
+          <div style="position:absolute;top:84px;right:-6px;width:38px;transform:rotate(8deg);filter:drop-shadow(0 1px 0 rgba(42,39,36,.2))"><div style="background:#A3AEB8;padding:3px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/mirror-match.png" alt="Stamp of the weekend: Mirror Match" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+        <a href="#" style="text-decoration:none;color:#2A2724;position:relative;display:block;transform:rotate(-1.2deg)">
+          <div style="background:#FFFCF5;padding:6px 6px 10px;border-radius:4px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 8px rgba(42,39,36,.08);display:grid;gap:8px">
+            <div style="height:108px;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px);display:grid;place-items:center">
+              
+              <span style="font-family:ui-monospace,monospace;font-size:10px;color:#5E564D">backdrop</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;padding:0 2px"><span style="width:28px;height:28px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:13px">1</span><div style="min-width:0"><div style="font-family:'Titan One';font-size:16px;line-height:1.05">Bahrain</div><div style="font-size:11px;color:#5E564D">14 Mar · 9 stamps</div></div></div>
+          </div>
+          <div style="position:absolute;top:-8px;left:50%;margin-left:-30px;width:60px;height:18px;background:rgba(232,214,170,.9);transform:rotate(3deg)"></div>
+          <div style="position:absolute;top:84px;right:-6px;width:38px;transform:rotate(8deg);filter:drop-shadow(0 1px 0 rgba(42,39,36,.2))"><div style="background:#B07A57;padding:3px;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px;mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 1.5px,#000 2px) -2px -2px/4px 4px"><div style="aspect-ratio:4/5;background:#F3E6C9;overflow:hidden"><img src="uploads/turned-off-the-lights.png" alt="Stamp of the weekend: Turned Off the Lights" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></div></div></div>
+        </a>
+      
+    </div>
+  </div>
+
+  <div style="padding:0 16px 48px;display:grid;gap:10px">
+    <div style="display:flex;align-items:baseline;gap:10px;border-bottom:2px solid #CDBFA4;padding-bottom:8px"><h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:24px;line-height:1;color:#5E564D">Still to come</h2></div>
+    
+      <div style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:13px;color:#857B6F">10</span>
+        <span style="font-weight:700;font-size:15px;color:#5E564D">Montréal</span>
+        <span style="font-size:12px;color:#857B6F">27 Jun</span>
+      </div>
+    
+      <div style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:13px;color:#857B6F">11</span>
+        <span style="font-weight:700;font-size:15px;color:#5E564D">Spielberg</span>
+        <span style="font-size:12px;color:#857B6F">4 Jul</span>
+      </div>
+    
+      <div style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:13px;color:#857B6F">12</span>
+        <span style="font-weight:700;font-size:15px;color:#5E564D">Silverstone</span>
+        <span style="font-size:12px;color:#857B6F">18 Jul</span>
+      </div>
+    
+      <div style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:13px;color:#857B6F">13</span>
+        <span style="font-weight:700;font-size:15px;color:#5E564D">Spa</span>
+        <span style="font-size:12px;color:#857B6F">1 Aug</span>
+      </div>
+    
+      <div style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:13px;color:#857B6F">14</span>
+        <span style="font-weight:700;font-size:15px;color:#5E564D">Budapest</span>
+        <span style="font-size:12px;color:#857B6F">8 Aug</span>
+      </div>
+    
+      <div style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:13px;color:#857B6F">15</span>
+        <span style="font-weight:700;font-size:15px;color:#5E564D">Zandvoort</span>
+        <span style="font-size:12px;color:#857B6F">29 Aug</span>
+      </div>
+    
+      <div style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:13px;color:#857B6F">16</span>
+        <span style="font-weight:700;font-size:15px;color:#5E564D">Monza</span>
+        <span style="font-size:12px;color:#857B6F">5 Sep</span>
+      </div>
+    
+      <div style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:13px;color:#857B6F">17</span>
+        <span style="font-weight:700;font-size:15px;color:#5E564D">Baku</span>
+        <span style="font-size:12px;color:#857B6F">19 Sep</span>
+      </div>
+    
+      <div style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:13px;color:#857B6F">18</span>
+        <span style="font-weight:700;font-size:15px;color:#5E564D">Singapore</span>
+        <span style="font-size:12px;color:#857B6F">3 Oct</span>
+      </div>
+    
+      <div style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:13px;color:#857B6F">19</span>
+        <span style="font-weight:700;font-size:15px;color:#5E564D">Austin</span>
+        <span style="font-size:12px;color:#857B6F">24 Oct</span>
+      </div>
+    
+      <div style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:13px;color:#857B6F">20</span>
+        <span style="font-weight:700;font-size:15px;color:#5E564D">Mexico City</span>
+        <span style="font-size:12px;color:#857B6F">31 Oct</span>
+      </div>
+    
+      <div style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:13px;color:#857B6F">21</span>
+        <span style="font-weight:700;font-size:15px;color:#5E564D">São Paulo</span>
+        <span style="font-size:12px;color:#857B6F">14 Nov</span>
+      </div>
+    
+      <div style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:13px;color:#857B6F">22</span>
+        <span style="font-weight:700;font-size:15px;color:#5E564D">Las Vegas</span>
+        <span style="font-size:12px;color:#857B6F">21 Nov</span>
+      </div>
+    
+      <div style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:13px;color:#857B6F">23</span>
+        <span style="font-weight:700;font-size:15px;color:#5E564D">Lusail</span>
+        <span style="font-size:12px;color:#857B6F">28 Nov</span>
+      </div>
+    
+      <div style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9AE9C;display:grid;place-items:center;font-family:'Titan One';font-size:13px;color:#857B6F">24</span>
+        <span style="font-weight:700;font-size:15px;color:#5E564D">Abu Dhabi</span>
+        <span style="font-size:12px;color:#857B6F">5 Dec</span>
+      </div>
+    
+  </div>
+
+  </div>
+</div>
+
+<div id="23d" style="display:grid;gap:14px;justify-items:start">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">23d</span><span style="font-weight:700;color:#5E564D">Top spot during the weekend · mobile</span></div>
+<div data-screen-label="Races weekend mobile" style="position:relative;isolation:isolate;width:390px;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+  <div style="position:relative;padding:28px 20px 28px;display:grid;gap:14px">
+    <img src="footprints/footprints-race-gag.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:10px;width:300px;height:auto;z-index:-1;pointer-events:none;opacity:.5">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">8 of 24 done</span>
+      <div style="display:flex;align-items:center;gap:2px;background:#FFFCF5;border-radius:6px;padding:2px;box-shadow:0 2px 0 rgba(42,39,36,.10)">
+        <button aria-label="Previous season" style="width:44px;height:40px;border:0;border-radius:4px;background:transparent;font-size:17px;font-weight:800;color:#5E564D">‹</button>
+        <span style="font-family:'Titan One';font-size:18px;padding:0 4px">2027</span>
+        <button aria-label="Next season" disabled style="width:44px;height:40px;border:0;border-radius:4px;background:transparent;font-size:17px;font-weight:800;color:#CDBFA4">›</button>
+      </div>
+    </div>
+    <h1 style="margin:0;font-family:'Titan One';font-weight:400;font-size:38px;line-height:1.02">Twenty-four weekends, one glue stick.</h1>
+    <p style="margin:0;font-size:16px;line-height:1.55;color:#5E564D">Each finished round has its own page with every stamp earned that weekend.</p>
+  </div>
+
+  <div style="padding:14px 16px 40px">
+    
+    
+    <div style="position:relative;background:#FFFCF5;border-radius:8px;border:3px solid #B4503D;box-shadow:0 3px 0 #7E3326;padding:24px 16px 16px;display:grid;gap:16px">
+      <div style="position:absolute;top:-13px;left:14px;background:#B4503D;color:#FFFCF5;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:4px">This weekend · Barcelona</div>
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:56px;height:56px;flex:none;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:26px">9</span><div style="flex:1"><div style="font-family:'Titan One';font-size:30px;line-height:1">Barcelona</div><div style="font-size:13px;color:#5E564D;margin-top:4px">Qualifying today</div></div><div style="text-align:center"><div style="font-family:'Titan One';font-size:34px;line-height:1">4</div><div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#5E564D">stamps<br>so far</div></div></div>
+      <a href="#" style="text-decoration:none;font-weight:800;font-size:16px;color:#2A2724;background:#DDA735;border-radius:8px;height:50px;display:grid;place-items:center;box-shadow:0 4px 0 #9E7522">Open the race page →</a>
+    </div>
+    
+  </div>
+
+  
+</div>
+</div>
+
+</div>
+
+</section>
+
+</body></html>

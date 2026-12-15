@@ -28,12 +28,12 @@ class SiteFooter extends Component
     /**
      * The enabled social links, in configured order.
      *
-     * @return list<array{label: string, url: string}>
+     * @return list<array{key: string, label: string, url: string}>
      */
     public function socialLinks(): array
     {
         return array_map(
-            fn (array $link): array => ['label' => $link['label'], 'url' => $link['url']],
+            fn (array $link): array => ['key' => $link['key'], 'label' => $link['label'], 'url' => $link['url']],
             SocialLinks::enabled(),
         );
     }
@@ -49,6 +49,15 @@ class SiteFooter extends Component
             'label' => $item['label'],
             'url' => $item['route'] !== null && Route::has($item['route']) ? route($item['route']) : '#',
         ], self::LEGAL_ITEMS);
+    }
+
+    /**
+     * Where the logo points: the holding page stays on "/" until launch,
+     * so the real home page lives on /home before then.
+     */
+    public function homeUrl(): string
+    {
+        return config('oof.site_live') ? route('home') : route('home-page');
     }
 
     public function render(): View
