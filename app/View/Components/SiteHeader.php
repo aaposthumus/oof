@@ -89,6 +89,15 @@ class SiteHeader extends Component
         return new HtmlString($svg);
     }
 
+    /**
+     * Where the logo goes: the home page on "/" once the site is live,
+     * before that its preview on /home ("/" is the holding page).
+     */
+    public function homeUrl(): string
+    {
+        return config('oof.site_live') ? route('home') : route('home-page');
+    }
+
     public function render(): View
     {
         return view('components.site-header');

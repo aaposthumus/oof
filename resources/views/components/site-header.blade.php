@@ -3,7 +3,7 @@
         <div class="site-header__brand">
             <span class="site-header__speed-lines" aria-hidden="true"></span>
 
-            <a href="{{ url('/') }}" class="site-header__home">
+            <a href="{{ $homeUrl() }}" class="site-header__home">
                 <img
                     src="{{ Vite::asset('resources/images/ui/oof-label.png') }}"
                     alt="OOF! home"

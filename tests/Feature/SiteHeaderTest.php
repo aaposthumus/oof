@@ -22,6 +22,24 @@ class SiteHeaderTest extends TestCase
         $response->assertDontSee('aria-current="page"', false);
     }
 
+    public function test_the_logo_goes_to_the_home_preview_before_launch_and_to_the_root_once_live(): void
+    {
+        config(['oof.site_live' => false]);
+
+        $this->assertStringContainsString('<a href="'.url('/home').'" class="site-header__home">', Blade::render('<x-site-header />'));
+
+        config(['oof.site_live' => true]);
+
+        $this->assertStringContainsString('<a href="'.url('/').'" class="site-header__home">', Blade::render('<x-site-header />'));
+    }
+
+    public function test_menu_links_point_to_the_pages_that_exist(): void
+    {
+        $html = Blade::render('<x-site-header />');
+
+        $this->assertStringContainsString('href="'.url('/about').'"', $html);
+    }
+
     public function test_pages_without_a_route_link_to_a_hash(): void
     {
         $html = Blade::render('<x-site-header />');

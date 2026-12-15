@@ -36,7 +36,7 @@ class HoldingPageTest extends TestCase
         $response->assertSee('<footer class="site-footer">', false);
     }
 
-    public function test_home_shows_the_welcome_page_with_the_header_once_the_site_is_live(): void
+    public function test_home_shows_the_home_page_with_the_header_once_the_site_is_live(): void
     {
         config(['oof.site_live' => true]);
 

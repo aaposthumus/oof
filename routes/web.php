@@ -7,7 +7,10 @@ use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\StampArtController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', HomeController::class)->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+// The home page before launch (behind site.live); once the site is live it lives on "/".
+Route::get('/home', [HomeController::class, 'page'])->middleware('site.live')->name('home-page');
 
 Route::get('/about', AboutController::class)->middleware('site.live')->name('about');
 

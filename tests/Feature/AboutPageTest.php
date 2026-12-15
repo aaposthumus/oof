@@ -10,16 +10,25 @@ class AboutPageTest extends TestCase
     {
         parent::setUp();
 
-        config(['oof.site_live' => true]);
+        config(['oof.site_live' => false, 'oof.pages_visible' => true]);
     }
 
-    public function test_the_about_page_sends_visitors_to_the_holding_page_until_the_site_is_live(): void
+    public function test_before_launch_the_about_page_sends_visitors_to_the_holding_page_unless_pages_are_visible(): void
     {
-        config(['oof.site_live' => false]);
+        config(['oof.pages_visible' => false]);
 
-        $response = $this->get('/about');
+        $this->get('/about')->assertRedirect(route('home'));
 
-        $response->assertRedirect(route('home'));
+        config(['oof.pages_visible' => true]);
+
+        $this->get('/about')->assertOk()->assertSee('A Formula One season, collected in stamps.');
+    }
+
+    public function test_once_the_site_is_live_the_about_page_shows_whether_or_not_pages_are_visible(): void
+    {
+        config(['oof.site_live' => true, 'oof.pages_visible' => false]);
+
+        $this->get('/about')->assertOk()->assertSee('A Formula One season, collected in stamps.');
     }
 
     public function test_the_about_page_has_the_header_footer_and_sections_once_the_site_is_live(): void

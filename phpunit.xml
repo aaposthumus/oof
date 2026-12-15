@@ -31,5 +31,7 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="OOF_SITE_LIVE" value="false"/>
+        <env name="OOF_PAGES_VISIBLE" value="false"/>
     </php>
 </phpunit>

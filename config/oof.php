@@ -11,9 +11,16 @@ return [
     | countdown to the reveal. The reveal moment is a local time in the
     | given timezone.
     |
+    | pages_visible: lets visitors see every page behind the site.live
+    | middleware (and the home page at /home) before the site is live, to
+    | build and check them. Off, those pages send visitors to the holding
+    | page. Keep it off in production until launch.
+    |
     */
 
     'site_live' => (bool) env('OOF_SITE_LIVE', false),
+
+    'pages_visible' => (bool) env('OOF_PAGES_VISIBLE', false),
 
     'reveal_at' => env('OOF_REVEAL_AT', '2027-02-25 18:00'),
 
