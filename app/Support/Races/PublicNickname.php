@@ -7,13 +7,27 @@ use Carbon\CarbonInterface;
 
 /**
  * The name the public pages give a driver: the nickname in use on the date
- * (drafts included for now, while the pages are hidden before launch), or
- * else their full name. The one place to change that rule.
+ * (drafts included for now, while the pages are hidden before launch), else
+ * his latest one. A driver without a nickname yet shows as his number
+ * ("No. 31"), never his real name. The one place to change that rule.
  */
 class PublicNickname
 {
-    public static function for(Driver $driver, ?CarbonInterface $date = null): string
+    public static function for(Driver $driver, ?CarbonInterface $date = null, ?int $number = null): string
     {
-        return $driver->nicknameOn($date)?->nickname ?? trim("{$driver->given_name} {$driver->family_name}");
+        $nickname = ($date === null ? null : $driver->nicknameOn($date)) ?? $driver->currentNickname();
+
+        if ($nickname !== null) {
+            return $nickname->nickname;
+        }
+
+        $number ??= $driver->permanent_number;
+
+        return $number === null ? 'No nickname yet' : "No. {$number}";
+    }
+
+    public static function hasNickname(Driver $driver): bool
+    {
+        return $driver->currentNickname() !== null;
     }
 }

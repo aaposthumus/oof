@@ -2,22 +2,42 @@
 
 namespace App\Support\Races;
 
+use App\Models\Character;
 use App\Models\Circuit;
 use App\Models\Driver;
 use App\Models\Round;
 use App\Models\Team;
 
 /**
- * Where each image of the Races pages is looked up, by the name of its
- * circuit, driver or team (config races.art_path, documented there). The
+ * Where each image of the Races and Cast pages is looked up, by the name of its
+ * circuit, driver, team or character (config races.art_path, documented there). The
  * stamp art is not here: it comes from StampArt.
  */
 class Artwork
 {
     /**
-     * The folders an image may be served from.
+     * The kinds an image may be served as => their folder below the art folder.
      */
-    public const array KINDS = ['backdrops', 'dioramas', 'flag-wavers', 'headshots'];
+    public const array FOLDERS = [
+        'backdrops' => 'backdrops',
+        'dioramas' => 'dioramas',
+        'flag-wavers' => 'flag-wavers',
+        'headshots' => 'headshots',
+        'drivers' => 'characters/drivers',
+        'presenters' => 'characters/presenters',
+        'extended-cast' => 'characters/extended-cast',
+    ];
+
+    /**
+     * The kinds an image may be served as.
+     */
+    /**
+     * The file name of a driver without a nickname yet: never drawn, so he
+     * shows the placeholder.
+     */
+    public const string NO_NICKNAME = 'no-nickname';
+
+    public const array KINDS = ['backdrops', 'dioramas', 'flag-wavers', 'headshots', 'drivers', 'presenters', 'extended-cast'];
 
     public static function backdrop(Round $round): ArtImage
     {
@@ -34,9 +54,35 @@ class Artwork
         return self::image('flag-wavers', self::circuitName($round->circuit), 'flag-waver · '.TrackTime::place($round), 'The '.TrackTime::place($round).' flag-waver');
     }
 
+    /**
+     * A driver without a nickname yet gets the placeholder, so neither the
+     * image path nor its file name gives his real name away.
+     */
     public static function driverHeadshot(Driver $driver): ArtImage
     {
-        return self::image('headshots', str_replace('_', '-', $driver->jolpica_driver_id), 'headshot', '');
+        return self::image('headshots', self::driverName($driver), 'headshot', '');
+    }
+
+    /**
+     * The driver's full character (in his car), for the Cast and driver pages.
+     */
+    public static function driverCharacter(Driver $driver, string $label): ArtImage
+    {
+        return self::image('drivers', self::driverName($driver), "character · {$label}", '');
+    }
+
+    /**
+     * A supporting character's image (characters.image is "<kind>/<name>").
+     */
+    public static function character(Character $character): ArtImage
+    {
+        [$kind, $name] = array_pad(explode('/', (string) $character->image, 2), 2, $character->key);
+
+        if (! in_array($kind, self::KINDS, true)) {
+            [$kind, $name] = ['extended-cast', $character->key];
+        }
+
+        return self::image($kind, $name, $character->name, $character->name);
     }
 
     public static function teamHeadshot(?Team $team): ArtImage
@@ -51,7 +97,21 @@ class Artwork
 
     public static function sourcePath(string $kind, string $name): string
     {
-        return rtrim((string) config('races.art_path'), '/')."/{$kind}/{$name}.png";
+        return rtrim((string) config('races.art_path'), '/').'/'.self::folder($kind)."/{$name}.png";
+    }
+
+    public static function folder(string $kind): string
+    {
+        return self::FOLDERS[$kind] ?? $kind;
+    }
+
+    /**
+     * The driver's file name (his Jolpica id in kebab case), or
+     * "no-nickname" (never drawn) before he has a nickname.
+     */
+    private static function driverName(Driver $driver): string
+    {
+        return PublicNickname::hasNickname($driver) ? str_replace('_', '-', $driver->jolpica_driver_id) : self::NO_NICKNAME;
     }
 
     private static function circuitName(?Circuit $circuit): string

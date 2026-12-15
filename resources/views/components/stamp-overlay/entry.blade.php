@@ -31,7 +31,11 @@
                     @foreach ($earnings as $earning)
                         <li class="stamp-sheet__earning">
                             <x-headshot :earner="$earning->earner" size="sm" />
-                            <span class="stamp-sheet__who">{{ $earning->earner->label }}</span>
+                            @if ($earning->earner->url)
+                                <a href="{{ $earning->earner->url }}" class="stamp-sheet__who">{{ $earning->earner->label }}</a>
+                            @else
+                                <span class="stamp-sheet__who">{{ $earning->earner->label }}</span>
+                            @endif
                             <span class="stamp-sheet__when">{{ $earning->sessionLabel }}{{ $earning->where ? ' · '.$earning->where : '' }}</span>
                         </li>
                     @endforeach

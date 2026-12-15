@@ -1,0 +1,28 @@
+{{--
+    A driver's full character on a cream plate: the team colour as a bar on
+    top, the racing number in a roundel and the nickname on tape crossing
+    the plate's bottom edge. Before his reveal: the silhouette, "???" and
+    no number. Size: md (the Cast page's selected racer) or lg (the
+    driver page's hero, with a kraft sheet behind it).
+--}}
+@props(['driver', 'size' => 'md', 'eager' => false])
+
+<figure {{ $attributes->class(['cast-plate', "cast-plate--{$size}", 'cast-plate--hidden' => $driver->hidden()]) }} style="--plate-colour: {{ $driver->colour() }}">
+    @if ($size === 'lg')
+        <span class="cast-plate__kraft" aria-hidden="true"></span>
+    @endif
+    <span class="cast-plate__paper">
+        <span class="cast-plate__bar" aria-hidden="true"></span>
+        <span class="cast-plate__stage">
+            @if ($driver->hidden())
+                <x-silhouette class="cast-plate__image" />
+            @else
+                <x-art :image="$driver->character" :width="800" sizes="(width >= 80rem) 600px, 90vw" :alt="''" :eager="$eager" class="cast-plate__image" />
+            @endif
+        </span>
+        @if ($driver->number() !== null)
+            <x-roundel :number="$driver->number()" :size="$size === 'lg' ? 'xl' : 'lg'" class="cast-plate__number" />
+        @endif
+    </span>
+    <figcaption class="cast-plate__name">{{ $driver->label() }}</figcaption>
+</figure>

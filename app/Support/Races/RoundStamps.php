@@ -41,7 +41,7 @@ class RoundStamps
             ->where('season_id', $season->id)
             ->whereNotNull('round_id')
             ->whereNotNull('race_session_id')
-            ->with(['achievement', 'raceSession', 'round', 'driver.nicknames', 'driverEntry', 'seasonTeam', 'team'])
+            ->with(['achievement', 'raceSession', 'round.season', 'driver.nicknames', 'driverEntry', 'seasonTeam', 'team'])
             ->orderBy('id')
             ->get();
     }

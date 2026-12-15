@@ -53,12 +53,12 @@ class WeekendLeaderboard
                 $entry = $entries->get($standing->driver_id);
                 $earner = $award !== null
                     ? Earner::of($award)
-                    : new Earner(
-                        'driver:'.$standing->driver_id,
-                        PublicNickname::for($standing->driver, $round->date),
+                    : Earner::driver(
+                        $standing->driver,
                         $entry?->car_number ?? $standing->driver->permanent_number,
-                        $entry?->seasonTeam?->pageColour()['colour'] ?? Earner::NEUTRAL_COLOUR,
-                        Artwork::driverHeadshot($standing->driver),
+                        Earner::colourOf($entry?->seasonTeam),
+                        $round->date,
+                        $round->season->year,
                     );
 
                 return ['earner' => $earner, 'points' => round((float) $standing->points - (float) ($before[$standing->driver_id] ?? 0), 2)];

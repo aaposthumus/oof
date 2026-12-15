@@ -2,18 +2,21 @@
 
 namespace App\Models;
 
+use App\Enums\NicknameStatus;
 use App\Enums\RecipientType;
+use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Database\Factories\DriverFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 /**
  * permanent_number is for reference only; the number actually raced lives on driver_entries.
  */
-#[Fillable(['jolpica_driver_id', 'given_name', 'family_name', 'code', 'permanent_number', 'date_of_birth', 'nationality', 'wikipedia_url'])]
+#[Fillable(['jolpica_driver_id', 'given_name', 'family_name', 'code', 'permanent_number', 'date_of_birth', 'nationality', 'wikipedia_url', 'reveal_at', 'reveal_reel_posted_at'])]
 class Driver extends Model
 {
     /** @use HasFactory<DriverFactory> */
@@ -28,6 +31,8 @@ class Driver extends Model
     {
         return [
             'date_of_birth' => 'date',
+            'reveal_at' => 'datetime',
+            'reveal_reel_posted_at' => 'datetime',
         ];
     }
 
@@ -76,5 +81,54 @@ class Driver extends Model
         $date ??= now();
 
         return $this->nicknames->sortByDesc('stage')->first(fn (DriverNickname $nickname) => $nickname->wasInUseOn($date));
+    }
+
+    /**
+     * When the driver is revealed on the site: when his reveal Reel was
+     * published, else the reveal time set in the CMS; null when neither is
+     * set, which counts as revealed (the archive, local work).
+     */
+    public function revealsAt(): ?CarbonImmutable
+    {
+        $moment = $this->reveal_reel_posted_at ?? $this->reveal_at;
+
+        return $moment === null ? null : CarbonImmutable::parse($moment);
+    }
+
+    /**
+     * Until revealed, the driver is hidden everywhere on the site: a
+     * silhouette, "???", no number, and no driver page.
+     */
+    public function isRevealed(?CarbonInterface $now = null): bool
+    {
+        $revealsAt = $this->revealsAt();
+
+        return $revealsAt === null || $revealsAt->lte($now ?? now());
+    }
+
+    /**
+     * The nickname in use today, else the latest one that has been in use
+     * (never a planned next stage).
+     */
+    public function currentNickname(): ?DriverNickname
+    {
+        return $this->nicknameOn(now())
+            ?? $this->nicknames->where('status', '!=', NicknameStatus::Planned)->sortByDesc('stage')->first();
+    }
+
+    /**
+     * The driver page's slug: the current nickname in lower case
+     * (/cast/outlawson), or a stable placeholder until he has one.
+     */
+    public function castSlug(): string
+    {
+        $nickname = $this->currentNickname();
+
+        return $nickname === null ? "driver-{$this->id}" : self::slugOf($nickname->nickname);
+    }
+
+    public static function slugOf(string $nickname): string
+    {
+        return Str::lower(preg_replace('/[^A-Za-z0-9]/', '', Str::ascii($nickname)));
     }
 }

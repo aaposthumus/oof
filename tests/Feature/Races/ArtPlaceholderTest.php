@@ -3,6 +3,8 @@
 namespace Tests\Feature\Races;
 
 use App\Models\Achievement;
+use App\Models\Driver;
+use App\Models\DriverNickname;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Tests\Concerns\BuildsRaceWeekends;
@@ -65,12 +67,28 @@ class ArtPlaceholderTest extends TestCase
     public function test_headshot_placeholder_keeps_the_number_roundel(): void
     {
         $round = $this->weekend(2025, 8, '2025-05-25');
-        $award = $this->stampFor(Achievement::factory()->create(), $round);
+        $driver = Driver::factory()->create();
+        DriverNickname::factory()->create(['driver_id' => $driver->id]);
+        $award = $this->stampFor(Achievement::factory()->create(), $round, driver: $driver);
 
         $response = $this->get('/races/2025/monaco')->assertOk();
 
         $response->assertSee('data-art-placeholder="headshots/'.str_replace('_', '-', $award->driver->jolpica_driver_id).'.png"', false);
         $response->assertSee('roundel--xs headshot__number">'.$award->driverEntry->car_number.'<', false);
+    }
+
+    public function test_a_driver_without_a_nickname_never_gets_his_own_art_path(): void
+    {
+        $round = $this->weekend(2025, 8, '2025-05-25');
+        $driver = Driver::factory()->create(['jolpica_driver_id' => 'kevin_magnussen']);
+        File::ensureDirectoryExists($this->artDirectory.'/headshots');
+        imagepng(imagecreatetruecolor(100, 100), $this->artDirectory.'/headshots/kevin-magnussen.png');
+        $this->stampFor(Achievement::factory()->create(), $round, driver: $driver);
+
+        $response = $this->get('/races/2025/monaco')->assertOk();
+
+        $response->assertSee('data-art-placeholder="headshots/no-nickname.png"', false);
+        $response->assertDontSee('kevin-magnussen');
     }
 
     public function test_art_route_rejects_unknown_kinds_widths_and_files(): void

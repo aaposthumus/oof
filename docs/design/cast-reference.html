@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOF Cast v2: design reference</title>
+<!-- Static reference exported from the Claude Design canvas "OOF style foundations", page "OOF Cast v2".
+     Loops and conditions resolved with the design's sample data; the design's own header, kerb and footer removed.
+     Names, stamps, numbers and images are PLACEHOLDERS from the design (e.g. "Rarest Award" does not exist);
+     the build prompt says what the real data is. Each frame is labelled with its state. -->
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Figtree:wght@400;500;600;700;800&family=Shantell+Sans:wght@400;600;700&display=swap" rel="stylesheet"><style>
+html,body{margin:0;background:#E7E0D2;color:#2A2724;font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#A8473A;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:#2A2724}
+*{box-sizing:border-box}
+</style></head><body>
+
+
+
+<section style="padding:64px;display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start">
+
+
+<div id="19a" style="display:grid;gap:14px;align-content:start">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">19a</span><span style="font-weight:700;color:#5E564D">Cast · desktop 1440 · hover and click work</span></div>
+<div data-screen-label="Cast desktop" style="width:1440px;zoom:1;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+
+  
+  <div style="padding:56px 120px 48px;display:grid;gap:22px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="display:grid;gap:3px;width:40px"><div style="height:4px;border-radius:2px;background:#DDA735"></div><div style="height:4px;border-radius:2px;background:#B4503D"></div><div style="height:4px;border-radius:2px;background:#2A2724"></div></div>
+      <span style="font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">The cast · 22 drivers · 2 reserves</span>
+    </div>
+    <h1 style="margin:0;font-family:'Titan One';font-weight:400;font-size:76px;line-height:.98">Meet the cardboard cast</h1>
+    <p style="margin:0;font-size:21px;line-height:1.5;color:#5E564D;max-width:640px">Twenty-four drivers in homemade cars, and the presenters, tyres and one very cautious car who keep the show going.</p>
+  </div>
+  
+
+  <div style="padding:8px 120px 48px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:start">
+    <!-- roster -->
+    <div style="display:grid;gap:18px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;border-bottom:3px solid #B88A5B;padding-bottom:12px">
+        <span style="font-family:'Titan One';font-size:24px">Choose your racer</span>
+        <span style="font-family:'Shantell Sans';font-weight:600;font-size:16px;color:#5E564D">hover a helmet to preview · click to open</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 0;padding-top:18px;align-items:start;justify-items:center">
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #2C3A66,0 0 0 10px #DDA735,0 12px 18px rgba(42,39,36,.22);transform:translateY(-8px);transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    <div style="width:100%;height:100%;background-image:url(uploads/pasted-1796926410724-0.png);background-size:200%;background-position:56% 12%;background-repeat:no-repeat;mix-blend-mode:multiply"></div>
+                    
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">3</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(-2.5deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">The Mane Event</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #2C3A66,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">27</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(1.5deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Soft Tyre Sam</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:76px;height:76px;margin-top:9px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #2C3A66,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:12px;color:#2A2724">34</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(-1deg);font-family:'Shantell Sans';font-weight:600;font-size:13px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Spare Tyre Stan</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #C7402F,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    <div style="width:100%;height:100%;background-image:url(uploads/pasted-1796926401722-0.png);background-size:210%;background-position:55% 12%;background-repeat:no-repeat;mix-blend-mode:multiply"></div>
+                    
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">87</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(2deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Captain Anchor</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #C7402F,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">5</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(-2.5deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Box Box Bo</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #6F8A4E,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">22</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(1.5deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Slow Puncture</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #6F8A4E,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">11</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(-1deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">DRS Dave</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #4F7A94,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">14</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(2deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Late Braker</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #4F7A94,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">9</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(-2.5deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Kerb Appeal</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #8A5A3C,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">44</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(1.5deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Pit Wall Pete</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #8A5A3C,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">31</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(-1deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Undercut Ursula</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #C98A2E,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">16</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(2deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Blue Flag Flo</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #C98A2E,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">8</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(-2.5deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Marbles</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #7A5C8A,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">20</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(1.5deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Lollipop Lou</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #7A5C8A,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">63</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(-1deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Dirty Air</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #8C8C84,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">18</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(2deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Graining Greta</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #8C8C84,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">77</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(-2.5deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Formation Fred</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #3F6B5C,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">10</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(1.5deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Slipstream Sid</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #3F6B5C,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">55</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(-1deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Tyre Whisperer</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #8E9A52,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">23</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(2deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Sausage Kerb</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #8E9A52,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">30</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(-2.5deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Safety Car Cee</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #B07A8C,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">1</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(1.5deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Backmarker Bea</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:94px;height:94px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #B07A8C,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:14px;color:#2A2724">40</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(-1deg);font-family:'Shantell Sans';font-weight:600;font-size:14px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Last Lap Larry</span>
+              </button>
+            
+              <button onClick="" onMouseEnter="" onMouseLeave="" style="border:0;background:none;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;gap:18px;width:116px;font:inherit;color:#2A2724">
+                <div style="position:relative;width:76px;height:76px;margin-top:9px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 4px #B07A8C,0 3px 0 4px rgba(42,39,36,.12);transform:none;transition:transform .15s,box-shadow .15s">
+                  <div style="position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 8px,#EBDCBC 8px 16px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724,0 2px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:12px;color:#2A2724">45</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:2px 9px;transform:rotate(2deg);font-family:'Shantell Sans';font-weight:600;font-size:13px;line-height:1.25;text-align:center;max-width:116px;text-wrap:balance">Understudy Una</span>
+              </button>
+            
+      </div>
+    </div>
+
+    <!-- selected racer -->
+    <div style="display:grid;gap:0;padding-top:4px">
+      <div style="height:10px;border-radius:6px 6px 0 0;background:#2C3A66"></div>
+      <div style="position:relative;height:440px;border-radius:0 0 8px 8px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#FBF4E4 0,#F3E6C9 62%,#E6D5B0 100%);box-shadow:0 2px 0 rgba(42,39,36,.10),0 6px 16px rgba(42,39,36,.10);overflow:hidden;display:grid;place-items:end center">
+        <div style="position:absolute;left:50%;bottom:34px;width:280px;height:30px;margin-left:-140px;border-radius:50%;background:rgba(42,39,36,.12)"></div>
+        <img src="uploads/pasted-1796926410724-0.png" alt="The Mane Event" style="position:relative;width:360px;height:360px;object-fit:contain;mix-blend-mode:multiply;display:block;margin-bottom:28px">
+        
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:-26px;padding:0 18px;position:relative">
+        <span style="filter:drop-shadow(0 2px 2px rgba(42,39,36,.22)) drop-shadow(0 5px 8px rgba(42,39,36,.10));transform:rotate(-2.5deg)"><span style="display:block;background:#D8BE86;background-image:linear-gradient(180deg,rgba(255,250,235,.18),rgba(120,85,30,.08));padding:9px 26px;clip-path:polygon(0 4%,3% 0,6% 6%,9% 1%,91% 0,94% 5%,97% 0,100% 6%,98% 22%,100% 40%,97% 58%,100% 76%,98% 94%,100% 100%,95% 96%,92% 100%,8% 100%,5% 95%,2% 100%,0 94%,2% 76%,0 58%,3% 40%,0 22%);font-family:'Shantell Sans';font-weight:700;font-size:26px;line-height:1.25;color:#2A2724">The Mane Event</span></span>
+        <span style="flex:none;width:64px;height:64px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 3px #2A2724,0 3px 0 rgba(42,39,36,.18);display:grid;place-items:center;font-family:'Titan One';font-size:30px">3</span>
+      </div>
+      <a href="#" style="margin-top:24px;text-decoration:none;color:#2A2724;background:#DDA735;border-radius:8px;height:56px;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 4px 0 #9E7522" style-active="transform:translateY(4px);box-shadow:none">See the trophy cabinet →</a>
+    </div>
+  </div>
+
+  
+  <div style="padding:56px 120px 40px;display:grid;gap:32px">
+    <div style="display:grid;gap:8px;border-bottom:3px solid #B88A5B;padding-bottom:14px">
+      <span style="font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Also starring</span>
+      <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:44px;line-height:1">The supporting cast</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px">
+      
+        <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);padding:18px 18px 28px;display:grid;gap:20px;align-content:start">
+          <div style="position:relative;aspect-ratio:4/3;border-radius:5px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#FBF4E4 0,#F3E6C9 62%,#E6D5B0 100%);overflow:hidden;display:grid;place-items:center">
+            
+            <div style="width:70%;height:82%;border-radius:6px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:13px;color:#5E564D;text-align:center;padding:8px">Rufus Oofley · image to come</div>
+          </div>
+          <div style="display:grid;gap:12px;padding:0 8px">
+            <span style="justify-self:start;background:rgba(232,214,170,.95);padding:4px 14px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:700;font-size:24px">Rufus Oofley</span>
+            <span style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A8473A">Presenter</span>
+            <p style="margin:0;font-size:18px;line-height:1.5;color:#5E564D;text-wrap:pretty">Has called every lap of every race from the same folding chair. Keeps a pencil behind each ear in case one goes off.</p>
+          </div>
+        </div>
+      
+        <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);padding:18px 18px 28px;display:grid;gap:20px;align-content:start">
+          <div style="position:relative;aspect-ratio:4/3;border-radius:5px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#FBF4E4 0,#F3E6C9 62%,#E6D5B0 100%);overflow:hidden;display:grid;place-items:center">
+            
+            <div style="width:70%;height:82%;border-radius:6px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:13px;color:#5E564D;text-align:center;padding:8px">Nora Stampfield · image to come</div>
+          </div>
+          <div style="display:grid;gap:12px;padding:0 8px">
+            <span style="justify-self:start;background:rgba(232,214,170,.95);padding:4px 14px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:700;font-size:24px">Nora Stampfield</span>
+            <span style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A8473A">Presenter</span>
+            <p style="margin:0;font-size:18px;line-height:1.5;color:#5E564D;text-wrap:pretty">Keeper of the Stamp Book. Checks the stats twice and announces every new stamp as if it were a coronation.</p>
+          </div>
+        </div>
+      
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
+      
+        <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);padding:14px 14px 20px;display:grid;gap:14px;align-content:start">
+          <div style="position:relative;aspect-ratio:1/1;border-radius:5px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#FBF4E4 0,#F3E6C9 62%,#E6D5B0 100%);overflow:hidden;display:grid;place-items:center">
+            
+            <div style="width:76%;height:80%;border-radius:6px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:11px;color:#5E564D;text-align:center;padding:8px">The Safety Car · image to come</div>
+          </div>
+          <div style="display:grid;gap:8px;padding:0 4px">
+            <span style="justify-self:start;background:rgba(232,214,170,.95);padding:2px 10px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:700;font-size:17px">The Safety Car</span>
+            <span style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A8473A">Safety Car</span>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:#5E564D;text-wrap:pretty">Comes out when things go wrong, which is often. Drives exactly at the speed limit and is very proud of it.</p>
+          </div>
+        </div>
+      
+        <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);padding:14px 14px 20px;display:grid;gap:14px;align-content:start">
+          <div style="position:relative;aspect-ratio:1/1;border-radius:5px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#FBF4E4 0,#F3E6C9 62%,#E6D5B0 100%);overflow:hidden;display:grid;place-items:center">
+            
+            <div style="width:76%;height:80%;border-radius:6px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:11px;color:#5E564D;text-align:center;padding:8px">Softy · image to come</div>
+          </div>
+          <div style="display:grid;gap:8px;padding:0 4px">
+            <span style="justify-self:start;background:rgba(232,214,170,.95);padding:2px 10px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:700;font-size:17px">Softy</span>
+            <span style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A8473A">Soft tyre</span>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:#5E564D;text-wrap:pretty">Fastest on the grid for about four laps, then needs a lie-down.</p>
+          </div>
+        </div>
+      
+        <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);padding:14px 14px 20px;display:grid;gap:14px;align-content:start">
+          <div style="position:relative;aspect-ratio:1/1;border-radius:5px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#FBF4E4 0,#F3E6C9 62%,#E6D5B0 100%);overflow:hidden;display:grid;place-items:center">
+            
+            <div style="width:76%;height:80%;border-radius:6px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:11px;color:#5E564D;text-align:center;padding:8px">Medium Mo · image to come</div>
+          </div>
+          <div style="display:grid;gap:8px;padding:0 4px">
+            <span style="justify-self:start;background:rgba(232,214,170,.95);padding:2px 10px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:700;font-size:17px">Medium Mo</span>
+            <span style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A8473A">Medium tyre</span>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:#5E564D;text-wrap:pretty">Does a bit of everything and never complains about any of it.</p>
+          </div>
+        </div>
+      
+        <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);padding:14px 14px 20px;display:grid;gap:14px;align-content:start">
+          <div style="position:relative;aspect-ratio:1/1;border-radius:5px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#FBF4E4 0,#F3E6C9 62%,#E6D5B0 100%);overflow:hidden;display:grid;place-items:center">
+            
+            <div style="width:76%;height:80%;border-radius:6px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:11px;color:#5E564D;text-align:center;padding:8px">Hardy · image to come</div>
+          </div>
+          <div style="display:grid;gap:8px;padding:0 4px">
+            <span style="justify-self:start;background:rgba(232,214,170,.95);padding:2px 10px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:700;font-size:17px">Hardy</span>
+            <span style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A8473A">Hard tyre</span>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:#5E564D;text-wrap:pretty">Lasts forever and has never once been in a hurry.</p>
+          </div>
+        </div>
+      
+    </div>
+  </div>
+  
+
+  
+  </div>
+</div>
+
+
+<!-- MOBILE -->
+<div id="19b" style="display:grid;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">19b</span><span style="font-weight:700;color:#5E564D">Cast · mobile 390 · tap opens driver page</span></div>
+<div data-screen-label="Cast mobile" style="width:390px;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+  <div style="padding:28px 20px 20px;display:grid;gap:14px">
+    <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">The cast · 22 drivers · 2 reserves</span>
+    <h1 style="margin:0;font-family:'Titan One';font-weight:400;font-size:40px;line-height:1">Meet the cardboard cast</h1>
+    <p style="margin:0;font-size:16px;line-height:1.5;color:#5E564D">Twenty-four drivers in homemade cars, and the presenters, tyres and one very cautious car who keep the show going.</p>
+  </div>
+
+  <div style="padding:8px 10px 56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 0;align-items:start;justify-items:center">
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #2C3A66,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    <div style="width:100%;height:100%;background-image:url(uploads/pasted-1796926410724-0.png);background-size:200%;background-position:56% 12%;background-repeat:no-repeat;mix-blend-mode:multiply"></div>
+                    
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">3</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2.5deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">The Mane Event</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #2C3A66,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">27</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(1.5deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Soft Tyre Sam</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:58px;height:58px;margin-top:7px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #2C3A66,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">34</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-1deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Spare Tyre Stan</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #C7402F,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    <div style="width:100%;height:100%;background-image:url(uploads/pasted-1796926401722-0.png);background-size:210%;background-position:55% 12%;background-repeat:no-repeat;mix-blend-mode:multiply"></div>
+                    
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">87</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Captain Anchor</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #C7402F,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">5</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2.5deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Box Box Bo</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #6F8A4E,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">22</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(1.5deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Slow Puncture</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #6F8A4E,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">11</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-1deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">DRS Dave</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #4F7A94,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">14</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Late Braker</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #4F7A94,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">9</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2.5deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Kerb Appeal</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #8A5A3C,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">44</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(1.5deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Pit Wall Pete</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #8A5A3C,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">31</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-1deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Undercut Ursula</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #C98A2E,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">16</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Blue Flag Flo</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #C98A2E,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">8</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2.5deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Marbles</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #7A5C8A,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">20</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(1.5deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Lollipop Lou</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #7A5C8A,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">63</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-1deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Dirty Air</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #8C8C84,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">18</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Graining Greta</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #8C8C84,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">77</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2.5deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Formation Fred</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #3F6B5C,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">10</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(1.5deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Slipstream Sid</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #3F6B5C,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">55</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-1deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Tyre Whisperer</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #8E9A52,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">23</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Sausage Kerb</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #8E9A52,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">30</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-2.5deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Safety Car Cee</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #B07A8C,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">1</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(1.5deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Backmarker Bea</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:72px;height:72px;margin-top:0px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #B07A8C,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">40</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(-1deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Last Lap Larry</span>
+              </a>
+            
+              <a href="#" style="text-decoration:none;color:#2A2724;display:grid;justify-items:center;gap:14px;width:78px">
+                <div style="position:relative;width:58px;height:58px;margin-top:7px;border-radius:50%;background:#FFFCF5;box-shadow:0 0 0 3px #B07A8C,0 3px 0 3px rgba(42,39,36,.12)">
+                  <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:#F3E6C9">
+                    
+                    <div style="width:100%;height:100%;background:repeating-linear-gradient(135deg,#F3E6C9 0 6px,#EBDCBC 6px 12px)"></div>
+                  </div>
+                  <span style="position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#F3E6C9;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:11px">45</span>
+                </div>
+                <span style="background:rgba(232,214,170,.95);padding:1px 6px;transform:rotate(2deg);font-family:'Shantell Sans';font-weight:600;font-size:12px;line-height:1.2;text-align:center;max-width:78px;text-wrap:balance">Understudy Una</span>
+              </a>
+            
+  </div>
+
+  <div style="padding:0 16px 56px;display:grid;gap:20px">
+    <div style="display:grid;gap:6px;border-bottom:3px solid #B88A5B;padding:0 4px 12px">
+      <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Also starring</span>
+      <h2 style="margin:0;font-family:'Titan One';font-weight:400;font-size:30px;line-height:1">The supporting cast</h2>
+    </div>
+    
+        <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);padding:18px 18px 28px;display:grid;gap:20px;align-content:start">
+          <div style="position:relative;aspect-ratio:4/3;border-radius:5px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#FBF4E4 0,#F3E6C9 62%,#E6D5B0 100%);overflow:hidden;display:grid;place-items:center">
+            
+            <div style="width:70%;height:82%;border-radius:6px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:13px;color:#5E564D;text-align:center;padding:8px">Rufus Oofley · image to come</div>
+          </div>
+          <div style="display:grid;gap:12px;padding:0 8px">
+            <span style="justify-self:start;background:rgba(232,214,170,.95);padding:4px 14px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:700;font-size:21px">Rufus Oofley</span>
+            <span style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A8473A">Presenter</span>
+            <p style="margin:0;font-size:16px;line-height:1.5;color:#5E564D;text-wrap:pretty">Has called every lap of every race from the same folding chair. Keeps a pencil behind each ear in case one goes off.</p>
+          </div>
+        </div>
+    
+        <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);padding:18px 18px 28px;display:grid;gap:20px;align-content:start">
+          <div style="position:relative;aspect-ratio:4/3;border-radius:5px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#FBF4E4 0,#F3E6C9 62%,#E6D5B0 100%);overflow:hidden;display:grid;place-items:center">
+            
+            <div style="width:70%;height:82%;border-radius:6px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:13px;color:#5E564D;text-align:center;padding:8px">Nora Stampfield · image to come</div>
+          </div>
+          <div style="display:grid;gap:12px;padding:0 8px">
+            <span style="justify-self:start;background:rgba(232,214,170,.95);padding:4px 14px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:700;font-size:21px">Nora Stampfield</span>
+            <span style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A8473A">Presenter</span>
+            <p style="margin:0;font-size:16px;line-height:1.5;color:#5E564D;text-wrap:pretty">Keeper of the Stamp Book. Checks the stats twice and announces every new stamp as if it were a coronation.</p>
+          </div>
+        </div>
+    
+    
+        <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);padding:14px 14px 20px;display:grid;gap:14px;align-content:start">
+          <div style="position:relative;aspect-ratio:16/10;border-radius:5px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#FBF4E4 0,#F3E6C9 62%,#E6D5B0 100%);overflow:hidden;display:grid;place-items:center">
+            
+            <div style="width:76%;height:80%;border-radius:6px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:11px;color:#5E564D;text-align:center;padding:8px">The Safety Car · image to come</div>
+          </div>
+          <div style="display:grid;gap:8px;padding:0 4px">
+            <span style="justify-self:start;background:rgba(232,214,170,.95);padding:2px 10px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:700;font-size:17px">The Safety Car</span>
+            <span style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A8473A">Safety Car</span>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:#5E564D;text-wrap:pretty">Comes out when things go wrong, which is often. Drives exactly at the speed limit and is very proud of it.</p>
+          </div>
+        </div>
+    
+        <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);padding:14px 14px 20px;display:grid;gap:14px;align-content:start">
+          <div style="position:relative;aspect-ratio:16/10;border-radius:5px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#FBF4E4 0,#F3E6C9 62%,#E6D5B0 100%);overflow:hidden;display:grid;place-items:center">
+            
+            <div style="width:76%;height:80%;border-radius:6px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:11px;color:#5E564D;text-align:center;padding:8px">Softy · image to come</div>
+          </div>
+          <div style="display:grid;gap:8px;padding:0 4px">
+            <span style="justify-self:start;background:rgba(232,214,170,.95);padding:2px 10px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:700;font-size:17px">Softy</span>
+            <span style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A8473A">Soft tyre</span>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:#5E564D;text-wrap:pretty">Fastest on the grid for about four laps, then needs a lie-down.</p>
+          </div>
+        </div>
+    
+        <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);padding:14px 14px 20px;display:grid;gap:14px;align-content:start">
+          <div style="position:relative;aspect-ratio:16/10;border-radius:5px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#FBF4E4 0,#F3E6C9 62%,#E6D5B0 100%);overflow:hidden;display:grid;place-items:center">
+            
+            <div style="width:76%;height:80%;border-radius:6px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:11px;color:#5E564D;text-align:center;padding:8px">Medium Mo · image to come</div>
+          </div>
+          <div style="display:grid;gap:8px;padding:0 4px">
+            <span style="justify-self:start;background:rgba(232,214,170,.95);padding:2px 10px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:700;font-size:17px">Medium Mo</span>
+            <span style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A8473A">Medium tyre</span>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:#5E564D;text-wrap:pretty">Does a bit of everything and never complains about any of it.</p>
+          </div>
+        </div>
+    
+        <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 4px 10px rgba(42,39,36,.07);padding:14px 14px 20px;display:grid;gap:14px;align-content:start">
+          <div style="position:relative;aspect-ratio:16/10;border-radius:5px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#FBF4E4 0,#F3E6C9 62%,#E6D5B0 100%);overflow:hidden;display:grid;place-items:center">
+            
+            <div style="width:76%;height:80%;border-radius:6px;background:repeating-linear-gradient(135deg,#F3E6C9 0 10px,#EBDCBC 10px 20px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:11px;color:#5E564D;text-align:center;padding:8px">Hardy · image to come</div>
+          </div>
+          <div style="display:grid;gap:8px;padding:0 4px">
+            <span style="justify-self:start;background:rgba(232,214,170,.95);padding:2px 10px;transform:rotate(-2deg);font-family:'Shantell Sans';font-weight:700;font-size:17px">Hardy</span>
+            <span style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A8473A">Hard tyre</span>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:#5E564D;text-wrap:pretty">Lasts forever and has never once been in a hurry.</p>
+          </div>
+        </div>
+    
+  </div>
+
+  </div>
+</div>
+
+</section>
+
+
+</body></html>

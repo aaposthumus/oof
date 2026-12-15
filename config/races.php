@@ -64,9 +64,13 @@ return [
     |   headshots/<driver>.png          driver headshot (round frame)
     |   headshots/team--<team>.png      team headshot, for team stamps
     |   headshots/safety-car.png        the Safety Car's headshot
+    |   characters/drivers/<driver>.png the driver's full character (Cast, driver page)
+    |   characters/presenters/<name>.png and characters/extended-cast/<name>.png
+    |                                   the supporting cast (characters.image)
     |
     | <circuit> is the Jolpica circuitId and <driver> the Jolpica driverId,
     | in kebab case (albert_park: albert-park); <team> is the team's slug.
+    | A driver without a nickname yet always shows the placeholder.
     |
     */
 

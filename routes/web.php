@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ArtController;
+use App\Http\Controllers\CastController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PrivacyController;
@@ -18,6 +19,8 @@ Route::get('/home', [HomeController::class, 'page'])->middleware('site.live')->n
 Route::get('/about', AboutController::class)->middleware('site.live')->name('about');
 
 Route::middleware('site.live')->group(function () {
+    Route::get('/cast', [CastController::class, 'index'])->name('cast');
+    Route::get('/cast/{slug}/{year?}', [CastController::class, 'driver'])->where('slug', '[a-z0-9-]+')->whereNumber('year')->name('cast.driver');
     Route::get('/races', [RacesController::class, 'index'])->name('races');
     Route::get('/races/{year}', [RacesController::class, 'season'])->whereNumber('year')->name('races.season');
     Route::get('/races/{year}/{slug}', [RacesController::class, 'show'])->whereNumber('year')->where('slug', '[a-z0-9-]+')->name('races.show');

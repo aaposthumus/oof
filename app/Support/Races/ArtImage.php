@@ -39,6 +39,6 @@ class ArtImage
      */
     public function relativePath(): string
     {
-        return "{$this->kind}/{$this->name}.png";
+        return Artwork::folder($this->kind)."/{$this->name}.png";
     }
 }

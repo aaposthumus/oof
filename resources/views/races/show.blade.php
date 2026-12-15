@@ -160,7 +160,11 @@
                         @endif
                         <div class="sotw-card__earner">
                             <x-headshot :earner="$stampOfTheWeekend['earner']" size="lg" number />
-                            <x-nickname-label size="lg">{{ $stampOfTheWeekend['earner']->label }}</x-nickname-label>
+                            @if ($stampOfTheWeekend['earner']->url)
+                                <a href="{{ $stampOfTheWeekend['earner']->url }}" class="sotw-card__earner-link"><x-nickname-label size="lg">{{ $stampOfTheWeekend['earner']->label }}</x-nickname-label></a>
+                            @else
+                                <x-nickname-label size="lg">{{ $stampOfTheWeekend['earner']->label }}</x-nickname-label>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -241,7 +245,11 @@
                             <x-roundel :number="$loop->iteration" size="md" :gold="$loop->first" class="leader-row__rank" />
                             <x-headshot :earner="$row['earner']" size="md" class="leader-row__headshot" />
                             <span class="leader-row__who">
-                                <span class="leader-row__name">{{ $row['earner']->label }}</span>
+                                @if ($row['earner']->url)
+                                    <a href="{{ $row['earner']->url }}" class="leader-row__name">{{ $row['earner']->label }}</a>
+                                @else
+                                    <span class="leader-row__name">{{ $row['earner']->label }}</span>
+                                @endif
                                 @if ($row['earner']->number !== null && $row['earner']->headshot->exists())
                                     <x-roundel :number="$row['earner']->number" size="xs" class="leader-row__number" />
                                 @endif
