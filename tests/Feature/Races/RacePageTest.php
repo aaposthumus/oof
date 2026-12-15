@@ -12,6 +12,7 @@ use App\Models\DriverNickname;
 use App\Models\OofscoreStanding;
 use App\Models\Round;
 use App\Models\SeasonTeam;
+use App\Support\TeamColour;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\Concerns\BuildsRaceWeekends;
 use Tests\TestCase;
@@ -184,6 +185,6 @@ class RacePageTest extends TestCase
 
         $response = $this->get('/races/2027/monaco')->assertOk();
 
-        $response->assertSee('<li class="leader-row" style="--leader-colour: #1A1A1A">', false);
+        $response->assertSee('<li class="leader-row" style="--leader-colour: '.TeamColour::darkenTo('#FF8000', 3.0).'">', false);
     }
 }

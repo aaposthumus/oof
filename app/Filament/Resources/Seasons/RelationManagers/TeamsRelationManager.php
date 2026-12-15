@@ -15,8 +15,8 @@ use Filament\Tables\Table;
 /**
  * The season's teams and their colours on the site (headshot rings,
  * leaderboard bars): OpenF1's colour, muted, unless one is set by hand here;
- * the second colour, or the team colour darkened, where the team colour is
- * too light on the cream page. "On the site" and "Why" show which.
+ * the second colour where the team colour is near-white on the cream page,
+ * or the team colour darkened to 3:1. "On the site" and "Why" show which.
  */
 class TeamsRelationManager extends RelationManager
 {
@@ -41,14 +41,15 @@ class TeamsRelationManager extends RelationManager
                     ->helperText('Takes precedence over OpenF1\'s colour, shown as it is (not muted). Leave empty to use OpenF1\'s colour.'),
                 self::colourField('secondary_colour_override')
                     ->label('Second colour')
-                    ->helperText('Used for rings and bars when the team colour has less than 3:1 contrast against the cream page.'),
+                    ->helperText('Used for rings and bars when the team colour is near-white (under 1.5:1 contrast against the cream page); darkened to 3:1 if needed.'),
             ]);
     }
 
     /**
-     * Which rule chose the colour on the site, with the contrast against the
-     * cream page: "Team colour 4.2:1", "Second colour (team colour 1.1:1)",
-     * "Darkened (team colour 2.1:1)".
+     * Which rule chose the colour on the site, with the team colour's
+     * contrast against the cream page: "Team colour 4.2:1", "Near-white
+     * (1.0:1): second colour", "Near-white (1.0:1): second colour, darkened",
+     * "Darkened to 3:1 (team colour 2.2:1)".
      */
     public static function rule(SeasonTeam $team): ?string
     {
@@ -61,8 +62,9 @@ class TeamsRelationManager extends RelationManager
         $teamContrast = number_format(TeamColour::contrast($team->colour()), 1).':1';
 
         return match ($page['rule']) {
-            TeamColour::RULE_SECOND => "Second colour (team colour {$teamContrast})",
-            TeamColour::RULE_DARKENED => "Darkened (team colour {$teamContrast})",
+            TeamColour::RULE_SECOND => "Near-white ({$teamContrast}): second colour",
+            TeamColour::RULE_SECOND_DARKENED => "Near-white ({$teamContrast}): second colour, darkened",
+            TeamColour::RULE_DARKENED => "Darkened to 3:1 (team colour {$teamContrast})",
             default => "Team colour {$teamContrast}",
         };
     }

@@ -31,33 +31,54 @@ class TeamColour
 
     public const float MIN_CONTRAST = 3.0;
 
+    /**
+     * Below this contrast against the page a team colour counts as
+     * near-white, and its second colour takes over.
+     */
+    public const float NEAR_WHITE_CONTRAST = 1.5;
+
     public const string RULE_TEAM = 'team';
 
     public const string RULE_SECOND = 'second';
 
+    public const string RULE_SECOND_DARKENED = 'second_darkened';
+
     public const string RULE_DARKENED = 'darkened';
 
     /**
-     * The colour of a team's rings and bars on the cream page: the team
-     * colour with at least 3:1 contrast against the page; else its second
-     * colour, if that has 3:1; else the team colour darkened just enough to
-     * reach 3:1. Text colours do not go through this.
+     * The colour of a team's rings and bars on the cream page:
+     *
+     * 1. the team colour, if it has at least 3:1 contrast against the page;
+     * 2. a near-white team colour (under 1.5:1) with a second colour: the
+     *    second colour, darkened just enough to reach 3:1 if it is short;
+     * 3. otherwise the team colour itself, darkened just enough to reach
+     *    3:1 (hue and saturation kept), so papaya stays papaya.
+     *
+     * Text colours do not go through this.
      *
      * @return array{colour: string, rule: string, contrast: float} Contrast of the colour used
      */
     public static function forPage(string $colour, ?string $second = null): array
     {
         if (self::contrast($colour) >= self::MIN_CONTRAST) {
-            return ['colour' => $colour, 'rule' => self::RULE_TEAM, 'contrast' => self::contrast($colour)];
+            return self::used($colour, self::RULE_TEAM);
         }
 
-        if ($second !== null && self::contrast($second) >= self::MIN_CONTRAST) {
-            return ['colour' => $second, 'rule' => self::RULE_SECOND, 'contrast' => self::contrast($second)];
+        if ($second !== null && self::contrast($colour) < self::NEAR_WHITE_CONTRAST) {
+            return self::contrast($second) >= self::MIN_CONTRAST
+                ? self::used($second, self::RULE_SECOND)
+                : self::used(self::darkenTo($second, self::MIN_CONTRAST), self::RULE_SECOND_DARKENED);
         }
 
-        $darkened = self::darkenTo($colour, self::MIN_CONTRAST);
+        return self::used(self::darkenTo($colour, self::MIN_CONTRAST), self::RULE_DARKENED);
+    }
 
-        return ['colour' => $darkened, 'rule' => self::RULE_DARKENED, 'contrast' => self::contrast($darkened)];
+    /**
+     * @return array{colour: string, rule: string, contrast: float}
+     */
+    private static function used(string $colour, string $rule): array
+    {
+        return ['colour' => $colour, 'rule' => $rule, 'contrast' => self::contrast($colour)];
     }
 
     /**

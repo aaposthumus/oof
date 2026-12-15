@@ -106,13 +106,42 @@ class TeamColourTest extends TestCase
         $this->assertEqualsWithDelta(3.0, TeamColour::contrast($page['colour']), 0.05);
     }
 
-    public function test_a_second_colour_that_is_too_light_too_is_skipped_for_darkening(): void
+    public function test_a_team_colour_that_is_not_near_white_is_darkened_rather_than_swapped(): void
     {
-        $page = TeamColour::forPage('#00A19C', '#C0C5CA');
+        $mclaren = TeamColour::forPage('#FF8000', '#1A1A1A');
+        $audi = TeamColour::forPage('#8A9199', '#111111');
+
+        $this->assertSame(TeamColour::RULE_DARKENED, $mclaren['rule']);
+        $this->assertSame(TeamColour::darkenTo('#FF8000', 3.0), $mclaren['colour']);
+        $this->assertSame(TeamColour::RULE_DARKENED, $audi['rule']);
+        $this->assertSame(TeamColour::darkenTo('#8A9199', 3.0), $audi['colour']);
+        $this->assertLessThan(3.05, $audi['contrast']);
+    }
+
+    public function test_a_near_white_team_colour_with_a_too_light_second_colour_darkens_the_second(): void
+    {
+        $page = TeamColour::forPage('#EDF1F8', '#C0C5CA');
+
+        $this->assertSame(TeamColour::RULE_SECOND_DARKENED, $page['rule']);
+        $this->assertSame(TeamColour::darkenTo('#C0C5CA', 3.0), $page['colour']);
+        $this->assertGreaterThanOrEqual(3.0, $page['contrast']);
+        $this->assertLessThan(3.05, $page['contrast']);
+    }
+
+    public function test_a_near_white_team_colour_without_a_second_colour_is_darkened(): void
+    {
+        $page = TeamColour::forPage('#F7F0EC');
 
         $this->assertSame(TeamColour::RULE_DARKENED, $page['rule']);
-        $this->assertNotSame('#C0C5CA', $page['colour']);
         $this->assertGreaterThanOrEqual(3.0, $page['contrast']);
+    }
+
+    public function test_near_white_means_under_one_and_a_half_to_one(): void
+    {
+        $this->assertLessThan(TeamColour::NEAR_WHITE_CONTRAST, TeamColour::contrast('#EDF1F8'));
+        $this->assertLessThan(TeamColour::NEAR_WHITE_CONTRAST, TeamColour::contrast('#F7F0EC'));
+        $this->assertGreaterThan(TeamColour::NEAR_WHITE_CONTRAST, TeamColour::contrast('#FF8000'));
+        $this->assertGreaterThan(TeamColour::NEAR_WHITE_CONTRAST, TeamColour::contrast('#8A9199'));
     }
 
     public function test_darkening_keeps_the_hue(): void

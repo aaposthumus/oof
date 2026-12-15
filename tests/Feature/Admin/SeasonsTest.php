@@ -19,6 +19,7 @@ use App\Models\OofscoreStanding;
 use App\Models\Season;
 use App\Models\SeasonTeam;
 use App\Models\User;
+use App\Support\TeamColour;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Livewire\Livewire;
@@ -215,15 +216,19 @@ class SeasonsTest extends TestCase
         $season = $this->round(2026, 1)->season;
         $ferrari = SeasonTeam::factory()->for($season)->create(['name' => 'Ferrari', 'colour_override' => '#DC0000', 'secondary_colour_override' => '#FFD100']);
         $haas = SeasonTeam::factory()->for($season)->create(['name' => 'Haas', 'colour_override' => '#F7F0EC', 'secondary_colour_override' => '#D7263D']);
+        $mclaren = SeasonTeam::factory()->for($season)->create(['name' => 'McLaren', 'colour_override' => '#FF8000', 'secondary_colour_override' => '#1A1A1A']);
         $mercedes = SeasonTeam::factory()->for($season)->create(['name' => 'Mercedes', 'openf1_colour' => '#00D7B6']);
+        $papaya = TeamColour::darkenTo('#FF8000', 3.0);
 
         Livewire::test(TeamsRelationManager::class, ['ownerRecord' => $season, 'pageClass' => ViewSeason::class])
             ->assertTableColumnStateSet('used', '#DC0000', $ferrari)
             ->assertTableColumnStateSet('rule', 'Team colour 4.6:1', $ferrari)
             ->assertTableColumnStateSet('used', '#D7263D', $haas)
-            ->assertTableColumnStateSet('rule', 'Second colour (team colour 1.0:1)', $haas)
+            ->assertTableColumnStateSet('rule', 'Near-white (1.0:1): second colour', $haas)
+            ->assertTableColumnStateSet('used', $papaya, $mclaren)
+            ->assertTableColumnStateSet('rule', 'Darkened to 3:1 (team colour 2.2:1)', $mclaren)
             ->assertTableColumnStateSet('used', '#109d88', $mercedes)
-            ->assertTableColumnStateSet('rule', 'Darkened (team colour 1.6:1)', $mercedes)
+            ->assertTableColumnStateSet('rule', 'Darkened to 3:1 (team colour 1.6:1)', $mercedes)
             ->assertTableColumnStateSet('team_colour', '#16dbbd', $mercedes);
     }
 
