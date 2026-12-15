@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 class PrivacyPageTest extends TestCase
@@ -88,7 +87,7 @@ class PrivacyPageTest extends TestCase
 
         $response->assertSeeInOrder([
             'theoofone.com is a non-commercial fan site.',
-            'You can reach us through our <a href="#" class="privacy-text-link">contact form</a>.',
+            'You can reach us through our <a href="'.route('contact').'" class="privacy-text-link">contact form</a>.',
         ], false);
         $response->assertDontSee('run by');
         $response->assertDontSee('@theoofone.com');
@@ -111,19 +110,11 @@ class PrivacyPageTest extends TestCase
         $this->get(route('privacy'))->assertSee('Last updated: 5 March 2027.');
     }
 
-    public function test_the_contact_link_uses_the_contact_route_when_it_exists(): void
+    public function test_the_contact_links_go_to_the_contact_page(): void
     {
         $response = $this->get(route('privacy'));
 
-        $response->assertSee('<a href="#" class="privacy-text-link">contact form</a>', false);
-        $response->assertSee('<a href="#" class="privacy-section__link">Go to the contact page →</a>', false);
-
-        Route::get('/test-contact', fn (): string => 'contact')->name('contact');
-        Route::getRoutes()->refreshNameLookups();
-
-        $response = $this->get(route('privacy'));
-
-        $response->assertSee('<a href="'.url('/test-contact').'" class="privacy-text-link">contact form</a>', false);
-        $response->assertSee('<a href="'.url('/test-contact').'" class="privacy-section__link">Go to the contact page →</a>', false);
+        $response->assertSee('<a href="'.route('contact').'" class="privacy-text-link">contact form</a>', false);
+        $response->assertSee('<a href="'.route('contact').'" class="privacy-section__link">Go to the contact page →</a>', false);
     }
 }

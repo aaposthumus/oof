@@ -1,6 +1,7 @@
 import './site-header';
 import './countdown';
 import './privacy-toc';
+import './contact-turnstile';
 
 /**
  * Images that Blade shows through Vite::asset(). Exported so the bundler keeps them in the manifest.

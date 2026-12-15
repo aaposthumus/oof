@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OOF contact page · design reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Figtree:wght@400;500;600;700;800&family=Shantell+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#E7E0D2;color:#2A2724;font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#A8473A;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:#2A2724}
+*{box-sizing:border-box}
+</style>
+</head>
+<body style="margin:0;padding:40px;background:#E7E0D2;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<!-- Design reference only: site header and footer are left out (use the site components). Shows the form state and the after-sending state. -->
+
+
+
+<section style="padding:64px;display:flex;gap:64px;align-items:flex-start">
+
+<div style="display:grid;gap:64px;align-content:start">
+
+<div id="Form · desktop 1440" style="display:grid;gap:14px;justify-items:start">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">Form · desktop 1440</span><span style="font-weight:700;color:#5E564D"></span></div>
+<div data-screen-label="Contact desktop" style="position:relative;isolation:isolate;width:1440px;zoom:1;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+
+  <!-- site header goes here -->
+
+  <div style="position:relative;padding:88px 120px 112px;display:grid;grid-template-columns:minmax(0,1fr) 680px;gap:96px;align-items:start">
+    <img src="footprints/footprints-race-gag.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:30px;width:620px;height:auto;z-index:-1;pointer-events:none;opacity:.5">
+    <div style="display:grid;gap:22px;padding-top:24px">
+      <span style="font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Contact</span>
+      <h1 style="margin:0;font-family:'Titan One';font-weight:400;font-size:72px;line-height:1">Drop us a note.</h1>
+      <p style="margin:0;font-size:20px;line-height:1.6;color:#5E564D;max-width:480px">Found a stamp that looks wrong, have a rights question, or just want to say hello? Write to us here. We read everything and reply by email.</p>
+    </div>
+
+    <div style="position:relative">
+      <div style="position:absolute;top:-12px;left:50%;margin-left:-60px;width:120px;height:30px;background:rgba(232,214,170,.92);transform:rotate(-3deg);z-index:1;clip-path:polygon(3% 0,97% 6%,100% 94%,4% 100%,0 50%)"></div>
+      
+      <form style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 6px 14px rgba(42,39,36,.08);padding:40px;display:grid;gap:22px">
+        <label style="display:grid;gap:8px"><span style="font-weight:800;font-size:16px">Email</span><input type="email" placeholder="you@example.com" style="font-family:Figtree;font-size:17px;height:52px;padding:0 16px;border:0;border-radius:6px;background:#F6F1E6;box-shadow:inset 0 0 0 2px #CDBFA4;color:#2A2724"></label>
+        <label style="display:grid;gap:8px"><span style="font-weight:800;font-size:16px">Topic</span>
+          <div style="position:relative"><select style="appearance:none;-webkit-appearance:none;width:100%;font-family:Figtree;font-size:17px;height:52px;padding:0 44px 0 16px;border:0;border-radius:6px;background:#F6F1E6;box-shadow:inset 0 0 0 2px #CDBFA4;color:#2A2724"><option>Data correction</option><option>Rights or concerns</option><option>Other</option></select><span style="position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;font-weight:800;color:#5E564D">▾</span></div>
+        </label>
+        <label style="display:grid;gap:8px"><span style="font-weight:800;font-size:16px">Message</span><textarea rows="6" placeholder="Which round, which stamp, what looks off?" style="font-family:Figtree;font-size:17px;line-height:1.5;padding:14px 16px;border:0;border-radius:6px;background:#F6F1E6;box-shadow:inset 0 0 0 2px #CDBFA4;color:#2A2724;resize:vertical"></textarea></label>
+        <label style="display:grid;gap:8px"><span style="font-weight:800;font-size:16px">Name <span style="font-weight:600;color:#5E564D">(optional)</span></span><input type="text" style="font-family:Figtree;font-size:17px;height:52px;padding:0 16px;border:0;border-radius:6px;background:#F6F1E6;box-shadow:inset 0 0 0 2px #CDBFA4;color:#2A2724"></label>
+        <div style="display:flex;align-items:center;gap:12px;align-self:start;justify-self:start;background:#F6F1E6;border-radius:6px;padding:10px 14px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+          <span style="width:24px;height:24px;border-radius:50%;background:#5E7A42;color:#FFFCF5;display:grid;place-items:center;font-size:14px;font-weight:800">✓</span>
+          <span style="font-size:14px;color:#5E564D">Protected by Cloudflare Turnstile</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px">
+          <button type="button" style="font-family:Figtree;font-weight:800;font-size:17px;color:#2A2724;background:#DDA735;border:0;border-radius:8px;height:54px;padding:0 32px;box-shadow:0 4px 0 #9E7522;cursor:pointer" style-hover="background:#E5B24A">Send message</button>
+          <span style="font-size:14px;color:#5E564D">See our <a href="#">privacy statement</a>.</span>
+        </div>
+      </form>
+      
+      
+    </div>
+  </div>
+
+  <!-- site footer goes here -->
+</div>
+</div>
+
+<div id="After sending · desktop 1440" style="display:grid;gap:14px;justify-items:start">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">After sending · desktop 1440</span><span style="font-weight:700;color:#5E564D"></span></div>
+<div data-screen-label="Contact sent desktop" style="position:relative;isolation:isolate;width:1440px;zoom:1;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+
+  <!-- site header goes here -->
+
+  <div style="position:relative;padding:88px 120px 112px;display:grid;grid-template-columns:minmax(0,1fr) 680px;gap:96px;align-items:start">
+    <img src="footprints/footprints-race-gag.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:30px;width:620px;height:auto;z-index:-1;pointer-events:none;opacity:.5">
+    <div style="display:grid;gap:22px;padding-top:24px">
+      <span style="font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Contact</span>
+      <h1 style="margin:0;font-family:'Titan One';font-weight:400;font-size:72px;line-height:1">Drop us a note.</h1>
+      <p style="margin:0;font-size:20px;line-height:1.6;color:#5E564D;max-width:480px">Found a stamp that looks wrong, have a rights question, or just want to say hello? Write to us here. We read everything and reply by email.</p>
+    </div>
+
+    <div style="position:relative">
+      <div style="position:absolute;top:-12px;left:50%;margin-left:-60px;width:120px;height:30px;background:rgba(232,214,170,.92);transform:rotate(-3deg);z-index:1;clip-path:polygon(3% 0,97% 6%,100% 94%,4% 100%,0 50%)"></div>
+      
+      
+      <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10),0 6px 14px rgba(42,39,36,.08);padding:56px 40px;display:grid;gap:18px;justify-items:start">
+        <span style="width:64px;height:64px;border-radius:50%;background:#DDA735;box-shadow:inset 0 0 0 3px #2A2724,0 3px 0 rgba(42,39,36,.15);display:grid;place-items:center;font-family:'Titan One';font-size:30px">✓</span>
+        <div style="font-family:'Titan One';font-size:40px;line-height:1">Thanks, it's in the post.</div>
+        <p style="margin:0;font-size:18px;line-height:1.55;color:#5E564D">Your message has been sent. We'll reply to the email address you gave us.</p>
+        <a href="#" style="font-weight:800;font-size:17px;margin-top:6px">Back to the home page →</a>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- site footer goes here -->
+</div>
+</div>
+
+</div>
+
+<div style="display:grid;gap:64px;align-content:start">
+
+<div id="Form · mobile 390" style="display:grid;gap:14px;justify-items:start">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">Form · mobile 390</span><span style="font-weight:700;color:#5E564D"></span></div>
+<div data-screen-label="Contact mobile" style="position:relative;isolation:isolate;width:390px;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+  <!-- site header goes here -->
+
+  <div style="position:relative;padding:36px 20px 28px;display:grid;gap:14px">
+    <img src="footprints/footprints-race-gag.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:10px;width:300px;height:auto;z-index:-1;pointer-events:none;opacity:.5">
+    <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Contact</span>
+    <h1 style="margin:0;font-family:'Titan One';font-weight:400;font-size:40px;line-height:1">Drop us a note.</h1>
+    <p style="margin:0;font-size:16px;line-height:1.55;color:#5E564D">Found a stamp that looks wrong, have a rights question, or just want to say hello? Write to us here. We read everything and reply by email.</p>
+  </div>
+
+  <div style="position:relative;padding:14px 16px 56px">
+    <div style="position:absolute;top:4px;left:50%;margin-left:-40px;width:80px;height:22px;background:rgba(232,214,170,.92);transform:rotate(-3deg);z-index:1"></div>
+    
+    <form style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10);padding:24px 18px;display:grid;gap:18px">
+      <label style="display:grid;gap:6px"><span style="font-weight:800;font-size:15px">Email</span><input type="email" placeholder="you@example.com" style="font-family:Figtree;font-size:16px;height:50px;padding:0 14px;border:0;border-radius:6px;background:#F6F1E6;box-shadow:inset 0 0 0 2px #CDBFA4;color:#2A2724"></label>
+      <label style="display:grid;gap:6px"><span style="font-weight:800;font-size:15px">Topic</span><div style="position:relative"><select style="appearance:none;-webkit-appearance:none;width:100%;font-family:Figtree;font-size:16px;height:50px;padding:0 40px 0 14px;border:0;border-radius:6px;background:#F6F1E6;box-shadow:inset 0 0 0 2px #CDBFA4;color:#2A2724"><option>Data correction</option><option>Rights or concerns</option><option>Other</option></select><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;font-weight:800;color:#5E564D">▾</span></div></label>
+      <label style="display:grid;gap:6px"><span style="font-weight:800;font-size:15px">Message</span><textarea rows="6" placeholder="Which round, which stamp, what looks off?" style="font-family:Figtree;font-size:16px;line-height:1.5;padding:12px 14px;border:0;border-radius:6px;background:#F6F1E6;box-shadow:inset 0 0 0 2px #CDBFA4;color:#2A2724;resize:vertical"></textarea></label>
+      <label style="display:grid;gap:6px"><span style="font-weight:800;font-size:15px">Name <span style="font-weight:600;color:#5E564D">(optional)</span></span><input type="text" style="font-family:Figtree;font-size:16px;height:50px;padding:0 14px;border:0;border-radius:6px;background:#F6F1E6;box-shadow:inset 0 0 0 2px #CDBFA4;color:#2A2724"></label>
+      <div style="display:flex;align-items:center;gap:10px;justify-self:start;background:#F6F1E6;border-radius:6px;padding:8px 12px;box-shadow:inset 0 0 0 1.5px #D9CDB4">
+        <span style="width:22px;height:22px;border-radius:50%;background:#5E7A42;color:#FFFCF5;display:grid;place-items:center;font-size:13px;font-weight:800">✓</span>
+        <span style="font-size:13px;color:#5E564D">Protected by Cloudflare Turnstile</span>
+      </div>
+      <button type="button" style="font-family:Figtree;font-weight:800;font-size:16px;color:#2A2724;background:#DDA735;border:0;border-radius:8px;height:52px;box-shadow:0 4px 0 #9E7522">Send message</button>
+      <span style="font-size:13px;color:#5E564D;text-align:center">See our <a href="#">privacy statement</a>.</span>
+    </form>
+    
+    
+  </div>
+
+  <!-- site footer goes here -->
+</div>
+</div>
+
+<div id="After sending · mobile 390" style="display:grid;gap:14px;justify-items:start">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Titan One';font-size:16px;background:#2A2724;color:#F3E6C9;padding:4px 10px;border-radius:4px">After sending · mobile 390</span><span style="font-weight:700;color:#5E564D"></span></div>
+<div data-screen-label="Contact sent mobile" style="position:relative;isolation:isolate;width:390px;background:#F6F1E6;box-shadow:0 2px 0 rgba(42,39,36,.12),0 10px 30px rgba(42,39,36,.12);overflow:hidden">
+  <!-- site header goes here -->
+
+  <div style="position:relative;padding:36px 20px 28px;display:grid;gap:14px">
+    <img src="footprints/footprints-race-gag.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:10px;width:300px;height:auto;z-index:-1;pointer-events:none;opacity:.5">
+    <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8473A">Contact</span>
+    <h1 style="margin:0;font-family:'Titan One';font-weight:400;font-size:40px;line-height:1">Drop us a note.</h1>
+    <p style="margin:0;font-size:16px;line-height:1.55;color:#5E564D">Found a stamp that looks wrong, have a rights question, or just want to say hello? Write to us here. We read everything and reply by email.</p>
+  </div>
+
+  <div style="position:relative;padding:14px 16px 56px">
+    <div style="position:absolute;top:4px;left:50%;margin-left:-40px;width:80px;height:22px;background:rgba(232,214,170,.92);transform:rotate(-3deg);z-index:1"></div>
+    
+    
+    <div style="background:#FFFCF5;border-radius:8px;box-shadow:0 2px 0 rgba(42,39,36,.10);padding:36px 20px;display:grid;gap:14px;justify-items:start">
+      <span style="width:52px;height:52px;border-radius:50%;background:#DDA735;box-shadow:inset 0 0 0 2px #2A2724;display:grid;place-items:center;font-family:'Titan One';font-size:24px">✓</span>
+      <div style="font-family:'Titan One';font-size:28px;line-height:1.05">Thanks, it's in the post.</div>
+      <p style="margin:0;font-size:16px;line-height:1.55;color:#5E564D">Your message has been sent. We'll reply to the email address you gave us.</p>
+      <a href="#" style="font-weight:800;font-size:15px">Back to the home page →</a>
+    </div>
+    
+  </div>
+
+  <!-- site footer goes here -->
+</div>
+</div>
+
+</div>
+
+</section>
+
+</body>
+</html>

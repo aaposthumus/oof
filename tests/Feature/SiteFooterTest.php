@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 class SiteFooterTest extends TestCase
@@ -67,15 +66,7 @@ class SiteFooterTest extends TestCase
         $html = Blade::render('<x-site-footer />');
 
         $this->assertStringContainsString('href="'.url('/privacy').'" class="site-footer__legal-link">Privacy', $html);
-        $this->assertStringContainsString('href="#" class="site-footer__legal-link">Contact', $html);
+        $this->assertStringContainsString('href="'.url('/contact').'" class="site-footer__legal-link">Contact', $html);
         $this->assertStringContainsString('href="#" class="site-footer__legal-link">Cookie settings', $html);
-
-        Route::get('/test-contact', fn (): string => 'contact')->name('contact');
-        Route::getRoutes()->refreshNameLookups();
-
-        $this->assertStringContainsString(
-            'href="'.url('/test-contact').'" class="site-footer__legal-link">Contact',
-            Blade::render('<x-site-footer />'),
-        );
     }
 }
