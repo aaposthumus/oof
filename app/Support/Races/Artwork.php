@@ -7,6 +7,7 @@ use App\Models\Circuit;
 use App\Models\Driver;
 use App\Models\Round;
 use App\Models\Team;
+use InvalidArgumentException;
 
 /**
  * Where each image of the Races and Cast pages is looked up, by the name of its
@@ -24,6 +25,7 @@ class Artwork
         'flag-wavers' => 'flag-wavers',
         'headshots' => 'headshots',
         'drivers' => 'characters/drivers',
+        'driver-headshots' => 'characters/drivers',
         'presenters' => 'characters/presenters',
         'extended-cast' => 'characters/extended-cast',
     ];
@@ -31,13 +33,25 @@ class Artwork
     /**
      * The kinds an image may be served as.
      */
+    public const array KINDS = ['backdrops', 'dioramas', 'flag-wavers', 'headshots', 'drivers', 'driver-headshots', 'presenters', 'extended-cast'];
+
+    /**
+     * A driver's round headshot: cut from his identity portrait
+     * (characters/drivers/<driver>.png) around the head and helmet.
+     */
+    public const string DRIVER_HEADSHOTS = 'driver-headshots';
+
+    /**
+     * A driver's other poses, beside the identity portrait:
+     * characters/drivers/<driver>--<pose>.png, for the posting pipeline.
+     */
+    public const array DRIVER_POSES = ['victory', 'shocked', 'shrug', 'sheepish', 'birthday'];
+
     /**
      * The file name of a driver without a nickname yet: never drawn, so he
      * shows the placeholder.
      */
     public const string NO_NICKNAME = 'no-nickname';
-
-    public const array KINDS = ['backdrops', 'dioramas', 'flag-wavers', 'headshots', 'drivers', 'presenters', 'extended-cast'];
 
     public static function backdrop(Round $round): ArtImage
     {
@@ -55,20 +69,35 @@ class Artwork
     }
 
     /**
-     * A driver without a nickname yet gets the placeholder, so neither the
-     * image path nor its file name gives his real name away.
+     * His round headshot, cut from his identity portrait. A driver without
+     * a nickname yet gets the placeholder, so neither the image path nor
+     * its file name gives his real name away.
      */
     public static function driverHeadshot(Driver $driver): ArtImage
     {
-        return self::image('headshots', self::driverName($driver), 'headshot', '');
+        return self::image(self::DRIVER_HEADSHOTS, self::driverName($driver), 'headshot', '');
     }
 
     /**
-     * The driver's full character (in his car), for the Cast and driver pages.
+     * The driver's identity portrait (his full character, in his car), for
+     * the Cast and driver pages.
      */
     public static function driverCharacter(Driver $driver, string $label): ArtImage
     {
         return self::image('drivers', self::driverName($driver), "character · {$label}", '');
+    }
+
+    /**
+     * One of the driver's other poses (DRIVER_POSES), by its file name
+     * <driver>--<pose>.png next to the identity portrait.
+     */
+    public static function driverPose(Driver $driver, string $pose): ArtImage
+    {
+        if (! in_array($pose, self::DRIVER_POSES, true)) {
+            throw new InvalidArgumentException("Unknown pose [{$pose}]: use ".implode(', ', self::DRIVER_POSES).'.');
+        }
+
+        return self::image('drivers', self::driverName($driver).'--'.$pose, "{$pose} · ".PublicNickname::for($driver), '');
     }
 
     /**

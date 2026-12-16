@@ -73,7 +73,7 @@ class ArtPlaceholderTest extends TestCase
 
         $response = $this->get('/races/2025/monaco')->assertOk();
 
-        $response->assertSee('data-art-placeholder="headshots/'.str_replace('_', '-', $award->driver->jolpica_driver_id).'.png"', false);
+        $response->assertSee('data-art-placeholder="characters/drivers/'.str_replace('_', '-', $award->driver->jolpica_driver_id).'.png"', false);
         $response->assertSee('roundel--xs headshot__number">'.$award->driverEntry->car_number.'<', false);
     }
 
@@ -81,13 +81,13 @@ class ArtPlaceholderTest extends TestCase
     {
         $round = $this->weekend(2025, 8, '2025-05-25');
         $driver = Driver::factory()->create(['jolpica_driver_id' => 'kevin_magnussen']);
-        File::ensureDirectoryExists($this->artDirectory.'/headshots');
-        imagepng(imagecreatetruecolor(100, 100), $this->artDirectory.'/headshots/kevin-magnussen.png');
+        File::ensureDirectoryExists($this->artDirectory.'/characters/drivers');
+        imagepng(imagecreatetruecolor(100, 100), $this->artDirectory.'/characters/drivers/kevin-magnussen.png');
         $this->stampFor(Achievement::factory()->create(), $round, driver: $driver);
 
         $response = $this->get('/races/2025/monaco')->assertOk();
 
-        $response->assertSee('data-art-placeholder="headshots/no-nickname.png"', false);
+        $response->assertSee('data-art-placeholder="characters/drivers/no-nickname.png"', false);
         $response->assertDontSee('kevin-magnussen');
     }
 

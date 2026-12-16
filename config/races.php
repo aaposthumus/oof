@@ -61,10 +61,14 @@ return [
     |   backdrops/<circuit>.png         circuit backdrop (polaroids, hero)
     |   dioramas/<circuit>.png          track diorama
     |   flag-wavers/<circuit>.png       the flag-waver, revealed after the race
-    |   headshots/<driver>.png          driver headshot (round frame)
     |   headshots/team--<team>.png      team headshot, for team stamps
     |   headshots/safety-car.png        the Safety Car's headshot
-    |   characters/drivers/<driver>.png the driver's full character (Cast, driver page)
+    |   characters/drivers/<driver>.png the driver's identity portrait (Cast, driver
+    |                                   page); his round headshot is cut from it
+    |                                   automatically (head and helmet, centred)
+    |   characters/drivers/<driver>--<pose>.png
+    |                                   his other poses: victory, shocked, shrug,
+    |                                   sheepish, birthday (Artwork::driverPose)
     |   characters/presenters/<name>.png and characters/extended-cast/<name>.png
     |                                   the supporting cast (characters.image)
     |
