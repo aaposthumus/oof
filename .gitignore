@@ -28,3 +28,10 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Design PDFs and images: kept on disk, not in Git (the HTML references stay tracked)
+/docs/design/*.pdf
+/docs/design/*.png
+/docs/design/*.jpg
+/docs/design/*.jpeg
+/docs/design/*.webp
