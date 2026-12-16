@@ -28,3 +28,6 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# The origami art: kept on disk and in the shared folder on the server, not in Git
+/resources/images/origami/
