@@ -13,6 +13,10 @@ use Illuminate\View\Component;
  * Links point at named routes when they exist and fall back to "#" until
  * the page is built, so a new page lights up in the menu as soon as its
  * route is registered under the name listed here.
+ *
+ * An item is active on its own page and on every page below it: the
+ * routes named "{route}.*" (races.season, races.show, cast.driver, ...).
+ * Its own page is marked aria-current="page", a page below it "true".
  */
 class SiteHeader extends Component
 {
@@ -39,7 +43,7 @@ class SiteHeader extends Component
     /**
      * The main menu items, History excluded.
      *
-     * @return list<array{label: string, icon: HtmlString, url: string, active: bool}>
+     * @return list<array{label: string, icon: HtmlString, url: string, active: bool, current: 'page'|'true'|null}>
      */
     public function mainItems(): array
     {
@@ -47,30 +51,32 @@ class SiteHeader extends Component
             'label' => $item['label'],
             'icon' => $this->icon($item['icon']),
             'url' => $this->urlFor($item['route']),
-            'active' => $this->isCurrentRoute($item['route']),
+            'active' => $this->isActive($item['route']),
+            'current' => $this->ariaCurrent($item['route']),
         ], self::MAIN_ITEMS);
     }
 
     /**
      * The links under History.
      *
-     * @return list<array{label: string, url: string, active: bool}>
+     * @return list<array{label: string, url: string, active: bool, current: 'page'|'true'|null}>
      */
     public function historyItems(): array
     {
         return array_map(fn (array $item): array => [
             'label' => $item['label'],
             'url' => $this->urlFor($item['route']),
-            'active' => $this->isCurrentRoute($item['route']),
+            'active' => $this->isActive($item['route']),
+            'current' => $this->ariaCurrent($item['route']),
         ], self::HISTORY_ITEMS);
     }
 
     /**
-     * Whether the current page is one of the History pages.
+     * Whether the current page is one of the History pages or below one.
      */
     public function isHistoryActive(): bool
     {
-        return collect(self::HISTORY_ITEMS)->contains(fn (array $item): bool => $this->isCurrentRoute($item['route']));
+        return collect(self::HISTORY_ITEMS)->contains(fn (array $item): bool => $this->isActive($item['route']));
     }
 
     /**
@@ -108,8 +114,26 @@ class SiteHeader extends Component
         return Route::has($routeName) ? route($routeName) : '#';
     }
 
-    private function isCurrentRoute(string $routeName): bool
+    /**
+     * Whether the current page is the item's own page or a page below it.
+     */
+    private function isActive(string $routeName): bool
     {
-        return Route::has($routeName) && request()->routeIs($routeName);
+        return Route::has($routeName) && request()->routeIs($routeName, "{$routeName}.*");
+    }
+
+    /**
+     * The aria-current value: "page" on the item's own page, "true" on a
+     * page below it, none elsewhere.
+     *
+     * @return 'page'|'true'|null
+     */
+    private function ariaCurrent(string $routeName): ?string
+    {
+        if (! $this->isActive($routeName)) {
+            return null;
+        }
+
+        return request()->routeIs($routeName) ? 'page' : 'true';
     }
 }

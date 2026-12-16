@@ -21,7 +21,7 @@
                         <a
                             href="{{ $item['url'] }}"
                             @class(['site-header__link', 'is-active' => $item['active']])
-                            @if ($item['active']) aria-current="page" @endif
+                            @if ($item['current']) aria-current="{{ $item['current'] }}" @endif
                         >
                             {{ $item['icon'] }}
                             <span>{{ $item['label'] }}</span>
@@ -50,7 +50,7 @@
                                 <a
                                     href="{{ $item['url'] }}"
                                     @class(['site-header__dropdown-link', 'is-active' => $item['active']])
-                                    @if ($item['active']) aria-current="page" @endif
+                                    @if ($item['current']) aria-current="{{ $item['current'] }}" @endif
                                 >{{ $item['label'] }}</a>
                             </li>
                         @endforeach
@@ -84,7 +84,7 @@
                     <a
                         href="{{ $item['url'] }}"
                         @class(['site-header__panel-link', 'is-active' => $item['active']])
-                        @if ($item['active']) aria-current="page" @endif
+                        @if ($item['current']) aria-current="{{ $item['current'] }}" @endif
                     >
                         {{ $item['icon'] }}
                         <span>{{ $item['label'] }}</span>
@@ -104,7 +104,7 @@
                             <a
                                 href="{{ $item['url'] }}"
                                 @class(['site-header__panel-sublink', 'is-active' => $item['active']])
-                                @if ($item['active']) aria-current="page" @endif
+                                @if ($item['current']) aria-current="{{ $item['current'] }}" @endif
                             >{{ $item['label'] }}</a>
                         </li>
                     @endforeach

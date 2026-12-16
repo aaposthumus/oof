@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Route;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class SiteHeaderTest extends TestCase
@@ -71,6 +72,59 @@ class SiteHeaderTest extends TestCase
         $response->assertSee('href="'.url('/test-oofies').'"', false);
     }
 
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function pagesBelowAMenuItem(): array
+    {
+        return [
+            'a Stamp Book season' => ['stamp-book.season', 'Stamp Book'],
+            'a stamp page' => ['stamp-book.stamp', 'Stamp Book'],
+            'a Races season' => ['races.season', 'Races'],
+            'a race page' => ['races.show', 'Races'],
+            'a driver page' => ['cast.driver', 'Cast'],
+        ];
+    }
+
+    #[DataProvider('pagesBelowAMenuItem')]
+    public function test_a_menu_item_is_active_on_every_page_below_it(string $routeName, string $label): void
+    {
+        $html = $this->headerOn($routeName);
+
+        $this->assertSame([$label, $label], $this->activeLabels($html));
+        $this->assertSame(2, substr_count($html, 'aria-current="true"'));
+        $this->assertStringNotContainsString('aria-current="page"', $html);
+    }
+
+    public function test_a_menu_item_on_its_own_page_is_the_current_page(): void
+    {
+        $html = $this->headerOn('stamp-book');
+
+        $this->assertSame(['Stamp Book', 'Stamp Book'], $this->activeLabels($html));
+        $this->assertSame(2, substr_count($html, 'aria-current="page"'));
+        $this->assertStringNotContainsString('aria-current="true"', $html);
+    }
+
+    public function test_a_page_below_a_history_item_marks_it_and_the_history_button_active(): void
+    {
+        Route::get('/test-oofies', fn (): string => '')->name('oofies');
+        Route::get('/test-oofies/2025', fn (): string => '')->name('oofies.season');
+        Route::getRoutes()->refreshNameLookups();
+
+        $html = $this->headerOn('oofies.season');
+
+        $this->assertSeeInHtmlOrder(['site-header__link is-active', 'data-history-toggle', 'site-header__dropdown-link is-active', 'aria-current="true"', 'The Oofies'], $html);
+        $this->assertSeeInHtmlOrder(['site-header__panel-link is-active', 'History', 'site-header__panel-sublink is-active', 'aria-current="true"', 'The Oofies'], $html);
+    }
+
+    public function test_a_route_that_only_shares_a_prefix_is_not_below_the_item(): void
+    {
+        Route::get('/test-cast-iron', fn (): string => '')->name('castiron');
+        Route::getRoutes()->refreshNameLookups();
+
+        $this->assertSame([], $this->activeLabels($this->headerOn('castiron')));
+    }
+
     public function test_icons_are_inlined_and_use_current_color(): void
     {
         $html = Blade::render('<x-site-header />');
@@ -82,6 +136,46 @@ class SiteHeaderTest extends TestCase
 
         foreach ($openingTags[0] as $openingTag) {
             $this->assertSame(1, substr_count($openingTag, 'aria-hidden='));
+        }
+    }
+
+    /**
+     * The header as it renders on the page of the given route.
+     */
+    private function headerOn(string $routeName): string
+    {
+        $route = Route::getRoutes()->getByName($routeName);
+        $this->assertNotNull($route, "No route named {$routeName}.");
+
+        $request = request();
+        $request->setRouteResolver(fn () => $route);
+
+        return Blade::render('<x-site-header />');
+    }
+
+    /**
+     * The labels of the active main-menu links: desktop menu first, then the mobile panel.
+     *
+     * @return list<string>
+     */
+    private function activeLabels(string $html): array
+    {
+        preg_match_all('/class="site-header__(?:panel-)?link is-active"[^>]*>.*?<span>([^<]+)<\/span>/s', $html, $matches);
+
+        return $matches[1];
+    }
+
+    /**
+     * @param  list<string>  $needles
+     */
+    private function assertSeeInHtmlOrder(array $needles, string $html): void
+    {
+        $offset = 0;
+
+        foreach ($needles as $needle) {
+            $position = strpos($html, $needle, $offset);
+            $this->assertNotFalse($position, "Missing, or out of order: {$needle}");
+            $offset = $position + strlen($needle);
         }
     }
 }
