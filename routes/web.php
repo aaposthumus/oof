@@ -6,6 +6,7 @@ use App\Http\Controllers\CastController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Dev\CurtainTeaserController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\RacesController;
 use App\Http\Controllers\StampArtController;
@@ -26,6 +27,8 @@ Route::middleware('site.live')->group(function () {
     Route::get('/races', [RacesController::class, 'index'])->name('races');
     Route::get('/races/{year}', [RacesController::class, 'season'])->whereNumber('year')->name('races.season');
     Route::get('/races/{year}/{slug}', [RacesController::class, 'show'])->whereNumber('year')->where('slug', '[a-z0-9-]+')->name('races.show');
+    Route::get('/leaderboard', [LeaderboardController::class, 'index'])->name('leaderboard');
+    Route::get('/leaderboard/{year}', [LeaderboardController::class, 'season'])->whereNumber('year')->name('leaderboard.season');
     Route::get('/stamp-book', [StampBookController::class, 'index'])->name('stamp-book');
     Route::get('/stamp-book/{year}', [StampBookController::class, 'season'])->whereNumber('year')->name('stamp-book.season');
     Route::get('/stamp-book/{year}/{key}', [StampBookController::class, 'stamp'])->whereNumber('year')->where('key', '[a-z0-9_-]+')->name('stamp-book.stamp');

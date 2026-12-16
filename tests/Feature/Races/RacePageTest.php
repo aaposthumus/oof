@@ -150,6 +150,7 @@ class RacePageTest extends TestCase
         $response->assertSeeInOrder(['Weekend leaderboard', '+60', '+50', '+40', '+30', '+20']);
         $response->assertDontSee('<span class="leader-row__points">+10</span>', false);
         $response->assertSee('Season leaderboard →');
+        $response->assertSee('<a href="'.url('/leaderboard').'" class="race-link race-leaderboard__link">', false);
     }
 
     public function test_headshot_rings_take_the_team_colour(): void

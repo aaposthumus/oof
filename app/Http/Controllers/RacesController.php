@@ -7,6 +7,7 @@ use App\Enums\WeekendState;
 use App\Models\AchievementAward;
 use App\Models\RaceSession;
 use App\Models\Round;
+use App\Support\Leaderboard\Leaderboard;
 use App\Support\Races\Artwork;
 use App\Support\Races\Earner;
 use App\Support\Races\FlagWaver;
@@ -25,7 +26,6 @@ use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Route;
 
 /**
  * The Races overview (/races for the current season, /races/{year} for an
@@ -112,7 +112,7 @@ class RacesController extends Controller
                 ]),
             ]),
             'leaderboard' => $state === WeekendState::Finished ? app(WeekendLeaderboard::class)->top($round, $stamps->awards) : collect(),
-            'leaderboardUrl' => Route::has('leaderboard') ? route('leaderboard') : url('/leaderboard'),
+            'leaderboardUrl' => Leaderboard::url($year),
         ]);
     }
 

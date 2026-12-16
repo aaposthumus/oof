@@ -50,14 +50,10 @@ class SiteHeaderTest extends TestCase
 
     public function test_the_current_page_is_marked_active_and_linked_to_its_route(): void
     {
-        Route::get('/test-leaderboard', fn (): string => Blade::render('<x-site-header />'))->name('leaderboard');
-        Route::getRoutes()->refreshNameLookups();
+        $html = $this->headerOn('about');
 
-        $response = $this->get('/test-leaderboard');
-
-        $response->assertOk();
-        $response->assertSee('href="'.url('/test-leaderboard').'"', false);
-        $response->assertSeeInOrder(['class="site-header__link is-active"', 'aria-current="page"', 'Leaderboard'], false);
+        $this->assertStringContainsString('href="'.url('/about').'"', $html);
+        $this->assertSeeInHtmlOrder(['class="site-header__link is-active"', 'aria-current="page"', 'About'], $html);
     }
 
     public function test_a_history_page_marks_the_history_button_active(): void
@@ -83,6 +79,7 @@ class SiteHeaderTest extends TestCase
             'a Races season' => ['races.season', 'Races'],
             'a race page' => ['races.show', 'Races'],
             'a driver page' => ['cast.driver', 'Cast'],
+            'a Leaderboard season' => ['leaderboard.season', 'Leaderboard'],
         ];
     }
 
