@@ -37,8 +37,10 @@ ssh oof@142.93.134.177 "cd ~/oof-o6o894df.on-forge.com/current && <command>"
     changes), and Forge would not activate the release.
   - By hand there is no time limit and every migration's output is visible.
   - The `migrate` line goes back into the script right after step 6.
-- **Art lives in a shared folder** in the site root, `~/oof-o6o894df.on-forge.com/art/images`,
-  linked into every release by one line in the deploy script (permanent).
+- **Art lives in a shared folder** in the site root, `~/oof-o6o894df.on-forge.com/art/images/origami`,
+  linked into every release as `resources/images/origami` by one line in the deploy script
+  (permanent). The art is not in Git (`/resources/images/origami/` is ignored since 16 December
+  2026); `resources/images/ui` is in Git, because the build needs it.
 - **No queue worker is needed** for this deploy (nothing on the branch is queued).
   `$RESTART_QUEUES` stays as it is.
 - **Maintenance mode** for the whole window. There is no public site yet. Laravel skips
@@ -57,8 +59,8 @@ $CREATE_RELEASE()
 
 cd $FORGE_RELEASE_DIRECTORY
 
-# NEW, permanent: the achievement art, shared across releases (not in git).
-ln -sfn /home/oof/oof-o6o894df.on-forge.com/art/images $FORGE_RELEASE_DIRECTORY/resources/images
+# Permanent: the origami art, shared across releases (not in git).
+mkdir -p $FORGE_RELEASE_DIRECTORY/resources/images && ln -sfn /home/oof/oof-o6o894df.on-forge.com/art/images/origami $FORGE_RELEASE_DIRECTORY/resources/images/origami
 
 $FORGE_COMPOSER install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 
@@ -77,7 +79,10 @@ $RESTART_QUEUES()
 ```
 
 1. **Art link (permanent).** Add it directly after `cd $FORGE_RELEASE_DIRECTORY`. It must
-   come before `$ACTIVATE_RELEASE()`. The release has no `resources/images` of its own (the art
+   come before `$ACTIVATE_RELEASE()`. It replaces the earlier line that linked all of
+   `resources/images`: delete that one. Only the `origami` folder is linked, because
+   `resources/images/ui` comes from Git. `mkdir -p` makes sure `resources/images` exists (a
+   release without `ui` has none), and the release has no `origami` folder of its own (the art
    is untracked), so the link simply creates it. `/home/oof` must be the home folder of the
    `oof` user: the checklist confirms it.
 2. **Migrations (temporary).** Put `# ` before `$FORGE_PHP artisan migrate --force`.
@@ -102,7 +107,7 @@ verify. Items 1 to 6 change nothing the running site uses.
    - Note the release the second line prints (the old release, for the rollback):
      `releases/______________`.
 3. **The local branch is clean and final.**
-   `git status --short` shows only `?? resources/images/`, `git log --oneline -1` shows the
+   `git status --short` shows nothing (the art is ignored), `git log --oneline -1` shows the
    runbook commit, and `git rev-list --count main..achievement-engine` is 76 or more.
 4. **Optional: S3 backups** set up in Forge for this site. Not required: step 2's dump is the
    safety net.
@@ -186,19 +191,24 @@ Check: the site answers 503. After the bypass URL, `/_nimda` opens.
 
 ---
 
-## Step 4. Art onto the server, 5 to 15 minutes (upload speed for 149 MB)
+## Step 4. Art onto the server, 5 to 25 minutes (upload speed for about 330 MB)
 
-Best done before the window (checklist item 5). It is safe at any time.
+Best done before the window (checklist item 5). It is safe at any time, and it is also how new
+art gets to the server later: run the same line again, and it only sends what changed.
+
+One line from the Mac's Terminal (it creates the folder on the server, then uploads):
 
 ```bash
-ssh oof@142.93.134.177 "cd ~/oof-o6o894df.on-forge.com/current && mkdir -p ~/oof-o6o894df.on-forge.com/art/images"
-rsync -avn --checksum --exclude='.DS_Store' --exclude='origami/retired/' resources/images/ oof@142.93.134.177:oof-o6o894df.on-forge.com/art/images/
-rsync -av  --checksum --exclude='.DS_Store' --exclude='origami/retired/' resources/images/ oof@142.93.134.177:oof-o6o894df.on-forge.com/art/images/
+cd /Volumes/Secondary/Projects/Code/oof && ssh oof@142.93.134.177 "mkdir -p ~/oof-o6o894df.on-forge.com/art/images/origami" && rsync -av --checksum --exclude='.DS_Store' --exclude='retired/' resources/images/origami/ oof@142.93.134.177:oof-o6o894df.on-forge.com/art/images/origami/
 ```
 
-- The first `rsync` is a dry run: it must list 101 PNG files under `origami/achievements/`.
+- For a dry run first, add `-n` after `-av`: it lists what it would send and sends nothing.
+- On 16 December 2026 that is 236 PNG files: achievements, backdrops, characters (drivers,
+  flag-wavers, presenters, extended cast) and dioramas. `origami/retired/` stays on the Mac.
 - The trailing slashes matter.
-- `resources/images` is only read.
+- `resources/images/origami` is only read.
+- The folder was created as `art/images` with `origami/` inside on 23 November, so the
+  achievement art already there stays where the new link expects it.
 
 Checksums: the masks in git are named by each art file's sha1, so a changed byte means a lost
 mask.
@@ -208,7 +218,8 @@ mask.
 ssh oof@142.93.134.177 "cd ~/oof-o6o894df.on-forge.com/art/images && sha1sum -c --quiet /tmp/oof-art.sha1 && find . -name '*.png' | wc -l && echo ALL OK"
 ```
 
-Check: `101` on the Mac, then `101` and `ALL OK` on the server. The resolve and mask checks
+Check: the Mac prints the number of achievement PNGs, the server then prints its total number
+of PNGs (all art kinds, so more) and `ALL OK`. The resolve and mask checks
 need the new code, so they come in step 7.
 
 ---
@@ -238,11 +249,11 @@ Check:
 - Then:
 
   ```bash
-  ssh oof@142.93.134.177 "cd ~/oof-o6o894df.on-forge.com/current && git log -1 --oneline && ls -la resources/ | grep images && ls resources/images/origami/achievements"
+  ssh oof@142.93.134.177 "cd ~/oof-o6o894df.on-forge.com/current && git log -1 --oneline && ls -la resources/images/ | grep origami && ls resources/images/origami/achievements"
   ```
 
-  The new head commit, `images -> /home/oof/oof-o6o894df.on-forge.com/art/images`, and the
-  folders `glory oof safety-car`.
+  The new head commit, `origami -> /home/oof/oof-o6o894df.on-forge.com/art/images/origami`,
+  and the folders `glory oof safety-car`.
 
 ---
 
