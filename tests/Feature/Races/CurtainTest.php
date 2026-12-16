@@ -79,4 +79,23 @@ class CurtainTest extends TestCase
 
         $this->get('/races/2025/monaco')->assertOk()->assertSee('Flappy');
     }
+
+    public function test_the_name_slot_shows_the_species_of_the_circuits_flag_waver(): void
+    {
+        $round = $this->weekend(2025, 8, '2025-05-25');
+        $round->circuit->update(['jolpica_circuit_id' => 'monaco']);
+        $this->travelTo('2027-03-01');
+
+        $this->get('/races/2025/monaco')->assertOk()->assertSee('the octopus');
+    }
+
+    public function test_every_flag_waver_has_a_species_and_nothing_else(): void
+    {
+        $names = config('races.flag_waver.names');
+
+        $this->assertCount(29, $names);
+        $this->assertSame([], array_filter($names, fn (string $name): bool => ! str_starts_with($name, 'the ')));
+        $this->assertSame('the Iberian lynx', $names['madring']);
+        $this->assertSame('the groundhog and the moose', $names['villeneuve']);
+    }
 }

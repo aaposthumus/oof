@@ -39,14 +39,45 @@ return [
     |
     | The curtain opens when the round's flag-waver post is published
     | (rounds.flag_waver_posted_at); without one, this many hours after the
-    | race ends. names: the flag-waver's name per circuit (Jolpica circuitId),
-    | shown on its label once revealed; none yet.
+    | race ends. names: the text of the flag-waver's name slot per circuit
+    | (Jolpica circuitId), shown once revealed: the species only, no custom
+    | names. The image is flag-wavers/<circuit>.png.
     |
     */
 
     'flag_waver' => [
         'reveal_after_hours' => 2,
-        'names' => [],
+        'names' => [
+            'bahrain' => 'the dugong',
+            'jeddah' => 'the dromedary',
+            'albert_park' => 'the platypus',
+            'suzuka' => 'the red-crowned crane',
+            'shanghai' => 'the golden pheasant',
+            'miami' => 'the American alligator',
+            'villeneuve' => 'the groundhog and the moose',
+            'monaco' => 'the octopus',
+            'portimao' => 'the Mediterranean chameleon',
+            'silverstone' => 'the Highland cow',
+            'red_bull_ring' => 'the Lipizzaner',
+            'spa' => 'the wild boar piglet',
+            'hungaroring' => 'the Racka sheep',
+            'monza' => 'the water buffalo',
+            'madring' => 'the Iberian lynx',
+            'baku' => 'the goitered gazelle',
+            'istanbul' => 'the Van cat',
+            'marina_bay' => 'the lion',
+            'americas' => 'the Mexican free-tailed bat',
+            'rodriguez' => 'the axolotl',
+            'interlagos' => 'the toco toucan',
+            'vegas' => 'the Gila monster',
+            'losail' => 'the Arabian oryx',
+            'yas_marina' => 'the houbara bustard',
+            'catalunya' => 'the Pyrenean chamois',
+            'zandvoort' => 'the black-tailed godwit',
+            'imola' => 'the crested porcupine',
+            'ricard' => 'the Gallic rooster',
+            'sepang' => 'the Malayan tapir',
+        ],
     ],
 
     /*

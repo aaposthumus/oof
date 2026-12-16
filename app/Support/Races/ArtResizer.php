@@ -27,14 +27,12 @@ class ArtResizer
             throw new RuntimeException("Cannot read the image {$source}.");
         }
 
-        $crop = $headshot ? HeadshotCrop::of($image) : ['x' => 0, 'y' => 0, 'width' => imagesx($image), 'height' => imagesy($image)];
-
         if ($headshot) {
-            $crop = ['x' => $crop['x'], 'y' => $crop['y'], 'width' => $crop['size'], 'height' => $crop['size']];
+            $image = HeadshotCrop::cut($image);
         }
 
-        $sourceWidth = $crop['width'];
-        $sourceHeight = $crop['height'];
+        $sourceWidth = imagesx($image);
+        $sourceHeight = imagesy($image);
         $width = min($width, $sourceWidth);
         $height = max(1, (int) round($sourceHeight * $width / $sourceWidth));
 
@@ -42,7 +40,7 @@ class ArtResizer
         imagealphablending($resized, false);
         imagesavealpha($resized, true);
         imagefill($resized, 0, 0, imagecolorallocatealpha($resized, 0, 0, 0, 127));
-        imagecopyresampled($resized, $image, 0, 0, $crop['x'], $crop['y'], $width, $height, $sourceWidth, $sourceHeight);
+        imagecopyresampled($resized, $image, 0, 0, 0, 0, $width, $height, $sourceWidth, $sourceHeight);
 
         File::ensureDirectoryExists(dirname($target));
         $temporary = $target.'.'.getmypid().'.tmp';

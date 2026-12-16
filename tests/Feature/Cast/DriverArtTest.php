@@ -74,6 +74,22 @@ class DriverArtTest extends TestCase
         $this->assertSame([240, 240], [imagesx($headshot), imagesy($headshot)]);
     }
 
+    public function test_a_helmet_at_the_very_top_stays_centred_with_background_above_it(): void
+    {
+        $image = imagecreatetruecolor(1000, 1000);
+        imagefill($image, 0, 0, imagecolorallocate($image, 255, 255, 255));
+        imagefilledellipse($image, 500, 150, 300, 300, imagecolorallocate($image, 200, 160, 220));
+        imagefilledrectangle($image, 100, 400, 800, 800, imagecolorallocate($image, 230, 30, 30));
+
+        $crop = HeadshotCrop::of($image);
+        $headshot = HeadshotCrop::cut($image);
+
+        $this->assertLessThan(0, $crop['y']);
+        $this->assertSame([$crop['size'], $crop['size']], [imagesx($headshot), imagesy($headshot)]);
+        $this->assertSame(0xFFFFFF, imagecolorat($headshot, intdiv($crop['size'], 2), 2), 'padded with the background');
+        $this->assertSame(0xC8A0DC, imagecolorat($headshot, intdiv($crop['size'], 2), 150 - $crop['y']), 'the helmet centre is inside');
+    }
+
     public function test_the_five_poses_have_their_own_names_next_to_the_portrait(): void
     {
         $driver = Driver::factory()->create(['jolpica_driver_id' => 'leclerc']);

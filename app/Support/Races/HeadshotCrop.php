@@ -9,6 +9,8 @@ use GdImage;
  * for his round headshot. The portrait is a figure on a plain background:
  * the background is the colour of the corners, the helmet is the top of
  * the figure, and the square is centred on it with a little room around.
+ * Where the square reaches past the portrait's edge (a helmet at the very
+ * top), that part is filled with the background colour.
  */
 class HeadshotCrop
 {
@@ -16,7 +18,7 @@ class HeadshotCrop
      * Part of the cached copies' names: raise it when the crop changes, so
      * every headshot is cut again.
      */
-    public const int VERSION = 1;
+    public const int VERSION = 2;
 
     /**
      * Pixels further from the background colour than this (sum of the RGB
@@ -46,7 +48,27 @@ class HeadshotCrop
     private const int SAMPLE = 200;
 
     /**
-     * @return array{x: int, y: int, size: int}
+     * The headshot as a new square image, before resizing.
+     */
+    public static function cut(GdImage $image): GdImage
+    {
+        $crop = self::of($image);
+        $square = imagecreatetruecolor($crop['size'], $crop['size']);
+        imagefill($square, 0, 0, $crop['background']);
+
+        $sourceX = max(0, $crop['x']);
+        $sourceY = max(0, $crop['y']);
+        $width = min(imagesx($image), $crop['x'] + $crop['size']) - $sourceX;
+        $height = min(imagesy($image), $crop['y'] + $crop['size']) - $sourceY;
+        imagecopy($square, $image, $sourceX - $crop['x'], $sourceY - $crop['y'], $sourceX, $sourceY, $width, $height);
+
+        return $square;
+    }
+
+    /**
+     * The square, in portrait pixels; x and y may lie outside the portrait.
+     *
+     * @return array{x: int, y: int, size: int, background: int}
      */
     public static function of(GdImage $image): array
     {
@@ -70,10 +92,12 @@ class HeadshotCrop
             }
         }
 
+        $backgroundColour = ($background[0] << 16) | ($background[1] << 8) | $background[2];
+
         if ($rows === []) {
             $size = min($width, $height);
 
-            return ['x' => intdiv($width - $size, 2), 'y' => 0, 'size' => $size];
+            return ['x' => intdiv($width - $size, 2), 'y' => 0, 'size' => $size, 'background' => $backgroundColour];
         }
 
         $top = min(array_keys($rows));
@@ -83,14 +107,15 @@ class HeadshotCrop
         $right = max(array_column($band, 1));
 
         $head = max($right - $left + 1, $figureHeight * self::HEAD_SHARE) / $scale;
-        $size = (int) min(round($head * self::MARGIN), $width, $height);
+        $size = (int) min(round($head * self::MARGIN), max($width, $height));
         $centreX = ($left + $right + 1) / 2 / $scale;
         $centreY = ($top / $scale) + $head / 2;
 
         return [
-            'x' => (int) max(0, min($width - $size, round($centreX - $size / 2))),
-            'y' => (int) max(0, min($height - $size, round($centreY - $size / 2))),
+            'x' => (int) round($centreX - $size / 2),
+            'y' => (int) round($centreY - $size / 2),
             'size' => $size,
+            'background' => $backgroundColour,
         ];
     }
 
