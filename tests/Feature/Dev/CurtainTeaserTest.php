@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Dev;
 
-use App\Http\Controllers\Dev\CurtainTeaserController;
 use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
@@ -66,19 +65,10 @@ class CurtainTeaserTest extends TestCase
         $this->get(route('dev.curtain-teaser.mask', ['circuit' => 'monaco']))->assertNotFound();
     }
 
-    public function test_the_flag_position_is_the_middle_of_the_highest_part_of_the_outline(): void
-    {
-        $this->givenFlagWaverWithMask('silverstone', flagLeft: 150, flagRight: 170);
-
-        $this->assertEqualsWithDelta(0.8, CurtainTeaserController::flagX('silverstone'), 0.02);
-        $this->assertSame(0.5, CurtainTeaserController::flagX('monaco'));
-    }
-
     /**
-     * A flag-waver source image plus its mask: a body in the middle and a
-     * flag sticking up between flagLeft and flagRight (of 200 px wide).
+     * A flag-waver source image plus its mask: a body with a raised flag.
      */
-    private function givenFlagWaverWithMask(string $circuit, int $flagLeft = 150, int $flagRight = 170): void
+    private function givenFlagWaverWithMask(string $circuit): void
     {
         $source = $this->directory."/art/characters/flag-wavers/{$circuit}.png";
         $image = imagecreatetruecolor(200, 250);
@@ -88,7 +78,7 @@ class CurtainTeaserTest extends TestCase
         $mask = imagecreatetruecolor(200, 250);
         $white = imagecolorallocate($mask, 255, 255, 255);
         imagefilledrectangle($mask, 50, 100, 150, 249, $white);
-        imagefilledrectangle($mask, $flagLeft, 20, $flagRight, 99, $white);
+        imagefilledrectangle($mask, 150, 20, 170, 99, $white);
         imagepng($mask, $this->directory.'/masks/test-model/'.sha1_file($source).'.png');
     }
 }

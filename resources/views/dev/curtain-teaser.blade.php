@@ -1,57 +1,89 @@
 {{--
-    Local test page for the curtain teaser: the closed curtain of the race
-    page, with the flag-waver's outline as a soft shadow on the fabric, as if
-    lit from behind. Three variants per flag-waver:
-    A. shadow, B. shadow plus the top of a chequered flag above the rod,
-    C. shadow with a slow sway. All shadow values live in the first CSS rule
-    below (.teaser-lab), and the sliders change them live. Scale grows or
-    shrinks the shadow from its bottom centre (1 = the real size).
+    Local test page for the curtain teaser: a full-height theatre curtain,
+    closed over the whole flag-waver frame, with the flag-waver standing
+    behind it at the size and place of the revealed image. Its outline shows
+    through the fabric as a backlit shadow, slightly broken where the two
+    panels overlap. All values live in the first CSS rule below
+    (.teaser-lab), and the sliders change them live.
 --}}
 <x-layouts.site title="Curtain teaser · test page" class="race-page">
     <style>
         /*
-         * The shadow values, in one place. The sliders on the page change
-         * these on .teaser-lab, and "Copy values" gives them back as CSS.
+         * The values, in one place. The sliders on the page change these on
+         * .teaser-lab, and "Copy values" gives them back as CSS.
          */
         .teaser-lab {
             --teaser-colour: #2a1410;
-            --teaser-opacity: 0.32;
-            --teaser-blur: 7px;
+            --teaser-opacity: 0.45;
+            --teaser-blur: 3px;
             --teaser-offset-x: 0px;
-            --teaser-offset-y: 6px;
+            --teaser-offset-y: 0px;
             --teaser-scale: 1;
-            --teaser-glow: 0.18;
-            --teaser-sway-duration: 9s;
-            --teaser-sway-distance: 3px;
-            --teaser-sway-angle: 0.6deg;
-            --teaser-pole-height: 118px;
+            --teaser-glow: 0.35;
+            --teaser-overlap: 14px;
+            --teaser-seam-shift: 3px;
         }
 
-        /* The shadow: the outline from the object mask, sized and placed
-           like the revealed image (cover, 50% 30%), only on the fabric. */
+        /*
+         * The curtain: a rod along the top edge, two paper panels hanging
+         * the full height, closed, the right one overlapping the left.
+         */
         .teaser-stage {
-            container-type: size;
+            --curtain-rod-top: 0px;
+
+            background: var(--oof-brick);
         }
 
-        .teaser-shadow,
+        .teaser-stage .curtain {
+            top: 0;
+            width: calc(50% + var(--teaser-overlap) / 2);
+        }
+
+        .teaser-stage .curtain--right {
+            box-shadow: -3px 0 4px rgba(42, 39, 36, 0.28);
+        }
+
+        .teaser-stage .curtain-stage__rod {
+            z-index: 4;
+        }
+
+        .teaser-stage .curtain-stage__note {
+            z-index: 5;
+        }
+
+        /* The backlight: warm light through the fabric, brightest behind the figure. */
         .teaser-glow {
             position: absolute;
             inset: 0;
             z-index: 2;
             pointer-events: none;
-            clip-path: inset(calc(var(--curtain-rod-top) + 8px) 0 0 0);
-        }
-
-        .teaser-glow {
-            background: radial-gradient(ellipse 55% 45% at 50% 62%, rgba(255, 214, 150, 1), transparent 70%);
+            background: radial-gradient(ellipse 62% 52% at 50% 52%, rgb(255, 205, 140), transparent 72%);
             opacity: var(--teaser-glow);
             mix-blend-mode: screen;
         }
 
+        /*
+         * The shadow: the outline from the object mask, framed exactly like
+         * the revealed image (cover, 50% 30%). One copy per panel, each
+         * clipped to the fabric it falls on; the front (right) panel's copy
+         * is shifted a little, so the figure breaks at the overlap.
+         */
         .teaser-shadow {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
             opacity: var(--teaser-opacity);
             filter: blur(var(--teaser-blur));
             mix-blend-mode: multiply;
+        }
+
+        .teaser-shadow--left {
+            clip-path: inset(0 calc(50% + var(--teaser-overlap) / 2) 0 0);
+        }
+
+        .teaser-shadow--right {
+            clip-path: inset(0 0 0 calc(50% - var(--teaser-overlap) / 2));
         }
 
         .teaser-shadow__shape {
@@ -67,80 +99,21 @@
             transform-origin: 50% 100%;
         }
 
-        .curtain-stage .curtain-stage__rod {
+        .teaser-shadow--right .teaser-shadow__shape {
+            transform: translate(calc(var(--teaser-offset-x) + var(--teaser-seam-shift)), calc(var(--teaser-offset-y) + var(--teaser-seam-shift) / 2)) scale(var(--teaser-scale));
+        }
+
+        /* The front panel's edge, drawn over the shadow. */
+        .teaser-seam {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: calc(50% - var(--teaser-overlap) / 2);
             z-index: 3;
-        }
-
-        .curtain-stage .curtain-stage__note {
-            z-index: 4;
-        }
-
-        /* B: the top of a chequered flag above the rod, where the real flag is. */
-        .teaser-flag {
-            --flag-left: calc(50% + (var(--flag-x) - 0.5) * max(100cqw, 100cqh * 0.8003));
-
-            position: absolute;
-            top: calc(var(--curtain-rod-top) - var(--teaser-pole-height) + 4px);
-            left: var(--flag-left);
-            z-index: 1;
-            width: 7px;
-            height: var(--teaser-pole-height);
-            margin-left: -3px;
-            background: var(--oof-soft);
-            border-radius: 3px;
-        }
-
-        .teaser-flag::before {
-            content: '';
-            position: absolute;
-            top: -6px;
-            left: -3px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: var(--oof-mustard);
-            box-shadow: inset 0 0 0 2px var(--oof-charcoal);
-        }
-
-        .teaser-flag::after {
-            content: '';
-            position: absolute;
-            top: 8px;
-            left: 7px;
-            width: 96px;
-            height: 62px;
-            background: conic-gradient(#2a2724 25%, #fffcf5 0 50%, #2a2724 0 75%, #fffcf5 0) 0 0 / 21px 21px;
-            box-shadow: 0 2px 0 rgba(42, 39, 36, 0.2);
-            transform: skewY(-6deg);
-            transform-origin: 0 0;
-        }
-
-        .teaser-flag--flipped::after {
-            left: auto;
-            right: 7px;
-            transform: skewY(6deg);
-            transform-origin: 100% 0;
-        }
-
-        /* C: a slow, subtle sway, as if the animal shifts its weight. */
-        .teaser--sway .teaser-shadow__shape {
-            animation: teaser-sway var(--teaser-sway-duration) ease-in-out infinite alternate;
-        }
-
-        @keyframes teaser-sway {
-            from {
-                transform: translate(calc(var(--teaser-offset-x) - var(--teaser-sway-distance)), var(--teaser-offset-y)) scale(var(--teaser-scale)) rotate(calc(var(--teaser-sway-angle) * -1));
-            }
-
-            to {
-                transform: translate(calc(var(--teaser-offset-x) + var(--teaser-sway-distance)), var(--teaser-offset-y)) scale(var(--teaser-scale)) rotate(var(--teaser-sway-angle));
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .teaser--sway .teaser-shadow__shape {
-                animation: none;
-            }
+            width: 2px;
+            pointer-events: none;
+            background: rgba(42, 39, 36, 0.3);
+            box-shadow: -2px 0 4px rgba(42, 39, 36, 0.25);
         }
 
         /* The page around it. */
@@ -220,6 +193,7 @@
 
         .teaser-row {
             display: grid;
+            align-content: start;
             gap: 16px;
         }
 
@@ -255,24 +229,15 @@
             filter: blur(10px);
         }
 
-        .teaser-row__variants {
+        .teaser-grid {
             display: flex;
-            gap: 32px;
-            overflow-x: auto;
-            padding: 16px 4px 20px;
+            flex-wrap: wrap;
+            align-items: start;
+            gap: 40px 32px;
         }
 
-        .teaser-variant {
-            display: grid;
-            flex: none;
-            gap: 12px;
-            align-content: start;
+        .teaser-row {
             width: var(--lab-card-width);
-        }
-
-        .teaser-variant__label {
-            font-weight: 800;
-            font-size: 15px;
         }
 
         .teaser-lab .race-flag__card {
@@ -318,10 +283,9 @@
         <div class="teaser-lab__intro">
             <h1>Curtain teaser</h1>
             <p>
-                Local test page; nothing on the race page uses it yet. The flag-waver's outline (from its object mask)
-                as a soft shadow on the closed curtain, at the size and place of the revealed image. A: shadow.
-                B: shadow plus the top of a chequered flag above the rod, over the real flag. C: shadow with a slow sway
-                (off with reduced motion).
+                Local test page; nothing on the race page uses it yet. A full-height curtain, closed over the whole
+                frame, with the flag-waver standing behind it at the size and place of the revealed image. Its outline
+                shows through the fabric as a backlit shadow, slightly broken where the panels overlap.
             </p>
         </div>
 
@@ -333,56 +297,52 @@
                 <button type="button" data-size="320" aria-pressed="false">Mobile 320</button>
             </div>
             <label>Opacity <output data-for="--teaser-opacity"></output><input type="range" min="0" max="1" step="0.01" data-var="--teaser-opacity"></label>
-            <label>Blur <output data-for="--teaser-blur"></output><input type="range" min="0" max="30" step="0.5" data-var="--teaser-blur" data-unit="px"></label>
+            <label>Blur <output data-for="--teaser-blur"></output><input type="range" min="0" max="20" step="0.5" data-var="--teaser-blur" data-unit="px"></label>
+            <label>Backlight <output data-for="--teaser-glow"></output><input type="range" min="0" max="1" step="0.01" data-var="--teaser-glow"></label>
             <label>Offset x <output data-for="--teaser-offset-x"></output><input type="range" min="-30" max="30" step="1" data-var="--teaser-offset-x" data-unit="px"></label>
-            <label>Offset y <output data-for="--teaser-offset-y"></output><input type="range" min="-40" max="220" step="2" data-var="--teaser-offset-y" data-unit="px"></label>
-            <label>Scale <output data-for="--teaser-scale"></output><input type="range" min="0.4" max="1.3" step="0.01" data-var="--teaser-scale"></label>
-            <label>Backlight <output data-for="--teaser-glow"></output><input type="range" min="0" max="0.6" step="0.01" data-var="--teaser-glow"></label>
-            <label>Sway <output data-for="--teaser-sway-distance"></output><input type="range" min="0" max="12" step="0.5" data-var="--teaser-sway-distance" data-unit="px"></label>
-            <label>Sway time <output data-for="--teaser-sway-duration"></output><input type="range" min="3" max="20" step="0.5" data-var="--teaser-sway-duration" data-unit="s"></label>
+            <label>Offset y <output data-for="--teaser-offset-y"></output><input type="range" min="-60" max="60" step="1" data-var="--teaser-offset-y" data-unit="px"></label>
+            <label>Scale <output data-for="--teaser-scale"></output><input type="range" min="0.6" max="1.2" step="0.01" data-var="--teaser-scale"></label>
+            <label>Overlap <output data-for="--teaser-overlap"></output><input type="range" min="0" max="40" step="1" data-var="--teaser-overlap" data-unit="px"></label>
+            <label>Break <output data-for="--teaser-seam-shift"></output><input type="range" min="0" max="12" step="0.5" data-var="--teaser-seam-shift" data-unit="px"></label>
             <div>
                 <button type="button" data-reference aria-pressed="false">Show the real images</button>
                 <button type="button" data-copy>Copy values</button>
             </div>
         </div>
 
-        @foreach ($flagWavers as $flagWaver)
-            <section class="teaser-row" aria-label="{{ $flagWaver['name'] }}">
-                <div class="teaser-row__head">
-                    <span class="teaser-row__reference" title="The revealed image (blurred until you ask)">
-                        <x-art :image="$flagWaver['image']" :width="240" :label="false" />
-                    </span>
-                    <h2 class="teaser-row__title">{{ $flagWaver['name'] }}</h2>
-                    <span class="teaser-row__meta">{{ $flagWaver['circuit'] }} · {{ $flagWaver['shape'] }} · flag at {{ round($flagWaver['flagX'] * 100) }}%</span>
-                </div>
-
-                @unless ($flagWaver['hasMask'])
-                    <p class="teaser-missing">No mask yet: run bin/stamp-masks.py --art resources/images/origami/characters/flag-wavers.</p>
-                @endunless
-
-                <div class="teaser-row__variants">
-                    @foreach (['a' => 'A. Shadow', 'b' => 'B. Shadow plus flag', 'c' => 'C. Shadow with movement'] as $variant => $label)
-                        <div class="teaser-variant">
-                            <span class="teaser-variant__label">{{ $label }}</span>
-                            <div class="race-flag__card">
-                                <x-tape size="medium" />
-                                <div @class(['curtain-stage', 'teaser-stage', 'teaser--sway' => $variant === 'c']) style="--teaser-mask: url('{{ $flagWaver['mask'] }}'); --flag-x: {{ $flagWaver['flagX'] }}" data-curtain>
-                                    @if ($variant === 'b')
-                                        <span @class(['teaser-flag', 'teaser-flag--flipped' => $flagWaver['flagX'] > 0.6]) aria-hidden="true"></span>
-                                    @endif
-                                    <span class="curtain curtain--left" aria-hidden="true"></span>
-                                    <span class="curtain curtain--right" aria-hidden="true"></span>
-                                    <span class="teaser-glow" aria-hidden="true"></span>
-                                    <span class="teaser-shadow" aria-hidden="true"><span class="teaser-shadow__shape"></span></span>
-                                    <span class="curtain-stage__rod" aria-hidden="true"></span>
-                                    <span class="curtain-stage__note">after the race</span>
-                                </div>
-                            </div>
+        <div class="teaser-grid">
+            @foreach ($flagWavers as $flagWaver)
+                <section class="teaser-row" aria-label="{{ $flagWaver['name'] }}">
+                    <div class="teaser-row__head">
+                        <span class="teaser-row__reference" title="The revealed image (blurred until you ask)">
+                            <x-art :image="$flagWaver['image']" :width="240" :label="false" />
+                        </span>
+                        <div>
+                            <h2 class="teaser-row__title">{{ $flagWaver['name'] }}</h2>
+                            <span class="teaser-row__meta">{{ $flagWaver['circuit'] }} · {{ $flagWaver['shape'] }}</span>
                         </div>
-                    @endforeach
-                </div>
-            </section>
-        @endforeach
+                    </div>
+
+                    @unless ($flagWaver['hasMask'])
+                        <p class="teaser-missing">No mask yet: run bin/stamp-masks.py --art resources/images/origami/characters/flag-wavers.</p>
+                    @endunless
+
+                    <div class="race-flag__card">
+                        <x-tape size="medium" />
+                        <div class="curtain-stage teaser-stage" style="--teaser-mask: url('{{ $flagWaver['mask'] }}')" data-curtain>
+                            <span class="curtain curtain--left" aria-hidden="true"></span>
+                            <span class="curtain curtain--right" aria-hidden="true"></span>
+                            <span class="teaser-glow" aria-hidden="true"></span>
+                            <span class="teaser-shadow teaser-shadow--left" aria-hidden="true"><span class="teaser-shadow__shape"></span></span>
+                            <span class="teaser-shadow teaser-shadow--right" aria-hidden="true"><span class="teaser-shadow__shape"></span></span>
+                            <span class="teaser-seam" aria-hidden="true"></span>
+                            <span class="curtain-stage__rod" aria-hidden="true"></span>
+                            <span class="curtain-stage__note">after the race</span>
+                        </div>
+                    </div>
+                </section>
+            @endforeach
+        </div>
     </div>
 
     <script>
