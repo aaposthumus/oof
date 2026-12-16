@@ -43,7 +43,7 @@ class ArtPlaceholderTest extends TestCase
 
         $response->assertSee('data-art-placeholder="backdrops/'.$circuit.'.png"', false);
         $response->assertSee('data-art-placeholder="dioramas/'.$circuit.'.png"', false);
-        $response->assertSee('data-art-placeholder="flag-wavers/'.$circuit.'.png"', false);
+        $response->assertSee('data-art-placeholder="characters/flag-wavers/'.$circuit.'.png"', false);
         $response->assertSee('<span class="art-placeholder__label">circuit backdrop · Monaco</span>', false);
         $response->assertSee('<span class="art-placeholder__label">flag-waver · Monaco</span>', false);
         $response->assertSee('class="art art-placeholder race-photo__image"', false);

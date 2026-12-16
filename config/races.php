@@ -41,7 +41,7 @@ return [
     | (rounds.flag_waver_posted_at); without one, this many hours after the
     | race ends. names: the text of the flag-waver's name slot per circuit
     | (Jolpica circuitId), shown once revealed: the species only, no custom
-    | names. The image is flag-wavers/<circuit>.png.
+    | names. The image is characters/flag-wavers/<circuit>.png.
     |
     */
 
@@ -91,7 +91,6 @@ return [
     |
     |   backdrops/<circuit>.png         circuit backdrop (polaroids, hero)
     |   dioramas/<circuit>.png          track diorama
-    |   flag-wavers/<circuit>.png       the flag-waver, revealed after the race
     |   headshots/team--<team>.png      team headshot, for team stamps
     |   headshots/safety-car.png        the Safety Car's headshot
     |   characters/drivers/<driver>.png the driver's identity portrait (Cast, driver
@@ -100,6 +99,8 @@ return [
     |   characters/drivers/<driver>--<pose>.png
     |                                   his other poses: victory, shocked, shrug,
     |                                   sheepish, birthday (Artwork::driverPose)
+    |   characters/flag-wavers/<circuit>.png
+    |                                   the flag-waver, revealed after the race
     |   characters/presenters/<name>.png and characters/extended-cast/<name>.png
     |                                   the supporting cast (characters.image)
     |

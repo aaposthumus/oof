@@ -22,7 +22,7 @@ class Artwork
     public const array FOLDERS = [
         'backdrops' => 'backdrops',
         'dioramas' => 'dioramas',
-        'flag-wavers' => 'flag-wavers',
+        'flag-wavers' => 'characters/flag-wavers',
         'headshots' => 'headshots',
         'drivers' => 'characters/drivers',
         'driver-headshots' => 'characters/drivers',
