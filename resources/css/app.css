@@ -3137,13 +3137,25 @@
         background: var(--oof-mustard);
     }
 
-    /* The overlay: a panel sliding up from the bottom on mobile, a centred card on desktop. */
+    /*
+     * The overlay: a panel sliding up from the bottom on mobile, a centred
+     * card on desktop. Only the panel scrolls; the dialog itself never does,
+     * and the page behind is held still by stamp-overlay.js (is-scroll-locked).
+     */
+    html.is-scroll-locked {
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+
     .stamp-overlay {
         width: 100%;
         max-width: 100%;
         max-height: 88vh;
+        max-height: 88dvh;
         margin: auto 0 0;
         padding: 0;
+        overflow: hidden;
+        overscroll-behavior: contain;
         color: var(--oof-charcoal);
         background: transparent;
         border: 0;
@@ -3160,7 +3172,10 @@
     .stamp-overlay__panel {
         position: relative;
         max-height: 88vh;
+        max-height: 88dvh;
         overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
         padding: 28px 20px 32px;
         background: var(--oof-paper);
         border-radius: 14px 14px 0 0;
@@ -3211,6 +3226,23 @@
         font-size: 16px;
         line-height: 1.5;
         color: var(--oof-soft);
+    }
+
+    .stamp-sheet__loading {
+        margin: 0;
+        padding: 48px 0;
+        font-family: var(--oof-shantell);
+        font-weight: 600;
+        font-size: 20px;
+        text-align: center;
+        color: var(--oof-soft);
+        animation: stamp-sheet-loading 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes stamp-sheet-loading {
+        from {
+            opacity: 0.45;
+        }
     }
 
     .stamp-sheet__locked {
@@ -3297,7 +3329,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .stamp-overlay[open] .stamp-overlay__panel {
+        .stamp-overlay[open] .stamp-overlay__panel,
+        .stamp-sheet__loading {
             animation: none;
         }
     }
@@ -6769,6 +6802,7 @@
     }
 
     .book-spot__button {
+        text-decoration: none;
         display: grid;
         justify-items: center;
         gap: 6px;
@@ -6872,6 +6906,26 @@
         background: var(--oof-paper);
         border-radius: 50%;
         box-shadow: inset 0 0 0 2px var(--oof-charcoal), 0 1px 2px rgba(42, 39, 36, 0.18);
+    }
+
+    /* A stamp's own page, where a spot leads without JavaScript. */
+    .book-stamp {
+        display: grid;
+        gap: 16px;
+        padding: 18px 12px 48px;
+    }
+
+    .book-stamp__back {
+        font-weight: 800;
+        font-size: 15px;
+        color: var(--oof-red);
+    }
+
+    .book-stamp__panel {
+        padding: 28px 20px 32px;
+        background: #fbf7ee;
+        border-radius: 8px;
+        box-shadow: var(--oof-card-shadow);
     }
 
     /* The overlay's Stamp Book entry: a panel on mobile, two columns on desktop. */
@@ -7300,6 +7354,16 @@
             height: 36px;
             font-size: 14px;
             box-shadow: inset 0 0 0 2px var(--oof-charcoal), 0 2px 3px rgba(42, 39, 36, 0.18);
+        }
+
+        .book-stamp {
+            gap: 24px;
+            padding: 40px var(--site-gutter) 96px;
+        }
+
+        .book-stamp__panel {
+            padding: 48px;
+            border-radius: 6px;
         }
 
         /* The wide overlay: the stamp and how it's earned beside the two lists. */

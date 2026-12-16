@@ -56,7 +56,7 @@ class StampBookPageTest extends TestCase
         $response->assertSee('stamp--silver stamp--locked', false);
         $response->assertDontSee('Secret Sauce');
         $response->assertDontSee('Hidden Glory');
-        $response->assertDontSee('data-stamp-open', false);
+        $response->assertDontSee('data-stamp-src', false);
     }
 
     public function test_an_earned_stamp_opens_with_its_name_and_owners_and_is_counted(): void
@@ -70,7 +70,7 @@ class StampBookPageTest extends TestCase
         $response->assertSee('<span class="book-summary__count">1</span>', false);
         $response->assertSee('of 2 unlocked this season');
         $response->assertSee('<span class="book-spot__name">Secret Sauce</span>', false);
-        $response->assertSee('data-stamp-open="stamp-'.$achievement->key.'"', false);
+        $response->assertSee('href="'.url('/stamp-book/2027/'.$achievement->key).'" class="book-spot__button" data-stamp-src="'.url('/stamp-book/2027/'.$achievement->key).'"', false);
         $response->assertSee('GoldRush');
         $response->assertDontSee('Still Locked');
     }
@@ -226,21 +226,51 @@ class StampBookPageTest extends TestCase
         $this->get('/stamp-book/2024?driver=driver-'.$driver->id)->assertOk()->assertSee('<span class="book-picker__current">No. 20</span>', false);
     }
 
-    public function test_the_overlay_shows_how_to_earn_it_who_has_it_most_and_every_time_it_was_earned(): void
+    public function test_the_overlay_details_load_on_tap_and_are_not_in_the_book_page(): void
     {
-        $team = $this->team(2027, 'ferrari');
-        $achievement = $this->stamp('Secret Sauce', AchievementTier::Gold, attributes: ['description' => 'Stayed on the grid.']);
-        $second = $this->weekend(2027, 2, '2027-03-21', 'Chinese Grand Prix', 'China');
-        $often = $this->racer('GoldRush', $team, 16);
-        $this->stampFor($achievement, $this->round, driver: $often);
-        $this->stampFor($achievement, $second, driver: $often);
-        $this->stampFor($achievement, $second, driver: $this->racer('Other', $team, 55));
+        $achievement = $this->earnedThreeTimes();
 
-        $response = $this->get('/stamp-book')->assertOk();
+        $book = $this->get('/stamp-book')->assertOk();
+        $book->assertDontSee('Stayed on the grid.');
+        $book->assertDontSee('Every time it was earned');
 
-        $response->assertSee('Stayed on the grid.');
-        $response->assertSee('Earned 3 times by 2 drivers this season');
-        $response->assertSeeInOrder(['Who has it most', 'GoldRush', '×2', 'Other', '×1', 'Every time it was earned', 'GoldRush', 'Australia', '14 March 2027', 'GoldRush', 'China', '21 March 2027', 'Other', 'China'], false);
+        $details = $this->get('/stamp-book/2027/'.$achievement->key, ['X-Stamp-Overlay' => '1'])->assertOk();
+
+        $details->assertHeader('Vary', 'X-Stamp-Overlay');
+        $this->assertStringStartsNotWith('<!DOCTYPE', ltrim($details->getContent()));
+        $details->assertDontSee('site-header', false);
+        $details->assertSee('Stayed on the grid.');
+        $details->assertSee('Earned 3 times by 2 drivers this season');
+        $details->assertSeeInOrder(['Who has it most', 'GoldRush', '×2', 'Other', '×1', 'Every time it was earned', 'GoldRush', 'Australia', '14 March 2027', 'GoldRush', 'China', '21 March 2027', 'Other', 'China'], false);
+    }
+
+    public function test_without_javascript_a_spot_leads_to_a_page_with_the_same_details(): void
+    {
+        $achievement = $this->earnedThreeTimes();
+
+        $this->get('/stamp-book/2027/'.$achievement->key.'?driver=goldrush')
+            ->assertOk()
+            ->assertSee('<!DOCTYPE html>', false)
+            ->assertSee('Secret Sauce · Stamp Book 2027 · OOF!')
+            ->assertSee('href="'.url('/stamp-book?driver=goldrush').'" class="book-stamp__back"', false)
+            ->assertSee('Stayed on the grid.')
+            ->assertSeeInOrder(['Who has it most', 'GoldRush', 'Every time it was earned', 'China'], false);
+
+        $this->get('/stamp-book?driver=goldrush')->assertOk()->assertSee('href="'.url('/stamp-book/2027/'.$achievement->key.'?driver=goldrush').'"', false);
+    }
+
+    public function test_a_locked_or_unknown_stamp_has_no_details(): void
+    {
+        $locked = $this->stamp('Nobody Yet', AchievementTier::Gold);
+        $glory = $this->stamp('Old Glory', AchievementTier::Gold, attributes: ['available_from' => 2026]);
+        $earned = $this->earnedThreeTimes();
+
+        $this->get('/stamp-book/2027/'.$locked->key)->assertNotFound();
+        $this->get('/stamp-book/2027/'.$locked->key, ['X-Stamp-Overlay' => '1'])->assertNotFound();
+        $this->get('/stamp-book/2025/'.$glory->key)->assertNotFound();
+        $this->get('/stamp-book/2027/no_such_stamp')->assertNotFound();
+        $this->get('/stamp-book/2022/'.$earned->key)->assertNotFound();
+        $this->get('/stamp-book/2025/'.$earned->key)->assertNotFound();
     }
 
     public function test_more_than_three_owners_show_as_three_headshots_and_a_count(): void
@@ -261,6 +291,22 @@ class StampBookPageTest extends TestCase
 
         $this->get('/cast/goldrush')->assertOk()->assertSee('href="'.url('/stamp-book?driver=goldrush').'"', false);
         $this->get('/cast/oldtimer/2025')->assertOk()->assertSee('href="'.url('/stamp-book/2025?driver=oldtimer').'"', false);
+    }
+
+    /**
+     * "Secret Sauce", earned twice by GoldRush (Australia, China) and once by Other (China).
+     */
+    private function earnedThreeTimes(): Achievement
+    {
+        $team = $this->team(2027, 'ferrari');
+        $achievement = $this->stamp('Secret Sauce', AchievementTier::Gold, attributes: ['description' => 'Stayed on the grid.']);
+        $second = $this->weekend(2027, 2, '2027-03-21', 'Chinese Grand Prix', 'China');
+        $often = $this->racer('GoldRush', $team, 16);
+        $this->stampFor($achievement, $this->round, driver: $often);
+        $this->stampFor($achievement, $second, driver: $often);
+        $this->stampFor($achievement, $second, driver: $this->racer('Other', $team, 55));
+
+        return $achievement;
     }
 
     /**

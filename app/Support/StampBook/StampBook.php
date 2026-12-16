@@ -10,6 +10,7 @@ use App\Support\Races\RaceCalendar;
 use App\Support\Races\StampLocks;
 use App\Support\Races\StampOfTheWeekend;
 use App\Support\Races\StampView;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
 /**
@@ -43,31 +44,14 @@ class StampBook
 
     public static function for(int $year, ?Season $season, StampLocks $locks, StampView $stampView): self
     {
-        $awards = $season === null ? collect() : AchievementAward::query()
-            ->publishable()
-            ->where('season_id', $season->id)
-            ->whereIn('shelf', self::SECTIONS)
-            ->with(['achievement', 'round.season', 'round.circuit', 'driver.nicknames', 'driverEntry', 'seasonTeam', 'team'])
-            ->orderBy('occurred_on')
-            ->orderBy('id')
-            ->get()
-            ->groupBy('achievement_id');
+        $awards = self::awards($season)->get()->groupBy('achievement_id');
 
         $spots = Achievement::query()
             ->where(fn ($query) => $query->whereIn('shelf', self::SECTIONS)->orWhereIn('id', $awards->keys()))
             ->orderBy('id')
             ->get()
             ->filter(fn (Achievement $achievement): bool => $awards->has($achievement->id) || self::existsIn($achievement, $year))
-            ->map(function (Achievement $achievement) use ($awards, $year, $locks, $stampView): BookSpot {
-                /** @var Collection<int, AchievementAward> $earned */
-                $earned = $awards->get($achievement->id, collect())->values();
-                $first = $earned->first();
-                $section = $first->shelf ?? $achievement->shelf;
-                $tier = $first === null ? $achievement->tier : $first->tier;
-                $locked = $earned->isEmpty() || $locks->isLocked($achievement->id, $year);
-
-                return new BookSpot($achievement, $section, $tier, $locked, $stampView->ofAchievement($achievement, $tier, $section, $locked), $earned);
-            })
+            ->map(fn (Achievement $achievement): BookSpot => self::spot($achievement, $awards->get($achievement->id, collect())->values(), $year, $locks, $stampView))
             ->sortBy([
                 fn (BookSpot $a, BookSpot $b): int => array_search($a->section, self::SECTIONS, true) <=> array_search($b->section, self::SECTIONS, true),
                 fn (BookSpot $a, BookSpot $b): int => StampOfTheWeekend::tierRank($b->tier) <=> StampOfTheWeekend::tierRank($a->tier),
@@ -76,6 +60,51 @@ class StampBook
             ->values();
 
         return new self($year, $spots);
+    }
+
+    /**
+     * One stamp type's spot in the season, for its overlay and its own
+     * page; null when it has no spot in that season.
+     */
+    public static function spotOf(Achievement $achievement, int $year, ?Season $season, StampLocks $locks, StampView $stampView): ?BookSpot
+    {
+        $earned = self::awards($season)->where('achievement_id', $achievement->id)->get();
+
+        if ($earned->isEmpty() && ! self::existsIn($achievement, $year)) {
+            return null;
+        }
+
+        return self::spot($achievement, $earned, $year, $locks, $stampView);
+    }
+
+    /**
+     * The season's publishable awards on the book's shelves, oldest first,
+     * with what the spots and the overlay show of them.
+     *
+     * @return Builder<AchievementAward>
+     */
+    private static function awards(?Season $season): Builder
+    {
+        return AchievementAward::query()
+            ->publishable()
+            ->where('season_id', $season->id ?? 0)
+            ->whereIn('shelf', self::SECTIONS)
+            ->with(['achievement', 'round.season', 'round.circuit', 'driver.nicknames', 'driverEntry', 'seasonTeam', 'team'])
+            ->orderBy('occurred_on')
+            ->orderBy('id');
+    }
+
+    /**
+     * @param  Collection<int, AchievementAward>  $earned
+     */
+    private static function spot(Achievement $achievement, Collection $earned, int $year, StampLocks $locks, StampView $stampView): BookSpot
+    {
+        $first = $earned->first();
+        $section = $first->shelf ?? $achievement->shelf;
+        $tier = $first === null ? $achievement->tier : $first->tier;
+        $locked = $earned->isEmpty() || $locks->isLocked($achievement->id, $year);
+
+        return new BookSpot($achievement, $section, $tier, $locked, $stampView->ofAchievement($achievement, $tier, $section, $locked), $earned);
     }
 
     /**
@@ -99,6 +128,15 @@ class StampBook
         return $year === RaceCalendar::currentYear()
             ? route('stamp-book', $query)
             : route('stamp-book.season', ['year' => $year, ...$query]);
+    }
+
+    /**
+     * The address of one stamp's details in a season: its own page without
+     * JavaScript, the overlay's content when fetched with the overlay header.
+     */
+    public static function stampUrl(int $year, string $key, ?string $driverSlug = null): string
+    {
+        return route('stamp-book.stamp', array_filter(['year' => $year, 'key' => $key, 'driver' => $driverSlug]));
     }
 
     /**

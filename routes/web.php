@@ -28,6 +28,7 @@ Route::middleware('site.live')->group(function () {
     Route::get('/races/{year}/{slug}', [RacesController::class, 'show'])->whereNumber('year')->where('slug', '[a-z0-9-]+')->name('races.show');
     Route::get('/stamp-book', [StampBookController::class, 'index'])->name('stamp-book');
     Route::get('/stamp-book/{year}', [StampBookController::class, 'season'])->whereNumber('year')->name('stamp-book.season');
+    Route::get('/stamp-book/{year}/{key}', [StampBookController::class, 'stamp'])->whereNumber('year')->where('key', '[a-z0-9_-]+')->name('stamp-book.stamp');
 
     // Artwork and stamp art of the public pages, resized to WebP.
     Route::get('/art/{kind}/{width}/{name}.webp', ArtController::class)->whereNumber('width')->where('name', '[a-z0-9-]+')->name('art.show');

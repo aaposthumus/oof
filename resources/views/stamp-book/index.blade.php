@@ -119,7 +119,8 @@
                                                     @if ($spot->locked)
                                                         <x-stamp :stamp="$spot->stamp" size="sm" class="book-spot__stamp" />
                                                     @else
-                                                        <button type="button" class="book-spot__button" data-stamp-open="{{ $spot->templateId() }}">
+                                                        @php($stampUrl = StampBook::stampUrl($year, $spot->achievement->key, $driverSlug))
+                                                        <a href="{{ $stampUrl }}" class="book-spot__button" data-stamp-src="{{ $stampUrl }}">
                                                             <span class="book-spot__art">
                                                                 <x-stamp :stamp="$spot->stamp" size="sm" class="book-spot__stamp" />
                                                                 <span class="book-spot__corner book-spot__corner--tl" aria-hidden="true"></span>
@@ -140,7 +141,7 @@
                                                             @if ($state === 'own')
                                                                 <span class="book-spot__count"><span class="sr-only">{{ $selected->label() }}: </span>×{{ $owned }}</span>
                                                             @endif
-                                                        </button>
+                                                        </a>
                                                     @endif
                                                 </li>
                                             @endforeach
@@ -159,10 +160,6 @@
                 </div>
             @endforeach
         </section>
-
-        @foreach ($book->spots->reject(fn ($spot) => $spot->locked) as $spot)
-            <x-stamp-overlay.book-entry :spot="$spot" :year="$year" :is-archive="$isArchive" :most-shown="$mostShown" />
-        @endforeach
     </div>
 
     <x-stamp-overlay wide />

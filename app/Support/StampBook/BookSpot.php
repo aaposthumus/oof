@@ -42,11 +42,6 @@ class BookSpot
         public readonly Collection $awards,
     ) {}
 
-    public function templateId(): string
-    {
-        return 'stamp-'.$this->achievement->key;
-    }
-
     public function count(): int
     {
         return $this->awards->count();
@@ -87,9 +82,9 @@ class BookSpot
             return $this->owners;
         }
 
-        $owners = $this->earnings()
-            ->groupBy(fn (array $earning): string => $earning['earner']->key)
-            ->map(fn (Collection $earnings): array => ['earner' => $earnings->first()['earner'], 'times' => $earnings->count()])
+        $owners = $this->awards
+            ->groupBy(fn (AchievementAward $award): string => $award->recipient_type->value.':'.($award->driver_id ?? $award->team_id ?? ''))
+            ->map(fn (Collection $awards): array => ['earner' => Earner::of($awards->first()), 'times' => $awards->count()])
             ->values()
             ->sortBy([fn (array $a, array $b): int => $b['times'] <=> $a['times']])
             ->values();

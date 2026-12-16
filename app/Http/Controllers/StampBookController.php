@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\AchievementShelf;
+use App\Models\Achievement;
 use App\Models\Driver;
 use App\Models\Season;
 use App\Support\Cast\CastDriver;
@@ -17,16 +18,23 @@ use App\Support\StampBook\StampBook;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
 
 /**
  * The Stamp Book (/stamp-book for the current season, /stamp-book/{year}
  * for an archive season): every stamp type's spot, locked or with its
  * owners. ?driver={slug} picks one driver, with the slug and redirect
- * rules of /cast/{nickname}.
+ * rules of /cast/{nickname}. A stamp's details are loaded on tap from
+ * /stamp-book/{year}/{key}, which is also their page without JavaScript.
  */
 class StampBookController extends Controller
 {
+    /**
+     * The header the stamp overlay sends to get only a stamp's details.
+     */
+    public const string OVERLAY_HEADER = 'X-Stamp-Overlay';
+
     public function __construct(
         private readonly StampLocks $locks,
         private readonly StampView $stamps,
@@ -48,6 +56,41 @@ class StampBookController extends Controller
         }
 
         return $this->book($request, $year);
+    }
+
+    /**
+     * One unlocked stamp's details in a season: how to earn it, who has it
+     * most and every time it was earned. The overlay fetches them with the
+     * X-Stamp-Overlay header and gets only the content; without JavaScript
+     * the spot links here and gets a page. A locked spot has no details.
+     */
+    public function stamp(Request $request, int $year, string $key): View|Response
+    {
+        abort_unless(RaceCalendar::isServed($year), 404);
+
+        $achievement = Achievement::query()->where('key', $key)->first();
+        abort_if($achievement === null, 404);
+
+        $season = Season::query()->where('year', $year)->first();
+        $spot = StampBook::spotOf($achievement, $year, $season, $this->locks, $this->stamps);
+        abort_if($spot === null || $spot->locked, 404);
+
+        $data = [
+            'spot' => $spot,
+            'year' => $year,
+            'isArchive' => RaceCalendar::isArchive($year),
+            'mostShown' => (int) config('stamp_book.most_shown'),
+        ];
+
+        if ($request->hasHeader(self::OVERLAY_HEADER)) {
+            return response()->view('stamp-book.sheet', $data)->header('Vary', self::OVERLAY_HEADER);
+        }
+
+        $slug = $request->query('driver');
+        $driver = is_string($slug) && $slug !== '' ? DriverDirectory::find($slug) : null;
+        $backSlug = $driver !== null && $driver->isRevealed() ? $driver->castSlug() : null;
+
+        return response()->view('stamp-book.stamp', [...$data, 'backUrl' => StampBook::url($year, $backSlug)])->header('Vary', self::OVERLAY_HEADER);
     }
 
     private function book(Request $request, int $year): View|RedirectResponse
@@ -90,7 +133,6 @@ class StampBookController extends Controller
             'spreads' => $book->pages((int) config('stamp_book.spots_per_page'))->chunk(2)->map(fn (Collection $spread): Collection => $spread->values()),
             'picker' => $picker,
             'selected' => $driver === null ? null : $picker->first(fn (CastDriver $cast): bool => $cast->driver->id === $driver->id),
-            'mostShown' => (int) config('stamp_book.most_shown'),
         ]);
     }
 
