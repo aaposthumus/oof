@@ -4268,7 +4268,8 @@
      * shows through as a backlit shadow (its mask, framed exactly like the
      * revealed image). Open, the panels gather at the sides and the whole
      * flag-waver shows on its white paper, flag included.
-     * The shadow's values live here, on .curtain-stage.
+     * The shadow's values live here, on .curtain-stage. The blur is given
+     * in px at the desktop frame and shrinks with the figure (below).
      */
     .curtain-stage {
         --curtain-folds: repeating-linear-gradient(90deg, rgba(42, 39, 36, 0.16) 0 3px, transparent 3px 22px, rgba(255, 252, 245, 0.12) 22px 25px, transparent 25px 40px);
@@ -4276,7 +4277,8 @@
         --curtain-overlap: 14px;
         --curtain-shadow-colour: #2a1410;
         --curtain-shadow-opacity: 0.61;
-        --curtain-shadow-blur: 14px;
+        --curtain-shadow-blur: 14;
+        --curtain-shadow-reference-height: 490;
         --curtain-shadow-offset-x: 0px;
         --curtain-shadow-offset-y: 0px;
         --curtain-shadow-scale: 1;
@@ -4286,6 +4288,7 @@
         position: relative;
         height: 360px;
         overflow: hidden;
+        container-type: size;
         background: #fff;
         border-radius: 4px;
     }
@@ -4358,13 +4361,16 @@
     /*
      * The shadow, once per panel and clipped to the fabric it falls on;
      * the front (right) panel's copy is shifted a little, so the figure
-     * breaks at the overlap.
+     * breaks at the overlap. The blur follows the figure's height (the
+     * stage is a size container): min(100cqh - rod, 125cqw) for a figure
+     * fitted at 4:5 (the flag-wavers are 1122 x 1402), compared with its
+     * 490px on the desktop frame (532 x 490 below the rod).
      */
     .curtain-stage__shadow {
         z-index: 2;
         pointer-events: none;
         opacity: var(--curtain-shadow-opacity);
-        filter: blur(var(--curtain-shadow-blur));
+        filter: blur(calc(min(100cqh - var(--curtain-rod-height), 125cqw) * var(--curtain-shadow-blur) / var(--curtain-shadow-reference-height)));
         mix-blend-mode: multiply;
     }
 

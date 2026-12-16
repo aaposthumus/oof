@@ -188,7 +188,7 @@
                 <button type="button" data-size="320" aria-pressed="false">Mobile 320</button>
             </div>
             <label>Opacity <output data-for="--curtain-shadow-opacity"></output><input type="range" min="0" max="1" step="0.01" data-var="--curtain-shadow-opacity"></label>
-            <label>Blur <output data-for="--curtain-shadow-blur"></output><input type="range" min="0" max="20" step="0.5" data-var="--curtain-shadow-blur" data-unit="px"></label>
+            <label>Blur at desktop (px) <output data-for="--curtain-shadow-blur"></output><input type="range" min="0" max="30" step="0.5" data-var="--curtain-shadow-blur"></label>
             <label>Backlight <output data-for="--curtain-backlight"></output><input type="range" min="0" max="1" step="0.01" data-var="--curtain-backlight"></label>
             <label>Offset x <output data-for="--curtain-shadow-offset-x"></output><input type="range" min="-30" max="30" step="1" data-var="--curtain-shadow-offset-x" data-unit="px"></label>
             <label>Offset y <output data-for="--curtain-shadow-offset-y"></output><input type="range" min="-60" max="60" step="1" data-var="--curtain-shadow-offset-y" data-unit="px"></label>
