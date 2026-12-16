@@ -6,6 +6,7 @@ import './local-time';
 import './lights-out';
 import './stamp-overlay';
 import './cast-select';
+import './stamp-book';
 
 /**
  * Images that Blade shows through Vite::asset(). Exported so the bundler keeps them in the manifest.

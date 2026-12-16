@@ -2958,6 +2958,20 @@
         bottom: -12px;
     }
 
+    .headshot--xs {
+        --headshot-size: 26px;
+
+        box-shadow: 0 0 0 2px var(--headshot-ring, var(--oof-soft));
+    }
+
+    .headshot--xs .headshot__frame {
+        inset: 2px;
+    }
+
+    .headshot--xs .headshot__number {
+        display: none;
+    }
+
     .headshot__times {
         position: absolute;
         top: -8px;
@@ -6312,5 +6326,1124 @@
     a.stamp-sheet__who:hover {
         text-decoration: underline;
         text-underline-offset: 3px;
+    }
+}
+
+/*
+ * Stamp Book (/stamp-book, /stamp-book/{year}): intro with the season
+ * switcher and the unlocked counts, the driver picker, the book (pages as
+ * kraft-framed cards on mobile, two-page spreads on desktop) and the wide
+ * stamp overlay.
+ */
+@layer components {
+    .stamp-book-page {
+        background: #f6f1e6;
+    }
+
+    .stamp-book {
+        color: var(--oof-charcoal);
+    }
+
+    .book-intro {
+        display: grid;
+        gap: 16px;
+        padding: 18px 20px 0;
+    }
+
+    .book-intro__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .book-intro__seasons {
+        border-radius: 999px;
+    }
+
+    .book-intro__seasons .season-switcher__arrow {
+        width: 44px;
+        height: 44px;
+        color: var(--oof-charcoal);
+        background: var(--oof-cream);
+        border-radius: 50%;
+    }
+
+    .book-intro__seasons .season-switcher__arrow.is-disabled {
+        opacity: 0.35;
+    }
+
+    .book-intro__main,
+    .book-intro__text {
+        display: grid;
+        gap: 16px;
+    }
+
+    .book-intro__title {
+        margin: 0;
+        font-family: var(--oof-titan);
+        font-weight: 400;
+        font-size: 40px;
+        line-height: 1;
+        text-wrap: balance;
+    }
+
+    .book-intro__lead {
+        max-width: 620px;
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.55;
+        color: var(--oof-soft);
+    }
+
+    .book-summary {
+        display: grid;
+        gap: 12px;
+        padding: 16px 18px;
+        background: var(--oof-paper);
+        border-radius: 8px;
+        box-shadow: 0 2px 0 rgba(42, 39, 36, 0.1);
+    }
+
+    .book-summary__total {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin: 0;
+    }
+
+    .book-summary__count {
+        font-family: var(--oof-titan);
+        font-size: 34px;
+        line-height: 1;
+    }
+
+    .book-summary__of {
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .book-summary__sections {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 0;
+        padding: 12px 0 0;
+        list-style: none;
+        border-top: 1px solid #e3d6bc;
+    }
+
+    .book-summary__section {
+        display: grid;
+        gap: 4px;
+    }
+
+    .book-summary__label {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--oof-soft);
+    }
+
+    .book-summary__value {
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .book-summary__bar {
+        display: block;
+        height: 5px;
+        overflow: hidden;
+        background: var(--oof-band);
+        border-radius: 3px;
+
+        > span {
+            display: block;
+            height: 100%;
+            background: var(--oof-charcoal);
+        }
+    }
+
+    /* Driver picker: a disclosure with one link per driver, so it works without JavaScript. */
+    .book-filter {
+        display: grid;
+        gap: 8px;
+        padding: 22px 20px 18px;
+    }
+
+    .book-filter__label {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--oof-soft);
+    }
+
+    .book-filter__controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .book-filter__clear {
+        padding: 12px 4px;
+        font-weight: 800;
+        font-size: 15px;
+        color: var(--oof-red);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+    }
+
+    .book-picker {
+        position: relative;
+        flex: 1;
+    }
+
+    .book-picker__button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 50px;
+        padding: 0 16px 0 18px;
+        font-weight: 800;
+        font-size: 16px;
+        list-style: none;
+        background: var(--oof-paper);
+        border-radius: 8px;
+        box-shadow: 0 2px 0 rgba(42, 39, 36, 0.12), inset 0 0 0 2px #e3d6bc;
+        cursor: pointer;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+    }
+
+    .book-picker__button--driver {
+        padding-left: 10px;
+    }
+
+    .book-picker__current {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .book-picker__caret {
+        font-size: 12px;
+        transition: transform 0.15s;
+    }
+
+    .book-picker[open] .book-picker__caret {
+        transform: rotate(180deg);
+    }
+
+    .book-picker__list {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        z-index: 20;
+        display: grid;
+        width: 100%;
+        min-width: 260px;
+        max-height: min(60vh, 520px);
+        margin: 0;
+        padding: 6px;
+        overflow-y: auto;
+        list-style: none;
+        background: var(--oof-paper);
+        border-radius: 8px;
+        box-shadow: 0 4px 0 rgba(42, 39, 36, 0.12), 0 12px 28px rgba(42, 39, 36, 0.18);
+    }
+
+    .book-picker__option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 6px 10px;
+        font-weight: 700;
+        font-size: 16px;
+        color: var(--oof-charcoal);
+        text-decoration: none;
+        border-radius: 6px;
+
+        &:hover,
+        &[aria-current] {
+            background: var(--oof-band);
+        }
+    }
+
+    .book-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        margin: 4px 0 0;
+        font-size: 14px;
+        color: var(--oof-soft);
+    }
+
+    .book-legend__item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .book-legend__swatch {
+        width: 14px;
+        height: 14px;
+        background: var(--tier-bronze);
+        border-radius: 3px;
+    }
+
+    .book-legend__swatch--others {
+        opacity: 0.3;
+    }
+
+    /* The book: each page a kraft-framed card on mobile. */
+    .book {
+        display: grid;
+        gap: 20px;
+        padding: 0 12px 48px;
+    }
+
+    .book-spread {
+        display: grid;
+        gap: 20px;
+    }
+
+    .book-page {
+        padding: 10px;
+        background-color: var(--oof-kraft);
+        background-image: repeating-linear-gradient(90deg, rgba(60, 35, 10, 0.07) 0 2px, transparent 2px 7px);
+        border-radius: 8px;
+        box-shadow: 0 3px 0 rgba(42, 39, 36, 0.22);
+    }
+
+    .book-page--blank {
+        display: none;
+    }
+
+    .book-page__paper {
+        position: relative;
+        display: grid;
+        align-content: start;
+        gap: 16px;
+        height: 100%;
+        padding: 20px 14px 40px;
+        background: #fbf7ee;
+        border-radius: 3px;
+    }
+
+    .book-page__head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(42, 39, 36, 0.12);
+    }
+
+    .book-page__title {
+        margin: 0;
+        font-family: var(--oof-titan);
+        font-weight: 400;
+        font-size: 21px;
+        line-height: 1.1;
+    }
+
+    .book-page__status {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--oof-soft);
+        white-space: nowrap;
+    }
+
+    .book-page__number {
+        position: absolute;
+        bottom: 12px;
+        left: 50%;
+        font-family: var(--oof-shantell);
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--oof-soft);
+        transform: translateX(-50%);
+    }
+
+    .book-group {
+        display: grid;
+        gap: 10px;
+    }
+
+    .book-group__label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--oof-soft);
+    }
+
+    .book-swatch {
+        width: 16px;
+        height: 8px;
+        border-radius: 2px;
+        background: #d9cbae;
+    }
+
+    .book-swatch--bronze {
+        background: var(--tier-bronze);
+    }
+
+    .book-swatch--silver {
+        background: var(--tier-silver);
+    }
+
+    .book-swatch--gold {
+        background: var(--tier-gold);
+    }
+
+    .book-swatch--platinum {
+        background: var(--tier-platinum);
+    }
+
+    .book-spots {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .book-spot {
+        --stamp-width: 74px;
+        --stamp-pad: 6px;
+        --stamp-hole: 2.5px;
+        --stamp-step: 8px;
+        --corner: 14px;
+        --corner-out: -4px;
+
+        position: relative;
+        display: grid;
+        justify-items: center;
+        align-content: start;
+        min-height: 170px;
+        padding: 12px 4px 8px;
+        border: 1.5px dashed rgba(42, 39, 36, 0.15);
+        border-radius: 4px;
+
+        .stamp {
+            --stamp-width: inherit;
+            --stamp-pad: inherit;
+            --stamp-hole: inherit;
+            --stamp-step: inherit;
+        }
+
+        .headshot--xs {
+            --headshot-size: 20px;
+
+            box-shadow: 0 0 0 1.5px var(--headshot-ring, var(--oof-soft));
+        }
+
+        .headshot--xs .headshot__frame {
+            inset: 1.5px;
+        }
+    }
+
+    .book-spot--locked .book-spot__stamp {
+        opacity: 0.75;
+    }
+
+    /* The Safety Car's stamps have no tiers: their locks are plain. */
+    .book-spot--safety-car .stamp--locked {
+        --stamp-colour: #d9cbae;
+        --stamp-ink: #8c8378;
+    }
+
+    .book-spot__button {
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        width: 100%;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 3px solid var(--oof-mustard);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+    }
+
+    .book-spot--others .book-spot__button {
+        opacity: 0.32;
+        filter: grayscale(0.7);
+    }
+
+    .book-spot__art {
+        position: relative;
+        display: block;
+        transition: transform 0.15s;
+    }
+
+    .book-spot__button:hover .book-spot__art {
+        transform: rotate(-2deg);
+    }
+
+    .book-spot__corner {
+        position: absolute;
+        width: var(--corner);
+        height: var(--corner);
+        background: #3a3632;
+    }
+
+    .book-spot__corner--tl {
+        top: var(--corner-out);
+        left: var(--corner-out);
+        clip-path: polygon(0 0, 100% 0, 0 100%);
+    }
+
+    .book-spot__corner--tr {
+        top: var(--corner-out);
+        right: var(--corner-out);
+        clip-path: polygon(0 0, 100% 0, 100% 100%);
+    }
+
+    .book-spot__corner--bl {
+        bottom: var(--corner-out);
+        left: var(--corner-out);
+        clip-path: polygon(0 0, 0 100%, 100% 100%);
+    }
+
+    .book-spot__corner--br {
+        right: var(--corner-out);
+        bottom: var(--corner-out);
+        clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    }
+
+    .book-spot__name {
+        min-height: 29px;
+        font-weight: 800;
+        font-size: 12px;
+        line-height: 1.2;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .book-spot__owners {
+        display: flex;
+        align-items: center;
+        padding-left: 4px;
+
+        .headshot {
+            margin-left: -4px;
+        }
+    }
+
+    .book-spot__more {
+        margin-left: 4px;
+        font-weight: 800;
+        font-size: 11px;
+        color: var(--oof-soft);
+    }
+
+    .book-spot__count {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        font-family: var(--oof-titan);
+        font-size: 11px;
+        background: var(--oof-paper);
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 2px var(--oof-charcoal), 0 1px 2px rgba(42, 39, 36, 0.18);
+    }
+
+    /* The overlay's Stamp Book entry: a panel on mobile, two columns on desktop. */
+    .stamp-sheet--book {
+        justify-items: stretch;
+        gap: 14px;
+        text-align: left;
+    }
+
+    .book-sheet__summary {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 14px 16px;
+        align-items: center;
+    }
+
+    .book-sheet__stamp {
+        --stamp-width: 110px;
+        --stamp-pad: 8px;
+        --stamp-hole: 3px;
+        --stamp-step: 10px;
+
+        transform: rotate(-2deg);
+    }
+
+    .book-sheet__head {
+        display: grid;
+        gap: 8px;
+        padding-right: 36px;
+    }
+
+    .book-sheet__head .stamp-badge {
+        padding: 4px 7px;
+        font-size: 10px;
+    }
+
+    .book-sheet__name {
+        font-size: 24px;
+        line-height: 1.02;
+    }
+
+    .book-sheet__tally {
+        margin: 0;
+        font-size: 13px;
+        color: var(--oof-soft);
+    }
+
+    .book-sheet__tally-long {
+        display: none;
+    }
+
+    .book-sheet__how {
+        display: grid;
+        grid-column: 1 / -1;
+        gap: 4px;
+    }
+
+    .book-sheet__label {
+        margin: 0;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--oof-soft);
+    }
+
+    .book-sheet__description {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.45;
+    }
+
+    .book-sheet__lists,
+    .book-sheet__most,
+    .book-sheet__every {
+        display: grid;
+        gap: 14px;
+    }
+
+    .book-sheet__most,
+    .book-sheet__every {
+        gap: 6px;
+    }
+
+    .book-most {
+        display: flex;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .book-most__row {
+        display: grid;
+        flex: 1;
+        justify-items: center;
+        align-content: start;
+        gap: 4px;
+        min-width: 0;
+        padding: 10px 4px;
+        background: var(--oof-paper);
+        border-radius: 6px;
+        box-shadow: 0 1px 0 rgba(42, 39, 36, 0.08);
+
+        &:nth-child(n + 4) {
+            display: none;
+        }
+    }
+
+    .book-most__rank {
+        display: none;
+    }
+
+    .book-most .headshot__number {
+        display: none;
+    }
+
+    .book-most__name {
+        font-weight: 800;
+        font-size: 12px;
+        line-height: 1.15;
+        text-align: center;
+        color: var(--oof-charcoal);
+        overflow-wrap: anywhere;
+    }
+
+    .book-most__times {
+        font-family: var(--oof-titan);
+        font-size: 16px;
+    }
+
+    .book-earnings {
+        display: grid;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .book-earnings__row {
+        display: grid;
+        grid-template-columns: 22px auto minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+        padding: 5px 0;
+        font-size: 13px;
+        border-bottom: 1px solid #e3d6bc;
+
+        .headshot--xs {
+            --headshot-size: 20px;
+
+            box-shadow: 0 0 0 1.5px var(--headshot-ring, var(--oof-soft));
+        }
+
+        .headshot--xs .headshot__frame {
+            inset: 1.5px;
+        }
+    }
+
+    .book-earnings__who {
+        font-weight: 700;
+    }
+
+    .book-earnings__place {
+        min-width: 0;
+        margin-left: -6px;
+
+        &::before {
+            content: '· ';
+        }
+    }
+
+    .book-earnings__date {
+        color: var(--oof-soft);
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .book-earnings__date-long {
+        display: none;
+    }
+
+    @media (width >= 48rem) {
+        .book-spots {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    @media (width >= 80rem) {
+        .book-intro {
+            gap: 36px;
+            padding: 40px var(--site-gutter) 0;
+        }
+
+        .book-intro__seasons .season-switcher__arrow {
+            width: 36px;
+            height: 36px;
+            font-size: 18px;
+        }
+
+        .book-intro__main {
+            grid-template-columns: minmax(0, 1fr) 560px;
+            gap: 72px;
+            align-items: end;
+        }
+
+        .book-intro__text {
+            gap: 18px;
+        }
+
+        .book-intro__title {
+            font-size: 72px;
+            line-height: 0.98;
+        }
+
+        .book-intro__lead {
+            font-size: 20px;
+        }
+
+        .book-summary {
+            gap: 16px;
+            padding: 22px 26px;
+            box-shadow: var(--oof-card-shadow);
+        }
+
+        .book-summary__total {
+            gap: 12px;
+        }
+
+        .book-summary__count {
+            font-size: 48px;
+        }
+
+        .book-summary__of {
+            font-size: 20px;
+        }
+
+        .book-summary__sections {
+            gap: 16px;
+            padding-top: 14px;
+        }
+
+        .book-summary__section {
+            gap: 6px;
+        }
+
+        .book-summary__label {
+            font-size: 12px;
+            letter-spacing: 0.12em;
+        }
+
+        .book-summary__value {
+            font-size: 18px;
+        }
+
+        .book-summary__bar {
+            height: 6px;
+        }
+
+        .book-filter {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 44px var(--site-gutter) 28px;
+        }
+
+        .book-filter__label {
+            font-size: 13px;
+        }
+
+        .book-filter__controls {
+            gap: 14px;
+        }
+
+        .book-filter__clear {
+            padding: 12px 0;
+        }
+
+        .book-picker {
+            flex: none;
+            min-width: 280px;
+        }
+
+        .book-picker__button {
+            gap: 12px;
+            height: 52px;
+            font-size: 17px;
+        }
+
+        .book-picker__button--driver {
+            padding-left: 8px;
+        }
+
+        .book-picker__list {
+            width: max-content;
+            min-width: 100%;
+        }
+
+        .book-legend {
+            margin: 0 0 0 auto;
+        }
+
+        .book {
+            gap: 40px;
+            padding: 0 var(--site-gutter) 96px;
+        }
+
+        /* Desktop: two pages side by side in one kraft frame. */
+        .book-spread {
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            padding: 22px;
+            background-color: var(--oof-kraft);
+            background-image: repeating-linear-gradient(90deg, rgba(60, 35, 10, 0.07) 0 2px, transparent 2px 7px);
+            border-radius: 10px;
+            box-shadow: 0 3px 0 rgba(42, 39, 36, 0.22), 0 14px 28px rgba(42, 39, 36, 0.14);
+        }
+
+        .book-page {
+            padding: 0;
+            background: none;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .book-page--blank {
+            display: block;
+        }
+
+        .book-page__paper {
+            gap: 22px;
+            padding: 34px 36px 56px;
+        }
+
+        .book-page--left .book-page__paper {
+            border-radius: 4px 0 0 4px;
+            box-shadow: inset -16px 0 18px -14px rgba(42, 39, 36, 0.22);
+        }
+
+        .book-page--right .book-page__paper {
+            border-radius: 0 4px 4px 0;
+            box-shadow: inset 16px 0 18px -14px rgba(42, 39, 36, 0.22);
+        }
+
+        .book-page__title {
+            font-size: 26px;
+        }
+
+        .book-page__status {
+            font-size: 12px;
+            letter-spacing: 0.12em;
+        }
+
+        .book-page__number {
+            bottom: 20px;
+            font-size: 16px;
+            transform: none;
+        }
+
+        .book-page--left .book-page__number {
+            left: 36px;
+        }
+
+        .book-page--right .book-page__number {
+            right: 36px;
+            left: auto;
+        }
+
+        .book-group {
+            gap: 12px;
+        }
+
+        .book-group__label {
+            gap: 8px;
+            font-size: 11px;
+        }
+
+        .book-swatch {
+            width: 20px;
+            height: 10px;
+        }
+
+        .book-spots {
+            gap: 12px;
+        }
+
+        .book-spot {
+            --stamp-width: 92px;
+            --stamp-pad: 7px;
+            --stamp-hole: 3px;
+            --stamp-step: 9px;
+            --corner: 18px;
+            --corner-out: -5px;
+
+            min-height: 206px;
+            padding: 14px 6px 10px;
+
+            .headshot--xs {
+                --headshot-size: 26px;
+
+                box-shadow: 0 0 0 2px var(--headshot-ring, var(--oof-soft));
+            }
+
+            .headshot--xs .headshot__frame {
+                inset: 2px;
+            }
+        }
+
+        .book-spot__button {
+            gap: 8px;
+        }
+
+        .book-spot__name {
+            min-height: 34px;
+            font-size: 14px;
+        }
+
+        .book-spot__more {
+            margin-left: 6px;
+            font-size: 13px;
+        }
+
+        .book-spot__count {
+            top: 4px;
+            right: 4px;
+            width: 36px;
+            height: 36px;
+            font-size: 14px;
+            box-shadow: inset 0 0 0 2px var(--oof-charcoal), 0 2px 3px rgba(42, 39, 36, 0.18);
+        }
+
+        /* The wide overlay: the stamp and how it's earned beside the two lists. */
+        .stamp-overlay--wide {
+            width: min(1060px, calc(100% - 48px));
+        }
+
+        .stamp-overlay--wide .stamp-overlay__panel {
+            padding: 48px;
+            background: #fbf7ee;
+            border-radius: 6px;
+        }
+
+        .stamp-sheet--book {
+            grid-template-columns: 300px minmax(0, 1fr);
+            gap: 52px;
+            align-items: start;
+        }
+
+        .book-sheet__summary {
+            grid-template-columns: 1fr;
+            gap: 22px;
+            align-content: start;
+        }
+
+        .book-sheet__stamp {
+            --stamp-width: 300px;
+            --stamp-pad: 14px;
+            --stamp-hole: 6px;
+            --stamp-step: 16px;
+
+            filter: drop-shadow(0 3px 0 rgba(42, 39, 36, 0.14)) drop-shadow(0 8px 12px rgba(42, 39, 36, 0.12));
+        }
+
+        .book-sheet__head {
+            gap: 14px;
+            padding-right: 0;
+        }
+
+        .book-sheet__head .stamp-badge {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .book-sheet__name {
+            font-size: 42px;
+            line-height: 1;
+        }
+
+        .book-sheet__tally {
+            font-size: 15px;
+        }
+
+        .book-sheet__tally-long {
+            display: inline;
+        }
+
+        .book-sheet__tally-short {
+            display: none;
+        }
+
+        .book-sheet__label {
+            font-size: 13px;
+        }
+
+        .book-sheet__how {
+            gap: 6px;
+        }
+
+        .book-sheet__description {
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .book-sheet__lists {
+            gap: 28px;
+            padding-right: 30px;
+        }
+
+        .book-sheet__most {
+            gap: 10px;
+        }
+
+        .book-sheet__every {
+            gap: 8px;
+        }
+
+        .book-most {
+            display: grid;
+            gap: 10px;
+        }
+
+        .book-most__row {
+            grid-template-columns: 40px 40px minmax(0, 1fr) auto;
+            justify-items: start;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+
+            &:nth-child(n + 4) {
+                display: grid;
+            }
+        }
+
+        .book-most__rank {
+            display: inline-grid;
+        }
+
+        .book-most__name {
+            font-size: 17px;
+            text-align: left;
+        }
+
+        .book-most__times {
+            font-size: 20px;
+        }
+
+        .book-earnings__row {
+            grid-template-columns: 28px minmax(0, 1fr) 150px 150px;
+            gap: 12px;
+            padding: 6px 0;
+            font-size: 15px;
+
+            .headshot--xs {
+                --headshot-size: 24px;
+
+                box-shadow: 0 0 0 2px var(--headshot-ring, var(--oof-soft));
+            }
+        }
+
+        .book-earnings__place {
+            margin-left: 0;
+
+            &::before {
+                content: none;
+            }
+        }
+
+        .book-earnings__date-long {
+            display: inline;
+        }
+
+        .book-earnings__date-short {
+            display: none;
+        }
     }
 }

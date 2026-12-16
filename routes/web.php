@@ -9,6 +9,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\RacesController;
 use App\Http\Controllers\StampArtController;
+use App\Http\Controllers\StampBookController;
 use App\Http\Controllers\StampImageController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +26,8 @@ Route::middleware('site.live')->group(function () {
     Route::get('/races', [RacesController::class, 'index'])->name('races');
     Route::get('/races/{year}', [RacesController::class, 'season'])->whereNumber('year')->name('races.season');
     Route::get('/races/{year}/{slug}', [RacesController::class, 'show'])->whereNumber('year')->where('slug', '[a-z0-9-]+')->name('races.show');
+    Route::get('/stamp-book', [StampBookController::class, 'index'])->name('stamp-book');
+    Route::get('/stamp-book/{year}', [StampBookController::class, 'season'])->whereNumber('year')->name('stamp-book.season');
 
     // Artwork and stamp art of the public pages, resized to WebP.
     Route::get('/art/{kind}/{width}/{name}.webp', ArtController::class)->whereNumber('width')->where('name', '[a-z0-9-]+')->name('art.show');

@@ -19,11 +19,11 @@ use App\Support\Races\Artwork;
 use App\Support\Races\StampLocks;
 use App\Support\Races\StampView;
 use App\Support\Races\TrackTime;
+use App\Support\StampBook\StampBook;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
 
 /**
  * The Cast page (/cast: the current season's drivers as a character select
@@ -120,7 +120,7 @@ class CastController extends Controller
                 'cast' => CastDriver::fromLineup($card['entry'], $year),
                 'points' => $standings->points($card['entry']->driver->id),
             ]),
-            'stampBookUrl' => (Route::has('stamp-book') ? route('stamp-book') : url('/stamp-book')).'?driver='.$driver->castSlug(),
+            'stampBookUrl' => StampBook::url($year, $driver->castSlug()),
         ];
     }
 }
