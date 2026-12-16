@@ -90,6 +90,7 @@ class RacesController extends Controller
                 'revealed' => FlagWaver::isRevealed($weekend, $now),
                 'revealsAt' => FlagWaver::revealsAt($weekend),
                 'image' => Artwork::flagWaver($round),
+                'shadow' => Artwork::flagWaverShadow($round),
                 'name' => FlagWaver::name($round),
             ],
             'stampOfTheWeekend' => $stampOfTheWeekend === null ? null : [

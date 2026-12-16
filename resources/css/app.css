@@ -4262,53 +4262,67 @@
     }
 
     /*
-     * The curtain: two paper panels with soft vertical folds hang from a
-     * rod. Closed, the rod sits low (the space above it is kept for the
-     * teaser, still to be decided). Open, the rod rises to the top and the
-     * panels gather at the sides.
+     * The curtain: two paper panels with soft vertical folds hang the full
+     * height from a rod along the top edge. Closed, they meet in the middle,
+     * the right one overlapping the left, and the flag-waver behind them
+     * shows through as a backlit shadow (its mask, framed exactly like the
+     * revealed image). Open, the panels gather at the sides and the whole
+     * flag-waver shows on its white paper, flag included.
+     * The shadow's values live here, on .curtain-stage.
      */
     .curtain-stage {
-        --curtain-rod-top: 42%;
         --curtain-folds: repeating-linear-gradient(90deg, rgba(42, 39, 36, 0.16) 0 3px, transparent 3px 22px, rgba(255, 252, 245, 0.12) 22px 25px, transparent 25px 40px);
+        --curtain-rod-height: 10px;
+        --curtain-overlap: 14px;
+        --curtain-shadow-colour: #2a1410;
+        --curtain-shadow-opacity: 0.61;
+        --curtain-shadow-blur: 14px;
+        --curtain-shadow-offset-x: 0px;
+        --curtain-shadow-offset-y: 0px;
+        --curtain-shadow-scale: 1;
+        --curtain-shadow-break: 3px;
+        --curtain-backlight: 0.35;
 
         position: relative;
         height: 360px;
         overflow: hidden;
-        background: var(--oof-cream);
+        background: #fff;
         border-radius: 4px;
     }
 
-    .curtain-stage.is-open {
-        --curtain-rod-top: 14px;
+    /* The frame the revealed image and the shadow share: below the rod. */
+    .curtain-stage__reveal,
+    .curtain-stage__shadow {
+        position: absolute;
+        inset: var(--curtain-rod-height) 0 0 0;
     }
 
     .curtain-stage__reveal {
-        position: absolute;
-        inset: 0;
         display: block;
     }
 
     .curtain-stage__image {
-        object-position: 50% 30%;
+        object-fit: contain;
+        object-position: 50% 50%;
     }
 
     .curtain-stage__rod {
         position: absolute;
+        top: 0;
         left: 0;
         right: 0;
-        top: var(--curtain-rod-top);
-        z-index: 2;
-        height: 10px;
+        z-index: 4;
+        height: var(--curtain-rod-height);
         background: var(--oof-soft);
         box-shadow: 0 2px 0 rgba(42, 39, 36, 0.25);
     }
 
     .curtain {
         position: absolute;
-        top: calc(var(--curtain-rod-top) + 8px);
+        top: 0;
         bottom: 0;
         z-index: 1;
-        width: 50%;
+        width: calc(50% + var(--curtain-overlap) / 2);
         background-color: var(--oof-brick);
         background-image: var(--curtain-folds);
         transition: transform 1.2s cubic-bezier(0.5, 0, 0.2, 1);
@@ -4322,7 +4336,7 @@
     .curtain--right {
         right: 0;
         transform-origin: 100% 0;
-        box-shadow: -2px 0 0 rgba(42, 39, 36, 0.18);
+        box-shadow: -3px 0 4px rgba(42, 39, 36, 0.28);
     }
 
     .curtain-stage.is-open .curtain {
@@ -4330,11 +4344,73 @@
         animation: curtain-open 1.4s cubic-bezier(0.5, 0, 0.2, 1);
     }
 
+    /* Warm light through the fabric, brightest behind the figure. */
+    .curtain-stage__backlight {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background: radial-gradient(ellipse 62% 52% at 50% 52%, rgb(255, 205, 140), transparent 72%);
+        opacity: var(--curtain-backlight);
+        mix-blend-mode: screen;
+    }
+
+    /*
+     * The shadow, once per panel and clipped to the fabric it falls on;
+     * the front (right) panel's copy is shifted a little, so the figure
+     * breaks at the overlap.
+     */
+    .curtain-stage__shadow {
+        z-index: 2;
+        pointer-events: none;
+        opacity: var(--curtain-shadow-opacity);
+        filter: blur(var(--curtain-shadow-blur));
+        mix-blend-mode: multiply;
+    }
+
+    .curtain-stage__shadow--left {
+        clip-path: inset(calc(var(--curtain-rod-height) * -1) calc(50% + var(--curtain-overlap) / 2) 0 0);
+    }
+
+    .curtain-stage__shadow--right {
+        clip-path: inset(calc(var(--curtain-rod-height) * -1) 0 0 calc(50% - var(--curtain-overlap) / 2));
+    }
+
+    .curtain-stage__shadow-shape {
+        position: absolute;
+        inset: 0;
+        background: var(--curtain-shadow-colour);
+        mask-image: var(--curtain-shadow-mask);
+        mask-mode: luminance;
+        mask-size: contain;
+        mask-position: 50% 50%;
+        mask-repeat: no-repeat;
+        transform: translate(var(--curtain-shadow-offset-x), var(--curtain-shadow-offset-y)) scale(var(--curtain-shadow-scale));
+        transform-origin: 50% 100%;
+    }
+
+    .curtain-stage__shadow--right .curtain-stage__shadow-shape {
+        transform: translate(calc(var(--curtain-shadow-offset-x) + var(--curtain-shadow-break)), calc(var(--curtain-shadow-offset-y) + var(--curtain-shadow-break) / 2)) scale(var(--curtain-shadow-scale));
+    }
+
+    /* The front panel's edge, over the shadow. */
+    .curtain-stage__seam {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(50% - var(--curtain-overlap) / 2);
+        z-index: 3;
+        width: 2px;
+        pointer-events: none;
+        background: rgba(42, 39, 36, 0.3);
+        box-shadow: -2px 0 4px rgba(42, 39, 36, 0.25);
+    }
+
     .curtain-stage__note {
         position: absolute;
         left: 50%;
         bottom: 22px;
-        z-index: 3;
+        z-index: 5;
         padding: 6px 14px;
         font-family: var(--oof-shantell);
         font-weight: 600;

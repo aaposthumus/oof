@@ -33,7 +33,15 @@ class Artwork
     /**
      * The kinds an image may be served as.
      */
-    public const array KINDS = ['backdrops', 'dioramas', 'flag-wavers', 'headshots', 'drivers', 'driver-headshots', 'presenters', 'extended-cast'];
+    public const array KINDS = ['backdrops', 'dioramas', 'flag-wavers', 'flag-waver-shadows', 'headshots', 'drivers', 'driver-headshots', 'presenters', 'extended-cast'];
+
+    /**
+     * A flag-waver's outline for the closed curtain: the object mask of its
+     * image (white = the figure), made by bin/stamp-masks.py and stored
+     * like the stamp masks (config stamps.background.mask), by the SHA-1
+     * of the image.
+     */
+    public const string FLAG_WAVER_SHADOWS = 'flag-waver-shadows';
 
     /**
      * A driver's round headshot: cut from his identity portrait
@@ -74,6 +82,19 @@ class Artwork
     public static function flagWaverOf(string $circuitId): ArtImage
     {
         return self::image('flag-wavers', str_replace('_', '-', $circuitId), "flag-waver · {$circuitId}", '');
+    }
+
+    /**
+     * The flag-waver's outline, for its shadow on the closed curtain.
+     */
+    public static function flagWaverShadow(Round $round): ArtImage
+    {
+        return self::flagWaverShadowOf($round->circuit->jolpica_circuit_id ?? 'unknown');
+    }
+
+    public static function flagWaverShadowOf(string $circuitId): ArtImage
+    {
+        return self::image(self::FLAG_WAVER_SHADOWS, str_replace('_', '-', $circuitId), 'flag-waver shadow', '');
     }
 
     /**
@@ -134,6 +155,10 @@ class Artwork
 
     public static function sourcePath(string $kind, string $name): string
     {
+        if ($kind === self::FLAG_WAVER_SHADOWS) {
+            return self::flagWaverMaskPath($name);
+        }
+
         return rtrim((string) config('races.art_path'), '/').'/'.self::folder($kind)."/{$name}.png";
     }
 
@@ -149,6 +174,17 @@ class Artwork
     private static function driverName(Driver $driver): string
     {
         return PublicNickname::hasNickname($driver) ? str_replace('_', '-', $driver->jolpica_driver_id) : self::NO_NICKNAME;
+    }
+
+    /**
+     * Where the mask of a flag-waver's image is (or would be).
+     */
+    private static function flagWaverMaskPath(string $name): string
+    {
+        $image = self::sourcePath('flag-wavers', $name);
+        $masks = rtrim((string) config('stamps.background.mask.path'), '/').'/'.config('stamps.background.mask.model');
+
+        return $masks.'/'.(is_file($image) ? sha1_file($image) : 'missing-'.$name).'.png';
     }
 
     private static function circuitName(?Circuit $circuit): string

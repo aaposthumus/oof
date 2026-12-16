@@ -33,36 +33,23 @@ class CurtainTeaserTest extends TestCase
 
     public function test_the_test_page_is_not_reachable_outside_local(): void
     {
-        $this->givenFlagWaverWithMask('silverstone');
-
         $this->get(route('dev.curtain-teaser'))->assertNotFound();
-        $this->get(route('dev.curtain-teaser.mask', ['circuit' => 'silverstone']))->assertNotFound();
     }
 
-    public function test_locally_the_page_shows_the_four_flag_wavers_and_flags_a_missing_mask(): void
+    public function test_locally_the_page_shows_the_four_flag_wavers_behind_the_curtain(): void
     {
         $this->app['env'] = 'local';
         $this->givenFlagWaverWithMask('silverstone');
 
-        $this->get(route('dev.curtain-teaser'))
-            ->assertOk()
-            ->assertSeeText(config('races.flag_waver.names.bahrain'))
-            ->assertSeeText(config('races.flag_waver.names.silverstone'))
-            ->assertSeeText(config('races.flag_waver.names.americas'))
-            ->assertSeeText(config('races.flag_waver.names.monaco'))
-            ->assertSee(route('dev.curtain-teaser.mask', ['circuit' => 'silverstone']), false)
-            ->assertSeeText('No mask yet');
-    }
+        $response = $this->get(route('dev.curtain-teaser'))->assertOk();
 
-    public function test_locally_the_mask_is_served_and_a_missing_one_is_not_found(): void
-    {
-        $this->app['env'] = 'local';
-        $this->givenFlagWaverWithMask('silverstone');
+        foreach (['bahrain', 'silverstone', 'americas', 'monaco'] as $circuit) {
+            $response->assertSeeText(config("races.flag_waver.names.{$circuit}"));
+        }
 
-        $this->get(route('dev.curtain-teaser.mask', ['circuit' => 'silverstone']))
-            ->assertOk()
-            ->assertHeader('Content-Type', 'image/png');
-        $this->get(route('dev.curtain-teaser.mask', ['circuit' => 'monaco']))->assertNotFound();
+        $response->assertSee('/art/flag-waver-shadows/480/silverstone.webp?v=', false);
+        $this->assertSame(4, substr_count($response->getContent(), '<div class="curtain-stage" data-curtain>'));
+        $response->assertSeeText('No mask yet');
     }
 
     /**

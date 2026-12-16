@@ -40,8 +40,7 @@ Route::post('/contact', [ContactController::class, 'store'])->name('contact.stor
 Route::get('/_nimda/stamps/{achievement:key}.png', [StampArtController::class, 'show'])->name('stamps.show');
 
 // Local test pages: 404 unless the app runs locally.
-Route::get('/dev/curtain-teaser', [CurtainTeaserController::class, 'index'])->name('dev.curtain-teaser');
-Route::get('/dev/curtain-teaser/masks/{circuit}.png', [CurtainTeaserController::class, 'mask'])->where('circuit', '[a-z0-9-]+')->name('dev.curtain-teaser.mask');
+Route::get('/dev/curtain-teaser', CurtainTeaserController::class)->name('dev.curtain-teaser');
 
 // Decoy: the real admin panel lives elsewhere, so /admin must point nowhere.
 Route::any('/admin/{path?}', fn () => abort(404))->where('path', '.*');

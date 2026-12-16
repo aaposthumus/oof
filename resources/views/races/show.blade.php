@@ -110,19 +110,7 @@
 
                 <div class="race-flag__card">
                     <x-tape size="medium" />
-                    <div @class(['curtain-stage', 'is-open' => $flagWaver['revealed']]) data-curtain>
-                        @if ($flagWaver['revealed'])
-                            <span class="curtain-stage__reveal">
-                                <x-art :image="$flagWaver['image']" :width="800" sizes="(width >= 80rem) 560px, 90vw" class="curtain-stage__image" />
-                            </span>
-                        @endif
-                        <span class="curtain-stage__rod" aria-hidden="true"></span>
-                        <span class="curtain curtain--left" aria-hidden="true"></span>
-                        <span class="curtain curtain--right" aria-hidden="true"></span>
-                        @unless ($flagWaver['revealed'])
-                            <span class="curtain-stage__note">after the race</span>
-                        @endunless
-                    </div>
+                    <x-flag-waver-curtain :image="$flagWaver['image']" :shadow="$flagWaver['shadow']" :revealed="$flagWaver['revealed']" />
                 </div>
 
                 <div class="race-flag__text">
