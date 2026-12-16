@@ -71,12 +71,12 @@ trait BuildsRaceWeekends
     {
         $session = $this->sessionOf($round, $type);
         $driver ??= Driver::factory()->create();
-        $team = SeasonTeam::factory()->create(['season_id' => $round->season_id]);
-        $entry = DriverEntry::factory()->for($session)->create([
-            'car_number' => fake()->numberBetween(1, 99),
-            'season_team_id' => $team->id,
-            'driver_id' => $driver->id,
-        ]);
+        $entry = DriverEntry::query()->where('race_session_id', $session->id)->where('driver_id', $driver->id)->first()
+            ?? DriverEntry::factory()->for($session)->create([
+                'car_number' => fake()->numberBetween(1, 99),
+                'season_team_id' => SeasonTeam::factory()->create(['season_id' => $round->season_id])->id,
+                'driver_id' => $driver->id,
+            ]);
 
         return AchievementAward::factory()->for($achievement)->create([
             'race_session_id' => $session->id,

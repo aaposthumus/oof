@@ -69,6 +69,14 @@ class Artwork
     }
 
     /**
+     * A circuit's flag-waver by its Jolpica circuitId, without a round.
+     */
+    public static function flagWaverOf(string $circuitId): ArtImage
+    {
+        return self::image('flag-wavers', str_replace('_', '-', $circuitId), "flag-waver · {$circuitId}", '');
+    }
+
+    /**
      * His round headshot, cut from his identity portrait. A driver without
      * a nickname yet gets the placeholder, so neither the image path nor
      * its file name gives his real name away.
