@@ -3,15 +3,15 @@
 namespace App\Support\Cast;
 
 use App\Enums\AchievementShelf;
-use App\Enums\AchievementSide;
 use App\Support\Races\StampOfTheWeekend;
 use Illuminate\Support\Collection;
 
 /**
  * A driver's trophy cabinet for a season: the glory shelf (only once he has
- * a glory stamp) above the OOF cabinet, one stand per stamp type with its
- * count. Sorted chronologically, oldest first (the default), or by tier.
- * The page lays the stands out on shelves of a fixed size (config
+ * a glory stamp) above the OOF cabinet, then the Oofies, the season awards
+ * (only once he has one), each with its own count. One stand per stamp type
+ * with its count. Sorted chronologically, oldest first (the default), or
+ * by tier. The page lays the stands out on shelves of a fixed size (config
  * cast.stands_per_shelf), adding a shelf when the last one is full.
  */
 class TrophyCabinet
@@ -21,12 +21,19 @@ class TrophyCabinet
     public const string SORT_TIER = 'tier';
 
     /**
+     * Section headings, in the order of the cabinet.
+     */
+    public const array TITLES = ['glory' => 'Glory shelf', 'oof' => 'OOF cabinet', 'oofies' => 'The Oofies'];
+
+    /**
      * @param  Collection<int, DriverStamp>  $glory
      * @param  Collection<int, DriverStamp>  $oof
+     * @param  Collection<int, DriverStamp>  $oofies
      */
     public function __construct(
         public readonly Collection $glory,
         public readonly Collection $oof,
+        public readonly Collection $oofies,
         public readonly string $sort,
     ) {}
 
@@ -42,24 +49,54 @@ class TrophyCabinet
             ])
             : $stamps->sortBy(fn (DriverStamp $stamp): string => $stamp->firstEarnedAt());
 
-        [$glory, $oof] = $sorted->values()->partition(fn (DriverStamp $stamp): bool => self::isGlory($stamp));
+        $sections = $sorted->values()->groupBy(fn (DriverStamp $stamp): string => self::sectionOf($stamp));
 
-        return new self($glory->values(), $oof->values(), $sort === self::SORT_TIER ? self::SORT_TIER : self::SORT_EARNED);
+        return new self(
+            $sections->get('glory', collect())->values(),
+            $sections->get('oof', collect())->values(),
+            $sections->get('oofies', collect())->values(),
+            $sort === self::SORT_TIER ? self::SORT_TIER : self::SORT_EARNED,
+        );
+    }
+
+    /**
+     * The sections in the order of the cabinet, keyed as TITLES.
+     *
+     * @return array<string, Collection<int, DriverStamp>>
+     */
+    public function sections(): array
+    {
+        return ['glory' => $this->glory, 'oof' => $this->oof, 'oofies' => $this->oofies];
     }
 
     public function isEmpty(): bool
     {
-        return $this->glory->isEmpty() && $this->oof->isEmpty();
+        return $this->glory->isEmpty() && $this->oof->isEmpty() && $this->oofies->isEmpty();
     }
 
     public function gloryCount(): int
     {
-        return $this->glory->sum(fn (DriverStamp $stamp): int => $stamp->count());
+        return self::count($this->glory);
     }
 
     public function oofCount(): int
     {
-        return $this->oof->sum(fn (DriverStamp $stamp): int => $stamp->count());
+        return self::count($this->oof);
+    }
+
+    public function oofiesCount(): int
+    {
+        return self::count($this->oofies);
+    }
+
+    /**
+     * Every award on the stands, each stand counting its ×N.
+     *
+     * @param  Collection<int, DriverStamp>  $stands
+     */
+    public static function count(Collection $stands): int
+    {
+        return $stands->sum(fn (DriverStamp $stamp): int => $stamp->count());
     }
 
     /**
@@ -73,11 +110,16 @@ class TrophyCabinet
         return $stands->chunk($perShelf)->map(fn (Collection $shelf): Collection => $shelf->values())->values();
     }
 
-    private static function isGlory(DriverStamp $stamp): bool
+    /**
+     * The Oofies have their own section, whatever their side; anything
+     * else not on the glory shelf goes in the OOF cabinet.
+     */
+    private static function sectionOf(DriverStamp $stamp): string
     {
-        $achievement = $stamp->achievement;
-
-        return $achievement->shelf === AchievementShelf::Glory
-            || ($achievement->shelf === AchievementShelf::Oofies && $achievement->side === AchievementSide::Glory);
+        return match ($stamp->achievement->shelf) {
+            AchievementShelf::Glory => 'glory',
+            AchievementShelf::Oofies => 'oofies',
+            default => 'oof',
+        };
     }
 }

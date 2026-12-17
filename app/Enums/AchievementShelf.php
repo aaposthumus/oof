@@ -24,6 +24,19 @@ enum AchievementShelf: string
     }
 
     /**
+     * The stamp badge's text on the public pages.
+     */
+    public function badgeLabel(): string
+    {
+        return match ($this) {
+            self::Oof => 'oof',
+            self::Glory => 'glory',
+            self::SafetyCar => 'Safety Car',
+            self::Oofies => 'Oofie',
+        };
+    }
+
+    /**
      * The first season the shelf counts (achievements.shelf_from): before it,
      * its awards score 0, stay out of the OOFscore, the Oofies and the stamp
      * books, and are never published automatically.

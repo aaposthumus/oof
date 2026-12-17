@@ -143,7 +143,7 @@
                                 @if ($stampOfTheWeekend['stamp']['tier'])
                                     <span class="stamp-badge stamp-badge--{{ $stampOfTheWeekend['stamp']['tier'] }}">{{ ucfirst($stampOfTheWeekend['stamp']['tier']) }}</span>
                                 @endif
-                                <span class="stamp-badge stamp-badge--shelf-{{ $stampOfTheWeekend['stamp']['shelf'] }}">{{ ['oof' => 'oof', 'glory' => 'glory', 'safety_car' => 'Safety Car'][$stampOfTheWeekend['stamp']['shelf']] ?? '' }}</span>
+                                <span class="stamp-badge stamp-badge--shelf-{{ $stampOfTheWeekend['stamp']['shelf'] }}">{{ \App\Enums\AchievementShelf::tryFrom($stampOfTheWeekend['stamp']['shelf'])?->badgeLabel() }}</span>
                             </div>
                         @endif
                         <div class="sotw-card__earner">

@@ -22,7 +22,7 @@
                 @if ($stamp['tier'])
                     <span class="stamp-badge stamp-badge--{{ $stamp['tier'] }}">{{ ucfirst($stamp['tier']) }}</span>
                 @endif
-                <span class="stamp-badge stamp-badge--shelf-{{ $stamp['shelf'] }}">{{ ['oof' => 'oof', 'glory' => 'glory', 'safety_car' => 'Safety Car'][$stamp['shelf']] ?? $stamp['shelf'] }}</span>
+                <span class="stamp-badge stamp-badge--shelf-{{ $stamp['shelf'] }}">{{ \App\Enums\AchievementShelf::tryFrom($stamp['shelf'])?->badgeLabel() }}</span>
             </div>
             <h2 class="stamp-sheet__name book-sheet__name">{{ $stamp['name'] }}</h2>
             <p class="book-sheet__tally">

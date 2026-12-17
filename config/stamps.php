@@ -317,7 +317,7 @@ return [
         // Oofies, OOF side
         'oofscore_champion' => 'Top of the OOFscore at the end of the season.',
         'most_collected' => 'Collected one OOF stamp more often than anyone else in the season.',
-        'rarest_award' => 'Holds the OOF stamp earned least often in the season.',
+        'rarest_award' => 'Earned the season\'s rarest OOF stamp.',
         'homebody' => 'Most Grand Prix retirements of the season.',
         'usual_suspect' => 'Most penalties of the season.',
         'backpedal' => 'Most places lost from the grid to the flag over the season\'s Grands Prix.',
@@ -326,7 +326,7 @@ return [
         'always_the_bridesmaid' => 'Best-placed driver in the championship without a Grand Prix podium.',
 
         // Safety Car
-        'frequent_flyer' => 'The season\'s tally of Safety Car deployments.',
+        'frequent_flyer' => 'Counts every time the Safety Car came out during the season.',
     ],
 
 ];

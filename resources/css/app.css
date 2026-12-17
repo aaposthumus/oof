@@ -3137,6 +3137,12 @@
         background: var(--oof-mustard);
     }
 
+    .stamp-badge--shelf-oofies {
+        color: var(--oof-charcoal);
+        background: var(--oof-paper);
+        box-shadow: inset 0 0 0 1.5px var(--oof-charcoal);
+    }
+
     /*
      * The overlay: a panel sliding up from the bottom on mobile, a centred
      * card on desktop. Only the panel scrolls; the dialog itself never does,
@@ -5779,6 +5785,10 @@
         height: 14px;
         background: var(--plank);
         box-shadow: 0 3px 5px rgba(42, 39, 36, 0.28), inset 0 2px 0 rgba(255, 250, 235, 0.12);
+    }
+
+    .cabinet-section--oofies .cabinet-shelf {
+        --plank: linear-gradient(180deg, #6f5a3e, #4f3f2b);
     }
 
     .cabinet-section--glory .cabinet-shelf {

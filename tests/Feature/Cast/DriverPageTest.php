@@ -119,26 +119,59 @@ class DriverPageTest extends TestCase
 
     public function test_a_season_award_tells_what_each_one_was_for_with_a_visitor_text(): void
     {
-        $mostCollected = Achievement::factory()->create([
-            'key' => 'most_collected', 'name' => 'Most Collected', 'shelf' => AchievementShelf::Oofies, 'side' => AchievementSide::Oof,
-            'scope' => AwardScope::Season, 'tier' => null, 'description' => 'Most final awards of one OOF achievement in the season (at least 2; a tie is shared).',
-        ]);
-
-        foreach (['Usual Suspect ×5', 'Fine Dining ×3'] as $detail) {
-            AchievementAward::factory()->create([
-                'achievement_id' => $mostCollected->id, 'scope' => AwardScope::Season, 'season_id' => $this->rounds[0]->season_id,
-                'context_key' => "season:{$this->rounds[0]->season_id}", 'race_session_id' => null, 'driver_id' => $this->driver->id,
-                'detail' => $detail, 'status' => AwardStatus::Final,
-            ]);
-        }
+        $this->oofie('most_collected', 'Most Collected', AchievementSide::Oof, ['Usual Suspect ×5', 'Fine Dining ×3']);
 
         $this->get('/cast/outlawson')
             ->assertOk()
             ->assertSee('Earned by Outlawson · 2×', false)
             ->assertSeeInOrder(['2027 · Usual Suspect ×5', '2027 · Fine Dining ×3'], false)
             ->assertSee('Collected one OOF stamp more often than anyone else in the season.', false)
+            ->assertSee('stamp-badge--shelf-oofies">Oofie<', false)
             ->assertDontSee('Season award')
             ->assertDontSee('a tie is shared');
+    }
+
+    public function test_the_oofies_get_their_own_shelf_below_the_oof_cabinet_once_he_has_one(): void
+    {
+        $this->stampFor(Achievement::factory()->create(['name' => 'Gravel Gourmet']), $this->rounds[0], driver: $this->driver);
+        $this->stampFor(Achievement::factory()->create(['name' => 'Podium Pal', 'shelf' => AchievementShelf::Glory]), $this->rounds[0], driver: $this->driver);
+
+        $this->get('/cast/outlawson')
+            ->assertSee('OOF cabinet · 1')
+            ->assertDontSee('The Oofies ·')
+            ->assertDontSee('data-cabinet-section="oofies"', false);
+
+        $this->oofie('most_collected', 'Most Collected', AchievementSide::Oof, ['Usual Suspect ×5', 'Fine Dining ×3']);
+        $this->oofie('creature_of_habit', 'Creature of Habit', AchievementSide::Glory, ['4 wins']);
+
+        $content = $this->get('/cast/outlawson')
+            ->assertSeeInOrder(['Glory shelf · 1', 'Podium Pal', 'OOF cabinet · 1', 'Gravel Gourmet', 'The Oofies · 3', 'Most Collected', 'Creature of Habit'])
+            ->getContent();
+
+        $oofies = $this->between($content, 'data-cabinet-section="oofies"', 'cabinet-shelves--narrow');
+        $this->assertSame(2, substr_count($oofies, 'data-cabinet-stand='));
+        $this->assertStringContainsString('×2', $oofies);
+    }
+
+    /**
+     * A season award of his, once per detail.
+     *
+     * @param  list<string>  $details
+     */
+    private function oofie(string $key, string $name, AchievementSide $side, array $details): void
+    {
+        $achievement = Achievement::factory()->create([
+            'key' => $key, 'name' => $name, 'shelf' => AchievementShelf::Oofies, 'side' => $side,
+            'scope' => AwardScope::Season, 'tier' => null, 'description' => "{$name}: the engine's rule (at least 2; a tie is shared).",
+        ]);
+
+        foreach ($details as $detail) {
+            AchievementAward::factory()->create([
+                'achievement_id' => $achievement->id, 'scope' => AwardScope::Season, 'season_id' => $this->rounds[0]->season_id,
+                'context_key' => "season:{$this->rounds[0]->season_id}", 'race_session_id' => null, 'driver_id' => $this->driver->id,
+                'detail' => $detail, 'status' => AwardStatus::Final,
+            ]);
+        }
     }
 
     public function test_see_whats_missing_links_to_the_stamp_book_for_this_driver(): void

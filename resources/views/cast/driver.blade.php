@@ -5,7 +5,6 @@
     $label = $cast->label();
     $seasonUrl = fn (int $seasonYear): string => route('cast.driver', ['slug' => $slug, 'year' => $seasonYear]);
     $sortUrl = fn (string $sort): string => route('cast.driver', ['slug' => $slug, 'year' => $year]).($sort === TrophyCabinet::SORT_TIER ? '?sort=tier' : '').'#cabinet';
-    $shelfLabels = ['oof' => 'oof', 'glory' => 'glory', 'safety_car' => 'Safety Car'];
     $wideShelf = max(1, $perShelf);
     $narrowShelf = max(1, intdiv($perShelf, 2));
     $relationLabel = fn (array $card): string => match ($card['relation']) {
@@ -105,10 +104,10 @@
                 @if ($cabinet->isEmpty())
                     <p class="cabinet__empty">shelf space available</p>
                 @else
-                    @foreach (['glory' => $cabinet->glory, 'oof' => $cabinet->oof] as $kind => $stands)
+                    @foreach ($cabinet->sections() as $kind => $stands)
                         @continue($stands->isEmpty())
                         <div class="cabinet-section cabinet-section--{{ $kind }}" data-cabinet-section="{{ $kind }}">
-                            <h3 class="cabinet-section__title">{{ $kind === 'glory' ? 'Glory shelf' : 'OOF cabinet' }} · {{ $kind === 'glory' ? $cabinet->gloryCount() : $cabinet->oofCount() }}</h3>
+                            <h3 class="cabinet-section__title">{{ TrophyCabinet::TITLES[$kind] }} · {{ TrophyCabinet::count($stands) }}</h3>
                             @foreach (['wide' => $wideShelf, 'narrow' => $narrowShelf] as $width => $perRow)
                                 <div class="cabinet-shelves cabinet-shelves--{{ $width }}" @if ($width === 'narrow') aria-hidden="true" @endif>
                                     @foreach (TrophyCabinet::shelves($stands, $perRow) as $shelf)
@@ -175,7 +174,7 @@
                                             <x-stamp :stamp="$item['stamp']->stamp" size="tiny" class="timeline-chip__stamp" />
                                             <span class="timeline-chip__text">
                                                 <span class="timeline-chip__name">{{ $item['stamp']->stamp['locked'] ? 'Locked' : $item['stamp']->stamp['name'] }}</span>
-                                                <span @class(['timeline-chip__shelf', 'timeline-chip__shelf--glory' => $item['stamp']->stamp['shelf'] === 'glory'])>{{ $shelfLabels[$item['stamp']->stamp['shelf']] ?? '' }}</span>
+                                                <span @class(['timeline-chip__shelf', 'timeline-chip__shelf--glory' => $item['stamp']->stamp['shelf'] === 'glory'])>{{ \App\Enums\AchievementShelf::tryFrom($item['stamp']->stamp['shelf'])?->badgeLabel() }}</span>
                                             </span>
                                         </button>
                                     </li>
