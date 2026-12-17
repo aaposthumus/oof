@@ -11,8 +11,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * The lasting identity of a team across renames (e.g. Sauber → Audi).
+ * pun_name, when set, is the only name the generated headlines may use
+ * for the team: they never name a real team.
  */
-#[Fillable(['slug', 'name'])]
+#[Fillable(['slug', 'name', 'pun_name'])]
 class Team extends Model
 {
     /** @use HasFactory<TeamFactory> */

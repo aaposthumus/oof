@@ -19,12 +19,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * overwritten: a new generation only replaces the generated text. The
  * facts are the input Claude got. stamp_ids are the stamps the shown text
  * names, kept up to date on every save, so a page can hide the headline
- * while one of them is locked.
+ * while one of them is locked. tries keeps every try of the last
+ * generation: what Claude wrote and why the check rejected it.
  *
  * The posting pipeline can take captionLine() as the first line of the
  * Monday race post (outcome) and the round preview post (preview).
  */
-#[Fillable(['round_id', 'kind', 'status', 'generated_headline', 'generated_intro', 'edited_headline', 'edited_intro', 'facts', 'fingerprint', 'problems', 'model', 'attempts', 'generated_at', 'published_at', 'edited_at', 'removed_at', 'notified_at'])]
+#[Fillable(['round_id', 'kind', 'status', 'generated_headline', 'generated_intro', 'edited_headline', 'edited_intro', 'facts', 'fingerprint', 'problems', 'tries', 'model', 'attempts', 'generated_at', 'published_at', 'edited_at', 'removed_at', 'notified_at'])]
 class RaceHeadline extends Model
 {
     /** @use HasFactory<RaceHeadlineFactory> */
@@ -41,6 +42,7 @@ class RaceHeadline extends Model
             'facts' => 'array',
             'stamp_ids' => 'array',
             'problems' => 'array',
+            'tries' => 'array',
             'attempts' => 'integer',
             'generated_at' => 'datetime',
             'published_at' => 'datetime',
@@ -79,6 +81,21 @@ class RaceHeadline extends Model
     public function headline(): ?string
     {
         return filled($this->edited_headline) ? $this->edited_headline : $this->generated_headline;
+    }
+
+    /**
+     * The reasons each rejected try of the last generation failed, one line
+     * per try: "Try 1: …".
+     *
+     * @return list<string>
+     */
+    public function rejections(): array
+    {
+        return collect($this->tries ?? [])
+            ->map(fn (array $try, int $index): ?string => $try['problems'] === [] ? null : 'Try '.($index + 1).': '.implode(' ', $try['problems']))
+            ->filter()
+            ->values()
+            ->all();
     }
 
     /**

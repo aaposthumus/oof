@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Enums\HeadlineKind;
+use App\Enums\HeadlineStatus;
 use App\Models\RaceHeadline;
 use App\Models\Round;
 use App\Support\Headlines\HeadlineFacts;
@@ -17,14 +18,16 @@ use Illuminate\Support\Collection;
 class OofHeadlinesBackfill extends Command
 {
     /**
-     * Rough output per call: adaptive thinking plus the short JSON answer.
+     * Rough output per call: adaptive thinking plus the short JSON answer
+     * (about 540 in the first 2026 run).
      */
-    public const int OUTPUT_TOKENS_PER_CALL = 1500;
+    public const int OUTPUT_TOKENS_PER_CALL = 600;
 
     /**
-     * Calls per race, counting the one retry a share of them needs.
+     * Calls per race, counting the retries a share of them needs (1.4 in
+     * the first 2026 run).
      */
-    public const float CALLS_PER_RACE = 1.25;
+    public const float CALLS_PER_RACE = 1.5;
 
     /**
      * USD per million input and output tokens, Anthropic list prices.
@@ -43,6 +46,7 @@ class OofHeadlinesBackfill extends Command
      */
     protected $signature = 'oof:headlines:backfill
         {--year=* : Seasons to backfill; by default the archive seasons from 2023}
+        {--rewrite : Also write again the races that have a generated outcome headline; hand-edited and removed ones are kept}
         {--dry-run : Only count the races and estimate the cost; nothing is sent to Claude}';
 
     /**
@@ -58,7 +62,12 @@ class OofHeadlinesBackfill extends Command
         sort($years);
 
         $now = CarbonImmutable::now();
-        $done = RaceHeadline::query()->where('kind', HeadlineKind::Outcome)->pluck('round_id')->flip();
+        $done = RaceHeadline::query()
+            ->where('kind', HeadlineKind::Outcome)
+            ->get()
+            ->reject(fn (RaceHeadline $headline): bool => $this->option('rewrite') && ! $headline->isEdited() && $headline->status !== HeadlineStatus::Removed)
+            ->pluck('round_id')
+            ->flip();
         $rounds = collect($years)
             ->flatMap(fn (int $year): Collection => $calendar->rounds($calendar->season($year)))
             ->reject(fn (Round $round): bool => $done->has($round->id))
@@ -66,7 +75,7 @@ class OofHeadlinesBackfill extends Command
             ->values();
         [$sensitive, $todo] = $rounds->partition(fn (Round $round): bool => HeadlineFacts::isSensitive($round));
 
-        $this->components->info(sprintf('%d races without an outcome headline in %s: %d to write, %d sensitive (skipped without asking Claude).', $rounds->count(), implode(', ', $years), $todo->count(), $sensitive->count()));
+        $this->components->info(sprintf('%d races '.($this->option('rewrite') ? 'to write (again)' : 'without an outcome headline').' in %s: %d to write, %d sensitive (skipped without asking Claude).', $rounds->count(), implode(', ', $years), $todo->count(), $sensitive->count()));
 
         if ($this->option('dry-run')) {
             $this->estimate($todo, $facts);

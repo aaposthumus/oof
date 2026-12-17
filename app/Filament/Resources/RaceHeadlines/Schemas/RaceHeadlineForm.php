@@ -16,8 +16,8 @@ use Illuminate\Support\HtmlString;
 
 /**
  * The headline next to the facts it was written from: what shows, what
- * Claude wrote (and why it was not published, if so), the hand edit, and
- * the facts as Claude got them.
+ * Claude wrote (every try, and why the check rejected it), the hand edit,
+ * and the facts as Claude got them.
  */
 class RaceHeadlineForm
 {
@@ -47,7 +47,7 @@ class RaceHeadlineForm
                             TextInput::make('edited_headline')
                                 ->label('Headline')
                                 ->maxLength(255)
-                                ->helperText('At most about '.HeadlineCheck::HEADLINE_MAX_WORDS.' words, no exclamation marks.'),
+                                ->helperText('At most '.HeadlineCheck::HEADLINE_MAX_CHARACTERS.' characters including spaces (two lines on a phone), no exclamation marks.'),
                             Textarea::make('edited_intro')
                                 ->label('Intro')
                                 ->rows(3)
@@ -62,6 +62,10 @@ class RaceHeadlineForm
                                 ->listWithLineBreaks()
                                 ->color('danger')
                                 ->visible(fn (RaceHeadline $record): bool => filled($record->problems)),
+                            TextEntry::make('tries')
+                                ->label('Every try')
+                                ->state(fn (RaceHeadline $record): HtmlString => self::tries($record))
+                                ->visible(fn (RaceHeadline $record): bool => filled($record->tries)),
                             TextEntry::make('written')
                                 ->label('Written')
                                 ->state(fn (RaceHeadline $record): string => "{$record->model}, {$record->generated_at?->format('j M Y H:i')}, ".($record->attempts === 1 ? 'first try' : "{$record->attempts} tries"))
@@ -77,5 +81,22 @@ class RaceHeadlineForm
                     ]),
             ])
             ->columns(2);
+    }
+
+    /**
+     * Each try of the last generation: what Claude wrote and why the check
+     * rejected it.
+     */
+    private static function tries(RaceHeadline $record): HtmlString
+    {
+        $html = collect($record->tries)->map(function (array $try, int $index): string {
+            $reasons = $try['problems'] === []
+                ? '<span style="color: rgb(22 163 74)">Passed</span>'
+                : '<ul style="margin: 2px 0 0; padding-left: 18px; color: rgb(220 38 38)">'.collect($try['problems'])->map(fn (string $problem): string => '<li>'.e($problem).'</li>')->implode('').'</ul>';
+
+            return '<p style="margin: 0 0 10px"><strong>Try '.($index + 1).':</strong> '.e($try['headline'] ?? '(nothing)').'<br><span style="opacity: .8">'.e($try['intro'] ?? '').'</span>'.$reasons.'</p>';
+        })->implode('');
+
+        return new HtmlString($html);
     }
 }

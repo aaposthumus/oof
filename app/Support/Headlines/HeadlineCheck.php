@@ -4,14 +4,21 @@ namespace App\Support\Headlines;
 
 /**
  * The check a generated headline must pass before it is published. Every
- * driver nickname, team, stamp name, place and number in the text must be
- * in the facts; no real driver name, no capitalised word that is not in the
- * facts (a made-up name); within the length limits; no exclamation marks.
- * Returns the problems found, empty when it passes.
+ * driver nickname, stamp name, place and number in the text must be in the
+ * facts; no real team name ever (only a pun name the facts give), no real
+ * driver name, no capitalised word that is not in the facts (a made-up
+ * name); within the length limits; no exclamation marks. Returns the
+ * problems found, empty when it passes, worded so Claude can be given them
+ * as they are when it tries again.
+ *
+ * The headline limit is in characters, spaces included, counted per
+ * character ("São" is 3): what fits on two lines of the headline type
+ * (Titan One, 28px, 335px wide) on a 375-pixel-wide phone, the same on
+ * Home and the race page.
  */
 class HeadlineCheck
 {
-    public const int HEADLINE_MAX_WORDS = 6;
+    public const int HEADLINE_MAX_CHARACTERS = 30;
 
     public const int INTRO_MAX_WORDS = 40;
 
@@ -40,58 +47,65 @@ class HeadlineCheck
         $problems = [];
 
         if ($headline === '' || $intro === '') {
-            return ['The headline or the intro is empty.'];
+            return ['Your headline or your intro is empty.'];
         }
 
-        $headlineWords = count(HeadlineMentions::words($headline));
-        if ($headlineWords > self::HEADLINE_MAX_WORDS) {
-            $problems[] = "The headline has {$headlineWords} words, at most ".self::HEADLINE_MAX_WORDS.' allowed.';
+        $characters = mb_strlen($headline);
+        if ($characters > self::HEADLINE_MAX_CHARACTERS) {
+            $problems[] = "Your headline has {$characters} characters; the maximum is ".self::HEADLINE_MAX_CHARACTERS.'.';
         }
 
         $introWords = count(HeadlineMentions::words($intro));
         if ($introWords > self::INTRO_MAX_WORDS) {
-            $problems[] = "The intro has {$introWords} words, at most ".self::INTRO_MAX_WORDS.' allowed.';
+            $problems[] = "Your intro has {$introWords} words; the maximum is ".self::INTRO_MAX_WORDS.'.';
         }
 
         $sentences = count(preg_split('/(?<=[.?!])\s+(?=\S)/u', $intro, flags: PREG_SPLIT_NO_EMPTY));
         if ($sentences > self::INTRO_MAX_SENTENCES) {
-            $problems[] = "The intro has {$sentences} sentences, at most ".self::INTRO_MAX_SENTENCES.' allowed.';
+            $problems[] = "Your intro has {$sentences} sentences; the maximum is ".self::INTRO_MAX_SENTENCES.'.';
         }
 
         if (str_contains($text, '!')) {
-            $problems[] = 'It uses an exclamation mark.';
+            $problems[] = 'Your text has an exclamation mark; use none.';
         }
 
         foreach ($this->unknown($text, HeadlineMentions::nicknames(), $input->names) as $name) {
-            $problems[] = "It names a driver who is not in the facts: {$name}.";
+            $problems[] = "Your text names a driver who is not in the facts: {$name}.";
         }
 
-        foreach ($this->unknown($text, HeadlineMentions::teams(), $input->names) as $name) {
-            $problems[] = "It names a team that is not in the facts: {$name}.";
+        $withoutAllowedNames = HeadlineMentions::without($text, [...$input->names, ...array_values($input->stamps), ...$input->places]);
+        $teams = HeadlineMentions::foundAsNames($withoutAllowedNames, HeadlineMentions::teams());
+        foreach ($teams as $name) {
+            $problems[] = "Your text names a team: {$name}. Never name a team; tell a team stamp through its drivers' nicknames.";
         }
 
         foreach ($this->unknown($text, HeadlineMentions::stamps(), $input->stamps) as $name) {
-            $problems[] = "It names a stamp that is not in the facts: {$name}.";
+            $problems[] = "Your text names a stamp that is not in the facts: {$name}.";
         }
 
         foreach ($this->unknown($text, HeadlineMentions::places(), $input->places) as $name) {
-            $problems[] = "It names a place that is not in the facts: {$name}.";
+            $problems[] = "Your text names a place that is not in the facts: {$name}.";
         }
 
-        foreach (HeadlineMentions::found($text, HeadlineMentions::realNames()) as $name) {
-            if (! $this->inFacts($name, $input)) {
-                $problems[] = "It uses a real driver name: {$name}.";
-            }
+        $realNames = array_values(array_filter(
+            HeadlineMentions::foundAsNames($withoutAllowedNames, HeadlineMentions::realNames()),
+            fn (string $name): bool => ! $this->inFacts($name, $input),
+        ));
+        foreach ($realNames as $name) {
+            $problems[] = "Your text uses a real driver name: {$name}. Use nicknames only.";
         }
 
         foreach ($this->numbers($text) as $number) {
             if (! in_array($number, $input->numbers(), true)) {
-                $problems[] = "It uses a number that is not in the facts: {$number}.";
+                $problems[] = "Your text uses a number that is not in the facts: {$number}.";
             }
         }
 
+        $flaggedWords = collect([...$teams, ...$realNames])->flatMap(fn (string $name): array => HeadlineMentions::words(mb_strtolower($name)))->all();
         foreach ($this->unknownCapitalisedWords($headline, $intro, $input) as $word) {
-            $problems[] = "It uses a name that is not in the facts: {$word}.";
+            if (! in_array(mb_strtolower($word), $flaggedWords, true)) {
+                $problems[] = "Your text uses a name that is not in the facts: {$word}.";
+            }
         }
 
         return array_values(array_unique($problems));

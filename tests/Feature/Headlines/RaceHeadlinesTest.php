@@ -7,13 +7,18 @@ use App\Enums\AchievementTier;
 use App\Enums\AwardStatus;
 use App\Enums\HeadlineKind;
 use App\Enums\HeadlineStatus;
+use App\Enums\RecipientType;
 use App\Enums\SessionType;
 use App\Filament\Resources\RaceHeadlines\Pages\EditRaceHeadline;
+use App\Filament\Resources\RaceHeadlines\Pages\ListRaceHeadlines;
 use App\Models\Achievement;
+use App\Models\AchievementAward;
 use App\Models\Driver;
+use App\Models\DriverEntry;
 use App\Models\MomentSensitivity;
 use App\Models\RaceHeadline;
 use App\Models\Round;
+use App\Models\SeasonTeam;
 use App\Models\User;
 use App\Notifications\HeadlineLive;
 use App\Support\Headlines\DueHeadlines;
@@ -135,7 +140,8 @@ class RaceHeadlinesTest extends TestCase
         $this->assertSame(2, $headline->attempts);
         Http::assertSentCount(2);
         Http::assertSent(fn (Request $request): bool => count($request->data()['messages']) === 3
-            && str_contains($request->data()['messages'][2]['content'], 'It uses a name that is not in the facts: McFakeface.'));
+            && str_contains($request->data()['messages'][2]['content'], 'Your text uses a name that is not in the facts: McFakeface.'));
+        $this->assertSame([['Try 1: Your text uses a name that is not in the facts: McFakeface.']], [$headline->rejections()]);
     }
 
     public function test_a_stamp_still_locked_this_season_is_left_out_of_the_facts_and_fails_the_check(): void
@@ -150,15 +156,24 @@ class RaceHeadlinesTest extends TestCase
         $this->fakeClaude([
             ['Led Astray in Monaco', 'Anchor took Led Astray in the race.'],
             ['Led Astray again in Monaco', 'Anchor took Led Astray in the race.'],
+            ['Monaco, Led Astray', 'Anchor took Led Astray in the race.'],
         ]);
 
         $headline = app(HeadlineWriter::class)->write($monaco, HeadlineKind::Outcome);
 
+        $stampProblem = 'Your text names a stamp that is not in the facts: Led Astray.';
         $this->assertSame(['Golden Lap'], array_column($headline->facts['stamps'], 'name'));
         $this->assertSame(HeadlineStatus::Rejected, $headline->status);
-        $this->assertContains('It names a stamp that is not in the facts: Led Astray.', $headline->problems);
+        $this->assertSame(3, $headline->attempts);
+        Http::assertSentCount(3);
+        $this->assertSame(['Led Astray in Monaco', 'Led Astray again in Monaco', 'Monaco, Led Astray'], array_column($headline->tries, 'headline'));
+        $this->assertCount(3, $headline->tries);
+        foreach ($headline->tries as $try) {
+            $this->assertContains($stampProblem, $try['problems']);
+        }
+        $this->assertContains($stampProblem, $headline->problems);
         Notification::assertNothingSent();
-        Log::shouldHaveReceived('warning')->withArgs(fn (string $message, array $context): bool => $message === 'Headline not published: it failed the check' && in_array('It names a stamp that is not in the facts: Led Astray.', $context['problems'], true));
+        Log::shouldHaveReceived('warning')->withArgs(fn (string $message, array $context): bool => $message === 'Headline not published: it failed the check' && in_array($stampProblem, $context['problems'], true));
         $this->get('/races/2026/monaco')->assertOk()->assertDontSee('data-race-story', false)->assertSee('2 stamps, 2 drivers.');
     }
 
@@ -170,17 +185,104 @@ class RaceHeadlinesTest extends TestCase
 
         $this->assertSame([], $check->problems('Shanghai, here we glue', 'GoldRush leads on 20 going in, with Anchor on 10.', $preview));
         $this->assertEqualsCanonicalizing([
-            'It uses a real driver name: Surnamesson.',
-            'It uses a name that is not in the facts: Melbourne.',
-            'It names a place that is not in the facts: Melbourne.',
-            'It names a stamp that is not in the facts: Golden Lap.',
-            'It uses a name that is not in the facts: Golden.',
-            'It uses a name that is not in the facts: Lap.',
-            'It uses a number that is not in the facts: 99.',
-            'It uses an exclamation mark.',
-            'The headline has 8 words, at most 6 allowed.',
+            'Your text uses a real driver name: Surnamesson. Use nicknames only.',
+            'Your text names a place that is not in the facts: Melbourne.',
+            'Your text names a stamp that is not in the facts: Golden Lap.',
+            'Your text uses a name that is not in the facts: Melbourne.',
+            'Your text uses a name that is not in the facts: Golden.',
+            'Your text uses a name that is not in the facts: Lap.',
+            'Your text uses a number that is not in the facts: 99.',
+            'Your text has an exclamation mark; use none.',
+            'Your headline has 51 characters; the maximum is 30.',
         ], $check->problems('Surnamesson brings tape and glue to Melbourne again', 'GoldRush wants Golden Lap again, for 99 reasons!', $preview));
-        $this->assertSame(['The intro has 3 sentences, at most 2 allowed.'], $check->problems('Shanghai, here we glue', 'GoldRush leads. Anchor follows. Glue sets.', $preview));
+        $this->assertSame(['Your intro has 3 sentences; the maximum is 2.'], $check->problems('Shanghai, here we glue', 'GoldRush leads. Anchor follows. Glue sets.', $preview));
+    }
+
+    public function test_the_headline_limit_counts_characters_including_spaces_and_accents(): void
+    {
+        $this->travelTo('2027-03-24 12:00:00');
+        $preview = app(HeadlineFacts::class)->preview($this->shanghai);
+        $check = app(HeadlineCheck::class);
+
+        $this->assertSame(30, mb_strlen('São-style glue for GoldRush ok'));
+        $this->assertSame([], $check->problems('Shanghai glue for GoldRush, ok', 'GoldRush leads on 20 going in.', $preview));
+        $this->assertSame(['Your headline has 31 characters; the maximum is 30.'], $check->problems('Shanghai glue for GoldRush, ok?', 'GoldRush leads on 20 going in.', $preview));
+    }
+
+    public function test_a_real_surname_only_counts_when_written_with_a_capital(): void
+    {
+        $this->travelTo('2027-03-16 12:00:00');
+        Driver::factory()->create(['given_name' => 'Hans', 'family_name' => 'Stuck']);
+        $outcome = app(HeadlineFacts::class)->outcome($this->melbourne);
+        $check = app(HeadlineCheck::class);
+
+        $this->assertSame([], $check->problems('Golden glue in Melbourne', 'GoldRush stuck the landing for Golden Lap.', $outcome));
+        $this->assertContains('Your text uses a real driver name: Stuck. Use nicknames only.', $check->problems('Golden glue in Melbourne', 'GoldRush and Stuck took Golden Lap.', $outcome));
+    }
+
+    public function test_no_team_name_ever_and_a_team_stamp_is_told_through_its_drivers(): void
+    {
+        $this->travelTo('2027-03-16 12:00:00');
+        $redBull = $this->team(2027, 'red_bull');
+        $redBull->team->update(['name' => 'Red Bull']);
+        $redBull->update(['name' => 'Red Bull']);
+        $this->team(2027, 'paperworks')->update(['name' => 'Paperworks F1 Team']);
+        $this->teamStamp(Achievement::factory()->create(['name' => 'Pit Party']), $this->melbourne, $redBull, [$this->goldRush, $this->anchor]);
+
+        $outcome = app(HeadlineFacts::class)->outcome($this->melbourne);
+        $pitParty = collect($outcome->facts['stamps'])->firstWhere('name', 'Pit Party');
+        $check = app(HeadlineCheck::class);
+
+        $this->assertSame([['team_stamp_for_drivers' => ['GoldRush', 'Anchor'], 'times' => 1]], $pitParty['earners']);
+        $this->assertStringNotContainsString('Red Bull', json_encode($outcome->facts));
+        $this->assertSame([], $check->problems('Pit Party in Melbourne', 'GoldRush and Anchor threw a Pit Party.', $outcome));
+        $this->assertContains("Your text names a team: Red Bull. Never name a team; tell a team stamp through its drivers' nicknames.", $check->problems('Red Bull party in Melbourne', 'GoldRush and Anchor threw a Pit Party.', $outcome));
+        $this->assertContains("Your text names a team: Paperworks. Never name a team; tell a team stamp through its drivers' nicknames.", $check->problems('Pit Party in Melbourne', 'GoldRush beat Paperworks to Pit Party.', $outcome));
+        $this->assertContains("Your text names a team: Racing Bulls. Never name a team; tell a team stamp through its drivers' nicknames.", $check->problems('Pit Party in Melbourne', 'GoldRush beat the Racing Bulls to Pit Party.', $outcome));
+        $this->assertSame([], $check->problems('Pit Party in Melbourne', 'GoldRush and Anchor were racing bulls at the Pit Party.', $outcome));
+    }
+
+    public function test_a_team_pun_name_may_be_used_instead(): void
+    {
+        $this->travelTo('2027-03-16 12:00:00');
+        $redBull = $this->team(2027, 'red_bull');
+        $redBull->team->update(['name' => 'Red Bull', 'pun_name' => 'Raging Bulls']);
+        $this->teamStamp(Achievement::factory()->create(['name' => 'Pit Party']), $this->melbourne, $redBull, [$this->goldRush]);
+
+        $outcome = app(HeadlineFacts::class)->outcome($this->melbourne);
+
+        $this->assertSame([['team_stamp_for_drivers' => ['GoldRush'], 'team_pun_name' => 'Raging Bulls', 'times' => 1]], collect($outcome->facts['stamps'])->firstWhere('name', 'Pit Party')['earners']);
+        $this->assertSame([], app(HeadlineCheck::class)->problems('Raging Bulls throw a party', 'The Raging Bulls earned Pit Party in Melbourne.', $outcome));
+    }
+
+    public function test_the_facts_say_who_led_after_last_round_and_whether_the_lead_changed_hands_without_counts(): void
+    {
+        $this->travelTo('2027-03-30 12:00:00');
+        $this->stampFor($this->goldenLap, $this->shanghai, SessionType::Race, $this->anchor);
+        $this->checked($this->shanghai);
+        $this->oofscores($this->shanghai, [$this->anchor->id => 35, $this->goldRush->id => 20]);
+        $facts = app(HeadlineFacts::class);
+
+        $first = $facts->outcome($this->melbourne)->facts;
+        $second = $facts->outcome($this->shanghai)->facts;
+
+        $this->assertNull($first['oofscore']['leader_after_last_round']);
+        $this->assertNull($first['oofscore']['lead_changed_hands_this_weekend']);
+        $this->assertSame('GoldRush', $second['oofscore']['leader_after_last_round']['nickname']);
+        $this->assertSame('Anchor', $second['oofscore']['leader']['nickname']);
+        $this->assertTrue($second['oofscore']['lead_changed_hands_this_weekend']);
+        $this->assertArrayNotHasKey('stamps_this_weekend', $second);
+        $this->assertArrayNotHasKey('drivers_with_stamps', $second);
+
+        $preview = $facts->preview($this->weekend(2027, 3, '2027-04-11', 'Japanese Grand Prix', 'Suzuka'))->facts['standings_going_in'];
+        $this->assertSame(['Anchor', 'GoldRush', true], [$preview['leader']['nickname'], $preview['leader_the_round_before']['nickname'], $preview['lead_changed_hands_last_round']]);
+    }
+
+    public function test_the_prompt_holds_the_house_rules(): void
+    {
+        foreach (['one story per race', 'Never name a team', 'team_pun_name', 'Always "he"', 'At most one number in the intro', 'Never give a count of stamps or drivers', 'lead_changed_hands_this_weekend', 'at most 30 characters'] as $rule) {
+            $this->assertStringContainsString($rule, HeadlineWriter::SYSTEM_PROMPT);
+        }
     }
 
     public function test_a_sensitive_weekend_is_skipped_without_asking_claude_and_the_facts_show(): void
@@ -321,14 +423,24 @@ class RaceHeadlinesTest extends TestCase
         $headline = RaceHeadline::factory()->for($this->melbourne)->create([
             'status' => HeadlineStatus::Rejected,
             'generated_headline' => 'Speedy McFakeface strikes gold',
-            'problems' => ['It uses a name that is not in the facts: McFakeface.'],
+            'problems' => ['Your text uses a name that is not in the facts: McFakeface.'],
+            'tries' => [
+                ['headline' => 'Speedy McFakeface strikes gold', 'intro' => 'GoldRush took Golden Lap.', 'problems' => ['Your text uses a name that is not in the facts: McFakeface.']],
+                ['headline' => 'Speedy McFakeface, gold again', 'intro' => 'GoldRush took Golden Lap.', 'problems' => ['Your headline has 31 characters; the maximum is 30.']],
+            ],
             'facts' => app(HeadlineFacts::class)->outcome($this->melbourne)->facts,
         ]);
+
+        Livewire::test(ListRaceHeadlines::class)
+            ->assertSee('Try 1: Your text uses a name that is not in the facts: McFakeface.')
+            ->assertSee('Try 2: Your headline has 31 characters; the maximum is 30.');
 
         Livewire::test(EditRaceHeadline::class, ['record' => $headline->getRouteKey()])
             ->assertSee('Facts given to Claude')
             ->assertSee('Golden Lap')
-            ->assertSee('It uses a name that is not in the facts: McFakeface.')
+            ->assertSee('Try 2:')
+            ->assertSee('Speedy McFakeface, gold again')
+            ->assertSee('Your headline has 31 characters; the maximum is 30.')
             ->fillForm(['edited_headline' => 'Gold for GoldRush', 'edited_intro' => 'GoldRush took Golden Lap.'])
             ->call('save')
             ->assertHasNoFormErrors();
@@ -368,6 +480,50 @@ class RaceHeadlinesTest extends TestCase
 
         Http::assertNothingSent();
         $this->assertSame(0, RaceHeadline::query()->count());
+    }
+
+    public function test_the_backfill_rewrite_replaces_generated_outcomes_and_keeps_hand_edits(): void
+    {
+        $this->travelTo('2027-03-16 12:00:00');
+        $monaco = $this->weekend(2026, 8, '2026-06-07', 'Monaco Grand Prix', 'Monaco');
+        $this->stampFor($this->goldenLap, $monaco, SessionType::Race, $this->goldRush);
+        $this->checked($monaco);
+        $spain = $this->weekend(2026, 9, '2026-06-21', 'Spanish Grand Prix', 'Spain');
+        $this->stampFor($this->goldenLap, $spain, SessionType::Race, $this->goldRush);
+        $this->checked($spain);
+        RaceHeadline::factory()->for($monaco)->create(['generated_headline' => 'Old Monaco headline']);
+        RaceHeadline::factory()->for($spain)->create(['generated_headline' => 'Old Spain headline', 'edited_headline' => 'My Spain headline', 'edited_at' => now()]);
+        $this->fakeClaude([['Golden Lap in Monaco', 'GoldRush took Golden Lap.']]);
+
+        $this->artisan('oof:headlines:backfill', ['--year' => [2026], '--rewrite' => true])
+            ->expectsOutputToContain('1 races to write (again) in 2026')
+            ->assertSuccessful();
+
+        Http::assertSentCount(1);
+        $this->assertSame('Golden Lap in Monaco', RaceHeadline::query()->where('round_id', $monaco->id)->sole()->headline());
+        $this->assertSame('Old Spain headline', RaceHeadline::query()->where('round_id', $spain->id)->sole()->generated_headline);
+    }
+
+    /**
+     * A final team award in the race, with the team's drivers entered for it.
+     *
+     * @param  list<Driver>  $drivers
+     */
+    private function teamStamp(Achievement $achievement, Round $round, SeasonTeam $team, array $drivers): void
+    {
+        $session = $this->sessionOf($round, SessionType::Race);
+
+        foreach ($drivers as $index => $driver) {
+            DriverEntry::query()->where('race_session_id', $session->id)->where('driver_id', $driver->id)->delete();
+            DriverEntry::factory()->for($session)->create(['driver_id' => $driver->id, 'season_team_id' => $team->id, 'car_number' => $index + 1]);
+        }
+
+        AchievementAward::factory()->for($achievement)->create([
+            'race_session_id' => $session->id,
+            'recipient_type' => RecipientType::Team,
+            'team_id' => $team->team_id,
+            'season_team_id' => $team->id,
+        ]);
     }
 
     /**

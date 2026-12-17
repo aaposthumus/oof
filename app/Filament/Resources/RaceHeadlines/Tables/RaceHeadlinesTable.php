@@ -36,6 +36,16 @@ class RaceHeadlinesTable
                     ->label('Headline')
                     ->state(fn (RaceHeadline $record): ?string => $record->headline())
                     ->wrap(),
+                TextColumn::make('attempts')
+                    ->label('Tries')
+                    ->numeric(),
+                TextColumn::make('rejections')
+                    ->label('Rejected tries')
+                    ->state(fn (RaceHeadline $record): array => $record->rejections())
+                    ->listWithLineBreaks()
+                    ->color('danger')
+                    ->wrap()
+                    ->placeholder('None'),
                 IconColumn::make('is_edited')
                     ->label('Edited')
                     ->state(fn (RaceHeadline $record): bool => $record->isEdited())

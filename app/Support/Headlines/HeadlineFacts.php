@@ -5,10 +5,12 @@ namespace App\Support\Headlines;
 use App\Achievements\Rules\Sensitivity;
 use App\Enums\AwardStatus;
 use App\Enums\HeadlineKind;
+use App\Enums\RecipientType;
 use App\Enums\SessionType;
 use App\Enums\WeekendGroup;
 use App\Enums\WeekendState;
 use App\Models\AchievementAward;
+use App\Models\DriverEntry;
 use App\Models\OofscoreStanding;
 use App\Models\RaceSession;
 use App\Models\Round;
@@ -24,6 +26,7 @@ use App\Support\Races\Weekend;
 use App\Support\Races\WeekendLeaderboard;
 use App\Support\StampBook\StampBook;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
 /**
@@ -33,9 +36,13 @@ use Illuminate\Support\Collection;
  *
  * Outcome: the weekend's stamps (name, tier, side, sessions, earners), which
  * of them are the season's first, the stamp of the weekend, the OOFscore
- * leader, top five and biggest gains. Preview: round, circuit, dates, the
- * standings going in and how many stamps are unlocked so far this season;
- * no stamp names at all, since none has been earned at that round yet.
+ * leader, last round's leader and whether the lead changed hands, the top
+ * five and biggest gains. No count of stamps or drivers. Preview: round,
+ * circuit, dates, the standings going in (with the leader the round before
+ * and whether the lead changed hands then) and how many stamps are
+ * unlocked so far this season; no stamp names at all, since none has been
+ * earned at that round yet. No real team name anywhere: a team stamp is
+ * given by its drivers' nicknames, and the team's pun name if it has one.
  */
 class HeadlineFacts
 {
@@ -102,14 +109,18 @@ class HeadlineFacts
         $tiles = $stamps->weekendTiles()
             ->reject(fn (StampTile $tile): bool => $tile->locked)
             ->map(function (StampTile $tile) use (&$names, &$allowed, $earlier): ?array {
-                $earners = $tile->earners()->reject(fn (array $row): bool => $row['earner']->hidden)->values();
+                $earners = $tile->earnings
+                    ->groupBy(fn (StampEarning $earning): string => $earning->earner->key)
+                    ->map(fn (Collection $earnings): ?array => $this->earnerFacts($earnings->first()->award, $earnings->count()))
+                    ->filter()
+                    ->values();
 
                 if ($earners->isEmpty()) {
                     return null;
                 }
 
                 $allowed[$tile->achievement->id] = $tile->achievement->name;
-                array_push($names, ...$earners->map(fn (array $row): string => $row['earner']->label)->all());
+                array_push($names, ...$earners->flatMap(fn (array $earner): array => self::namesOf($earner))->all());
 
                 return [
                     'name' => $tile->achievement->name,
@@ -117,7 +128,7 @@ class HeadlineFacts
                     'side' => $tile->achievement->shelf->value,
                     'sessions' => $tile->earnings->map(fn (StampEarning $earning): string => WeekendGroup::of($earning->award->raceSession->type)->value)->unique()->values()->all(),
                     'times_earned' => $earners->sum('times'),
-                    'earners' => $earners->map(fn (array $row): array => ['nickname' => $row['earner']->label, 'times' => $row['times']])->all(),
+                    'earners' => $earners->all(),
                     'first_time_this_season' => ! $earlier->has($tile->achievement->id),
                 ];
             })
@@ -125,27 +136,26 @@ class HeadlineFacts
             ->values();
 
         $sotw = $this->picker->pick($round, $seasonAwards);
-        $sotwEarner = $sotw === null ? null : Earner::of($sotw);
-        $stampOfTheWeekend = $sotw !== null && isset($allowed[$sotw->achievement_id]) && ! $sotwEarner->hidden
-            ? ['name' => $sotw->achievement->name, 'earner' => $sotwEarner->label]
-            : null;
+        $sotwEarner = $sotw !== null && isset($allowed[$sotw->achievement_id]) ? $this->earnerFacts($sotw, 1) : null;
+        $stampOfTheWeekend = $sotwEarner === null ? null : ['name' => $sotw->achievement->name, ...Arr::except($sotwEarner, 'times')];
 
         $standings = $this->standings($round, $round->season->year);
+        $lastRoundLeader = $this->standings($this->standingsRound($round, $round->round_number), $round->season->year)->first();
         $gains = $this->weekendLeaderboard->top($round, $stamps->awards)
             ->reject(fn (array $row): bool => $row['earner']->hidden)
             ->map(fn (array $row): array => ['nickname' => $row['earner']->label, 'gained' => $row['points']])
             ->values();
-        array_push($names, ...$standings->pluck('nickname')->all(), ...$gains->pluck('nickname')->all());
+        array_push($names, ...$standings->pluck('nickname')->all(), ...$gains->pluck('nickname')->all(), ...array_filter([$lastRoundLeader['nickname'] ?? null]));
 
         $facts = [
             'kind' => 'outcome: the race weekend is over',
             'round' => $this->roundFacts($round),
-            'stamps_this_weekend' => $tiles->sum('times_earned'),
-            'drivers_with_stamps' => $tiles->flatMap(fn (array $tile): array => array_column($tile['earners'], 'nickname'))->unique()->count(),
             'stamps' => $tiles->all(),
             'stamp_of_the_weekend' => $stampOfTheWeekend,
             'oofscore' => [
                 'leader' => $standings->first(),
+                'leader_after_last_round' => $lastRoundLeader,
+                'lead_changed_hands_this_weekend' => self::leadChanged($lastRoundLeader, $standings->first()),
                 'top_five' => $standings->all(),
                 'biggest_gains_this_weekend' => $gains->all(),
             ],
@@ -159,6 +169,7 @@ class HeadlineFacts
         $round->loadMissing(['season', 'circuit', 'raceSessions']);
         $goingIn = $this->standingsRound($round, $round->round_number);
         $standings = $this->standings($goingIn, $round->season->year);
+        $leaderTheRoundBefore = $goingIn === null ? null : $this->standings($this->standingsRound($round, $goingIn->round_number), $round->season->year)->first();
         $book = StampBook::for($round->season->year, $round->season, $this->locks, $this->stampView);
 
         $facts = [
@@ -167,12 +178,79 @@ class HeadlineFacts
             'standings_going_in' => [
                 'after_round' => $standings->isEmpty() ? null : $goingIn->round_number,
                 'leader' => $standings->first(),
+                'leader_the_round_before' => $leaderTheRoundBefore,
+                'lead_changed_hands_last_round' => self::leadChanged($leaderTheRoundBefore, $standings->first()),
                 'top_five' => $standings->all(),
             ],
             'stamps_unlocked_this_season' => ['unlocked' => $book->unlocked(), 'of' => $book->total()],
         ];
+        $names = [...$standings->pluck('nickname')->all(), ...array_filter([$leaderTheRoundBefore['nickname'] ?? null])];
 
-        return new HeadlineInput(HeadlineKind::Preview, $round, $facts, $this->unique($standings->pluck('nickname')->all()), [], $this->places($round));
+        return new HeadlineInput(HeadlineKind::Preview, $round, $facts, $this->unique($names), [], $this->places($round));
+    }
+
+    /**
+     * Who earned a stamp, as the facts give it: a driver by his nickname; a
+     * team stamp by the nicknames of the team's drivers in that session,
+     * plus the team's pun name when it has one (never a real team name);
+     * the Safety Car as such. None for an unrevealed driver, or a team
+     * stamp with no revealed driver.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function earnerFacts(AchievementAward $award, int $times): ?array
+    {
+        if ($award->recipient_type === RecipientType::Team) {
+            $year = $award->round->season->year;
+            $drivers = DriverEntry::query()
+                ->where('race_session_id', $award->race_session_id)
+                ->where('season_team_id', $award->season_team_id)
+                ->with('driver.nicknames')
+                ->orderBy('car_number')
+                ->get()
+                ->map(fn (DriverEntry $entry): Earner => Earner::driver($entry->driver, $entry->car_number, Earner::NEUTRAL_COLOUR, $award->occurred_on, $year))
+                ->reject(fn (Earner $earner): bool => $earner->hidden)
+                ->map(fn (Earner $earner): string => $earner->label)
+                ->values()
+                ->all();
+
+            if ($drivers === []) {
+                return null;
+            }
+
+            return array_filter([
+                'team_stamp_for_drivers' => $drivers,
+                'team_pun_name' => HeadlineMentions::teamPunNames()[$award->team_id] ?? null,
+                'times' => $times,
+            ], fn (mixed $value): bool => $value !== null);
+        }
+
+        $earner = Earner::of($award);
+
+        return $earner->hidden ? null : ['nickname' => $earner->label, 'times' => $times];
+    }
+
+    /**
+     * The names an earner's facts allow.
+     *
+     * @param  array<string, mixed>  $earner
+     * @return list<string>
+     */
+    private static function namesOf(array $earner): array
+    {
+        return array_values(array_filter([$earner['nickname'] ?? null, $earner['team_pun_name'] ?? null, ...($earner['team_stamp_for_drivers'] ?? [])]));
+    }
+
+    /**
+     * Whether the OOFscore lead went to someone else; null when there is no
+     * leader to compare with (the first round of the season).
+     *
+     * @param  array{nickname: string}|null  $before
+     * @param  array{nickname: string}|null  $after
+     */
+    private static function leadChanged(?array $before, ?array $after): ?bool
+    {
+        return $before === null || $after === null ? null : $before['nickname'] !== $after['nickname'];
     }
 
     /**

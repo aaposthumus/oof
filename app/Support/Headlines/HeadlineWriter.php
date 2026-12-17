@@ -20,15 +20,16 @@ use Throwable;
  * story drafts), from HeadlineFacts only.
  *
  * A sensitive weekend is skipped without asking Claude. The text must pass
- * HeadlineCheck; when it does not, Claude gets one more try with the
- * problems, and when that fails too nothing is published and the reasons
- * are logged and kept on the record. A published headline sends a short
+ * HeadlineCheck; when it does not, Claude tries again with the exact
+ * reasons, up to three tries in all, and when the last fails too nothing
+ * is published and the facts show. Every try, with its reasons, is logged
+ * and kept on the record. A published headline sends a short
  * mail. A hand edit is never touched: a new generation only replaces the
  * generated text, and the edit keeps winning.
  */
 class HeadlineWriter
 {
-    public const int ATTEMPTS = 2;
+    public const int ATTEMPTS = 3;
 
     /**
      * Models that take server-side refusal fallbacks (as in StoryDrafter).
@@ -38,22 +39,28 @@ class HeadlineWriter
     public const string SYSTEM_PROMPT = <<<'PROMPT'
         You write the headline and the intro at the top of a race page on OOF, a playful Formula 1 fan site. On OOF, drivers collect paper stamps for the glorious, odd and unlucky moments of a race weekend, and everything is made of paper, tape, glue and scissors. You get the facts of one race weekend as JSON from our own stamp engine: either the preview of a weekend still to come, or the outcome of one that is over.
 
-        Voice:
+        The story:
+        - Tell one story per race. For an outcome that is usually the stamp of the weekend and what happened to earn it, told with a wink.
         - Warm and cheeky. Laugh with the drivers, never at them: never mock or belittle anyone.
+        - Wordplay on the stamp name is welcome in the headline. Paper or stamp puns only when they are the actual joke; never tack one onto the end of a sentence.
+        - Naming the stamp is fine.
+        - Always "he" for a driver.
         - British spelling.
-        - Where it fits naturally, give a nod to the place or to the papercraft world (tape, glue, scissors, paper, stamps). Do not force it.
 
         Facts:
         - Use only what the JSON says. Do not add results, news, quotes, records, teams, people or background from anywhere else, even when you know them.
         - Drivers appear by their nickname only. Never use a real name, even when you recognise the driver.
+        - Never name a team, not even when you know which team it is. A team stamp is told through its drivers' nicknames (team_stamp_for_drivers). Only when the facts give a team_pun_name may you use that instead.
         - Name only stamps that are in the JSON. A preview has no stamps: name none.
         - Every number, name and place you write must appear in the JSON.
+        - Never imply a change or a continuation of the OOFscore lead ("takes the lead", "still leads", "stays top") that the facts do not give: say it only as lead_changed_hands_this_weekend (or lead_changed_hands_last_round) and leader_after_last_round (or leader_the_round_before) state it. When those are null, it is the first standings of the season: say neither.
         - "side" is the shelf of a stamp: glory stamps are honours, oof stamps are mishaps. The OOFscore counts oof stamps only.
         - first_time_this_season means nobody had earned that stamp yet this season.
 
         Form:
-        - headline: at most six words, sentence case, no exclamation mark, no full stop at the end.
+        - headline: short and punchy, at most 30 characters including spaces, sentence case, no exclamation mark, no full stop at the end.
         - intro: one or two sentences, at most 35 words in total, facts only, no exclamation marks.
+        - At most one number in the intro. Never give a count of stamps or drivers.
         - No hashtags, emoji, quotation marks or Markdown.
         PROMPT;
 
@@ -95,6 +102,7 @@ class HeadlineWriter
             $headline->fill([
                 'status' => $headline->isEdited() && $headline->status === HeadlineStatus::Published ? HeadlineStatus::Published : HeadlineStatus::Skipped,
                 'problems' => ['The engine flags this weekend as sensitive: no headline is generated, the facts show.'],
+                'tries' => null,
             ])->save();
 
             return $headline;
@@ -106,6 +114,7 @@ class HeadlineWriter
 
         $messages = [['role' => 'user', 'content' => "The facts of the race weekend:\n\n".json_encode($input->facts, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]];
         $problems = [];
+        $tries = [];
         $draft = null;
         $model = self::model();
 
@@ -122,19 +131,26 @@ class HeadlineWriter
                 }]
                 : $this->check->problems($draft['headline'], $draft['intro'], $input);
 
+            $tries[] = ['headline' => $draft['headline'] ?? null, 'intro' => $draft['intro'] ?? null, 'problems' => $problems];
+
+            if ($problems !== []) {
+                Log::info('Headline try rejected', [...$this->context($round, $kind), 'try' => $attempt, 'problems' => $problems, 'headline' => $draft['headline'] ?? null]);
+            }
+
             if ($problems === [] || ($message['stop_reason'] ?? null) === 'refusal') {
                 break;
             }
 
             $messages[] = ['role' => 'assistant', 'content' => $message['content'] ?? []];
-            $messages[] = ['role' => 'user', 'content' => "That text did not pass our check:\n- ".implode("\n- ", $problems)."\n\nWrite a new headline and intro that use only the facts and keep to the limits."];
+            $messages[] = ['role' => 'user', 'content' => "That text did not pass our check:\n- ".implode("\n- ", $problems)."\n\nWrite a new headline and intro that fix this, use only the facts and keep to the limits."];
         }
 
         $headline->fill([
             'generated_headline' => $draft === null ? $headline->generated_headline : mb_substr($draft['headline'], 0, 255),
             'generated_intro' => $draft['intro'] ?? $headline->generated_intro,
             'model' => $model,
-            'attempts' => min($attempt, self::ATTEMPTS),
+            'attempts' => count($tries),
+            'tries' => $tries,
             'generated_at' => now(),
         ]);
 
