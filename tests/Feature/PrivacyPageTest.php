@@ -13,7 +13,7 @@ class PrivacyPageTest extends TestCase
         config([
             'oof.privacy.owner_name' => '',
             'oof.privacy.updated_at' => '2026-12-14',
-            'oof.analytics.enabled' => false,
+            'oof.analytics.measurement_id' => '',
         ]);
     }
 
@@ -64,7 +64,7 @@ class PrivacyPageTest extends TestCase
 
     public function test_with_analytics_the_page_covers_google_analytics(): void
     {
-        config(['oof.analytics.enabled' => true]);
+        config(['oof.analytics.measurement_id' => 'G-TEST12345']);
 
         $response = $this->get(route('privacy'));
 
@@ -78,7 +78,7 @@ class PrivacyPageTest extends TestCase
         $response->assertSeeInOrder(['14 days', 'Google Analytics', '14 months', 'Contact messages']);
         $response->assertSee('Necessary cookies are always on. Analytics cookies are off until you switch them on, and you can change your choice at any time.');
         $response->assertDontSee('There are no analytics or advertising cookies.');
-        $response->assertSee('<a href="#" class="privacy-button">Open cookie settings</a>', false);
+        $response->assertSee('<a href="#cookies-and-your-choices" class="privacy-button" data-cookie-settings>Open cookie settings</a>', false);
     }
 
     public function test_who_we_are_without_an_owner_name(): void

@@ -58,13 +58,15 @@ return [
     | Analytics
     |--------------------------------------------------------------------------
     |
-    | Whether the site uses Google Analytics. For now this only changes what
-    | the privacy page says; loading Analytics comes later.
+    | The Google Analytics 4 measurement id ("G-…"). Empty, or not a valid
+    | id, means no analytics at all: no cookie banner, no consent script,
+    | no Google tag, and the privacy page leaves Google Analytics out.
+    | With an id, the tag only loads after the visitor accepts analytics.
     |
     */
 
     'analytics' => [
-        'enabled' => (bool) env('OOF_ANALYTICS_ENABLED', false),
+        'measurement_id' => (string) env('GA_MEASUREMENT_ID', ''),
     ],
 
     /*

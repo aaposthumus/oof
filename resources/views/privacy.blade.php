@@ -99,7 +99,7 @@
                                 <p class="privacy-section__text">Necessary cookies are always on. Analytics cookies are off until you switch them on, and you can change your choice at any time. You can ask us to see, correct or delete anything you sent through the contact form.</p>
 
                                 <div>
-                                    <a href="#" class="privacy-button">Open cookie settings</a>
+                                    <a href="#cookies-and-your-choices" class="privacy-button" data-cookie-settings>Open cookie settings</a>
                                 </div>
                             @else
                                 <p class="privacy-section__text">We only use the cookies the site needs to work, such as keeping the contact form secure. There are no analytics or advertising cookies. You can ask us to see, correct or delete anything you sent through the contact form.</p>

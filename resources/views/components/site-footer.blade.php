@@ -34,7 +34,7 @@
             <ul class="site-footer__legal-menu">
                 @foreach ($legalLinks() as $link)
                     <li>
-                        <a href="{{ $link['url'] }}" class="site-footer__legal-link">{{ $link['label'] }}</a>
+                        <a href="{{ $link['url'] }}" class="site-footer__legal-link"{!! $link['cookieSettings'] ? ' data-cookie-settings' : '' !!}>{{ $link['label'] }}</a>
                     </li>
                 @endforeach
             </ul>

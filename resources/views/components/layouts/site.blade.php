@@ -22,5 +22,7 @@
         </main>
 
         <x-site-footer />
+
+        <x-cookie-consent-banner />
     </body>
 </html>

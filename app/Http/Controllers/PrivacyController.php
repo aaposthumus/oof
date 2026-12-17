@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\CookieConsent;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Route;
 
 /**
  * The privacy page. Its text lives in the view; the site owner, the
- * last-updated date and whether Analytics is in use come from
- * config/oof.php.
+ * last-updated date and whether Analytics is in use (a measurement
+ * id, see CookieConsent) come from config/oof.php.
  */
 class PrivacyController extends Controller
 {
@@ -31,7 +32,7 @@ class PrivacyController extends Controller
             'sections' => self::SECTIONS,
             'ownerName' => trim((string) config('oof.privacy.owner_name')),
             'updatedAt' => CarbonImmutable::parse(config('oof.privacy.updated_at'))->locale('en')->translatedFormat('j F Y'),
-            'analyticsEnabled' => (bool) config('oof.analytics.enabled'),
+            'analyticsEnabled' => CookieConsent::analyticsEnabled(),
             'contactUrl' => Route::has('contact') ? route('contact') : '#',
         ]);
     }

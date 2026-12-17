@@ -68,7 +68,7 @@ class SiteFooterTest extends TestCase
 
         $this->assertStringContainsString('href="'.url('/privacy').'" class="site-footer__legal-link">Privacy', $html);
         $this->assertStringContainsString('href="'.url('/contact').'" class="site-footer__legal-link">Contact', $html);
-        $this->assertStringContainsString('href="#" class="site-footer__legal-link">Cookie settings', $html);
+        $this->assertStringContainsString('href="'.url('/privacy').'#cookies-and-your-choices" class="site-footer__legal-link">Cookie settings', $html);
     }
 
     public function test_social_buttons_carry_their_platform_colour(): void
