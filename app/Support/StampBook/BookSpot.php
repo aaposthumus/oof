@@ -8,6 +8,7 @@ use App\Enums\RecipientType;
 use App\Models\Achievement;
 use App\Models\AchievementAward;
 use App\Support\Races\Earner;
+use App\Support\Races\SeasonAwardDetail;
 use App\Support\Races\TrackTime;
 use Illuminate\Support\Collection;
 
@@ -67,7 +68,7 @@ class BookSpot
         return $this->earnings ??= $this->awards->map(fn (AchievementAward $award): array => [
             'award' => $award,
             'earner' => Earner::of($award),
-            'place' => $award->round === null ? 'Season award' : TrackTime::place($award->round),
+            'place' => $award->round === null ? SeasonAwardDetail::for($award) : TrackTime::place($award->round),
         ])->values();
     }
 

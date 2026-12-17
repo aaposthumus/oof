@@ -3,9 +3,13 @@
 namespace Tests\Feature\Cast;
 
 use App\Enums\AchievementShelf;
+use App\Enums\AchievementSide;
 use App\Enums\AchievementTier;
+use App\Enums\AwardScope;
+use App\Enums\AwardStatus;
 use App\Enums\SessionType;
 use App\Models\Achievement;
+use App\Models\AchievementAward;
 use App\Models\Driver;
 use App\Models\Round;
 use App\Support\Cast\TrophyCabinet;
@@ -111,6 +115,30 @@ class DriverPageTest extends TestCase
         $this->assertStringContainsString('Earned by Outlawson · 2×', $content);
         $this->assertStringContainsString('Melbourne · Qualifying · 6 March', $content);
         $this->assertStringContainsString('Melbourne · Race · 7 March', $content);
+    }
+
+    public function test_a_season_award_tells_what_each_one_was_for_with_a_visitor_text(): void
+    {
+        $mostCollected = Achievement::factory()->create([
+            'key' => 'most_collected', 'name' => 'Most Collected', 'shelf' => AchievementShelf::Oofies, 'side' => AchievementSide::Oof,
+            'scope' => AwardScope::Season, 'tier' => null, 'description' => 'Most final awards of one OOF achievement in the season (at least 2; a tie is shared).',
+        ]);
+
+        foreach (['Usual Suspect ×5', 'Fine Dining ×3'] as $detail) {
+            AchievementAward::factory()->create([
+                'achievement_id' => $mostCollected->id, 'scope' => AwardScope::Season, 'season_id' => $this->rounds[0]->season_id,
+                'context_key' => "season:{$this->rounds[0]->season_id}", 'race_session_id' => null, 'driver_id' => $this->driver->id,
+                'detail' => $detail, 'status' => AwardStatus::Final,
+            ]);
+        }
+
+        $this->get('/cast/outlawson')
+            ->assertOk()
+            ->assertSee('Earned by Outlawson · 2×', false)
+            ->assertSeeInOrder(['2027 · Usual Suspect ×5', '2027 · Fine Dining ×3'], false)
+            ->assertSee('Collected one OOF stamp more often than anyone else in the season.', false)
+            ->assertDontSee('Season award')
+            ->assertDontSee('a tie is shared');
     }
 
     public function test_see_whats_missing_links_to_the_stamp_book_for_this_driver(): void

@@ -45,7 +45,7 @@ class DriverSeason
             ->publishable()
             ->where('season_id', $season->id)
             ->where('driver_id', $driver->id)
-            ->with(['achievement', 'round', 'raceSession'])
+            ->with(['achievement', 'round', 'raceSession', 'season'])
             ->orderBy('occurred_on')
             ->orderBy('id')
             ->get();

@@ -290,4 +290,43 @@ return [
 
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Visitor texts
+    |--------------------------------------------------------------------------
+    |
+    | "How it's earned" on the public pages, for stamps whose catalogue
+    | description is the engine's rule (the Oofies and the Safety Car's
+    | Frequent Flyer). The catalogue keeps the exact rule for the CMS; these
+    | live here so the catalogue version, and with it every decision, does
+    | not change with a wording.
+    |
+    */
+
+    'descriptions' => [
+        // Oofies, glory side
+        'creature_of_habit' => 'Most Grand Prix wins of the season.',
+        'morning_person' => 'Most pole positions of the season.',
+        'room_with_a_view' => 'Most Grand Prix podiums of the season.',
+        'follow_the_leader' => 'Most laps in the lead over the season\'s Grands Prix.',
+        'stampede' => 'Most places gained from the grid to the flag over the season\'s Grands Prix.',
+        'perfect_attendance' => 'Scored points in every Grand Prix of the season.',
+        'like_a_metronome' => 'Saw the chequered flag in every Grand Prix of the season.',
+        'fastest_food' => 'The team that wins the season\'s official Fastest Pit Stop Award.',
+
+        // Oofies, OOF side
+        'oofscore_champion' => 'Top of the OOFscore at the end of the season.',
+        'most_collected' => 'Collected one OOF stamp more often than anyone else in the season.',
+        'rarest_award' => 'Holds the OOF stamp earned least often in the season.',
+        'homebody' => 'Most Grand Prix retirements of the season.',
+        'usual_suspect' => 'Most penalties of the season.',
+        'backpedal' => 'Most places lost from the grid to the flag over the season\'s Grands Prix.',
+        'slow_food' => 'The team with the season\'s slowest pit stop.',
+        'best_in_show' => 'Lapped in more Grands Prix than anyone else in the season.',
+        'always_the_bridesmaid' => 'Best-placed driver in the championship without a Grand Prix podium.',
+
+        // Safety Car
+        'frequent_flyer' => 'The season\'s tally of Safety Car deployments.',
+    ],
+
 ];

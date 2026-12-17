@@ -89,7 +89,7 @@ class StampBook
             ->publishable()
             ->where('season_id', $season->id ?? 0)
             ->whereIn('shelf', self::SECTIONS)
-            ->with(['achievement', 'round.season', 'round.circuit', 'driver.nicknames', 'driverEntry', 'seasonTeam', 'team'])
+            ->with(['achievement', 'season', 'round.season', 'round.circuit', 'driver.nicknames', 'driverEntry', 'seasonTeam', 'team'])
             ->orderBy('occurred_on')
             ->orderBy('id');
     }

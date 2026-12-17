@@ -10,8 +10,9 @@ use App\Models\AchievementAward;
 
 /**
  * A stamp as the public pages hand it to <x-stamp>: name, tier, shelf, art
- * (served only for unlocked stamps), description; or a lock (no name, no
- * art, no description).
+ * (served only for unlocked stamps), description (the visitor text of
+ * stamps.descriptions where the catalogue's is a rule, else the
+ * catalogue's); or a lock (no name, no art, no description).
  */
 class StampView
 {
@@ -44,7 +45,7 @@ class StampView
             'locked' => $locked,
             'image' => $hasArt ? $url(480) : null,
             'srcset' => $hasArt ? $url(240).' 240w, '.$url(480).' 480w, '.$url(800).' 800w' : null,
-            'description' => $locked ? null : $achievement->description,
+            'description' => $locked ? null : (config("stamps.descriptions.{$achievement->key}") ?? $achievement->description),
         ];
     }
 }

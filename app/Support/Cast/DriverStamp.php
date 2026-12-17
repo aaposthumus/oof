@@ -4,6 +4,7 @@ namespace App\Support\Cast;
 
 use App\Models\Achievement;
 use App\Models\AchievementAward;
+use App\Support\Races\SeasonAwardDetail;
 use App\Support\Races\StampEarning;
 use App\Support\Races\TrackTime;
 use Illuminate\Support\Collection;
@@ -44,20 +45,23 @@ class DriverStamp
 
     /**
      * When and where each one was earned, oldest first: "Monaco · Race ·
-     * 25 May", with the lap or corner when known.
+     * 25 May", with the lap or corner when known; a season award says what
+     * it was for, "2025 · Usual Suspect ×5".
      *
      * @return Collection<int, array{when: string, where: string|null}>
      */
     public function earnings(): Collection
     {
         return $this->awards->map(function (AchievementAward $award): array {
-            $parts = $award->round === null
-                ? ['Season award']
-                : array_filter([
-                    TrackTime::place($award->round),
-                    $award->raceSession?->type->label(),
-                    $award->occurred_on?->format('j F'),
-                ]);
+            if ($award->round === null) {
+                return ['when' => SeasonAwardDetail::for($award), 'where' => null];
+            }
+
+            $parts = array_filter([
+                TrackTime::place($award->round),
+                $award->raceSession?->type->label(),
+                $award->occurred_on?->format('j F'),
+            ]);
 
             return ['when' => implode(' · ', $parts), 'where' => StampEarning::where($award->evidence ?? [])];
         })->values();
