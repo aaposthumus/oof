@@ -209,6 +209,8 @@ class HeadlineWriter
             throw new HeadlineWritingFailed('Claude returned an error: '.($response->json('error.message') ?? "HTTP {$response->status()}"));
         }
 
+        Log::info('Headline request', ['model' => $response->json('model'), 'stop_reason' => $response->json('stop_reason'), 'usage' => $response->json('usage')]);
+
         return $response->json();
     }
 
