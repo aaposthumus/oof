@@ -316,7 +316,7 @@ return [
 
         // Oofies, OOF side
         'oofscore_champion' => 'Top of the OOFscore at the end of the season.',
-        'most_collected' => 'Collected one OOF stamp more often than anyone else in the season.',
+        'most_collected' => 'Collected a stamp more often than any other driver in the season. Awarded once for every stamp he tops.',
         'rarest_award' => 'Earned the season\'s rarest OOF stamp.',
         'homebody' => 'Most Grand Prix retirements of the season.',
         'usual_suspect' => 'Most penalties of the season.',

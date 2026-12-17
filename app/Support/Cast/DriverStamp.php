@@ -46,13 +46,18 @@ class DriverStamp
     /**
      * When and where each one was earned, oldest first: "Monaco · Race ·
      * 25 May", with the lap or corner when known; a season award says what
-     * it was for, "2025 · Usual Suspect ×5".
+     * it was for, "2025 · Usual Suspect ×5", newest season first and the
+     * highest count first within a season.
      *
      * @return Collection<int, array{when: string, where: string|null}>
      */
     public function earnings(): Collection
     {
-        return $this->awards->map(function (AchievementAward $award): array {
+        $awards = $this->awards->every(fn (AchievementAward $award): bool => $award->round === null)
+            ? SeasonAwardDetail::sort($this->awards)
+            : $this->awards;
+
+        return $awards->map(function (AchievementAward $award): array {
             if ($award->round === null) {
                 return ['when' => SeasonAwardDetail::for($award), 'where' => null];
             }

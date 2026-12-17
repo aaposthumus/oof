@@ -119,13 +119,13 @@ class DriverPageTest extends TestCase
 
     public function test_a_season_award_tells_what_each_one_was_for_with_a_visitor_text(): void
     {
-        $this->oofie('most_collected', 'Most Collected', AchievementSide::Oof, ['Usual Suspect ×5', 'Fine Dining ×3']);
+        $this->oofie('most_collected', 'Most Collected', AchievementSide::Oof, ['Fine Dining ×3', 'Usual Suspect ×5']);
 
         $this->get('/cast/outlawson')
             ->assertOk()
             ->assertSee('Earned by Outlawson · 2×', false)
             ->assertSeeInOrder(['2027 · Usual Suspect ×5', '2027 · Fine Dining ×3'], false)
-            ->assertSee('Collected one OOF stamp more often than anyone else in the season.', false)
+            ->assertSee('Collected a stamp more often than any other driver in the season. Awarded once for every stamp he tops.', false)
             ->assertSee('stamp-badge--shelf-oofies">Oofie<', false)
             ->assertDontSee('Season award')
             ->assertDontSee('a tie is shared');

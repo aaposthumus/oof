@@ -49,4 +49,28 @@ class SeasonAwardDetailTest extends TestCase
 
         $this->assertSame($expected, SeasonAwardDetail::for($award));
     }
+
+    public function test_season_awards_sort_newest_season_first_then_highest_count_then_name(): void
+    {
+        $award = function (int $year, string $detail): AchievementAward {
+            $award = new AchievementAward(['detail' => $detail]);
+            $award->setRelation('achievement', new Achievement(['key' => 'most_collected']));
+            $award->setRelation('season', new Season(['year' => $year]));
+
+            return $award;
+        };
+
+        $sorted = SeasonAwardDetail::sort(collect([
+            $award(2025, 'Fine Dining ×4'),
+            $award(2025, 'Table for One ×4'),
+            $award(2026, 'Good Boy ×3'),
+            $award(2025, 'Economy Class ×9'),
+            $award(2025, 'Bumper Cars ×4'),
+        ]));
+
+        $this->assertSame(
+            ['2026 · Good Boy ×3', '2025 · Economy Class ×9', '2025 · Bumper Cars ×4', '2025 · Fine Dining ×4', '2025 · Table for One ×4'],
+            $sorted->map(fn (AchievementAward $award): string => SeasonAwardDetail::for($award))->all(),
+        );
+    }
 }

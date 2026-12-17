@@ -3,6 +3,7 @@
 namespace App\Support\Races;
 
 use App\Models\AchievementAward;
+use Illuminate\Support\Collection;
 
 /**
  * What a season award (an Oofie, or the Safety Car's Frequent Flyer) was
@@ -18,6 +19,45 @@ class SeasonAwardDetail
         $year = $award->season?->year;
 
         return implode(' · ', array_filter([$year === null ? null : (string) $year, $text === '' ? null : $text]));
+    }
+
+    /**
+     * Order for a stamp's earnings when they are season awards: newest
+     * season first, then within a season the highest count first ("Economy
+     * Class ×9" above "Fine Dining ×4"), then by the detail's name.
+     *
+     * @param  Collection<int, AchievementAward>  $awards
+     * @return Collection<int, AchievementAward>
+     */
+    public static function sort(Collection $awards): Collection
+    {
+        return $awards->sortBy([
+            fn (AchievementAward $a, AchievementAward $b): int => ($b->season?->year ?? 0) <=> ($a->season?->year ?? 0),
+            fn (AchievementAward $a, AchievementAward $b): int => (self::count($b) ?? 0) <=> (self::count($a) ?? 0),
+            fn (AchievementAward $a, AchievementAward $b): int => strcasecmp(self::name($a), self::name($b)),
+        ])->values();
+    }
+
+    /**
+     * The count the award is for: "Fine Dining ×4" is 4, "10 wins" is 10.
+     */
+    private static function count(AchievementAward $award): ?int
+    {
+        $detail = (string) $award->detail;
+
+        return match (true) {
+            preg_match('/×(\d+)$/', $detail, $match) === 1 => (int) $match[1],
+            preg_match('/^\+?(\d+)\b/', $detail, $match) === 1 => (int) $match[1],
+            default => null,
+        };
+    }
+
+    /**
+     * The detail without its count: "Fine Dining ×4" is "Fine Dining".
+     */
+    private static function name(AchievementAward $award): string
+    {
+        return trim((string) preg_replace('/\s*×\d+$/', '', (string) $award->detail));
     }
 
     private static function text(AchievementAward $award): string
