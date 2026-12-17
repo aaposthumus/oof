@@ -74,16 +74,7 @@
                     @endif
                 </div>
 
-                <figure class="race-photo">
-                    <span class="race-photo__backing" aria-hidden="true"></span>
-                    <span class="race-photo__paper">
-                        <span class="race-photo__picture">
-                            <x-art :image="$backdrop" :width="800" sizes="(width >= 80rem) 640px, 90vw" eager class="race-photo__image" />
-                        </span>
-                        <figcaption class="race-photo__caption">{{ $place }} · Round {{ $round->round_number }}</figcaption>
-                    </span>
-                    <x-tape size="large" />
-                </figure>
+                <x-race-photo :round="$round" :backdrop="$backdrop" />
             </div>
         </section>
 
@@ -129,34 +120,7 @@
         {{-- Stamp of the weekend --}}
         @if ($stampOfTheWeekend)
             <section class="race-sotw" aria-labelledby="race-sotw-title">
-                <div class="sotw-card">
-                    <span id="race-sotw-title" class="sotw-card__flag">Stamp of the weekend</span>
-                    <button type="button" class="sotw-card__stamp" data-stamp-open="stamp-sotw" aria-label="{{ $stampOfTheWeekend['stamp']['locked'] ? 'Locked stamp' : $stampOfTheWeekend['stamp']['name'] }}">
-                        <x-stamp :stamp="$stampOfTheWeekend['stamp']" size="lg" />
-                    </button>
-                    <div class="sotw-card__text">
-                        @if ($stampOfTheWeekend['stamp']['locked'])
-                            <p class="sotw-card__name sotw-card__name--locked">Locked until it's earned this season</p>
-                        @else
-                            <p class="sotw-card__name">{{ $stampOfTheWeekend['stamp']['name'] }}</p>
-                            <div class="stamp-badges">
-                                @if ($stampOfTheWeekend['stamp']['tier'])
-                                    <span class="stamp-badge stamp-badge--{{ $stampOfTheWeekend['stamp']['tier'] }}">{{ ucfirst($stampOfTheWeekend['stamp']['tier']) }}</span>
-                                @endif
-                                <span class="stamp-badge stamp-badge--shelf-{{ $stampOfTheWeekend['stamp']['shelf'] }}">{{ \App\Enums\AchievementShelf::tryFrom($stampOfTheWeekend['stamp']['shelf'])?->badgeLabel() }}</span>
-                            </div>
-                        @endif
-                        <div class="sotw-card__earner">
-                            <x-headshot :earner="$stampOfTheWeekend['earner']" size="lg" number />
-                            @if ($stampOfTheWeekend['earner']->url)
-                                <a href="{{ $stampOfTheWeekend['earner']->url }}" class="sotw-card__earner-link"><x-nickname-label size="lg">{{ $stampOfTheWeekend['earner']->label }}</x-nickname-label></a>
-                            @else
-                                <x-nickname-label size="lg">{{ $stampOfTheWeekend['earner']->label }}</x-nickname-label>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-                <x-stamp-overlay.entry id="stamp-sotw" :stamp="$stampOfTheWeekend['stamp']" :earnings="$stampOfTheWeekend['earnings']" />
+                <x-stamp-of-the-weekend :pick="$stampOfTheWeekend" />
             </section>
         @endif
 

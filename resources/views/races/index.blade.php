@@ -87,18 +87,7 @@
                                 <x-local-time :at="$weekend->lightsOutAt()" :round="$round" />
                             </p>
                         </div>
-                        <div class="lights-out" data-lights-out="{{ $weekend->lightsOutAt()->toIso8601ZuluString() }}">
-                            <span class="lights-out__title" data-lights-out-title>Lights out in</span>
-                            @php($left = max(0, now()->diffInSeconds($weekend->lightsOutAt(), false)))
-                            <div class="lights-out__tiles" data-lights-out-tiles>
-                                @foreach (['days' => intdiv((int) $left, 86400), 'hours' => intdiv((int) $left % 86400, 3600), 'min' => intdiv((int) $left % 3600, 60), 'sec' => (int) $left % 60] as $unit => $value)
-                                    <div class="lights-out__tile">
-                                        <span class="lights-out__value" data-lights-out-{{ $unit }}>{{ str_pad((string) $value, 2, '0', STR_PAD_LEFT) }}</span>
-                                        <span class="lights-out__unit">{{ $unit }}</span>
-                                    </div>
-                                @endforeach
-                            </div>
-                        </div>
+                        <x-lights-out :weekend="$weekend" />
                     </div>
                 @endif
             </section>

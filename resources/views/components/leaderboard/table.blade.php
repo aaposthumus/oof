@@ -1,12 +1,12 @@
 {{--
     Leaderboard rows: OOFscore position (gold for first, "–" without one),
     move since the previous round, headshot, nickname and number, stamps,
-    glorious, oofs and OOFscore. The sorted column is highlighted. Desktop
+    glorious, oofs and OOFscore (compact: stamps and OOFscore only). The sorted column is highlighted. Desktop
     shows the counts as columns under a header; mobile as a line under the
     name. Each row links to the driver's page for the season; a driver not
     yet revealed shows as a silhouette and "???", without a link.
 --}}
-@props(['rows', 'sort' => \App\Enums\LeaderboardSort::OofScore])
+@props(['rows', 'sort' => \App\Enums\LeaderboardSort::OofScore, 'compact' => false])
 
 @php
     use App\Enums\LeaderboardSort;
@@ -17,9 +17,13 @@
         [LeaderboardSort::Glorious, 'glorious', fn (LeaderboardRow $row): int => $row->glorious],
         [LeaderboardSort::Oofs, 'oofs', fn (LeaderboardRow $row): int => $row->oofs],
     ];
+
+    if ($compact) {
+        $counts = array_slice($counts, 0, 1);
+    }
 @endphp
 
-<div {{ $attributes->class(['leaderboard-table']) }}>
+<div {{ $attributes->class(['leaderboard-table', 'leaderboard-table--compact' => $compact]) }}>
     <div class="leaderboard-table__head" aria-hidden="true">
         <span class="leaderboard-table__pos">Pos</span>
         <span class="leaderboard-table__driver">Driver</span>

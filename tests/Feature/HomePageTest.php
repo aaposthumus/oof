@@ -15,7 +15,7 @@ class HomePageTest extends TestCase
 
             $response->assertOk();
             $response->assertSee("Something's being glued together.", false);
-            $response->assertDontSee('data-home-placeholder', false);
+            $response->assertDontSee('data-home', false);
         }
     }
 
@@ -26,7 +26,7 @@ class HomePageTest extends TestCase
         $response = $this->get('/home');
 
         $response->assertOk();
-        $response->assertSee('data-home-placeholder', false);
+        $response->assertSee('data-home', false);
         $response->assertSee('data-site-header', false);
         $response->assertSee('<a href="'.url('/home').'" class="site-header__home">', false);
     }
@@ -46,7 +46,7 @@ class HomePageTest extends TestCase
             $response = $this->get('/');
 
             $response->assertOk();
-            $response->assertSee('data-home-placeholder', false);
+            $response->assertSee('data-home', false);
             $response->assertSee('<a href="'.url('/').'" class="site-header__home">', false);
             $response->assertDontSee('The box opens in');
 

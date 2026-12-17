@@ -82,10 +82,28 @@ class RoundStamps
      */
     public function tiles(WeekendGroup $group): Collection
     {
+        return $this->tilesOf($this->awards->filter(fn (AchievementAward $award): bool => WeekendGroup::of($award->raceSession->type) === $group));
+    }
+
+    /**
+     * One tile per stamp type earned anywhere in the weekend, in the same order.
+     *
+     * @return Collection<int, StampTile>
+     */
+    public function weekendTiles(): Collection
+    {
+        return $this->tilesOf($this->awards);
+    }
+
+    /**
+     * @param  Collection<int, AchievementAward>  $awards
+     * @return Collection<int, StampTile>
+     */
+    private function tilesOf(Collection $awards): Collection
+    {
         $tierRank = fn (StampTile $tile): int => StampOfTheWeekend::tierRank($tile->tier());
 
-        return $this->awards
-            ->filter(fn (AchievementAward $award): bool => WeekendGroup::of($award->raceSession->type) === $group)
+        return $awards
             ->groupBy('achievement_id')
             ->map(fn (Collection $awards): StampTile => new StampTile(
                 $awards->first()->achievement,

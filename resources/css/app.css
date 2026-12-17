@@ -8408,3 +8408,572 @@
         }
     }
 }
+
+/*
+ * Home (/home before launch, "/" once live): the top (the outcome of the
+ * last race with the stamp of the weekend, or the preview of the next
+ * round with the countdown), the new stamps of the weekend on a trail of
+ * footprints, the leaderboard's top 5 on a darker band, and the Stamp Book
+ * progress line. The polaroid, countdown, stamp of the weekend and
+ * leaderboard rows are the race pages' and the Leaderboard's components.
+ */
+@layer components {
+    .home-page {
+        background: #f6f1e6;
+    }
+
+    .home {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        color: var(--oof-charcoal);
+    }
+
+    .home-top {
+        position: relative;
+        display: grid;
+        gap: 28px;
+        padding: 32px 20px 40px;
+    }
+
+    .home-top .race-footprints {
+        top: 10px;
+    }
+
+    .home-top__text {
+        display: grid;
+        gap: 14px;
+        align-content: start;
+    }
+
+    .home-top__title {
+        font-size: 48px;
+    }
+
+    .home-top__title a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .home-top__title a:hover {
+        color: var(--oof-red);
+    }
+
+    .home-top__photo {
+        margin: 4px 4px 0;
+    }
+
+    .home-top__card .sotw-card,
+    .home-countdown {
+        padding: 20px;
+        background: var(--oof-paper);
+        border-radius: 8px;
+        box-shadow: 0 2px 0 rgba(42, 39, 36, 0.1), 0 4px 10px rgba(42, 39, 36, 0.07);
+    }
+
+    .sotw-card--home {
+        grid-template-columns: 140px minmax(0, 1fr);
+        justify-items: start;
+        gap: 16px;
+        align-items: center;
+        margin: 0;
+    }
+
+    .home-top__card .sotw-card--home {
+        padding-top: 52px;
+    }
+
+    .sotw-card--home .sotw-card__flag {
+        top: 20px;
+        left: 20px;
+        padding: 0;
+        font-size: 11px;
+        color: var(--oof-red);
+        background: none;
+    }
+
+    .sotw-card--home .sotw-card__stamp .stamp {
+        --stamp-width: 140px;
+    }
+
+    .sotw-card--home .sotw-card__text {
+        justify-items: start;
+        gap: 10px;
+        text-align: left;
+    }
+
+    .sotw-card--home .sotw-card__name {
+        font-size: 24px;
+    }
+
+    /* Mobile: the earner gets a row of its own under the stamp and its name. */
+    .sotw-card--home .sotw-card__text {
+        display: contents;
+    }
+
+    .sotw-card--home .sotw-card__stamp {
+        grid-row: span 2;
+    }
+
+    .sotw-card--home .sotw-card__name {
+        grid-column: 2;
+        align-self: end;
+    }
+
+    .sotw-card--home .stamp-badges {
+        grid-column: 2;
+        align-self: start;
+    }
+
+    .sotw-card--home .sotw-card__earner {
+        grid-column: 1 / -1;
+        gap: 12px;
+        margin-top: 4px;
+    }
+
+    .sotw-card--home .sotw-card__earner .headshot {
+        --headshot-size: 56px;
+    }
+
+    .sotw-card--home .sotw-card__earner .headshot__number {
+        --roundel-size: 24px;
+        --roundel-font: 10px;
+
+        bottom: -9px;
+    }
+
+    .home-countdown .lights-out {
+        gap: 14px;
+    }
+
+    .lights-out__head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 4px 16px;
+    }
+
+    .lights-out__when {
+        font-family: var(--oof-shantell);
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--oof-soft);
+    }
+
+    /* Section heads: eyebrow and title, with a link on the right on desktop */
+    .home-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+    }
+
+    .home-head__eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .home-head__link {
+        display: none;
+    }
+
+    /* New stamps this weekend */
+    .home-stamps {
+        display: grid;
+        gap: 22px;
+        padding: 24px 0 48px;
+    }
+
+    .home-stamps > .home-head,
+    .home-stamps__empty,
+    .home-stamps__links {
+        margin: 0 20px;
+    }
+
+    .home-stamps__links {
+        display: grid;
+        justify-items: start;
+        gap: 10px;
+    }
+
+    .home-stamps__empty {
+        font-size: 17px;
+        color: var(--oof-soft);
+    }
+
+    .home-stamps__scroller {
+        position: relative;
+        overflow-x: auto;
+        isolation: isolate;
+    }
+
+    .home-stamps__trail {
+        position: absolute;
+        left: 0;
+        top: 76px;
+        z-index: -1;
+        width: 100%;
+        min-width: 100%;
+        height: 36px;
+        background: url('../images/ui/footprints-trail.png') 0 0 / 412px auto repeat-x;
+        pointer-events: none;
+    }
+
+    .home-stamps__list {
+        display: flex;
+        gap: 18px;
+        width: max-content;
+        margin: 0;
+        padding: 4px 20px 16px;
+        list-style: none;
+    }
+
+    .home-stamp {
+        flex: none;
+        width: 150px;
+    }
+
+    .home-stamp__button {
+        display: grid;
+        gap: 10px;
+        align-content: start;
+        width: 100%;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        text-align: left;
+        background: none;
+        border: 0;
+        cursor: pointer;
+    }
+
+    .home-stamp__frame {
+        position: relative;
+        display: block;
+        line-height: 0;
+    }
+
+    .home-stamp__stamp {
+        --stamp-width: 100%;
+
+        transform: rotate(-1.5deg);
+        transition: transform 0.12s;
+    }
+
+    .home-stamp:nth-child(even) .home-stamp__stamp {
+        transform: rotate(1.2deg);
+    }
+
+    .home-stamp__button:hover .home-stamp__stamp {
+        transform: rotate(0deg) scale(1.02);
+    }
+
+    .home-stamp__count {
+        position: absolute;
+        top: -8px;
+        right: -6px;
+        padding: 3px 7px;
+        font-family: var(--oof-titan);
+        font-size: 13px;
+        line-height: 1.2;
+        color: var(--oof-cream);
+        background: var(--oof-charcoal);
+        border-radius: 999px;
+    }
+
+    .home-stamp__earner {
+        position: absolute;
+        left: -4px;
+        bottom: -10px;
+        max-width: calc(100% + 8px);
+        overflow: hidden;
+        line-height: 1.3;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        transform: rotate(-3deg);
+    }
+
+    .home-stamp__name {
+        margin-top: 8px;
+        font-family: var(--oof-titan);
+        font-size: 17px;
+        line-height: 1.1;
+    }
+
+    .home-stamp__name--locked {
+        font-family: var(--oof-shantell);
+        font-weight: 600;
+        color: var(--oof-soft);
+    }
+
+    /* Leaderboard top 5 */
+    .home-board {
+        display: grid;
+        gap: 18px;
+        padding: 48px 16px;
+        background: #efe8da;
+    }
+
+    .home-board > .home-head {
+        padding: 0 4px;
+    }
+
+    .home-board .leaderboard-table__rows {
+        margin-top: 0;
+    }
+
+    .home-board .leaderboard-top__more {
+        justify-self: start;
+        padding: 0 4px;
+    }
+
+    /* Stamp Book progress */
+    .home-book {
+        padding: 32px 16px 48px;
+    }
+
+    .home-book__card {
+        display: grid;
+        gap: 8px;
+        padding: 18px 20px;
+        background: var(--oof-paper);
+        border-radius: 8px;
+        box-shadow: 0 2px 0 rgba(42, 39, 36, 0.08);
+    }
+
+    .home-book__summary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 10px;
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .home-book__count {
+        font-family: var(--oof-titan);
+        font-weight: 400;
+        font-size: 26px;
+    }
+
+    @media (width >= 80rem) {
+        .home-top {
+            grid-template-columns: minmax(0, 1fr) 520px;
+            grid-template-areas: 'text photo' 'card photo';
+            grid-template-rows: auto 1fr;
+            gap: 22px 72px;
+            align-items: start;
+            padding: 56px var(--site-gutter) 96px;
+        }
+
+        .home-top .race-footprints {
+            top: 14px;
+            width: 700px;
+        }
+
+        .home-top__text {
+            grid-area: text;
+            gap: 22px;
+            padding-top: 40px;
+        }
+
+        .home-top__title {
+            font-size: 96px;
+        }
+
+        .home-top__photo {
+            grid-area: photo;
+            margin: 8px 0 0;
+        }
+
+        .home-top__photo .race-photo__picture {
+            height: 760px;
+        }
+
+        .home-top--preview .home-top__photo .race-photo__picture {
+            height: 560px;
+        }
+
+        .home-top__card {
+            grid-area: card;
+            margin-top: 14px;
+        }
+
+        .home-top__card .sotw-card {
+            padding: 26px;
+        }
+
+        .sotw-card--home {
+            grid-template-columns: 210px minmax(0, 1fr);
+            gap: 18px 30px;
+        }
+
+        .home-top__card .sotw-card--home {
+            padding-top: 60px;
+        }
+
+        .sotw-card--home .sotw-card__flag {
+            top: 26px;
+            left: 26px;
+            font-size: 13px;
+        }
+
+        .sotw-card--home .sotw-card__stamp .stamp {
+            --stamp-width: 210px;
+        }
+
+        .sotw-card--home .sotw-card__text {
+            display: grid;
+        }
+
+        .sotw-card--home .sotw-card__stamp,
+        .sotw-card--home .sotw-card__name,
+        .sotw-card--home .stamp-badges,
+        .sotw-card--home .sotw-card__earner {
+            grid-row: auto;
+            grid-column: auto;
+            align-self: auto;
+        }
+
+        .sotw-card--home .sotw-card__earner .headshot {
+            --headshot-size: 88px;
+        }
+
+        .sotw-card--home .sotw-card__earner .headshot__number {
+            --roundel-size: 32px;
+            --roundel-font: 13px;
+
+            bottom: -12px;
+        }
+
+        .sotw-card--home .sotw-card__name {
+            font-size: 36px;
+        }
+
+        .home-countdown {
+            padding: 28px;
+        }
+
+        .home-countdown .lights-out__title {
+            font-size: 13px;
+        }
+
+        .home-countdown .lights-out__when {
+            font-size: 16px;
+        }
+
+        .home-countdown .lights-out__tile {
+            width: 112px;
+            padding: 16px 0 12px;
+        }
+
+        .home-countdown .lights-out__value {
+            font-size: 52px;
+        }
+
+        .home-countdown .lights-out__unit {
+            font-size: 13px;
+        }
+
+        .home-head__link {
+            display: inline;
+        }
+
+        .home-stamps {
+            gap: 30px;
+            padding: 16px var(--site-gutter) 96px;
+        }
+
+        .home-stamps > .home-head,
+        .home-stamps__empty,
+        .home-stamps__links {
+            margin: 0;
+        }
+
+        .home-stamps__more {
+            display: none;
+        }
+
+        .home-stamps__scroller {
+            overflow: visible;
+        }
+
+        .home-stamps__trail {
+            left: calc(-1 * var(--site-gutter));
+            right: calc(-1 * var(--site-gutter));
+            top: 104px;
+            width: auto;
+        }
+
+        .home-stamps__list {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 40px 32px;
+            width: auto;
+            padding: 0;
+        }
+
+        .home-stamp {
+            width: auto;
+        }
+
+        .home-stamp__button {
+            gap: 12px;
+        }
+
+        .home-stamp__earner {
+            left: -6px;
+            bottom: -12px;
+        }
+
+        .home-stamp__name {
+            margin-top: 10px;
+            font-size: 21px;
+        }
+
+        .home-board {
+            gap: 26px;
+            padding: 88px var(--site-gutter);
+        }
+
+        .home-board > .home-head {
+            padding: 0;
+        }
+
+        .home-board .leaderboard-top__more {
+            display: none;
+        }
+
+        .leaderboard-table--compact {
+            --leaderboard-columns: 56px 50px 48px minmax(0, 1fr) 120px 140px;
+        }
+
+        .leaderboard-table--compact .leaderboard-row__score {
+            grid-column: 6;
+        }
+
+        .home-book {
+            padding: 56px var(--site-gutter) 72px;
+        }
+
+        .home-book__card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 24px 32px;
+        }
+
+        .home-book__summary {
+            gap: 16px;
+            font-size: 22px;
+        }
+
+        .home-book__count {
+            font-size: 32px;
+        }
+    }
+}
