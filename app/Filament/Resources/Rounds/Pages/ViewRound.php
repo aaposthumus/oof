@@ -2,9 +2,12 @@
 
 namespace App\Filament\Resources\Rounds\Pages;
 
+use App\Enums\HeadlineKind;
 use App\Filament\Resources\Rounds\RoundResource;
+use App\Filament\Support\HeadlineActions;
 use App\Models\Round;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Support\Facades\FilamentView;
 use Filament\Support\Icons\Heroicon;
@@ -62,11 +65,20 @@ class ViewRound extends ViewRecord
     }
 
     /**
-     * Exclude the round from OOF Classics, or include it again.
+     * Write the round's preview or outcome headline; exclude the round from
+     * OOF Classics, or include it again.
      */
     protected function getHeaderActions(): array
     {
         return [
+            ActionGroup::make([
+                HeadlineActions::generate(HeadlineKind::Preview),
+                HeadlineActions::generate(HeadlineKind::Outcome),
+            ])
+                ->label('Write headline')
+                ->icon(Heroicon::OutlinedSparkles)
+                ->button()
+                ->color('gray'),
             Action::make('excludeFromClassics')
                 ->label('Exclude from Classics')
                 ->icon(Heroicon::OutlinedNoSymbol)

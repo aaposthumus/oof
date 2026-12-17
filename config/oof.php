@@ -65,6 +65,21 @@ return [
     |
     */
 
+    /*
+    |--------------------------------------------------------------------------
+    | Headlines
+    |--------------------------------------------------------------------------
+    |
+    | Where the short mail goes when a generated race headline goes live.
+    | Empty: the contact address (contact_to). Claude itself is configured in
+    | services.anthropic.
+    |
+    */
+
+    'headlines' => [
+        'notify_to' => env('OOF_HEADLINES_NOTIFY_TO', ''),
+    ],
+
     'analytics' => [
         'measurement_id' => (string) env('GA_MEASUREMENT_ID', ''),
     ],

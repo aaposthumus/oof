@@ -52,6 +52,13 @@ Schedule::command('oof:achievements --changed --stale')
     ->withoutOverlapping()
     ->appendOutputTo(storage_path('logs/achievements.log'));
 
+// Race headlines (Claude), after the :50 achievements run: the preview when the top of Home switches to it,
+// the outcome once the race's awards are final, and again when they change.
+Schedule::command('oof:headlines')
+    ->hourlyAt(55)
+    ->withoutOverlapping(60)
+    ->appendOutputTo(storage_path('logs/headlines.log'));
+
 // Approved nickname evolutions take effect on their own (off-season) date.
 Schedule::command('oof:nicknames:evolve')
     ->dailyAt('00:10')

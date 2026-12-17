@@ -40,20 +40,18 @@
 
                     <h1 class="race-hero__title home-top__title"><a href="{{ $top['url'] }}">{{ $place }}</a></h1>
 
-                    {{-- The generated headline and intro go here, as on the race page; nothing shows while there is none. --}}
+                    {{-- The generated headline and intro take the place of the facts line, as on the race page. --}}
                     @if ($top['story'])
-                        <div class="race-story" data-race-story>
-                            <p class="race-story__headline">{{ $top['story']['headline'] }}</p>
-                            <p class="race-story__intro">{{ $top['story']['intro'] }}</p>
-                        </div>
-                    @endif
+                        <h2 class="race-hero__facts-headline" data-race-story>{{ $top['story']['headline'] }}</h2>
+                        <p class="race-hero__facts">{{ $top['story']['intro'] }}</p>
+                    @else
+                        @if ($top['headline'])
+                            <h2 class="race-hero__facts-headline">{{ $top['headline'] }}</h2>
+                        @endif
 
-                    @if ($top['headline'])
-                        <h2 class="race-hero__facts-headline">{{ $top['headline'] }}</h2>
-                    @endif
-
-                    @if ($top['sentence'])
-                        <p class="race-hero__facts">{{ $top['sentence'] }}</p>
+                        @if ($top['sentence'])
+                            <p class="race-hero__facts">{{ $top['sentence'] }}</p>
+                        @endif
                     @endif
 
                     @if ($top['state'] !== WeekendState::Finished)

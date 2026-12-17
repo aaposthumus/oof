@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\HeadlineKind;
 use App\Enums\WeekendGroup;
 use App\Enums\WeekendState;
 use App\Models\AchievementAward;
 use App\Models\RaceSession;
 use App\Models\Round;
+use App\Support\Headlines\RaceStory;
 use App\Support\Leaderboard\Leaderboard;
 use App\Support\Races\Artwork;
 use App\Support\Races\Earner;
@@ -38,6 +40,7 @@ class RacesController extends Controller
         private readonly StampLocks $locks,
         private readonly StampOfTheWeekend $picker,
         private readonly StampView $stamps,
+        private readonly RaceStory $story,
     ) {}
 
     public function index(): View
@@ -81,7 +84,7 @@ class RacesController extends Controller
             'isArchive' => RaceCalendar::isArchive($year),
             'previous' => $index > 0 ? $rounds[$index - 1] : null,
             'next' => $rounds[$index + 1] ?? null,
-            'story' => null,
+            'story' => $this->story->for($round, $state === WeekendState::Finished ? HeadlineKind::Outcome : HeadlineKind::Preview),
             'headline' => RaceFacts::headline($weekend, $stamps, $now),
             'sentence' => RaceFacts::sentence($weekend, $stamps, $now, $sotwEarner?->label),
             'backdrop' => Artwork::backdrop($round),

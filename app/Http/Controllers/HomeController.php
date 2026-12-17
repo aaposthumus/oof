@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\HeadlineKind;
 use App\Models\AchievementAward;
 use App\Models\Round;
+use App\Support\Headlines\RaceStory;
 use App\Support\Home\HomeTop;
 use App\Support\Leaderboard\Leaderboard;
 use App\Support\Races\Artwork;
@@ -47,6 +49,7 @@ class HomeController extends Controller
         private readonly StampLocks $locks,
         private readonly StampOfTheWeekend $picker,
         private readonly StampView $stamps,
+        private readonly RaceStory $story,
     ) {}
 
     public function index(): View
@@ -113,7 +116,7 @@ class HomeController extends Controller
             'isPreview' => $top->isPreview,
             'state' => $weekend->state($now),
             'url' => RaceCalendar::roundUrl($round),
-            'story' => null,
+            'story' => $this->story->for($round, $top->isPreview ? HeadlineKind::Preview : HeadlineKind::Outcome),
             'headline' => RaceFacts::headline($weekend, $stamps, $now),
             'sentence' => RaceFacts::sentence($weekend, $stamps, $now, $earner?->label),
             'backdrop' => Artwork::backdrop($round),

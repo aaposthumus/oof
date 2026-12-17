@@ -4163,25 +4163,6 @@
         overflow-wrap: anywhere;
     }
 
-    .race-story {
-        display: grid;
-        gap: 10px;
-    }
-
-    .race-story__headline {
-        margin: 0;
-        font-family: var(--oof-titan);
-        font-size: 26px;
-        line-height: 1.1;
-    }
-
-    .race-story__intro {
-        margin: 0;
-        font-size: 17px;
-        line-height: 1.55;
-        color: var(--oof-soft);
-    }
-
     .race-hero__facts-headline {
         margin: 6px 0 0;
         font-family: var(--oof-titan);
@@ -4876,13 +4857,11 @@
             line-height: 0.9;
         }
 
-        .race-story__headline,
         .race-hero__facts-headline {
             font-size: 40px;
         }
 
-        .race-hero__facts,
-        .race-story__intro {
+        .race-hero__facts {
             font-size: 20px;
         }
 

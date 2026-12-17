@@ -50,20 +50,18 @@
 
                     <h1 class="race-hero__title">{{ $place }}</h1>
 
-                    {{-- The generated headline and intro go here; nothing shows while there is none. --}}
+                    {{-- The generated headline and intro (RaceStory) take the place of the facts line, in its style; without one the facts show. --}}
                     @if ($story)
-                        <div class="race-story" data-race-story>
-                            <p class="race-story__headline">{{ $story['headline'] }}</p>
-                            <p class="race-story__intro">{{ $story['intro'] }}</p>
-                        </div>
-                    @endif
+                        <h2 class="race-hero__facts-headline" data-race-story>{{ $story['headline'] }}</h2>
+                        <p class="race-hero__facts">{{ $story['intro'] }}</p>
+                    @else
+                        @if ($headline)
+                            <h2 class="race-hero__facts-headline">{{ $headline }}</h2>
+                        @endif
 
-                    @if ($headline)
-                        <h2 class="race-hero__facts-headline">{{ $headline }}</h2>
-                    @endif
-
-                    @if ($sentence)
-                        <p class="race-hero__facts">{{ $sentence }}</p>
+                        @if ($sentence)
+                            <p class="race-hero__facts">{{ $sentence }}</p>
+                        @endif
                     @endif
 
                     @if ($state !== WeekendState::Finished)
