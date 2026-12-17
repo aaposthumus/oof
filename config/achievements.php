@@ -110,14 +110,18 @@ return [
     | a team without a race in the window. Driver and surprise achievements
     | count ×1. The award keeps its tier and base points.
     |
+    | The base points are even (Bronze 20, Silver 50, Gold 100, Platinum 200)
+    | so every multiplier gives whole points: a new multiplier or override
+    | must keep it that way (OofScoreStandings refuses a fraction).
+    |
     */
 
     'points' => [
         'tiers' => [
-            'bronze' => 10,
-            'silver' => 25,
-            'gold' => 50,
-            'platinum' => 100,
+            'bronze' => 20,
+            'silver' => 50,
+            'gold' => 100,
+            'platinum' => 200,
         ],
         'overrides' => [
             'nothing_to_see_here' => 0,

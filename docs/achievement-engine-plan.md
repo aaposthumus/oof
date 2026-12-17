@@ -229,7 +229,7 @@ hourly import, normalize and achievements runs, a practice or qualifying award i
 final about three hours after the flag. An open investigation still holds its own
 award back until the session is final.
 
-**Points and OOFscore.** `config/achievements.php` gets `points.tiers` (10, 25, 50, 100),
+**Points and OOFscore.** `config/achievements.php` gets `points.tiers` (10, 25, 50, 100; doubled to 20, 50, 100, 200 on 17 December 2026),
 `points.overrides` (Nothing to See Here: 0), `points.scoring_shelves` (OOF only) and
 `shelf_from` (OOF 2023, glory 1950, Safety Car 2023). `AchievementTier::points()` and
 `achievements.points` go. The standings projection sums final driver awards per season
@@ -733,7 +733,8 @@ it never leave the CMS.
 - The multiplier counts only in the OOFscore: the award keeps its tier and base points.
   The rebuild of an open season stores `team_form_rank` and `score_multiplier` on each
   of its OOF awards (an award without a known car is ×1) and sums points × multiplier,
-  so standings hold halves; a closed season keeps the stored values. A change of an
+  so standings held halves (until the base points doubled on 17 December 2026, see below);
+  a closed season keeps the stored values. A change of an
   achievement's tier, shelf or score category rebuilds the open seasons it appears in.
   The tie-break is unchanged: medals on tiers, then award count.
 - Decided: pending awards get a rank and multiplier stored too (they count once final);
@@ -2312,6 +2313,24 @@ penalty, started P6). Official statistics credit pole to the driver who starts f
   design; its data is complete since 8 December 2026); practice awards capped at Bronze
   (Practice Makes Imperfect, Overtime). Called the Tow Truck and Whole Class Detention match
   once review candidates are counted.
+
+**Whole OOFscore points (17 December 2026).**
+
+- The tier base points doubled: Bronze 20, Silver 50, Gold 100, Platinum 200 (Nothing to See
+  Here stays 0). With the multipliers ×2, ×1 and ×0.5 every award now gives whole points;
+  only Silver ×0.5 gave a fraction before. No other rule or multiplier makes fractions.
+- The migration `double_oofscore_points` doubles every award's points snapshot and every
+  standings total (closed seasons too, which is what a rebuild gives with unchanged
+  multipliers) and makes `oofscore_standings.points` an integer again.
+  `OofScoreStandings::weighted()` refuses a multiplier that would give a fraction.
+- Checked locally: `oof:oofscore` after the migration changed no round in 2023 to 2026, all
+  1,982 rows equal twice their old points with the same positions and moves.
+- `double_oofscore_champion_details` doubles what the OOFscore Champion awards quote (the
+  detail, "892.5 points" became "1785 points", and the top five in the evidence); a dry run
+  of the season scope then updates no award.
+- Golden master: the only differences were those four champion details (same drivers), so
+  it was exported again; the old one is kept as `golden-master.2026-12-08.jsonl`.
+- Point totals in the older entries above are on the old scale.
 
 ## Working notes
 

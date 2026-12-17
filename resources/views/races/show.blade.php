@@ -243,7 +243,7 @@
                                 @endif
                             </span>
                             <span class="leader-row__bar" aria-hidden="true"><span style="width: {{ $best > 0 ? round($row['points'] / $best * 100) : 0 }}%"></span></span>
-                            <span class="leader-row__points">+{{ rtrim(rtrim(number_format($row['points'], 2, '.', ''), '0'), '.') }}</span>
+                            <span class="leader-row__points">+{{ $row['points'] }}</span>
                         </li>
                     @endforeach
                 </ol>

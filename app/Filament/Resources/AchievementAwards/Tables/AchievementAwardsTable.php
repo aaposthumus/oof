@@ -90,7 +90,7 @@ class AchievementAwardsTable
                 TextColumn::make('oofscore')
                     ->label('OOFscore')
                     ->state(fn (AchievementAward $record): ?string => $record->score_multiplier === null ? null
-                        : rtrim(rtrim(number_format($record->points * $record->score_multiplier, 2, '.', ''), '0'), '.')
+                        : OofScoreStandings::weighted((int) $record->points, (float) $record->score_multiplier)
                             ." ({$record->points} × ".rtrim(rtrim(number_format($record->score_multiplier, 2, '.', ''), '0'), '.')
                             .($record->team_form_rank === null ? ', team without form' : ", team P{$record->team_form_rank} on form").')')
                     ->placeholder('–')

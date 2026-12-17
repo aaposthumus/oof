@@ -14,11 +14,16 @@ use Illuminate\Support\Collection;
 /**
  * Matches a car in an OpenF1 session to our driver, team and driver entry.
  *
- * The driver is, in order: a configured override; the driver Jolpica has in
- * this car number in the same round, provided the acronym or name agrees
- * (numbers change between seasons: Doohan was 61 before 7); or the one
- * driver with this acronym and name (stand-ins and rookies). A surname alone
- * is never enough: our Crawford is Jim, not Jak.
+ * OpenF1 names a car by its number only, and numbers are no identity: they
+ * change between seasons and are reused. So a number is only ever read
+ * through a table for its round or season. The driver is, in order: a
+ * configured override ("year:number" to a Jolpica driverId); the driver
+ * Jolpica has in this car number in the same round, provided the acronym or
+ * name agrees (numbers change between seasons: Doohan was 61 before 7); the
+ * driver with this usual number on the season's roster, if the name agrees;
+ * or the one driver with this acronym and name (stand-ins and rookies). A
+ * surname alone is never enough: our Crawford is Jim, not Jak. OpenF1 never
+ * creates a driver.
  *
  * Race, qualifying and sprint entries are Jolpica's and are only linked;
  * entries of the other sessions are created, with the team OpenF1 names.
@@ -119,6 +124,18 @@ class DriverMatcher
             }
 
             return [null, [OpenF1MatchStatus::Conflict, "Car {$number} is {$driver->jolpica_driver_id} in this round in Jolpica, but OpenF1 lists {$label}.", false]];
+        }
+
+        // A car the round's entries do not have (a practice outing): the
+        // season's number-to-driver table, when the name agrees.
+        $bySeasonNumber = Driver::query()
+            ->whereHas('seasonDrivers', fn ($rosters) => $rosters
+                ->where('usual_number', $number)
+                ->whereRelation('season', 'year', $year))
+            ->get();
+
+        if ($bySeasonNumber->count() === 1 && $this->agrees($bySeasonNumber->first(), $row)) {
+            return [$bySeasonNumber->first(), null];
         }
 
         $byAcronym = Driver::query()

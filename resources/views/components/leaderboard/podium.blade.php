@@ -7,11 +7,7 @@
 --}}
 @props(['board', 'eager' => false])
 
-@php
-    use App\Support\Leaderboard\LeaderboardRow;
-
-    $podium = $board->podium();
-@endphp
+@php($podium = $board->podium())
 
 @if ($podium->isNotEmpty())
     <section {{ $attributes->class(['leaderboard-podium']) }} aria-label="Podium">
@@ -41,7 +37,7 @@
                                 <x-leaderboard.movement :row="$row" long />
                             </span>
                             <span class="leaderboard-podium__score">
-                                <span class="leaderboard-podium__points">{{ LeaderboardRow::formatPoints($row->points) }}</span>
+                                <span class="leaderboard-podium__points">{{ $row->points }}</span>
                                 <span class="leaderboard-podium__unit">OOFscore</span>
                             </span>
                         </span>

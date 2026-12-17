@@ -21,7 +21,7 @@ class PublicNickname
             return $nickname->nickname;
         }
 
-        $number ??= $driver->permanent_number;
+        $number ??= $driver->numberIn($date?->year);
 
         return $number === null ? 'No nickname yet' : "No. {$number}";
     }

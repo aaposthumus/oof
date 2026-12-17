@@ -9,6 +9,15 @@ use App\Normalizers\Normalizer;
 trait NormalizesJolpicaFixtures
 {
     /**
+     * Fixtures start from an empty database, as a first import does, so
+     * their drivers are created rather than listed as needing matching.
+     */
+    protected function setUpNormalizesJolpicaFixtures(): void
+    {
+        config(['jolpica.create_unknown_drivers' => true]);
+    }
+
+    /**
      * @return array<string, mixed>
      */
     protected function jolpicaFixture(string $name): array

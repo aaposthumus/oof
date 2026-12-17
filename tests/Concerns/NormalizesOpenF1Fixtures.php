@@ -19,6 +19,16 @@ use App\Normalizers\OpenF1\SessionsNormalizer;
 trait NormalizesOpenF1Fixtures
 {
     /**
+     * The Jolpica fixtures under these start from an empty database, as a
+     * first import does, so their drivers are created rather than listed as
+     * needing matching.
+     */
+    protected function setUpNormalizesOpenF1Fixtures(): void
+    {
+        config(['jolpica.create_unknown_drivers' => true]);
+    }
+
+    /**
      * @return array<mixed>
      */
     protected function openF1Fixture(string $name): array

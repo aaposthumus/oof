@@ -160,7 +160,7 @@ class SeasonScopeTest extends TestCase
 
         $champion = $this->awards('oofscore_champion')->sole();
         $this->assertSame($alice->driver_id, $champion->driver_id);
-        $this->assertSame('25 points', $champion->detail);
+        $this->assertSame('50 points', $champion->detail);
     }
 
     public function test_the_rarest_award_goes_to_every_holder_and_a_tie_to_the_higher_tier(): void

@@ -62,7 +62,7 @@ class OofAchievementsGoldenTest extends TestCase
 
         // The season's only race is final, so the season is decided too.
         $this->assertSame(['2024-05-race', '2024-season'], $master['sessions']);
-        $this->assertSame('10 points', $master['awards']["2024-season|oofscore_champion|e{$lapped->id}:season"]['detail']);
+        $this->assertSame('20 points', $master['awards']["2024-season|oofscore_champion|e{$lapped->id}:season"]['detail']);
         $this->assertSame($lapped->driver->jolpica_driver_id, $award['driver']);
         $this->assertSame(44, $award['car']);
         $this->assertSame('1 lap', $award['detail']);

@@ -2,6 +2,7 @@
 
 namespace App\Normalizers\Jolpica\Support;
 
+use App\Enums\DriverMatchStatus;
 use App\Enums\SessionType;
 use App\Models\Circuit;
 use App\Models\Driver;
@@ -11,12 +12,15 @@ use App\Models\Round;
 use App\Models\Season;
 use App\Models\SeasonTeam;
 use App\Models\Team;
+use App\Models\UnmatchedDriver;
 use App\Normalizers\MissingDependencyException;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Finds or creates core rows from the objects embedded in Jolpica payloads
- * (Race, Circuit, Driver, Constructor). Every method is idempotent, and rows
- * already resolved during this run are served from memory.
+ * (Race, Circuit, Driver, Constructor). Drivers are only found, never
+ * created (see driver()). Every method is idempotent, and rows already
+ * resolved during this run are served from memory.
  */
 class CoreResolver
 {
@@ -110,22 +114,90 @@ class CoreResolver
     }
 
     /**
+     * The driver a Jolpica Driver object names, by its driverId: never by
+     * racing number, which changes between seasons and is reused. A driverId
+     * we do not know creates no driver: it is listed as needing matching, a
+     * warning is logged, and null tells the caller to skip the row. A driverId
+     * linked to an existing driver reads as that driver.
+     *
      * @param  array<string, mixed>  $driver  A Jolpica Driver object
      */
-    public function driver(array $driver): Driver
+    public function driver(array $driver, int $year): ?Driver
     {
-        return $this->remember("driver:{$driver['driverId']}", fn () => Driver::updateOrCreate(
-            ['jolpica_driver_id' => $driver['driverId']],
-            [
-                'given_name' => $driver['givenName'],
-                'family_name' => $driver['familyName'],
-                'code' => $driver['code'] ?? null,
-                'permanent_number' => $driver['permanentNumber'] ?? null,
-                'date_of_birth' => $driver['dateOfBirth'] ?? null,
-                'nationality' => $driver['nationality'] ?? null,
-                'wikipedia_url' => $driver['url'] ?? null,
-            ],
-        ));
+        $driverId = $driver['driverId'];
+
+        $known = $this->remember("driver:{$driverId}", fn () => $this->knownDriver($driver) ?? false);
+
+        if ($known instanceof Driver) {
+            return $known;
+        }
+
+        $this->remember("unmatched:{$driverId}:{$year}", function () use ($driverId, $driver, $year) {
+            UnmatchedDriver::record($driverId, self::driverAttributes($driver), $year);
+
+            Log::warning("Skipped Jolpica driver {$driverId} ({$driver['givenName']} {$driver['familyName']}, {$year}): not a known driver. Link him or confirm him as new in the CMS (Drivers to match).");
+
+            return true;
+        });
+
+        return null;
+    }
+
+    /**
+     * Jolpica driverIds keyed to the drivers they were linked to.
+     *
+     * @return array<string, int>
+     */
+    public function driverAliases(): array
+    {
+        return $this->remember('driver_aliases', fn () => UnmatchedDriver::query()
+            ->where('status', DriverMatchStatus::Linked)
+            ->pluck('driver_id', 'jolpica_driver_id')
+            ->all());
+    }
+
+    /**
+     * @param  array<string, mixed>  $driver  A Jolpica Driver object
+     * @return array<string, mixed>
+     */
+    public static function driverAttributes(array $driver): array
+    {
+        return [
+            'given_name' => $driver['givenName'],
+            'family_name' => $driver['familyName'],
+            'code' => $driver['code'] ?? null,
+            'permanent_number' => $driver['permanentNumber'] ?? null,
+            'date_of_birth' => $driver['dateOfBirth'] ?? null,
+            'nationality' => $driver['nationality'] ?? null,
+            'wikipedia_url' => $driver['url'] ?? null,
+        ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $driver  A Jolpica Driver object
+     */
+    private function knownDriver(array $driver): ?Driver
+    {
+        $driverId = $driver['driverId'];
+        $existing = Driver::firstWhere('jolpica_driver_id', $driverId);
+
+        if ($existing !== null) {
+            $existing->update(self::driverAttributes($driver));
+
+            return $existing;
+        }
+
+        $aliasOf = $this->driverAliases()[$driverId] ?? null;
+
+        if ($aliasOf !== null) {
+            return Driver::find($aliasOf);
+        }
+
+        if (config('jolpica.create_unknown_drivers')) {
+            return Driver::create(['jolpica_driver_id' => $driverId, ...self::driverAttributes($driver)]);
+        }
+
+        return null;
     }
 
     /**
@@ -182,8 +254,9 @@ class CoreResolver
     }
 
     /**
-     * Race entries of a session keyed by Jolpica driver ID. A driver with more
-     * than one entry (a 1950s shared drive) maps to null, as it is ambiguous.
+     * Race entries of a session keyed by Jolpica driver ID, linked driverIds
+     * included. A driver with more than one entry (a 1950s shared drive) maps
+     * to null, as it is ambiguous.
      *
      * @return array<string, int|null>
      */
@@ -192,11 +265,22 @@ class CoreResolver
         $entries = DriverEntry::query()
             ->join('drivers', 'drivers.id', '=', 'driver_entries.driver_id')
             ->where('race_session_id', $session->id)
-            ->get(['driver_entries.id', 'drivers.jolpica_driver_id']);
+            ->get(['driver_entries.id', 'driver_entries.driver_id', 'drivers.jolpica_driver_id']);
 
-        return $entries->groupBy('jolpica_driver_id')
+        $entryIds = $entries->groupBy('jolpica_driver_id')
             ->map(fn ($group) => $group->count() === 1 ? $group->first()->id : null)
             ->all();
+
+        // A linked driverId names the driver it was linked to.
+        $byDriver = $entries->keyBy('driver_id');
+
+        foreach ($this->driverAliases() as $alias => $driverId) {
+            if ($byDriver->has($driverId)) {
+                $entryIds[$alias] = $entryIds[$byDriver->get($driverId)->jolpica_driver_id];
+            }
+        }
+
+        return $entryIds;
     }
 
     /**

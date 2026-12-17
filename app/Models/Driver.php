@@ -14,7 +14,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 /**
- * permanent_number is for reference only; the number actually raced lives on driver_entries.
+ * A driver is his Jolpica driverId, never his racing number: numbers change
+ * between seasons and are reused. permanent_number is Jolpica's current one,
+ * for reference only; the number raced lives on driver_entries, a season's
+ * number on season_drivers (see numberIn()).
  */
 #[Fillable(['jolpica_driver_id', 'given_name', 'family_name', 'code', 'permanent_number', 'date_of_birth', 'nationality', 'wikipedia_url', 'reveal_at', 'reveal_reel_posted_at'])]
 class Driver extends Model
@@ -114,6 +117,32 @@ class Driver extends Model
     {
         return $this->nicknameOn(now())
             ?? $this->nicknames->where('status', '!=', NicknameStatus::Planned)->sortByDesc('stage')->first();
+    }
+
+    /**
+     * The number he raced in a season (his latest season when none is
+     * given): his usual number on the season's roster, else the number of
+     * his latest entry that season. Null when he had no entry.
+     */
+    public function numberIn(?int $year = null): ?int
+    {
+        $usual = $this->seasonDrivers()
+            ->join('seasons', 'seasons.id', '=', 'season_drivers.season_id')
+            ->when($year !== null, fn ($query) => $query->where('seasons.year', $year))
+            ->whereNotNull('season_drivers.usual_number')
+            ->orderByDesc('seasons.year')
+            ->orderByDesc('season_drivers.last_round_number')
+            ->value('season_drivers.usual_number');
+
+        return $usual ?? $this->driverEntries()
+            ->join('race_sessions', 'race_sessions.id', '=', 'driver_entries.race_session_id')
+            ->join('rounds', 'rounds.id', '=', 'race_sessions.round_id')
+            ->join('seasons', 'seasons.id', '=', 'rounds.season_id')
+            ->when($year !== null, fn ($query) => $query->where('seasons.year', $year))
+            ->whereNotNull('driver_entries.car_number')
+            ->orderByDesc('seasons.year')
+            ->orderByDesc('rounds.round_number')
+            ->value('driver_entries.car_number');
     }
 
     /**

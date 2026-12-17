@@ -20,8 +20,8 @@ class LeaderboardRow
         public readonly ?int $position,
         public readonly ?int $change,
         public readonly bool $isNew,
-        public readonly float $points,
-        public readonly float $gained,
+        public readonly int $points,
+        public readonly int $gained,
         public readonly int $glorious,
         public readonly int $oofs,
     ) {}
@@ -39,7 +39,7 @@ class LeaderboardRow
     /**
      * The row's value in a sort's column.
      */
-    public function value(LeaderboardSort $sort): float
+    public function value(LeaderboardSort $sort): int
     {
         return match ($sort) {
             LeaderboardSort::OofScore => $this->points,
@@ -47,13 +47,5 @@ class LeaderboardRow
             LeaderboardSort::Glorious => $this->glorious,
             LeaderboardSort::Oofs => $this->oofs,
         };
-    }
-
-    /**
-     * "351", "87.5": at most two decimals, none when whole.
-     */
-    public static function formatPoints(float $points): string
-    {
-        return rtrim(rtrim(number_format($points, 2, '.', ''), '0'), '.');
     }
 }

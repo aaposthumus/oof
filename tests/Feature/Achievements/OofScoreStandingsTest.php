@@ -79,8 +79,8 @@ class OofScoreStandingsTest extends TestCase
 
         app(OofScoreStandings::class)->rebuild($first->round->season);
 
-        $this->assertSame([$alice->id => [10.0, 1, 2, null], $bob->id => [25.0, 1, 1, null]], $this->after($first));
-        $this->assertSame([$alice->id => [60.0, 2, 1, 1], $bob->id => [25.0, 1, 2, -1], $carol->id => [0.0, 1, 3, null]], $this->after($second));
+        $this->assertSame([$alice->id => [20, 1, 2, null], $bob->id => [50, 1, 1, null]], $this->after($first));
+        $this->assertSame([$alice->id => [120, 2, 1, 1], $bob->id => [50, 1, 2, -1], $carol->id => [0, 1, 3, null]], $this->after($second));
         $this->assertSame([$alice->id, $bob->id, $carol->id], array_keys($this->after($second)), 'Drivers in ID order, for the comparison.');
     }
 
@@ -118,8 +118,8 @@ class OofScoreStandingsTest extends TestCase
         app(OofScoreStandings::class)->rebuild($race->round->season);
 
         $after = $this->after($race);
-        $this->assertSame([10.0, 2, 1, null], $after[$quiet->id], 'It still shows as an award.');
-        $this->assertSame([10.0, 1, 1, null], $after[$other->id], 'But both share the place.');
+        $this->assertSame([20, 2, 1, null], $after[$quiet->id], 'It still shows as an award.');
+        $this->assertSame([20, 1, 1, null], $after[$other->id], 'But both share the place.');
     }
 
     /**
@@ -170,12 +170,12 @@ class OofScoreStandingsTest extends TestCase
         app(OofScoreStandings::class)->rebuild($race->round->season);
 
         // Pace: 10 × 2 / 1 / 0.5. Reliability: 50 × 1 / 1 / 0.5. Driver: 10 × 1.
-        $this->assertSame(80.0, $this->after($race)[$cars[1]->driver_id][0]);
-        $this->assertSame(70.0, $this->after($race)[$cars[6]->driver_id][0]);
-        $this->assertSame(40.0, $this->after($race)[$cars[8]->driver_id][0]);
+        $this->assertSame(160, $this->after($race)[$cars[1]->driver_id][0]);
+        $this->assertSame(140, $this->after($race)[$cars[6]->driver_id][0]);
+        $this->assertSame(80, $this->after($race)[$cars[8]->driver_id][0]);
 
         $lapped = $awards[1]['lapped_dog']->fresh();
-        $this->assertSame([10, AchievementTier::Bronze, 1, 2.0], [$lapped->points, $lapped->tier, $lapped->team_form_rank, $lapped->score_multiplier]);
+        $this->assertSame([20, AchievementTier::Bronze, 1, 2.0], [$lapped->points, $lapped->tier, $lapped->team_form_rank, $lapped->score_multiplier]);
         $this->assertSame([8, 0.5], [$awards[8]['forgot_the_keys']->fresh()->team_form_rank, $awards[8]['forgot_the_keys']->fresh()->score_multiplier]);
         $this->assertSame(1.0, $awards[1]['outside_the_lines']->fresh()->score_multiplier);
     }
@@ -185,12 +185,12 @@ class OofScoreStandingsTest extends TestCase
         [$race, $cars] = $this->formField();
         $award = $this->awardFor($race, $cars[1], 'outside_the_lines');
         app(OofScoreStandings::class)->rebuild($race->round->season);
-        $this->assertSame(10.0, $this->after($race)[$cars[1]->driver_id][0]);
+        $this->assertSame(20, $this->after($race)[$cars[1]->driver_id][0]);
 
         $award->achievement->update(['score_category' => ScoreCategory::Pace]);
 
         $this->assertSame(2.0, $award->fresh()->score_multiplier);
-        $this->assertSame(20.0, $this->after($race)[$cars[1]->driver_id][0]);
+        $this->assertSame(40, $this->after($race)[$cars[1]->driver_id][0]);
     }
 
     public function test_a_closed_season_keeps_its_stored_multipliers(): void
@@ -205,7 +205,7 @@ class OofScoreStandingsTest extends TestCase
         $standings->rebuild($race->round->season->fresh());
 
         $this->assertSame(2.0, $award->fresh()->score_multiplier);
-        $this->assertSame(20.0, $this->after($race)[$cars[1]->driver_id][0]);
+        $this->assertSame(40, $this->after($race)[$cars[1]->driver_id][0]);
     }
 
     public function test_the_medal_tie_break_counts_tiers_not_multiplied_points(): void
@@ -220,7 +220,7 @@ class OofScoreStandingsTest extends TestCase
         app(OofScoreStandings::class)->rebuild($race->round->season);
 
         $after = $this->after($race);
-        $this->assertSame([20.0, 20.0], [$after[$cars[1]->driver_id][0], $after[$cars[8]->driver_id][0]]);
+        $this->assertSame([40, 40], [$after[$cars[1]->driver_id][0], $after[$cars[8]->driver_id][0]]);
         $this->assertSame([2, 1], [$after[$cars[1]->driver_id][2], $after[$cars[8]->driver_id][2]]);
     }
 
@@ -263,14 +263,14 @@ class OofScoreStandingsTest extends TestCase
         $standings->close($race->round->season, CarbonImmutable::parse('2024-12-31'));
 
         $this->assertTrue($race->round->season->fresh()->isClosed());
-        $this->assertSame([$alice->id => [10.0, 1, 1, null]], $this->after($race));
+        $this->assertSame([$alice->id => [20, 1, 1, null]], $this->after($race));
 
         $this->award($race, $alice, 'good_boy');
         $award->achievement->update(['tier' => AchievementTier::Platinum]);
 
         $this->assertNull($standings->rebuild($race->round->season->fresh()));
-        $this->assertSame([$alice->id => [10.0, 1, 1, null]], $this->after($race));
-        $this->assertSame(10, $award->fresh()->points);
+        $this->assertSame([$alice->id => [20, 1, 1, null]], $this->after($race));
+        $this->assertSame(20, $award->fresh()->points);
     }
 
     public function test_reopening_a_season_brings_its_points_back_to_the_catalogue_and_rebuilds_it(): void
@@ -286,8 +286,8 @@ class OofScoreStandingsTest extends TestCase
         $standings->reopen($race->round->season->fresh());
 
         $this->assertFalse($race->round->season->fresh()->isClosed());
-        $this->assertSame(25, $award->fresh()->points);
-        $this->assertSame([$alice->id => [50.0, 2, 1, null]], $this->after($race));
+        $this->assertSame(50, $award->fresh()->points);
+        $this->assertSame([$alice->id => [100, 2, 1, null]], $this->after($race));
 
         $this->expectException(SeasonNotClosable::class);
         $standings->reopen($race->round->season->fresh());
@@ -371,7 +371,7 @@ class OofScoreStandingsTest extends TestCase
 
         $counted = AchievementAward::query()->where('driver_id', $car->driver_id)->where('status', AwardStatus::Final)->where('shelf', 'oof')->get();
         $this->assertContains('smile_for_the_camera', $counted->map(fn (AchievementAward $award) => $award->achievement->key));
-        $this->assertSame([$car->driver_id => [(float) $counted->sum(fn (AchievementAward $award) => $award->points * $award->score_multiplier), $counted->count(), 1, null]], $this->after($race));
+        $this->assertSame([$car->driver_id => [(int) $counted->sum(fn (AchievementAward $award) => $award->points * $award->score_multiplier), $counted->count(), 1, null]], $this->after($race));
     }
 
     public function test_the_commands_rebuild_and_close(): void

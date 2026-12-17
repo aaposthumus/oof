@@ -28,7 +28,7 @@ class OofscoreStanding extends Model
     protected function casts(): array
     {
         return [
-            'points' => 'float',
+            'points' => 'integer',
             'awards_count' => 'integer',
             'position' => 'integer',
             'position_change' => 'integer',

@@ -237,7 +237,7 @@ class AchievementAwardsTest extends TestCase
 
         $achievement->refresh();
         $this->assertSame('Lapped Pup', $achievement->name);
-        $this->assertSame(25, $achievement->points());
+        $this->assertSame(50, $achievement->points());
         $this->assertSame(['good_boy'], $achievement->supersedes);
         $this->assertFalse(AchievementResource::canCreate());
     }

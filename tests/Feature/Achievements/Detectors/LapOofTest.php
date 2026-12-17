@@ -91,7 +91,7 @@ class LapOofTest extends TestCase
         $award = $this->awards('bubble_burst')->sole();
         $this->assertSame([$leader->id, 'lap 27 · Turbo', AwardStatus::Final], [$award->driver_entry_id, $award->detail, $award->status]);
         $this->assertNotContains('home_before_dinner', $this->storedKeys());
-        $this->assertSame(100, $award->points); // Platinum since the tier audit of 1 December 2026
+        $this->assertSame(200, $award->points); // Platinum since the tier audit of 1 December 2026
     }
 
     public function test_a_leader_passed_before_retiring_gets_home_before_dinner_not_bubble_burst(): void
@@ -173,7 +173,7 @@ class LapOofTest extends TestCase
         $award = $this->awards('dropped_the_baton')->sole();
         $this->assertSame([RecipientType::Team, $red->id, null], [$award->recipient_type, $award->season_team_id, $award->driver_id]);
         $this->assertSame('1-2 on lap 49 of 50 · P1 and P3', $award->detail);
-        $this->assertSame(100, $award->points);
+        $this->assertSame(200, $award->points);
     }
 
     public function test_a_one_two_lost_before_the_final_laps_is_no_dropped_baton(): void

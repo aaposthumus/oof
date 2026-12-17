@@ -33,7 +33,7 @@
             </div>
 
             <h1 class="leaderboard-intro__title">{{ $text['headline'] }}</h1>
-            <p class="leaderboard-intro__lead">{{ $text['intro'] }}</p>
+            <p class="leaderboard-intro__lead">@if (! $board->hasStarted() && ($text['before_start'] ?? null)){{ $text['before_start'] }} @endif{{ $text['intro'] }}</p>
         </section>
 
         @if ($rows->isEmpty())

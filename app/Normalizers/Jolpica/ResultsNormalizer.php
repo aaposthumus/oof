@@ -42,9 +42,15 @@ class ResultsNormalizer implements Normalizer
             $session = $this->core->raceSession($round, $this->sessionType());
 
             foreach ($race[$this->resultsKey()] as $row) {
+                $driver = $this->core->driver($row['Driver'], $season->year);
+
+                if ($driver === null) {
+                    continue;
+                }
+
                 $entry = $this->core->driverEntry(
                     $session,
-                    $this->core->driver($row['Driver']),
+                    $driver,
                     $this->core->seasonTeam($season, $row['Constructor']),
                     isset($row['number']) ? (int) $row['number'] : null,
                 );

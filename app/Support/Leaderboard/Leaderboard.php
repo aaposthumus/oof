@@ -58,7 +58,7 @@ class Leaderboard
 
         if ($missing->isNotEmpty()) {
             Driver::query()->with('nicknames')->whereKey($missing->all())->get()
-                ->each(fn (Driver $driver) => $drivers->push(CastDriver::of($driver, null, $driver->permanent_number, $year)));
+                ->each(fn (Driver $driver) => $drivers->push(CastDriver::of($driver, null, $driver->numberIn($year), $year)));
         }
 
         $rows = $drivers->map(function (CastDriver $cast) use ($standings, $counts, $hasPreviousRound): LeaderboardRow {
@@ -149,7 +149,7 @@ class Leaderboard
 
     /**
      * The driver who lost most places since the previous round; on a tie
-     * the larger OOFscore change, then alphabetical.
+     * the smallest OOFscore gain (or the largest loss), then alphabetical.
      */
     public function biggestFaller(): ?LeaderboardRow
     {
@@ -158,7 +158,7 @@ class Leaderboard
 
     /**
      * @param  callable(LeaderboardRow): bool  $moved
-     * @param  int  $direction  -1: most places gained first; 1: most places lost first
+     * @param  int  $direction  -1: most places gained first, then the larger gain; 1: most places lost first, then the smaller gain
      */
     private function mover(callable $moved, int $direction): ?LeaderboardRow
     {
@@ -170,7 +170,7 @@ class Leaderboard
             ->filter(fn (LeaderboardRow $row): bool => $row->change !== null && $moved($row))
             ->sortBy([
                 fn (LeaderboardRow $a, LeaderboardRow $b): int => $direction * ($a->change <=> $b->change),
-                fn (LeaderboardRow $a, LeaderboardRow $b): int => $b->gained <=> $a->gained,
+                fn (LeaderboardRow $a, LeaderboardRow $b): int => $direction * ($a->gained <=> $b->gained),
                 fn (LeaderboardRow $a, LeaderboardRow $b): int => self::alphabetical($a, $b),
             ])
             ->first();

@@ -48,8 +48,8 @@ class ApplyTheTierAuditToAchievementsTest extends TestCase
 
         $this->assertSame(AchievementTier::Bronze, $teachersStare->fresh()->tier);
         $this->assertSame(AchievementTier::Platinum, $bubbleBurst->fresh()->tier);
-        $this->assertSame([AchievementTier::Bronze, 10], [$stare->fresh()->tier, $stare->fresh()->points]);
-        $this->assertSame([AchievementTier::Platinum, 100], [$burst->fresh()->tier, $burst->fresh()->points]);
+        $this->assertSame([AchievementTier::Bronze, 20], [$stare->fresh()->tier, $stare->fresh()->points]);
+        $this->assertSame([AchievementTier::Platinum, 200], [$burst->fresh()->tier, $burst->fresh()->points]);
     }
 
     public function test_a_tier_the_cms_already_changed_is_left_alone_and_rolling_back_restores_them(): void

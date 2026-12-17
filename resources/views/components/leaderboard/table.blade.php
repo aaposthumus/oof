@@ -65,7 +65,7 @@
                     </span>
                 </span>
 
-                <span @class(['leaderboard-row__score', 'is-sorted' => $sort === LeaderboardSort::OofScore])>{{ LeaderboardRow::formatPoints($row->points) }}<span class="sr-only"> OOFscore</span></span>
+                <span @class(['leaderboard-row__score', 'is-sorted' => $sort === LeaderboardSort::OofScore])>{{ $row->points }}<span class="sr-only"> OOFscore</span></span>
             </li>
         @endforeach
     </ol>

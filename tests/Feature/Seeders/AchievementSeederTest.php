@@ -39,7 +39,7 @@ class AchievementSeederTest extends TestCase
 
         $achievement = Achievement::firstWhere('key', 'whole_class_detention');
 
-        $this->assertSame(['silver', 25], [$achievement->tier->value, $achievement->points()]);
+        $this->assertSame(['silver', 50], [$achievement->tier->value, $achievement->points()]);
         $this->assertSame(0, Achievement::firstWhere('key', 'nothing_to_see_here')->points());
     }
 

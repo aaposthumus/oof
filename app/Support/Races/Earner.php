@@ -48,7 +48,7 @@ class Earner
             RecipientType::SafetyCar => new self('safety-car', 'Safety Car', null, '#dda735', Artwork::safetyCarHeadshot()),
             default => self::driver(
                 $award->driver,
-                $award->driverEntry?->car_number ?? $award->driver?->permanent_number,
+                $award->driverEntry?->car_number ?? $award->driver?->numberIn($award->round?->season?->year),
                 $colour,
                 $award->occurred_on,
                 $award->round?->season?->year,

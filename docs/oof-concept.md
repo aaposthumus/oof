@@ -358,10 +358,12 @@ Only OOF achievements earn points; the sum is the season's OOFscore leaderboard.
 
 | Tier | Points | Example |
 | --- | --- | --- |
-| Bronze | 10 | Holding the Door (every weekend) |
-| Silver | 25 | Good Boy, Perfect Ten |
-| Gold | 50 | Released Into the Wild, Drive-Thru |
-| Platinum | 100 | Expelled, Red Light, Green Light |
+| Bronze | 20 | Holding the Door (every weekend) |
+| Silver | 50 | Good Boy, Perfect Ten |
+| Gold | 100 | Released Into the Wild, Drive-Thru |
+| Platinum | 200 | Expelled, Red Light, Green Light |
+
+The base points are even so that the team-form multipliers (×2, ×1, ×0.5) always give a whole OOFscore. They were doubled from 10, 25, 50 and 100 on 17 December 2026; every ranking stayed the same.
 
 The tiers in the achievement tables are final, set by the test run on 2023 to 2026 data (by awards per race weekend: 1 or more Bronze, 0.25 or more Silver, 0.05 or more Gold, below that Platinum, with a few deliberate exceptions). Glory achievements show their tier but earn no points.
 

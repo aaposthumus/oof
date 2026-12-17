@@ -54,17 +54,17 @@ class SeasonStandings
         return $this->previous->get($driverId)?->position;
     }
 
-    public function points(int $driverId): float
+    public function points(int $driverId): int
     {
-        return (float) ($this->latest->get($driverId)?->points ?? 0);
+        return $this->latest->get($driverId)?->points ?? 0;
     }
 
     /**
      * Points gained in the latest round.
      */
-    public function gained(int $driverId): float
+    public function gained(int $driverId): int
     {
-        return round($this->points($driverId) - (float) ($this->previous->get($driverId)?->points ?? 0), 2);
+        return $this->points($driverId) - ($this->previous->get($driverId)?->points ?? 0);
     }
 
     /**

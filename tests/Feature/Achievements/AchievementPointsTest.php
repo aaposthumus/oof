@@ -14,7 +14,7 @@ class AchievementPointsTest extends TestCase
         config(['achievements.points.tiers.gold' => 60]);
 
         $this->assertSame(60, Achievement::factory()->make(['tier' => AchievementTier::Gold])->points());
-        $this->assertSame(10, Achievement::factory()->make(['tier' => AchievementTier::Bronze])->points());
+        $this->assertSame(20, Achievement::factory()->make(['tier' => AchievementTier::Bronze])->points());
     }
 
     public function test_an_override_replaces_the_tiers_points(): void

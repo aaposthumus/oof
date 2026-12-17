@@ -65,7 +65,7 @@ class LeaderboardPageTest extends TestCase
 
     public function test_before_round_1_everyone_is_on_zero_in_alphabetical_order_without_podium_moves_or_movers(): void
     {
-        config(['leaderboard.seasons.2027' => ['headline' => 'Who has been the most OOF so far?', 'intro' => 'Everyone starts on zero.']]);
+        config(['leaderboard.seasons.2027' => ['headline' => 'Who has been the most OOF so far?', 'before_start' => 'Everyone starts on zero.', 'intro' => 'Only OOF stamps count.']]);
         $zed = $this->racer('Zipper', $this->team, 9);
         $abe = $this->racer('Anchor', $this->team, 7);
         $mid = $this->racer('Middling', $this->team(2027, 'ferrari', '#c7402f'), 16);
@@ -73,7 +73,7 @@ class LeaderboardPageTest extends TestCase
         $content = $this->get('/leaderboard')->assertOk()
             ->assertSee('before round 1')
             ->assertSee('Who has been the most OOF so far?')
-            ->assertSee('Everyone starts on zero.')
+            ->assertSee('Everyone starts on zero. Only OOF stamps count.')
             ->assertDontSee('aria-label="Podium"', false)
             ->assertDontSee('Biggest climber')
             ->assertDontSee('leaderboard-move', false)
@@ -92,7 +92,7 @@ class LeaderboardPageTest extends TestCase
         $round1 = $this->weekend(2027, 1, '2027-03-07', 'Australian Grand Prix', 'Melbourne');
         $round2 = $this->weekend(2027, 2, '2027-03-14', 'Chinese Grand Prix', 'Shanghai');
         $this->oofscores($round1, [$second->id => 30, $first->id => 20, $third->id => 10, $fourth->id => 5]);
-        $this->oofscores($round2, [$first->id => 60.5, $second->id => 40, $third->id => 25, $newcomer->id => 10, $fourth->id => 5]);
+        $this->oofscores($round2, [$first->id => 121, $second->id => 40, $third->id => 25, $newcomer->id => 10, $fourth->id => 5]);
 
         $content = $this->get('/leaderboard')->assertOk()
             ->assertSee('after round 2')
@@ -102,7 +102,7 @@ class LeaderboardPageTest extends TestCase
         $this->assertSame([$first->id, $second->id, $third->id, $newcomer->id, $fourth->id, $scoreless->id], $this->rowOrder($content));
         $rows = $this->rows($content);
         $this->assertStringContainsString('▲1', $rows[$first->id]);
-        $this->assertStringContainsString('60.5', $rows[$first->id]);
+        $this->assertStringContainsString('121', $rows[$first->id]);
         $this->assertStringContainsString('is-first', $rows[$first->id]);
         $this->assertStringContainsString('▼1', $rows[$second->id]);
         $this->assertStringContainsString('same place', $rows[$third->id]);
@@ -173,7 +173,7 @@ class LeaderboardPageTest extends TestCase
         $this->assertSame(1, $board->rows->first()->stamps());
     }
 
-    public function test_biggest_climber_and_faller_break_ties_on_oofscore_change_then_alphabetically(): void
+    public function test_the_climber_tie_goes_to_the_larger_gain_and_the_faller_tie_to_the_smaller_gain_then_alphabetically(): void
     {
         [$a, $b, $c, $d, $e, $f] = $this->grid(['Anchor', 'Biscuit', 'Crumple', 'Dogear', 'Eraser', 'Fuse']);
         $round1 = $this->weekend(2027, 1, '2027-03-07', 'Australian Grand Prix', 'Melbourne');
@@ -181,18 +181,30 @@ class LeaderboardPageTest extends TestCase
         $this->standings($round1, [$a->id => [60, 1], $b->id => [50, 2], $c->id => [40, 3], $d->id => [30, 4], $e->id => [20, 5], $f->id => [10, 6]]);
 
         // Eraser and Fuse both climb 3 places; Fuse gains more (75 to 70). Biscuit, Crumple and
-        // Dogear all drop 2 places with the same gain (10): alphabetical picks Biscuit.
-        $this->standings($round2, [$a->id => [100, 1], $e->id => [90, 2], $f->id => [85, 3], $b->id => [60, 4], $c->id => [50, 5], $d->id => [40, 6]]);
+        // Dogear all drop 2 places; Crumple and Dogear gain least (5, Biscuit 10): alphabetical
+        // picks Crumple.
+        $this->standings($round2, [$a->id => [100, 1], $e->id => [90, 2], $f->id => [85, 3], $b->id => [60, 4], $c->id => [45, 5], $d->id => [35, 6]]);
 
         $board = Leaderboard::for(2027, Season::query()->where('year', 2027)->first());
 
         $this->assertSame($f->id, $board->biggestClimber()->driver->driver->id);
         $this->assertSame(3, $board->biggestClimber()->change);
-        $this->assertSame($b->id, $board->biggestFaller()->driver->driver->id);
+        $this->assertSame($c->id, $board->biggestFaller()->driver->driver->id);
         $this->assertSame(-2, $board->biggestFaller()->change);
 
         $this->get('/leaderboard')->assertOk()
-            ->assertSeeInOrder(['Biggest climber', 'Fuse', '3 places', 'Biggest faller', 'Biscuit', '2 places']);
+            ->assertSeeInOrder(['Biggest climber', 'Fuse', '3 places', 'Biggest faller', 'Crumple', '2 places']);
+    }
+
+    public function test_once_round_1_has_run_only_the_explanation_stays_in_the_intro(): void
+    {
+        config(['leaderboard.seasons.2027' => ['headline' => 'So far', 'before_start' => 'Everyone starts on zero.', 'intro' => 'Only OOF stamps count.']]);
+        [$a] = $this->grid(['Anchor']);
+        $this->oofscores($this->weekend(2027, 1, '2027-03-07', 'Australian Grand Prix', 'Melbourne'), [$a->id => 20]);
+
+        $this->get('/leaderboard')->assertOk()
+            ->assertSee('Only OOF stamps count.')
+            ->assertDontSee('Everyone starts on zero.');
     }
 
     public function test_after_round_1_there_is_no_climber_or_faller_yet(): void

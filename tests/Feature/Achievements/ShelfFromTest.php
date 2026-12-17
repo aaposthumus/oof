@@ -42,7 +42,7 @@ class ShelfFromTest extends TestCase
         $gold = Achievement::factory()->create(['tier' => AchievementTier::Gold]);
 
         $this->assertSame(0, $this->award($gold, 1990)->points);
-        $this->assertSame(50, $this->award($gold, 2024)->points);
+        $this->assertSame(100, $this->award($gold, 2024)->points);
     }
 
     public function test_a_tier_change_keeps_the_earlier_awards_at_0(): void
@@ -55,7 +55,7 @@ class ShelfFromTest extends TestCase
         $bronze->updateOpenSeasonAwards();
 
         $this->assertSame([AchievementTier::Platinum, 0], [$historic->fresh()->tier, $historic->fresh()->points]);
-        $this->assertSame([AchievementTier::Platinum, 100], [$live->fresh()->tier, $live->fresh()->points]);
+        $this->assertSame([AchievementTier::Platinum, 200], [$live->fresh()->tier, $live->fresh()->points]);
     }
 
     public function test_no_oofscore_and_no_close_season_before_2023(): void

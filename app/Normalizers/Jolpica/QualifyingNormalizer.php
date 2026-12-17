@@ -25,9 +25,15 @@ class QualifyingNormalizer implements Normalizer
             $session = $this->core->raceSession($round, SessionType::Qualifying);
 
             foreach ($race['QualifyingResults'] as $row) {
+                $driver = $this->core->driver($row['Driver'], $season->year);
+
+                if ($driver === null) {
+                    continue;
+                }
+
                 $entry = $this->core->driverEntry(
                     $session,
-                    $this->core->driver($row['Driver']),
+                    $driver,
                     $this->core->seasonTeam($season, $row['Constructor']),
                     isset($row['number']) ? (int) $row['number'] : null,
                 );

@@ -21,8 +21,14 @@ class DriverStandingsNormalizer implements Normalizer
             $round = $this->core->existingRound((int) $list['season'], (int) $list['round']);
 
             foreach ($list['DriverStandings'] as $row) {
+                $driver = $this->core->driver($row['Driver'], (int) $list['season']);
+
+                if ($driver === null) {
+                    continue;
+                }
+
                 DriverStanding::updateOrCreate(
-                    ['round_id' => $round->id, 'driver_id' => $this->core->driver($row['Driver'])->id],
+                    ['round_id' => $round->id, 'driver_id' => $driver->id],
                     [
                         'position' => isset($row['position']) ? (int) $row['position'] : null,
                         'position_text' => $row['positionText'],

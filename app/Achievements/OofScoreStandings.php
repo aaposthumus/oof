@@ -17,6 +17,7 @@ use App\RaceControl\MessageClassifier;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use LogicException;
 
 /**
  * The OOFscore standings projection. Per season, the points of each
@@ -149,7 +150,7 @@ class OofScoreStandings
     }
 
     /**
-     * @return list<array{season_id: int, round_id: int, driver_id: int, points: float, awards_count: int, position: int, position_change: int|null}>
+     * @return list<array{season_id: int, round_id: int, driver_id: int, points: int, awards_count: int, position: int, position_change: int|null}>
      */
     private function compute(Season $season): array
     {
@@ -184,7 +185,7 @@ class OofScoreStandings
         foreach ($rounds as $roundId) {
             foreach ($awards->get($roundId, collect()) as $award) {
                 $totals[$award->driver_id] ??= ['points' => 0, 'awards_count' => 0, 'tie_break_awards' => 0, 'tiers' => array_fill_keys(self::TIERS, 0)];
-                $totals[$award->driver_id]['points'] = round($totals[$award->driver_id]['points'] + $award->points * (float) ($award->score_multiplier ?? 1), 2);
+                $totals[$award->driver_id]['points'] += self::weighted((int) $award->points, (float) ($award->score_multiplier ?? 1));
                 $totals[$award->driver_id]['awards_count']++;
 
                 if (in_array((int) $award->achievement_id, $outOfTieBreak, true)) {
@@ -249,6 +250,23 @@ class OofScoreStandings
                     AchievementAward::query()->whereKey($award->id)->update(['team_form_rank' => $rank, 'score_multiplier' => $multiplier]);
                 }
             });
+    }
+
+    /**
+     * An award's OOFscore points: its base points times its multiplier. The
+     * base points are chosen so this is always whole.
+     *
+     * @throws LogicException When a multiplier or base value gives a fraction
+     */
+    public static function weighted(int $points, float $multiplier): int
+    {
+        $weighted = $points * $multiplier;
+
+        if (abs($weighted - round($weighted)) > 1e-9) {
+            throw new LogicException("{$points} × {$multiplier} is not a whole number of OOFscore points: keep the base points in achievements.points even.");
+        }
+
+        return (int) round($weighted);
     }
 
     /**

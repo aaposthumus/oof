@@ -19,7 +19,7 @@ class WeekendLeaderboard
 
     /**
      * @param  Collection<int, AchievementAward>  $roundAwards  The round's publishable awards, for each driver's team and number
-     * @return Collection<int, array{earner: Earner, points: float}>
+     * @return Collection<int, array{earner: Earner, points: int}>
      */
     public function top(Round $round, Collection $roundAwards): Collection
     {
@@ -55,13 +55,13 @@ class WeekendLeaderboard
                     ? Earner::of($award)
                     : Earner::driver(
                         $standing->driver,
-                        $entry?->car_number ?? $standing->driver->permanent_number,
+                        $entry?->car_number ?? $standing->driver->numberIn($round->season->year),
                         Earner::colourOf($entry?->seasonTeam),
                         $round->date,
                         $round->season->year,
                     );
 
-                return ['earner' => $earner, 'points' => round((float) $standing->points - (float) ($before[$standing->driver_id] ?? 0), 2)];
+                return ['earner' => $earner, 'points' => $standing->points - (int) ($before[$standing->driver_id] ?? 0)];
             })
             ->filter(fn (array $row): bool => $row['points'] > 0)
             ->sortByDesc('points')

@@ -47,6 +47,15 @@ return [
     'laps_from' => 1996,
 
     /*
+    | A driver's identity is his Jolpica driverId, never his racing number.
+    | An import never creates a driver it does not know: it skips his rows,
+    | logs a warning and lists him in the CMS as "needs matching", to be
+    | linked to an existing driver or confirmed as new. Only a first import
+    | into an empty database turns this on (oof:normalize --create-new-drivers).
+    */
+    'create_unknown_drivers' => (bool) env('JOLPICA_CREATE_UNKNOWN_DRIVERS', false),
+
+    /*
     | Jolpica's CSV database dumps, used for the lap times (oof:import:dump):
     | the free dump is 14 days behind and covers every race lap from 1996, in
     | minutes instead of about 14 hours of paced API requests. Same

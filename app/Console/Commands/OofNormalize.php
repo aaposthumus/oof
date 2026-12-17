@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Enums\DriverMatchStatus;
+use App\Models\UnmatchedDriver;
 use App\Normalizers\NormalizationRunner;
 use App\OpenF1\MatchReport;
 use Illuminate\Console\Command;
@@ -18,7 +20,8 @@ class OofNormalize extends Command
         {--all : Also normalize responses that were normalized before}
         {--laps : Also normalize Jolpica lap times}
         {--source= : Only normalize this source: jolpica or openf1}
-        {--endpoint= : Only normalize this endpoint (e.g. session_result)}';
+        {--endpoint= : Only normalize this endpoint (e.g. session_result)}
+        {--create-new-drivers : Create drivers the database does not know yet instead of listing them as needing matching (a first import only)}';
 
     /**
      * The console command description.
@@ -32,6 +35,10 @@ class OofNormalize extends Command
      */
     public function handle(NormalizationRunner $runner, MatchReport $openF1): int
     {
+        if ($this->option('create-new-drivers')) {
+            config(['jolpica.create_unknown_drivers' => true]);
+        }
+
         $runner->run(
             years: array_map('intval', $this->option('season')),
             all: (bool) $this->option('all'),
@@ -43,6 +50,13 @@ class OofNormalize extends Command
                 $this->components->twoColumnDetail($endpoint, "{$normalized} normalized{$deferredNote}");
             },
         );
+
+        $needsMatching = UnmatchedDriver::where('status', DriverMatchStatus::NeedsMatching)->get();
+
+        if ($needsMatching->isNotEmpty()) {
+            $this->newLine();
+            $this->components->warn("Drivers needing matching, whose rows were skipped (link or confirm them in the CMS): {$needsMatching->map(fn (UnmatchedDriver $driver) => "{$driver->jolpica_driver_id} (".implode(', ', $driver->seasons).')')->implode(', ')}");
+        }
 
         if (in_array($this->option('source'), [null, 'openf1'], true)) {
             $this->newLine();

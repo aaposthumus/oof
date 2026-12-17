@@ -14,7 +14,8 @@ unlocked"), and collect them all season.
   the sum is the season's **OOFscore** leaderboard.
 - **Glory shelf**: positive achievements (wins, podiums). They show a tier
   but earn **no** points.
-- Tiers and points: Bronze 10, Silver 25, Gold 50, Platinum 100. The point
+- Tiers and points: Bronze 20, Silver 50, Gold 100, Platinum 200 (even, so the
+  team-form multipliers ×2, ×1 and ×0.5 always give whole points). The point
   values live in `config/achievements.php`, not in the catalogue.
 
 ## Achievements

@@ -32,6 +32,14 @@ Credit lines for posts live in config (`attribution` in `config/jolpica.php`,
   (https://github.com/jolpica/jolpica-f1).
 - **Credit:** `Data: Jolpica-F1`.
 - **Limits:** a custom User-Agent; about 4 requests a second and 500 an hour.
+- **Drivers:** a driver is his Jolpica `driverId`, never his racing number
+  (numbers change between seasons and are reused). The number raced is kept
+  per entry (`driver_entries.car_number`) and per season
+  (`season_drivers.usual_number`). An import never creates a driver it does
+  not know: it skips his rows, logs a warning and lists him in the CMS under
+  "Drivers to match", to link to an existing driver or confirm as new; his
+  seasons are then normalized again. Only a first import into an empty
+  database creates drivers (`oof:normalize --create-new-drivers`).
 
 ## OpenF1
 
@@ -45,6 +53,11 @@ Credit lines for posts live in config (`attribution` in `config/jolpica.php`,
   (30 minutes before to 30 minutes after a session) needs a paid
   subscription, also for personal use.
 - **Credit:** not required ("always appreciated"); we show `Data: OpenF1`.
+- **Drivers:** OpenF1 names a car by its number only. A number is read
+  through a table for its round (Jolpica's entries) or season (the season's
+  roster), and only when the name agrees; `openf1.driver_overrides` maps a
+  "year:number" to a Jolpica `driverId`. OpenF1 never creates a driver: a car
+  it cannot match is stored as unmatched or a conflict (`oof:status`).
 - **Unofficial:** OpenF1 is not associated with Formula 1. F1, FORMULA ONE,
   GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.
 

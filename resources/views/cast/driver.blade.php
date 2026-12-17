@@ -3,7 +3,6 @@
     use App\Support\Races\TrackTime;
 
     $label = $cast->label();
-    $formatPoints = fn (float $points): string => rtrim(rtrim(number_format($points, 2, '.', ''), '0'), '.');
     $seasonUrl = fn (int $seasonYear): string => route('cast.driver', ['slug' => $slug, 'year' => $seasonYear]);
     $sortUrl = fn (string $sort): string => route('cast.driver', ['slug' => $slug, 'year' => $year]).($sort === TrophyCabinet::SORT_TIER ? '?sort=tier' : '').'#cabinet';
     $shelfLabels = ['oof' => 'oof', 'glory' => 'glory', 'safety_car' => 'Safety Car'];
@@ -76,9 +75,9 @@
 
                     <div class="driver-score" data-driver-oofscore>
                         <span class="driver-score__label">OOFscore</span>
-                        <span class="driver-score__line"><span class="driver-score__value driver-score__value--red">{{ $formatPoints($points) }}</span></span>
+                        <span class="driver-score__line"><span class="driver-score__value driver-score__value--red">{{ $points }}</span></span>
                         @if ($afterRound && $gained > 0)
-                            <span class="driver-score__note">+{{ $formatPoints($gained) }} in {{ $afterPlace }}</span>
+                            <span class="driver-score__note">+{{ $gained }} in {{ $afterPlace }}</span>
                         @elseif (! $afterRound)
                             <span class="driver-score__note">starts on zero</span>
                         @endif
@@ -230,7 +229,7 @@
                                 </span>
                                 <span class="around-card__score">
                                     <span class="around-card__score-label">OOFscore</span>
-                                    <span class="around-card__points">{{ $formatPoints($card['points']) }}</span>
+                                    <span class="around-card__points">{{ $card['points'] }}</span>
                                 </span>
                             @if ($other->url())
                                 </a>

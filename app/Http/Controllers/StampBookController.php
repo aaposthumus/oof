@@ -154,7 +154,7 @@ class StampBookController extends Controller
 
         if ($selected !== null && ! $drivers->contains(fn (CastDriver $cast): bool => $cast->driver->id === $selected->id)) {
             $selected->loadMissing('nicknames');
-            $drivers->push(CastDriver::of($selected, null, $selected->permanent_number, $year));
+            $drivers->push(CastDriver::of($selected, null, $selected->numberIn($year), $year));
         }
 
         return $drivers;
