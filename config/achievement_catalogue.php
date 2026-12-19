@@ -1021,7 +1021,7 @@ return [
             'shelf' => 'oof',
             'tier' => 'gold',
             'score_category' => 'surprise',
-            'description' => 'Fastest in at least one practice session, then qualified P11 or lower, and started the race where he qualified or higher: not after a grid penalty (once per weekend).',
+            'description' => 'Fastest in at least one practice session, then qualified P11 or lower without a grid penalty (once per weekend).',
             'supersedes' => [],
             'sessions' => ['practice_1', 'practice_2', 'practice_3', 'qualifying'],
             'stacks' => false,
