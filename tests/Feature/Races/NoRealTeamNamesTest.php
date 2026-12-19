@@ -8,6 +8,8 @@ use App\Enums\SessionType;
 use App\Models\Achievement;
 use App\Models\Round;
 use App\Models\SeasonTeam;
+use App\Support\Headlines\HeadlineCheck;
+use App\Support\Headlines\HeadlineFacts;
 use App\Support\Headlines\HeadlineMentions;
 use App\Support\Races\RaceCalendar;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
@@ -16,8 +18,9 @@ use Tests\TestCase;
 
 /**
  * Visitors never see a real team name: a team-earned stamp shows the
- * team's pun name, or its drivers' nicknames when it has none, on every
- * public page that shows earners.
+ * team's pun name, or its drivers' nicknames when it has none, and a
+ * circuit named after a team shows its short place name, on every public
+ * page that shows them.
  */
 class NoRealTeamNamesTest extends TestCase
 {
@@ -44,7 +47,8 @@ class NoRealTeamNamesTest extends TestCase
         $brakeman = $this->racer('Brakeman', $mercedes, 63);
         $pebble = $this->racer('Pebble', $mercedes, 12);
 
-        $this->round = $this->weekend(2027, 1, '2027-03-14', 'Australian Grand Prix', 'Melbourne');
+        $this->round = $this->weekend(2027, 1, '2027-03-14', 'Emilia Romagna Grand Prix', 'Emilia-Romagna');
+        $this->round->circuit->update(['name' => 'Autodromo Enzo e Dino Ferrari', 'public_name' => 'Imola', 'locality' => 'Imola', 'country' => 'Italy']);
         $this->pitParty = Achievement::factory()->create(['name' => 'Pit Party', 'shelf' => AchievementShelf::Glory, 'tier' => AchievementTier::Platinum]);
         $this->slowStop = Achievement::factory()->create(['name' => 'Slow Stop', 'tier' => AchievementTier::Gold]);
         $this->teamStamp($this->pitParty, $this->round, $ferrari, [$goldRush, $anchor]);
@@ -73,6 +77,7 @@ class NoRealTeamNamesTest extends TestCase
         }
 
         $this->assertStringContainsString('Forza Fever', $seen);
+        $this->assertStringContainsString('<span class="race-eyebrow">Imola</span>', $seen);
         $this->assertStringContainsString('Brakeman &amp; Pebble', $seen);
     }
 
@@ -90,6 +95,15 @@ class NoRealTeamNamesTest extends TestCase
         $this->get('/stamp-book')->assertOk()
             ->assertSee('<span class="sr-only">Forza Fever</span>', false)
             ->assertSee('<span class="sr-only">Brakeman &amp; Pebble</span>', false);
+    }
+
+    public function test_the_headline_facts_give_the_circuit_s_public_name(): void
+    {
+        $facts = app(HeadlineFacts::class)->outcome($this->round);
+
+        $this->assertSame('Imola', $facts->facts['round']['circuit']);
+        $this->assertStringNotContainsString('Ferrari', json_encode($facts->facts));
+        $this->assertContains("Your text names a team: Ferrari. Never name a team; tell a team stamp through its drivers' nicknames.", app(HeadlineCheck::class)->problems('Pit Party at Imola', 'Forza Fever partied at Autodromo Enzo e Dino Ferrari.', $facts));
     }
 
     public function test_a_new_season_team_takes_the_pun_of_its_constructors_latest_season(): void

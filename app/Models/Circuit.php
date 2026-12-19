@@ -8,11 +8,24 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['jolpica_circuit_id', 'openf1_circuit_key', 'name', 'locality', 'country', 'latitude', 'longitude', 'wikipedia_url'])]
+/**
+ * A circuit. public_name, when set, is what visitors see instead of the
+ * real name: for a circuit whose name holds a team name (Red Bull Ring is
+ * Spielberg), since the site never shows a real team name.
+ */
+#[Fillable(['jolpica_circuit_id', 'openf1_circuit_key', 'name', 'public_name', 'locality', 'country', 'latitude', 'longitude', 'wikipedia_url'])]
 class Circuit extends Model
 {
     /** @use HasFactory<CircuitFactory> */
     use HasFactory;
+
+    /**
+     * The name visitors see.
+     */
+    public function publicName(): string
+    {
+        return filled($this->public_name) ? $this->public_name : $this->name;
+    }
 
     /**
      * @return HasMany<Round, $this>

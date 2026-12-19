@@ -104,8 +104,8 @@ final class HeadlineMentions
      */
     public static function places(): array
     {
-        return once(fn (): array => Circuit::query()->get(['name', 'locality', 'country'])
-            ->flatMap(fn (Circuit $circuit): array => [$circuit->name, $circuit->locality, $circuit->country])
+        return once(fn (): array => Circuit::query()->get(['name', 'public_name', 'locality', 'country'])
+            ->flatMap(fn (Circuit $circuit): array => [$circuit->name, $circuit->public_name, $circuit->locality, $circuit->country])
             ->merge(Round::query()->pluck('short_name'))
             ->filter(fn (?string $place): bool => filled($place) && mb_strlen($place) > 2)
             ->unique()

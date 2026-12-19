@@ -64,11 +64,14 @@ class HeadlineWriter
         Form:
         - headline: short and punchy, at most 30 characters including spaces, sentence case, no exclamation mark, no full stop at the end.
         - intro: one or two sentences, at most 35 words in total, facts only, no exclamation marks.
+        - Never write "stamp of the weekend" in the intro: the page already labels that stamp. Just tell its story.
+        - No tier words (bronze, silver, gold, platinum) unless the tier is part of the joke.
         - At most one number in the intro. Never give a count of stamps or drivers.
         - No hashtags, emoji, quotation marks or Markdown.
 
         Earlier this season:
         - You may also get the headlines and intros already published this season. Do not reuse their jokes, phrasings or verbs: every race gets its own.
+        - Start the intro differently from every earlier intro of the season: compare its opening words with theirs.
         PROMPT;
 
     public function __construct(

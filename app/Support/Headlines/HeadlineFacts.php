@@ -250,7 +250,7 @@ class HeadlineFacts
             'round' => $round->round_number,
             'name' => $round->name,
             'place' => TrackTime::place($round),
-            'circuit' => $round->circuit?->name,
+            'circuit' => $round->circuit?->publicName(),
             'locality' => $round->circuit?->locality,
             'country' => $round->circuit?->country,
             'dates' => $weekend->dateRange(),
@@ -303,7 +303,7 @@ class HeadlineFacts
      */
     private function places(Round $round): array
     {
-        return $this->unique(array_filter([TrackTime::place($round), $round->name, $round->circuit?->name, $round->circuit?->locality, $round->circuit?->country]));
+        return $this->unique(array_filter([TrackTime::place($round), $round->name, $round->circuit?->publicName(), $round->circuit?->locality, $round->circuit?->country]));
     }
 
     /**

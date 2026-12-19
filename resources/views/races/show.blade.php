@@ -80,7 +80,7 @@
         <section class="race-scene">
             <div class="race-track">
                 <div class="race-section-head">
-                    <span class="race-eyebrow">{{ $round->circuit?->name }}</span>
+                    <span class="race-eyebrow">{{ $round->circuit?->publicName() }}</span>
                     <h2 class="race-heading">The track</h2>
                 </div>
                 <div class="race-track__frame">

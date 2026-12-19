@@ -314,7 +314,7 @@ class RaceHeadlinesTest extends TestCase
 
     public function test_the_prompt_holds_the_house_rules(): void
     {
-        foreach (['one story per race', 'Never name a real team', 'team_pun_name', 'Always "he"', 'At most one number in the intro', 'Never give a count of stamps or drivers', 'lead_changed_hands_this_weekend', 'at most 30 characters', 'No sweeping claims', 'only when it changed hands', 'only when that is the actual story', 'Do not reuse their jokes, phrasings or verbs'] as $rule) {
+        foreach (['one story per race', 'Never name a real team', 'team_pun_name', 'Always "he"', 'At most one number in the intro', 'Never give a count of stamps or drivers', 'lead_changed_hands_this_weekend', 'at most 30 characters', 'No sweeping claims', 'only when it changed hands', 'only when that is the actual story', 'Do not reuse their jokes, phrasings or verbs', 'Never write "stamp of the weekend" in the intro', 'No tier words', 'Start the intro differently from every earlier intro'] as $rule) {
             $this->assertStringContainsString($rule, HeadlineWriter::SYSTEM_PROMPT);
         }
     }
