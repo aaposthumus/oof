@@ -81,7 +81,8 @@ final class HeadlineMentions
      * Every real team name: the lasting names, every season name and every
      * fixed lineage name in our data, each also without "F1 Team", "F1" or
      * "Racing" (Haas F1 Team → Haas), plus the short and sponsor names the
-     * data does not hold. Pun names are not among them.
+     * data does not hold. Pun names (season_teams.pun_name) are not among
+     * them.
      *
      * @return list<string>
      */
@@ -96,16 +97,6 @@ final class HeadlineMentions
             ->unique()
             ->values()
             ->all());
-    }
-
-    /**
-     * Team pun names, the only team names a headline may use.
-     *
-     * @return array<int, string> Team id => pun name
-     */
-    public static function teamPunNames(): array
-    {
-        return once(fn (): array => Team::query()->whereNotNull('pun_name')->where('pun_name', '!=', '')->pluck('pun_name', 'id')->all());
     }
 
     /**

@@ -5,12 +5,15 @@ namespace App\Support\Races;
 use App\Enums\RecipientType;
 use App\Models\AchievementAward;
 use App\Models\Driver;
+use App\Models\DriverEntry;
 use App\Models\SeasonTeam;
 use Carbon\CarbonInterface;
 
 /**
  * Who earned a stamp, as the pages show them: a driver (nickname, car
  * number, team colour, headshot, driver page), a team or the Safety Car.
+ * A team never shows under its real name: it shows under its pun name,
+ * or, without one, as its drivers' nicknames in that session.
  * A driver not yet revealed is hidden: "???", no number, a silhouette and
  * no link.
  */
@@ -40,7 +43,7 @@ class Earner
         return match ($award->recipient_type) {
             RecipientType::Team => new self(
                 'team:'.$award->team_id,
-                $award->seasonTeam->name ?? $award->team->name ?? 'Team',
+                self::teamLabel($award),
                 null,
                 $colour,
                 Artwork::teamHeadshot($award->team),
@@ -54,6 +57,50 @@ class Earner
                 $award->round?->season?->year,
             ),
         };
+    }
+
+    /**
+     * A team as visitors see it: its pun name, else its revealed drivers'
+     * nicknames ("GoldRush & Anchor"), else just "Team".
+     */
+    public static function teamLabel(AchievementAward $award): string
+    {
+        if (filled($award->seasonTeam?->pun_name)) {
+            return $award->seasonTeam->pun_name;
+        }
+
+        $drivers = self::teamDrivers($award);
+
+        return $drivers === [] ? 'Team' : implode(' & ', $drivers);
+    }
+
+    /**
+     * The nicknames of the team's revealed drivers in the award's session,
+     * by car number.
+     *
+     * @return list<string>
+     */
+    public static function teamDrivers(AchievementAward $award): array
+    {
+        return self::driversOf((int) $award->race_session_id, (int) $award->season_team_id, $award->occurred_on, $award->round?->season?->year);
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function driversOf(int $raceSessionId, int $seasonTeamId, ?CarbonInterface $date, ?int $year): array
+    {
+        return once(fn (): array => DriverEntry::query()
+            ->where('race_session_id', $raceSessionId)
+            ->where('season_team_id', $seasonTeamId)
+            ->with('driver.nicknames')
+            ->orderBy('car_number')
+            ->get()
+            ->map(fn (DriverEntry $entry): self => self::driver($entry->driver, $entry->car_number, self::NEUTRAL_COLOUR, $date, $year))
+            ->reject(fn (self $earner): bool => $earner->hidden)
+            ->map(fn (self $earner): string => $earner->label)
+            ->values()
+            ->all());
     }
 
     /**

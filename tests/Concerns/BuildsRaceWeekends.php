@@ -2,6 +2,7 @@
 
 namespace Tests\Concerns;
 
+use App\Enums\RecipientType;
 use App\Enums\SessionType;
 use App\Models\Achievement;
 use App\Models\AchievementAward;
@@ -83,6 +84,32 @@ trait BuildsRaceWeekends
             'driver_entry_id' => $entry->id,
             'driver_id' => $driver->id,
             ...$attributes,
+        ]);
+    }
+
+    /**
+     * A final team award in the session, with the team's drivers entered
+     * for it (an existing entry moves to the team).
+     *
+     * @param  list<Driver>  $drivers
+     */
+    protected function teamStamp(Achievement $achievement, Round $round, SeasonTeam $team, array $drivers, SessionType $type = SessionType::Race): AchievementAward
+    {
+        $session = $this->sessionOf($round, $type);
+
+        foreach ($drivers as $index => $driver) {
+            $entry = DriverEntry::query()->where('race_session_id', $session->id)->where('driver_id', $driver->id)->first();
+
+            $entry === null
+                ? DriverEntry::factory()->for($session)->create(['driver_id' => $driver->id, 'season_team_id' => $team->id, 'car_number' => $index + 1])
+                : $entry->update(['season_team_id' => $team->id, 'car_number' => $index + 1]);
+        }
+
+        return AchievementAward::factory()->for($achievement)->create([
+            'race_session_id' => $session->id,
+            'recipient_type' => RecipientType::Team,
+            'team_id' => $team->team_id,
+            'season_team_id' => $team->id,
         ]);
     }
 }

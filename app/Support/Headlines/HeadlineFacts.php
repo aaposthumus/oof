@@ -10,7 +10,6 @@ use App\Enums\SessionType;
 use App\Enums\WeekendGroup;
 use App\Enums\WeekendState;
 use App\Models\AchievementAward;
-use App\Models\DriverEntry;
 use App\Models\OofscoreStanding;
 use App\Models\RaceSession;
 use App\Models\Round;
@@ -42,7 +41,7 @@ use Illuminate\Support\Collection;
  * and whether the lead changed hands then) and how many stamps are
  * unlocked so far this season; no stamp names at all, since none has been
  * earned at that round yet. No real team name anywhere: a team stamp is
- * given by its drivers' nicknames, and the team's pun name if it has one.
+ * given by the team's pun name, or by its drivers' nicknames without one.
  */
 class HeadlineFacts
 {
@@ -191,9 +190,8 @@ class HeadlineFacts
 
     /**
      * Who earned a stamp, as the facts give it: a driver by his nickname; a
-     * team stamp by the nicknames of the team's drivers in that session,
-     * plus the team's pun name when it has one (never a real team name);
-     * the Safety Car as such. None for an unrevealed driver, or a team
+     * team by its pun name, or without one by the nicknames of its drivers
+     * in that session (never a real team name); the Safety Car as such. None for an unrevealed driver, or a team
      * stamp with no revealed driver.
      *
      * @return array<string, mixed>|null
@@ -201,28 +199,15 @@ class HeadlineFacts
     private function earnerFacts(AchievementAward $award, int $times): ?array
     {
         if ($award->recipient_type === RecipientType::Team) {
-            $year = $award->round->season->year;
-            $drivers = DriverEntry::query()
-                ->where('race_session_id', $award->race_session_id)
-                ->where('season_team_id', $award->season_team_id)
-                ->with('driver.nicknames')
-                ->orderBy('car_number')
-                ->get()
-                ->map(fn (DriverEntry $entry): Earner => Earner::driver($entry->driver, $entry->car_number, Earner::NEUTRAL_COLOUR, $award->occurred_on, $year))
-                ->reject(fn (Earner $earner): bool => $earner->hidden)
-                ->map(fn (Earner $earner): string => $earner->label)
-                ->values()
-                ->all();
+            $punName = $award->seasonTeam?->pun_name;
 
-            if ($drivers === []) {
-                return null;
+            if (filled($punName)) {
+                return ['team_pun_name' => $punName, 'times' => $times];
             }
 
-            return array_filter([
-                'team_stamp_for_drivers' => $drivers,
-                'team_pun_name' => HeadlineMentions::teamPunNames()[$award->team_id] ?? null,
-                'times' => $times,
-            ], fn (mixed $value): bool => $value !== null);
+            $drivers = Earner::teamDrivers($award);
+
+            return $drivers === [] ? null : ['team_stamp_for_drivers' => $drivers, 'times' => $times];
         }
 
         $earner = Earner::of($award);

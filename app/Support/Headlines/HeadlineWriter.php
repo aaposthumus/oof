@@ -24,7 +24,8 @@ use Throwable;
  * reasons, up to three tries in all, and when the last fails too nothing
  * is published and the facts show. Every try, with its reasons, is logged
  * and kept on the record. A published headline sends a short
- * mail. A hand edit is never touched: a new generation only replaces the
+ * mail. The season's earlier published headlines go along, so Claude does
+ * not repeat their jokes. A hand edit is never touched: a new generation only replaces the
  * generated text, and the edit keeps winning.
  */
 class HeadlineWriter
@@ -44,15 +45,18 @@ class HeadlineWriter
         - Warm and cheeky. Laugh with the drivers, never at them: never mock or belittle anyone.
         - Wordplay on the stamp name is welcome in the headline. Paper or stamp puns only when they are the actual joke; never tack one onto the end of a sentence.
         - Naming the stamp is fine.
+        - Mention the OOFscore lead only when it changed hands (lead_changed_hands_this_weekend is true, or lead_changed_hands_last_round in a preview). A lead that stays where it was is not news: leave it out.
+        - Mention that a stamp was the first of the season only when that is the actual story, not as a routine add-on.
         - Always "he" for a driver.
         - British spelling.
 
         Facts:
         - Use only what the JSON says. Do not add results, news, quotes, records, teams, people or background from anywhere else, even when you know them.
         - Drivers appear by their nickname only. Never use a real name, even when you recognise the driver.
-        - Never name a team, not even when you know which team it is. A team stamp is told through its drivers' nicknames (team_stamp_for_drivers). Only when the facts give a team_pun_name may you use that instead.
+        - Never name a real team, not even when you know which team it is. A team stamp is told by the team's pun name (team_pun_name), the only team name you may use. Only when there is none, tell it through its drivers' nicknames (team_stamp_for_drivers).
         - Name only stamps that are in the JSON. A preview has no stamps: name none.
         - Every number, name and place you write must appear in the JSON.
+        - No sweeping claims about the rest of the field ("nobody else", "everyone", "the whole grid", "all weekend") unless the facts literally say so.
         - Never imply a change or a continuation of the OOFscore lead ("takes the lead", "still leads", "stays top") that the facts do not give: say it only as lead_changed_hands_this_weekend (or lead_changed_hands_last_round) and leader_after_last_round (or leader_the_round_before) state it. When those are null, it is the first standings of the season: say neither.
         - "side" is the shelf of a stamp: glory stamps are honours, oof stamps are mishaps. The OOFscore counts oof stamps only.
         - first_time_this_season means nobody had earned that stamp yet this season.
@@ -62,6 +66,9 @@ class HeadlineWriter
         - intro: one or two sentences, at most 35 words in total, facts only, no exclamation marks.
         - At most one number in the intro. Never give a count of stamps or drivers.
         - No hashtags, emoji, quotation marks or Markdown.
+
+        Earlier this season:
+        - You may also get the headlines and intros already published this season. Do not reuse their jokes, phrasings or verbs: every race gets its own.
         PROMPT;
 
     public function __construct(
@@ -112,7 +119,7 @@ class HeadlineWriter
             throw new HeadlineWritingFailed('Set ANTHROPIC_API_KEY in .env to write headlines with Claude.');
         }
 
-        $messages = [['role' => 'user', 'content' => "The facts of the race weekend:\n\n".json_encode($input->facts, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]];
+        $messages = [['role' => 'user', 'content' => $this->earlierThisSeason($round)."The facts of the race weekend:\n\n".json_encode($input->facts, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]];
         $problems = [];
         $tries = [];
         $draft = null;
@@ -169,6 +176,25 @@ class HeadlineWriter
         }
 
         return $headline;
+    }
+
+    /**
+     * The headlines and intros already published this season, for the rounds
+     * before this one, in round order: what not to repeat. Empty when there
+     * are none.
+     */
+    private function earlierThisSeason(Round $round): string
+    {
+        $earlier = RaceHeadline::query()
+            ->published()
+            ->whereHas('round', fn ($query) => $query->where('season_id', $round->season_id)->where('round_number', '<', $round->round_number))
+            ->with('round')
+            ->get()
+            ->sortBy(fn (RaceHeadline $headline): string => sprintf('%03d-%s', $headline->round->round_number, $headline->kind->value))
+            ->filter(fn (RaceHeadline $headline): bool => filled($headline->headline()))
+            ->map(fn (RaceHeadline $headline): string => "- Round {$headline->round->round_number} {$headline->kind->value}: {$headline->headline()}. {$headline->intro()}");
+
+        return $earlier->isEmpty() ? '' : "Already published this season (do not reuse their jokes, phrasings or verbs):\n".$earlier->implode("\n")."\n\n";
     }
 
     /**

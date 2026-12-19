@@ -7,18 +7,14 @@ use App\Enums\AchievementTier;
 use App\Enums\AwardStatus;
 use App\Enums\HeadlineKind;
 use App\Enums\HeadlineStatus;
-use App\Enums\RecipientType;
 use App\Enums\SessionType;
 use App\Filament\Resources\RaceHeadlines\Pages\EditRaceHeadline;
 use App\Filament\Resources\RaceHeadlines\Pages\ListRaceHeadlines;
 use App\Models\Achievement;
-use App\Models\AchievementAward;
 use App\Models\Driver;
-use App\Models\DriverEntry;
 use App\Models\MomentSensitivity;
 use App\Models\RaceHeadline;
 use App\Models\Round;
-use App\Models\SeasonTeam;
 use App\Models\User;
 use App\Notifications\HeadlineLive;
 use App\Support\Headlines\DueHeadlines;
@@ -220,7 +216,7 @@ class RaceHeadlinesTest extends TestCase
         $this->assertContains('Your text uses a real driver name: Stuck. Use nicknames only.', $check->problems('Golden glue in Melbourne', 'GoldRush and Stuck took Golden Lap.', $outcome));
     }
 
-    public function test_no_team_name_ever_and_a_team_stamp_is_told_through_its_drivers(): void
+    public function test_no_team_name_ever_and_a_team_without_a_pun_name_is_told_through_its_drivers(): void
     {
         $this->travelTo('2027-03-16 12:00:00');
         $redBull = $this->team(2027, 'red_bull');
@@ -242,17 +238,55 @@ class RaceHeadlinesTest extends TestCase
         $this->assertSame([], $check->problems('Pit Party in Melbourne', 'GoldRush and Anchor were racing bulls at the Pit Party.', $outcome));
     }
 
-    public function test_a_team_pun_name_may_be_used_instead(): void
+    public function test_a_team_stamp_is_told_by_the_teams_pun_name(): void
     {
         $this->travelTo('2027-03-16 12:00:00');
         $redBull = $this->team(2027, 'red_bull');
-        $redBull->team->update(['name' => 'Red Bull', 'pun_name' => 'Raging Bulls']);
+        $redBull->update(['name' => 'Red Bull', 'pun_name' => 'Bull Run']);
         $this->teamStamp(Achievement::factory()->create(['name' => 'Pit Party']), $this->melbourne, $redBull, [$this->goldRush]);
 
         $outcome = app(HeadlineFacts::class)->outcome($this->melbourne);
 
-        $this->assertSame([['team_stamp_for_drivers' => ['GoldRush'], 'team_pun_name' => 'Raging Bulls', 'times' => 1]], collect($outcome->facts['stamps'])->firstWhere('name', 'Pit Party')['earners']);
-        $this->assertSame([], app(HeadlineCheck::class)->problems('Raging Bulls throw a party', 'The Raging Bulls earned Pit Party in Melbourne.', $outcome));
+        $this->assertSame([['team_pun_name' => 'Bull Run', 'times' => 1]], collect($outcome->facts['stamps'])->firstWhere('name', 'Pit Party')['earners']);
+        $this->assertSame([], app(HeadlineCheck::class)->problems('Bull Run throw a party', 'Bull Run earned Pit Party in Melbourne.', $outcome));
+    }
+
+    public function test_a_team_name_that_is_also_a_word_in_the_facts_is_not_flagged(): void
+    {
+        $this->travelTo('2027-03-10 12:00:00');
+        $this->team(2027, 'march')->update(['name' => 'March']);
+        $preview = app(HeadlineFacts::class)->preview($this->melbourne);
+
+        $this->assertStringContainsString('March', $preview->facts['round']['dates']);
+        $this->assertSame([], app(HeadlineCheck::class)->problems('Melbourne, here we glue', 'The season starts on 14 March in Melbourne.', $preview));
+    }
+
+    public function test_stamp_names_only_count_when_capitalised_and_possessives_are_understood(): void
+    {
+        $this->travelTo('2027-03-16 12:00:00');
+        Achievement::factory()->create(['name' => 'Took the Lead']);
+        $foolsGold = Achievement::factory()->create(['name' => "Fool's Gold"]);
+        $this->stampFor($foolsGold, $this->melbourne, SessionType::Race, $this->anchor);
+        $outcome = app(HeadlineFacts::class)->outcome($this->melbourne);
+        $check = app(HeadlineCheck::class);
+
+        $this->assertSame([], $check->problems('Golden glue in Melbourne', 'GoldRush took the lead and Golden Lap.', $outcome));
+        $this->assertContains('Your text names a stamp that is not in the facts: Took the Lead.', $check->problems('Golden glue in Melbourne', 'GoldRush Took the Lead.', $outcome));
+        $this->assertSame([], $check->problems("Fool's Gold for Anchor", "Anchor found Fool's Gold in the race.", $outcome));
+        $this->assertSame([], $check->problems('Fool’s Gold for Anchor', 'Anchor found Fool’s Gold in the race.', $outcome));
+    }
+
+    public function test_the_season_s_earlier_headlines_go_along_so_they_are_not_repeated(): void
+    {
+        $this->travelTo('2027-03-30 12:00:00');
+        RaceHeadline::factory()->for($this->melbourne)->create(['generated_headline' => 'Golden glue in Melbourne', 'generated_intro' => 'GoldRush took Golden Lap.']);
+        $this->stampFor($this->goldenLap, $this->shanghai, SessionType::Race, $this->anchor);
+        $this->checked($this->shanghai);
+        $this->fakeClaude([['Anchor strikes gold', 'Anchor took Golden Lap in Shanghai.']]);
+
+        app(HeadlineWriter::class)->write($this->shanghai, HeadlineKind::Outcome);
+
+        Http::assertSent(fn (Request $request): bool => str_starts_with($request->data()['messages'][0]['content'], "Already published this season (do not reuse their jokes, phrasings or verbs):\n- Round 1 outcome: Golden glue in Melbourne. GoldRush took Golden Lap.\n\nThe facts of the race weekend:"));
     }
 
     public function test_the_facts_say_who_led_after_last_round_and_whether_the_lead_changed_hands_without_counts(): void
@@ -280,7 +314,7 @@ class RaceHeadlinesTest extends TestCase
 
     public function test_the_prompt_holds_the_house_rules(): void
     {
-        foreach (['one story per race', 'Never name a team', 'team_pun_name', 'Always "he"', 'At most one number in the intro', 'Never give a count of stamps or drivers', 'lead_changed_hands_this_weekend', 'at most 30 characters'] as $rule) {
+        foreach (['one story per race', 'Never name a real team', 'team_pun_name', 'Always "he"', 'At most one number in the intro', 'Never give a count of stamps or drivers', 'lead_changed_hands_this_weekend', 'at most 30 characters', 'No sweeping claims', 'only when it changed hands', 'only when that is the actual story', 'Do not reuse their jokes, phrasings or verbs'] as $rule) {
             $this->assertStringContainsString($rule, HeadlineWriter::SYSTEM_PROMPT);
         }
     }
@@ -502,28 +536,6 @@ class RaceHeadlinesTest extends TestCase
         Http::assertSentCount(1);
         $this->assertSame('Golden Lap in Monaco', RaceHeadline::query()->where('round_id', $monaco->id)->sole()->headline());
         $this->assertSame('Old Spain headline', RaceHeadline::query()->where('round_id', $spain->id)->sole()->generated_headline);
-    }
-
-    /**
-     * A final team award in the race, with the team's drivers entered for it.
-     *
-     * @param  list<Driver>  $drivers
-     */
-    private function teamStamp(Achievement $achievement, Round $round, SeasonTeam $team, array $drivers): void
-    {
-        $session = $this->sessionOf($round, SessionType::Race);
-
-        foreach ($drivers as $index => $driver) {
-            DriverEntry::query()->where('race_session_id', $session->id)->where('driver_id', $driver->id)->delete();
-            DriverEntry::factory()->for($session)->create(['driver_id' => $driver->id, 'season_team_id' => $team->id, 'car_number' => $index + 1]);
-        }
-
-        AchievementAward::factory()->for($achievement)->create([
-            'race_session_id' => $session->id,
-            'recipient_type' => RecipientType::Team,
-            'team_id' => $team->team_id,
-            'season_team_id' => $team->id,
-        ]);
     }
 
     /**

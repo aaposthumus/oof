@@ -65,7 +65,7 @@ final class HeadlineInput
         array_walk_recursive($facts, function (mixed $value, mixed $key) use (&$words): void {
             foreach ([$value, $key] as $text) {
                 if (is_string($text)) {
-                    foreach (HeadlineMentions::words($text) as $word) {
+                    foreach (HeadlineMentions::words(str_replace(['’', '‘'], "'", $text)) as $word) {
                         $words[mb_strtolower($word)] = true;
                     }
                 }

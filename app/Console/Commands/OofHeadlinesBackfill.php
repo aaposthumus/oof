@@ -52,7 +52,7 @@ class OofHeadlinesBackfill extends Command
     /**
      * @var string
      */
-    protected $description = 'Write the outcome headlines of archive races that have none yet';
+    protected $description = 'Write the outcome headlines of archive races that have none yet, in round order (each sees the earlier ones, so it does not repeat them)';
 
     public function handle(RaceCalendar $calendar, HeadlineFacts $facts, HeadlineWriter $writer): int
     {
@@ -72,6 +72,7 @@ class OofHeadlinesBackfill extends Command
             ->flatMap(fn (int $year): Collection => $calendar->rounds($calendar->season($year)))
             ->reject(fn (Round $round): bool => $done->has($round->id))
             ->filter(fn (Round $round): bool => HeadlineFacts::outcomeIsReady($round, $now))
+            ->sortBy([fn (Round $a, Round $b): int => $a->season->year <=> $b->season->year, fn (Round $a, Round $b): int => $a->round_number <=> $b->round_number])
             ->values();
         [$sensitive, $todo] = $rounds->partition(fn (Round $round): bool => HeadlineFacts::isSensitive($round));
 

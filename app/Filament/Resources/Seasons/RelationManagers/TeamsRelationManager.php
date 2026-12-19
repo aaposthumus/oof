@@ -6,6 +6,7 @@ use App\Models\SeasonTeam;
 use App\Support\TeamColour;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\ColorPicker;
+use Filament\Forms\Components\TextInput;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\ColorColumn;
@@ -13,7 +14,8 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
 /**
- * The season's teams and their colours on the site (headshot rings,
+ * The season's teams, their pun names (what visitors see instead of the
+ * real name) and their colours on the site (headshot rings,
  * leaderboard bars): OpenF1's colour, muted, unless one is set by hand here;
  * the second colour where the team colour is near-white on the cream page,
  * or the team colour darkened to 3:1. "On the site" and "Why" show which.
@@ -36,6 +38,10 @@ class TeamsRelationManager extends RelationManager
     {
         return $schema
             ->components([
+                TextInput::make('pun_name')
+                    ->label('Pun name')
+                    ->maxLength(255)
+                    ->helperText('What visitors see instead of the real team name, also in the generated headlines. Empty: the team shows as its drivers\' nicknames.'),
                 self::colourField('colour_override')
                     ->label('Colour set by hand')
                     ->helperText('Takes precedence over OpenF1\'s colour, shown as it is (not muted). Leave empty to use OpenF1\'s colour.'),
@@ -84,6 +90,7 @@ class TeamsRelationManager extends RelationManager
             ->paginated(false)
             ->columns([
                 TextColumn::make('name')->label('Team'),
+                TextColumn::make('pun_name')->label('Pun name')->placeholder('None: drivers shown'),
                 ColorColumn::make('used')
                     ->label('On the site')
                     ->tooltip('Rings and bars')
@@ -106,7 +113,7 @@ class TeamsRelationManager extends RelationManager
                     ->placeholder('—'),
             ])
             ->recordActions([
-                EditAction::make()->label('Colour'),
+                EditAction::make()->label('Edit'),
             ]);
     }
 }

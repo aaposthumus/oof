@@ -11,11 +11,30 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['season_id', 'team_id', 'jolpica_constructor_id', 'name', 'nationality', 'colour_override', 'openf1_colour', 'secondary_colour_override'])]
+/**
+ * A team as it raced one season, under that season's name. pun_name is the
+ * name visitors see: the site never shows a real team name (see Earner).
+ * A new season's team takes the pun of its constructor's latest season.
+ */
+#[Fillable(['season_id', 'team_id', 'jolpica_constructor_id', 'name', 'pun_name', 'nationality', 'colour_override', 'openf1_colour', 'secondary_colour_override'])]
 class SeasonTeam extends Model
 {
     /** @use HasFactory<SeasonTeamFactory> */
     use HasFactory;
+
+    protected static function booted(): void
+    {
+        static::creating(function (SeasonTeam $seasonTeam): void {
+            if (blank($seasonTeam->pun_name) && filled($seasonTeam->jolpica_constructor_id)) {
+                $seasonTeam->pun_name = self::query()
+                    ->where('jolpica_constructor_id', $seasonTeam->jolpica_constructor_id)
+                    ->whereNotNull('pun_name')
+                    ->join('seasons', 'seasons.id', '=', 'season_teams.season_id')
+                    ->orderByDesc('seasons.year')
+                    ->value('season_teams.pun_name');
+            }
+        });
+    }
 
     /**
      * @return BelongsTo<Season, $this>
