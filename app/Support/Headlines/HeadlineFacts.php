@@ -93,6 +93,31 @@ class HeadlineFacts
         return hash('sha256', json_encode([$awards, $standings]));
     }
 
+    /**
+     * Whether two sets of facts say the same, whatever the order of their
+     * keys (the database stores JSON objects with its own key order).
+     *
+     * @param  array<string, mixed>  $facts
+     * @param  array<string, mixed>  $other
+     */
+    public static function same(array $facts, array $other): bool
+    {
+        return self::canonical($facts) === self::canonical($other);
+    }
+
+    /**
+     * @param  array<mixed>  $value
+     * @return array<mixed>
+     */
+    private static function canonical(array $value): array
+    {
+        if (! array_is_list($value)) {
+            ksort($value);
+        }
+
+        return array_map(fn (mixed $item): mixed => is_array($item) ? self::canonical($item) : $item, $value);
+    }
+
     public function outcome(Round $round): HeadlineInput
     {
         $round->loadMissing(['season', 'circuit', 'raceSessions']);

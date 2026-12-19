@@ -1021,7 +1021,7 @@ return [
             'shelf' => 'oof',
             'tier' => 'gold',
             'score_category' => 'surprise',
-            'description' => 'Fastest in at least one practice session, then qualified P11 or lower (once per weekend).',
+            'description' => 'Fastest in at least one practice session, then qualified P11 or lower, and started the race where he qualified or higher: not after a grid penalty (once per weekend).',
             'supersedes' => [],
             'sessions' => ['practice_1', 'practice_2', 'practice_3', 'qualifying'],
             'stacks' => false,
@@ -1030,7 +1030,8 @@ return [
             'decided_after' => 'qualifying',
             'withheld_on_sensitive_weekends' => false,
             'trigger' => [
-                'type' => 'match', 'fact' => 'qualifying_result', 'where' => ['topped_a_practice_session', ['position', '>=', 11]],
+                // Decided on the qualifying position, but only once the grid is known: a grid drop (penalty, pit-lane start) cancels it.
+                'type' => 'match', 'fact' => 'qualifying_result', 'where' => ['topped_a_practice_session', ['position', '>=', 11], 'no_grid_drop'],
                 'instance' => 'weekend', 'event' => 'fools_gold:{entry}',
                 'detail' => 'topped {topped_practice} · P{position}',
             ],

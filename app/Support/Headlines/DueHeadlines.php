@@ -20,14 +20,19 @@ use Illuminate\Support\Collection;
  * - the outcome of every round of the current season once its awards are
  *   final (HeadlineFacts::outcomeIsReady);
  * - again, the outcome of any round, current or archive, whose awards or
- *   standings changed since it was written (a stewards' decision), unless
- *   it was edited by hand or removed.
+ *   standings changed since it was written (a stewards' decision, a rule
+ *   change) in a way its facts show, unless it was edited by hand or
+ *   removed. When the facts are the same (a change outside the top five,
+ *   say), only the new fingerprint is stored and the text is left alone.
  *
  * A rejected or skipped headline is not retried while its facts stay the same.
  */
 class DueHeadlines
 {
-    public function __construct(private readonly RaceCalendar $calendar) {}
+    public function __construct(
+        private readonly RaceCalendar $calendar,
+        private readonly HeadlineFacts $facts,
+    ) {}
 
     /**
      * @return Collection<int, array{round: Round, kind: HeadlineKind, reason: string}>
@@ -57,9 +62,19 @@ class DueHeadlines
             ->each(function (RaceHeadline $headline) use ($due, $now): void {
                 $round = $headline->round()->with(['season', 'circuit', 'raceSessions'])->first();
 
-                if ($round !== null && $headline->fingerprint !== HeadlineFacts::fingerprint($round) && HeadlineFacts::outcomeIsReady($round, $now)) {
-                    $due->push(['round' => $round, 'kind' => HeadlineKind::Outcome, 'reason' => 'awards changed']);
+                if ($round === null || $headline->fingerprint === HeadlineFacts::fingerprint($round) || ! HeadlineFacts::outcomeIsReady($round, $now)) {
+                    return;
                 }
+
+                $input = $this->facts->outcome($round);
+
+                if (HeadlineFacts::same($input->facts, $headline->facts ?? [])) {
+                    $headline->update(['fingerprint' => $input->fingerprint]);
+
+                    return;
+                }
+
+                $due->push(['round' => $round, 'kind' => HeadlineKind::Outcome, 'reason' => 'awards changed']);
             });
 
         return $due->values();

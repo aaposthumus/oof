@@ -46,6 +46,7 @@ class OofHeadlinesBackfill extends Command
      */
     protected $signature = 'oof:headlines:backfill
         {--year=* : Seasons to backfill; by default the archive seasons from 2023}
+        {--round=* : Only these round numbers of those seasons}
         {--rewrite : Also write again the races that have a generated outcome headline; hand-edited and removed ones are kept}
         {--dry-run : Only count the races and estimate the cost; nothing is sent to Claude}';
 
@@ -71,6 +72,7 @@ class OofHeadlinesBackfill extends Command
         $rounds = collect($years)
             ->flatMap(fn (int $year): Collection => $calendar->rounds($calendar->season($year)))
             ->reject(fn (Round $round): bool => $done->has($round->id))
+            ->filter(fn (Round $round): bool => $this->option('round') === [] || in_array($round->round_number, array_map('intval', $this->option('round')), true))
             ->filter(fn (Round $round): bool => HeadlineFacts::outcomeIsReady($round, $now))
             ->sortBy([fn (Round $a, Round $b): int => $a->season->year <=> $b->season->year, fn (Round $a, Round $b): int => $a->round_number <=> $b->round_number])
             ->values();

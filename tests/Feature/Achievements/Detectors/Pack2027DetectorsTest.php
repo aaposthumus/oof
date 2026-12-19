@@ -12,7 +12,9 @@ use App\Models\RaceSession;
 use App\Models\Round;
 use App\Models\SeasonTeam;
 use App\Models\SessionLap;
+use App\Models\StartingGridSlot;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\BuildsSessions;
 use Tests\TestCase;
 
@@ -153,10 +155,77 @@ class Pack2027DetectorsTest extends TestCase
         PracticeResult::factory()->for($this->car($practice1, 13, null, $field[12]->driver))->create(['position' => 1]);
         PracticeResult::factory()->for($this->car($practice3, 13, null, $field[12]->driver))->create(['position' => 1]);
         PracticeResult::factory()->for($this->car($practice1, 6, null, $field[5]->driver))->create(['position' => 2]);
+        $this->finisher(13, 9, ['grid' => 12], driver: $field[12]->driver);
 
         $detection = $this->detect('fools_gold', $field[1]->raceSession)->sole();
         $this->assertSame($field[12]->id, $detection->recipient->entryId);
         $this->assertSame('topped FP1 and FP3 · P12', $detection->detail);
+    }
+
+    /**
+     * @return array<string, array{0: array<string, mixed>, 1: bool}>
+     */
+    public static function raceGrids(): array
+    {
+        return [
+            'started where he qualified' => [['grid' => 14], true],
+            'started higher (others penalised)' => [['grid' => 11], true],
+            'grid penalty' => [['grid' => 19], false],
+            'pit-lane start' => [['grid' => 0], false],
+            'did not start' => [['grid' => 0, 'position' => null, 'position_text' => 'W', 'status' => 'Did not start', 'laps_completed' => 0], true],
+        ];
+    }
+
+    #[DataProvider('raceGrids')]
+    public function test_fools_gold_is_not_earned_after_a_grid_drop(array $result, bool $earned): void
+    {
+        $topper = $this->fastInPracticeAndP14InQualifying();
+        $this->finisher(15, 14, $result, driver: $topper->driver);
+
+        $this->assertCount($earned ? 1 : 0, $this->detect('fools_gold', $topper->raceSession));
+    }
+
+    public function test_fools_gold_waits_for_the_grid_and_reads_the_openf1_starting_grid_before_the_race(): void
+    {
+        $topper = $this->fastInPracticeAndP14InQualifying();
+        $this->assertCount(0, $this->detect('fools_gold', $topper->raceSession), 'Not before the grid is known.');
+
+        $raceEntry = $this->car($this->race, 15, null, $topper->driver);
+        $slot = StartingGridSlot::factory()->create(['race_session_id' => $this->race->id, 'driver_entry_id' => $raceEntry->id, 'driver_number' => 15, 'position' => 19]);
+        $this->assertCount(0, $this->detect('fools_gold', $topper->raceSession), 'Penalised on the starting grid.');
+
+        $slot->update(['position' => 14]);
+        $this->assertCount(1, $this->detect('fools_gold', $topper->raceSession));
+    }
+
+    public function test_fools_gold_is_awarded_on_qualifying_once_the_race_grid_is_in_and_goes_when_a_drop_comes_in_later(): void
+    {
+        $this->catalogue();
+        $topper = $this->fastInPracticeAndP14InQualifying();
+
+        $this->runWeekend($this->race->round);
+        $this->assertCount(0, $this->awards('fools_gold'), 'No grid yet.');
+
+        $raceEntry = $this->finisher(15, 8, ['grid' => 14], driver: $topper->driver);
+        $this->runWeekend($this->race->round);
+        $award = $this->awards('fools_gold')->sole();
+        $this->assertSame([$topper->raceSession->id, $topper->driver_id], [$award->race_session_id, $award->driver_id]);
+
+        $raceEntry->result->update(['grid' => 19]);
+        $this->runWeekend($this->race->round);
+        $this->assertCount(0, $this->awards('fools_gold')->filter(fn ($award) => $award->status->value === 'final'));
+    }
+
+    /**
+     * A driver who topped FP1 and then qualified P14 of 20.
+     */
+    private function fastInPracticeAndP14InQualifying(): DriverEntry
+    {
+        $field = $this->qualifyingField();
+        $practice1 = $this->raceSession(SessionType::Practice1, $this->race->round);
+        PracticeResult::factory()->for($this->car($practice1, 15, null, $field[14]->driver))->create(['position' => 1]);
+
+        return $field[14];
     }
 
     public function test_sibling_rivalry_goes_to_both_teammates_and_replaces_the_incident(): void

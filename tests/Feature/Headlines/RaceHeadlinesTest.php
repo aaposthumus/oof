@@ -384,6 +384,19 @@ class RaceHeadlinesTest extends TestCase
         $this->assertSame('Two stamps in Melbourne', RaceHeadline::query()->sole()->headline());
     }
 
+    public function test_a_change_the_facts_do_not_show_only_updates_the_fingerprint(): void
+    {
+        $this->travelTo('2027-03-16 12:00:00');
+        $headline = RaceHeadline::factory()->for($this->melbourne)->create([
+            'facts' => app(HeadlineFacts::class)->outcome($this->melbourne)->facts,
+            'fingerprint' => 'before the rule change',
+        ]);
+
+        $this->assertCount(0, app(DueHeadlines::class)->at(CarbonImmutable::now()));
+        $this->assertSame(HeadlineFacts::fingerprint($this->melbourne), $headline->refresh()->fingerprint);
+        $this->assertSame('Tape holds, glue sets', $headline->headline());
+    }
+
     public function test_the_outcome_waits_until_the_race_is_checked_and_no_award_is_pending(): void
     {
         $this->travelTo('2027-03-16 12:00:00');

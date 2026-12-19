@@ -30,6 +30,7 @@ class Predicates
         'fastest_lap_and_every_lap_led' => Predicates\FastestLapAndEveryLapLed::class,
         'first_place_outside_the_points' => Predicates\FirstPlaceOutsideThePoints::class,
         'topped_a_practice_session' => Predicates\ToppedAPracticeSession::class,
+        'no_grid_drop' => Predicates\NoGridDrop::class,
         'top_team_on_form' => Predicates\TopTeamOnForm::class,
         'retired_while_leading' => Predicates\RetiredWhileLeading::class,
         'at_home' => Predicates\AtHome::class,
