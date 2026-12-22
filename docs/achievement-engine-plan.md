@@ -1457,7 +1457,8 @@ achievement that exists only in the test.
   - The fact-only options are refused on other sources.
 - Pit stop facts: attribute `rejoined` (the car completed a lap after the stop's lap),
   and coverage.
-- Oofie side: `achievements.side` (migration; the three Oofies so far are `oof`), a
+- Oofie side: `achievements.side` (the migration set `oof` on the three Oofies that
+  existed then; the sync writes the side of every Oofie since, glory and OOF), a
   mechanic written by the sync and part of the catalogue version, shown read-only in the
   CMS.
   - `Achievement::firstSeason()`: a glory-side Oofie counts like glory (1950), an

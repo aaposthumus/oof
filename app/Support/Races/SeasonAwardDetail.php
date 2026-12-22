@@ -15,10 +15,19 @@ class SeasonAwardDetail
 {
     public static function for(AchievementAward $award): string
     {
-        $text = self::text($award);
+        $text = self::detail($award);
         $year = $award->season?->year;
 
         return implode(' · ', array_filter([$year === null ? null : (string) $year, $text === '' ? null : $text]));
+    }
+
+    /**
+     * The award's own detail without the season, for a page of that
+     * season: "Usual Suspect ×5", "Canada sprint · 2:09.9 lost in one stop".
+     */
+    public static function detail(AchievementAward $award): string
+    {
+        return self::text($award);
     }
 
     /**
@@ -67,7 +76,7 @@ class SeasonAwardDetail
         $text = match ($award->achievement?->key) {
             'oofscore_champion' => preg_replace('/^(\d+(?:\.\d+)?) points$/', '$1 OOFscore points', $detail),
             'rarest_award' => self::rarest($award, $detail),
-            'slow_food' => preg_match('/^\+?(\S+) · [^,]+, (.+)$/', $detail, $match) === 1 ? "{$match[2]} · {$match[1]} lost in one stop" : $detail,
+            'slow_food' => self::slowFood($detail),
             'always_the_bridesmaid' => preg_replace('/^P(\d+) · (\d+(?:\.\d+)?) points$/', 'P$1 in the championship with $2 points, no podium', $detail),
             'like_a_metronome' => preg_replace('/^at the flag in all /', 'saw the flag in all ', $detail),
             'best_in_show' => preg_replace('/^(\d+) races? lapped$/', 'lapped in $1 Grands Prix', $detail),
@@ -76,6 +85,16 @@ class SeasonAwardDetail
         };
 
         return ucfirst((string) $text);
+    }
+
+    /**
+     * "+26.4 s · Bearman, Emilia Romagna" is "Emilia Romagna · 26.4 s lost
+     * in one stop": the driver's surname is left out, and a detail in any
+     * other shape shows nothing rather than risk a real name.
+     */
+    private static function slowFood(string $detail): string
+    {
+        return preg_match('/^\+?(\d[\d:.]*(?: s)?) · [^,]+, (.+)$/u', $detail, $match) === 1 ? "{$match[2]} · {$match[1]} lost in one stop" : '';
     }
 
     /**

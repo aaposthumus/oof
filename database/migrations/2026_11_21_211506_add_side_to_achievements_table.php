@@ -10,7 +10,9 @@ use Illuminate\Support\Facades\Schema;
  * the stamp's theme, and when the award counts: a glory-side Oofie like the
  * glory shelf (from 1950), an OOF-side one like the Oofies (from 2023). Only
  * achievements on the Oofies shelf have one. A mechanic, written by
- * oof:achievements:sync; the three Oofies so far are on the OOF side.
+ * oof:achievements:sync. This migration sets the side of the three Oofies
+ * that existed when it was written (all on the OOF side); the sync writes
+ * the side of every Oofie added since, on both sides.
  */
 return new class extends Migration
 {

@@ -86,14 +86,13 @@ class SiteHeaderTest extends TestCase
 
     public function test_a_history_page_marks_the_history_button_active(): void
     {
-        Route::get('/test-oofies', fn (): string => Blade::render('<x-site-header />'))->name('oofies');
-        Route::getRoutes()->refreshNameLookups();
+        config(['oof.pages_visible' => true]);
 
-        $response = $this->get('/test-oofies');
+        $response = $this->get('/oofies');
 
         $response->assertOk();
         $response->assertSeeInOrder(['site-header__link is-active', 'data-history-toggle'], false);
-        $response->assertSee('href="'.url('/test-oofies').'"', false);
+        $response->assertSee('href="'.url('/oofies').'"', false);
     }
 
     /**

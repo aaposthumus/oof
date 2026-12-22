@@ -26,6 +26,8 @@ class SeasonAwardDetailTest extends TestCase
             'Rarest Award, once' => ['rarest_award', 'Clipped Wings', ['rows' => [['count' => 1, 'achievement' => 'Clipped Wings']]], '2025 · Clipped Wings, earned only once all season'],
             'Rarest Award, twice' => ['rarest_award', 'Clipped Wings', ['rows' => [['count' => 2, 'achievement' => 'Clipped Wings']]], '2025 · Clipped Wings, earned 2 times all season'],
             'Slow Food leaves the driver out' => ['slow_food', '+2:09.9 · Hadjar, Canada sprint', null, '2025 · Canada sprint · 2:09.9 lost in one stop'],
+            'Slow Food under a minute leaves the driver out' => ['slow_food', '+26.4 s · Bearman, Emilia Romagna', null, '2025 · Emilia Romagna · 26.4 s lost in one stop'],
+            'Slow Food in another shape shows no detail' => ['slow_food', 'Bearman lost 26.4 s', null, '2025'],
             'Always the Bridesmaid' => ['always_the_bridesmaid', 'P9 · 91 points', null, '2025 · P9 in the championship with 91 points, no podium'],
             'Like a Metronome' => ['like_a_metronome', 'at the flag in all 22 Grands Prix', null, '2025 · Saw the flag in all 22 Grands Prix'],
             'Perfect Attendance' => ['perfect_attendance', 'points in all 21 Grands Prix', null, '2025 · Points in all 21 Grands Prix'],
