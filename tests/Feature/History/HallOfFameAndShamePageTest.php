@@ -1,0 +1,281 @@
+<?php
+
+namespace Tests\Feature\History;
+
+use App\Enums\AchievementShelf;
+use App\Enums\AchievementSide;
+use App\Enums\AwardStatus;
+use App\Models\Achievement;
+use App\Models\Driver;
+use App\Models\Round;
+use App\Models\SeasonTeam;
+use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Tests\Concerns\BuildsCast;
+use Tests\Concerns\BuildsOofies;
+use Tests\TestCase;
+
+/**
+ * The Hall of Fame and Shame: career rankings over the seasons from 2023,
+ * the rarest OOF stamps, the OOFscore Champions and the best season.
+ */
+class HallOfFameAndShamePageTest extends TestCase
+{
+    use BuildsCast;
+    use BuildsOofies;
+    use LazilyRefreshDatabase;
+
+    /**
+     * @var array<int, SeasonTeam>
+     */
+    private array $teams = [];
+
+    /**
+     * @var array<int, Round>
+     */
+    private array $rounds = [];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->racesPagesVisible(2026);
+        $this->travelTo('2026-12-20 12:00:00');
+
+        foreach ([2022, 2025, 2026] as $year) {
+            $this->teams[$year] = $this->team($year, 'rb', '#2c3a66');
+            $this->rounds[$year] = $this->weekend($year, 22, "{$year}-11-30", 'Abu Dhabi Grand Prix', 'Abu Dhabi');
+        }
+    }
+
+    public function test_the_hall_stays_hidden_until_the_site_is_live(): void
+    {
+        config(['oof.pages_visible' => false, 'oof.site_live' => false]);
+
+        $this->get('/hall-of-fame-and-shame')->assertRedirect('/');
+    }
+
+    public function test_the_hall_has_one_page_marked_in_the_menu_and_labelled_from_2023(): void
+    {
+        $this->get('/hall-of-fame-and-shame')->assertOk()
+            ->assertSee('<title>Hall of Fame and Shame · OOF!</title>', false)
+            ->assertSee('data-hall-since>2023 onwards<', false)
+            ->assertDontSee('season-switcher', false)
+            ->assertSeeInOrder(['site-header__link is-active', 'data-history-toggle'], false)
+            ->assertSeeInOrder(['site-header__dropdown-link is-active', 'aria-current="page"', 'Hall of Fame and Shame'], false);
+
+        $this->assertSame(url('/hall-of-fame-and-shame'), route('hall-of-fame-and-shame'));
+    }
+
+    public function test_fame_counts_glory_oofies_from_2023_and_only_publishable_ones(): void
+    {
+        $winner = $this->racer('Anchor', $this->teams[2026], 7);
+        $old = $this->racer('Oldtimer', $this->teams[2022], 3);
+        $pending = $this->racer('Biscuit', $this->teams[2026], 16);
+        $creature = $this->oofie('creature_of_habit', AchievementSide::Glory);
+
+        $this->oofieAward($creature, 2026, $winner, '10 wins');
+        $this->oofieAward($creature, 2025, $winner, '8 wins');
+        $this->oofieAward($creature, 2022, $old, '15 wins');
+        $this->oofieAward($creature, 2026, $pending, '10 wins', ['status' => AwardStatus::Pending]);
+
+        $fame = $this->section($this->get('/hall-of-fame-and-shame')->assertOk()->getContent(), 'fame');
+
+        $this->assertSame([$winner->id], $this->rowOrder($fame));
+        $this->assertMatchesRegularExpression('/leaderboard-row__score is-sorted">2</', $fame);
+        $this->assertStringContainsString('href="'.url('/cast/anchor/2026').'"', $fame);
+    }
+
+    public function test_an_oofie_counts_once_per_driver_per_kind_per_season_and_slow_food_stays_out(): void
+    {
+        $collector = $this->racer('Anchor', $this->teams[2026], 7);
+        $homebody = $this->racer('Biscuit', $this->teams[2026], 16);
+        $team = $this->teams[2026];
+        $team->update(['pun_name' => 'Bull Run']);
+        $mostCollected = $this->oofie('most_collected', AchievementSide::Oof);
+
+        foreach (['Fine Dining ×4', 'Table for One ×3', 'Lapped Dog ×9'] as $detail) {
+            $this->oofieAward($mostCollected, 2026, $collector, $detail);
+        }
+        $this->oofieAward($mostCollected, 2025, $collector, 'Fine Dining ×2');
+        $this->oofieAward($this->oofie('homebody', AchievementSide::Oof), 2026, $homebody, '7 retirements');
+        $this->oofieAward($this->oofie('slow_food', AchievementSide::Oof, ['recipient_type' => 'team']), 2026, $team, '+26.4 s · Bearman, Emilia Romagna');
+
+        $shame = $this->section($this->get('/hall-of-fame-and-shame')->assertOk()->getContent(), 'shame-oofies');
+        $rows = $this->rows($shame);
+
+        $this->assertSame([$collector->id, $homebody->id], $this->rowOrder($shame));
+        $this->assertMatchesRegularExpression('/leaderboard-row__score is-sorted">2</', $rows[$collector->id]);
+        $this->assertStringContainsString('2<span class="leaderboard-row__unit"> seasons', $rows[$collector->id]);
+        $this->assertMatchesRegularExpression('/leaderboard-row__score is-sorted">1</', $rows[$homebody->id]);
+        $this->assertStringNotContainsString('Bull Run', $shame);
+    }
+
+    public function test_a_ranking_keeps_the_top_ten_and_everyone_tied_on_the_last_place(): void
+    {
+        $homebody = $this->oofie('homebody', AchievementSide::Oof);
+        $twice = collect(range(1, 9))->map(fn (int $index): Driver => $this->racer("Twice{$index}", $this->teams[2026], $index));
+        $tied = collect(range(1, 2))->map(fn (int $index): Driver => $this->racer("Tied{$index}", $this->teams[2026], 20 + $index));
+
+        foreach ($twice as $driver) {
+            $this->oofieAward($homebody, 2025, $driver, '5 retirements');
+            $this->oofieAward($homebody, 2026, $driver, '5 retirements');
+        }
+        foreach ($tied as $driver) {
+            $this->oofieAward($homebody, 2026, $driver, '5 retirements');
+        }
+
+        $shame = $this->section($this->get('/hall-of-fame-and-shame')->assertOk()->getContent(), 'shame-oofies');
+
+        $this->assertCount(11, $this->rowOrder($shame));
+        $this->assertSame(2, substr_count($shame, '<span class="sr-only">Position </span>10<'));
+
+        $tenth = $this->racer('Thetenth', $this->teams[2026], 40);
+        $this->oofieAward($homebody, 2025, $tenth, '5 retirements');
+        $this->oofieAward($homebody, 2026, $tenth, '5 retirements');
+
+        $shame = $this->section($this->get('/hall-of-fame-and-shame')->assertOk()->getContent(), 'shame-oofies');
+
+        $this->assertCount(10, $this->rowOrder($shame));
+        $this->assertStringNotContainsString('Tied1', $shame);
+    }
+
+    public function test_oof_stamps_count_every_oof_stamp_of_a_driver_and_no_glory_stamp(): void
+    {
+        $driver = $this->racer('Anchor', $this->teams[2026], 7);
+        $other = $this->racer('Biscuit', $this->teams[2026], 16);
+        $oof = Achievement::factory()->create(['shelf' => AchievementShelf::Oof]);
+        $glory = Achievement::factory()->create(['shelf' => AchievementShelf::Glory]);
+
+        foreach (range(1, 3) as $time) {
+            $this->stampFor($oof, $this->rounds[2026], driver: $driver);
+        }
+        $this->stampFor($oof, $this->rounds[2025], driver: $other);
+        $this->stampFor($glory, $this->rounds[2026], driver: $other);
+        $this->stampFor($glory, $this->rounds[2026], driver: $other);
+        $this->stampFor($glory, $this->rounds[2026], driver: $other);
+
+        $stamps = $this->section($this->get('/hall-of-fame-and-shame')->assertOk()->getContent(), 'shame-stamps');
+        $rows = $this->rows($stamps);
+
+        $this->assertSame([$driver->id, $other->id], $this->rowOrder($stamps));
+        $this->assertMatchesRegularExpression('/leaderboard-row__score is-sorted">3</', $rows[$driver->id]);
+        $this->assertMatchesRegularExpression('/leaderboard-row__score is-sorted">1</', $rows[$other->id]);
+    }
+
+    public function test_the_rarest_oof_stamps_link_to_their_stamp_book_page_unless_locked(): void
+    {
+        $holder = $this->racer('Anchor', $this->teams[2026], 7);
+        $rare = Achievement::factory()->create(['key' => 'bubble_burst', 'name' => 'Bubble Burst', 'shelf' => AchievementShelf::Oof]);
+        $fourTimes = Achievement::factory()->create(['key' => 'clipped_wings', 'name' => 'Clipped Wings', 'shelf' => AchievementShelf::Oof]);
+        $common = Achievement::factory()->create(['key' => 'fine_dining', 'name' => 'Fine Dining', 'shelf' => AchievementShelf::Oof]);
+        $lockedRare = Achievement::factory()->create(['key' => 'old_rare', 'name' => 'Old Rarity', 'shelf' => AchievementShelf::Oof]);
+
+        $this->stampFor($rare, $this->rounds[2026], driver: $holder);
+        foreach (range(1, 4) as $time) {
+            $this->stampFor($fourTimes, $this->rounds[2026], driver: $holder);
+        }
+        foreach (range(1, 5) as $time) {
+            $this->stampFor($common, $this->rounds[2026], driver: $holder);
+        }
+        $this->stampFor($lockedRare, $this->rounds[2025], driver: $holder);
+
+        $rarest = $this->section($this->get('/hall-of-fame-and-shame')->assertOk()->getContent(), 'rarest');
+
+        $this->assertSeeInHtmlOrder(['data-rare-stamp="bubble_burst"', 'href="'.url('/stamp-book/2026/bubble_burst').'"', 'Bubble Burst', '×1', 'Anchor'], $rarest);
+        $this->assertSeeInHtmlOrder(['data-rare-stamp="locked"', 'Locked', '×1'], $rarest);
+        $this->assertSeeInHtmlOrder(['data-rare-stamp="clipped_wings"', 'href="'.url('/stamp-book/2026/clipped_wings').'"', '×4'], $rarest);
+        $this->assertStringNotContainsString('Fine Dining', $rarest);
+        $this->assertStringNotContainsString('Old Rarity', $rarest);
+        $this->assertStringNotContainsString('/stamp-book/2025/old_rare', $rarest);
+    }
+
+    public function test_the_champions_by_season_and_the_best_single_season_show_every_tie(): void
+    {
+        $anchor = $this->racer('Anchor', $this->teams[2026], 7);
+        $biscuit = $this->racer('Biscuit', $this->teams[2026], 16);
+        $earlier = $this->racer('Crumple', $this->teams[2025], 22);
+        $champion = $this->oofie('oofscore_champion', AchievementSide::Oof);
+        $this->oofieAward($champion, 2026, $anchor, '900 points');
+        $this->oofieAward($champion, 2026, $biscuit, '900 points');
+        $this->oofieAward($champion, 2025, $earlier, '700 points');
+        $this->oofscores($this->rounds[2026], [$anchor->id => 900, $biscuit->id => 900]);
+        $this->oofscores($this->rounds[2025], [$earlier->id => 700]);
+
+        $content = $this->get('/hall-of-fame-and-shame')->assertOk()->getContent();
+        $champions = $this->section($content, 'champions');
+
+        $this->assertSeeInHtmlOrder(['Anchor', '2026 · 900 OOFscore points', 'Biscuit', '2026 · 900 OOFscore points', 'Crumple', '2025 · 700 OOFscore points'], $champions);
+        $this->assertStringContainsString('href="'.url('/cast/crumple/2025').'"', $champions);
+
+        $best = $this->section($content, 'best-season');
+        $this->assertSame(2, substr_count($best, 'Best single season · 2026'));
+        $this->assertSeeInHtmlOrder(['Anchor', '900 OOFscore', 'Biscuit', '900 OOFscore'], $best);
+        $this->assertStringNotContainsString('Crumple', $best);
+    }
+
+    public function test_a_champion_in_a_season_whose_oofie_is_locked_shows_as_a_lock(): void
+    {
+        $this->oofieAward($this->oofie('oofscore_champion', AchievementSide::Oof), 2025, $this->racer('Crumple', $this->teams[2025], 22), '700 points');
+
+        $champions = $this->section($this->get('/hall-of-fame-and-shame')->assertOk()->getContent(), 'champions');
+
+        $this->assertSeeInHtmlOrder(['data-champion-season="2025"', '2025', 'Locked until it&#039;s earned this season'], $champions);
+        $this->assertStringNotContainsString('Crumple', $champions);
+    }
+
+    public function test_drivers_show_by_nickname_never_by_their_real_name(): void
+    {
+        $driver = $this->racer('Anchor', $this->teams[2026], 7, driver: ['given_name' => 'Realfirst', 'family_name' => 'Reallast']);
+        $this->oofieAward($this->oofie('creature_of_habit', AchievementSide::Glory), 2026, $driver, '10 wins');
+        $this->oofieAward($this->oofie('oofscore_champion', AchievementSide::Oof), 2026, $driver, '900 points');
+        $this->oofscores($this->rounds[2026], [$driver->id => 900]);
+
+        $content = $this->get('/hall-of-fame-and-shame')->assertOk()->getContent();
+
+        $this->assertStringContainsString('Anchor', $content);
+        $this->assertStringNotContainsString('Realfirst', $content);
+        $this->assertStringNotContainsString('Reallast', $content);
+    }
+
+    private function section(string $content, string $key): string
+    {
+        $start = strpos($content, 'data-hall="'.$key.'"');
+        $this->assertNotFalse($start, "Missing section: {$key}");
+
+        return substr($content, $start, strpos($content, '</section>', $start) - $start);
+    }
+
+    /**
+     * @return list<int>
+     */
+    private function rowOrder(string $content): array
+    {
+        preg_match_all('/data-career-row="(\d+)"/', $content, $matches);
+
+        return array_map('intval', $matches[1]);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function rows(string $content): array
+    {
+        preg_match_all('/data-career-row="(\d+)">(.*?)<\/li>/s', $content, $matches, PREG_SET_ORDER);
+
+        return collect($matches)->mapWithKeys(fn (array $match): array => [(int) $match[1] => $match[2]])->all();
+    }
+
+    /**
+     * @param  list<string>  $needles
+     */
+    private function assertSeeInHtmlOrder(array $needles, string $html): void
+    {
+        $offset = 0;
+
+        foreach ($needles as $needle) {
+            $position = strpos($html, $needle, $offset);
+            $this->assertNotFalse($position, "Missing, or out of order: {$needle}");
+            $offset = $position + strlen($needle);
+        }
+    }
+}
