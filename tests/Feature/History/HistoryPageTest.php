@@ -106,6 +106,19 @@ class HistoryPageTest extends TestCase
         $this->assertStringNotContainsString('Creature Of Habit', $row);
     }
 
+    public function test_seasons_are_full_width_bands_alternating_from_the_page_background_with_plain_text_links(): void
+    {
+        $content = $this->get('/history')->assertOk()->getContent();
+
+        preg_match_all('/<div class="(race-sessions history-season[^"]*)">/', $content, $matches);
+
+        $this->assertSame(
+            ['race-sessions history-season', 'race-sessions history-season history-season--band', 'race-sessions history-season', 'race-sessions history-season history-season--band', 'race-sessions history-season'],
+            $matches[1],
+        );
+        $this->assertStringNotContainsString('leaderboard-tabs', $content);
+    }
+
     public function test_a_season_links_only_to_its_pages_that_exist(): void
     {
         $this->racer('Anchor', $this->teams[2026], 7);
@@ -175,7 +188,7 @@ class HistoryPageTest extends TestCase
      */
     private function links(string $row): array
     {
-        preg_match_all('/<a href="([^"]+)" class="leaderboard-tabs__tab"/', $row, $matches);
+        preg_match_all('/<a href="([^"]+)" class="race-link"/', $row, $matches);
 
         return $matches[1];
     }

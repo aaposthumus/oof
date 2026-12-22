@@ -9316,4 +9316,31 @@
             text-decoration: none;
         }
     }
+
+    /* History: each season is a full-width band; every other one on the Races page's band colour. */
+    .history-season {
+        padding-bottom: 48px;
+    }
+
+    .history-season--band {
+        background: var(--oof-band);
+    }
+
+    .history-season--band .stamp-sheet__earning {
+        background: var(--oof-paper);
+    }
+
+    .history-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 8px 20px;
+        margin-top: 8px;
+    }
+
+    @media (width >= 80rem) {
+        .history-season {
+            padding-bottom: 80px;
+        }
+    }
 }

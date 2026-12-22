@@ -12,8 +12,8 @@
             <p class="leaderboard-intro__lead">Who topped the OOFscore, who won the most and who started up front, season by season, with every page of each one.</p>
         </section>
 
-        <div class="race-sessions">
-            @foreach ($seasons as $season)
+        @foreach ($seasons as $season)
+            <div @class(['race-sessions', 'history-season', 'history-season--band' => $loop->even])>
                 <section class="race-session" aria-labelledby="history-{{ $season['year'] }}" data-history-season="{{ $season['year'] }}">
                     <div class="race-session__head">
                         <div class="race-session__titles">
@@ -49,16 +49,16 @@
                     @endif
 
                     @if ($season['links'] !== [])
-                        <nav class="leaderboard-tabs" aria-label="{{ $season['year'] }} pages">
-                            <span class="leaderboard-tabs__label" aria-hidden="true">Pages</span>
+                        <nav class="history-links" aria-label="{{ $season['year'] }} pages">
+                            <span class="race-eyebrow race-eyebrow--small">Pages</span>
                             @foreach ($season['links'] as $link)
-                                <a href="{{ $link['url'] }}" class="leaderboard-tabs__tab">{{ $link['label'] }}</a>
+                                <a href="{{ $link['url'] }}" class="race-link">{{ $link['label'] }}</a>
                             @endforeach
                         </nav>
                     @endif
                     </div>
                 </section>
-            @endforeach
-        </div>
+            </div>
+        @endforeach
     </div>
 </x-layouts.site>
