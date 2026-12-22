@@ -42,7 +42,7 @@ class CastController extends Controller
     {
         $now = CarbonImmutable::now();
         $season = CastSeason::current();
-        $lineup = $season === null ? null : SeasonLineup::for($season);
+        $lineup = $season === null ? null : SeasonLineup::for($season, upcomingNumbers: true);
         $grid = $lineup?->grid() ?? collect();
         $standings = $season === null ? null : SeasonStandings::for($season);
         $selected = $season === null ? null : PreSelectedRacer::pick($grid, $season, $standings, $now);

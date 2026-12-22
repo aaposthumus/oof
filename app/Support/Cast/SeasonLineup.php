@@ -29,8 +29,12 @@ class SeasonLineup
         public readonly Collection $entries,
     ) {}
 
-    public static function for(Season $season): self
+    /**
+     * @param  bool  $upcomingNumbers  Show the numbers set in config/cast.php for the upcoming season, when this season is only the stand-in for it (the upcoming season has no data yet)
+     */
+    public static function for(Season $season, bool $upcomingNumbers = false): self
     {
+        $setNumbers = $upcomingNumbers ? UpcomingNumbers::standingInFor($season) : [];
         $stints = SeasonDriver::query()
             ->where('season_id', $season->id)
             ->with(['driver.nicknames', 'seasonTeam'])
@@ -41,7 +45,7 @@ class SeasonLineup
 
         $entries = $stints
             ->groupBy('driver_id')
-            ->map(function (Collection $driverStints) use ($lastRound): LineupEntry {
+            ->map(function (Collection $driverStints) use ($lastRound, $setNumbers): LineupEntry {
                 /** @var SeasonDriver $latest */
                 $latest = $driverStints->sortByDesc(fn (SeasonDriver $stint): int => $stint->last_round_number ?? PHP_INT_MAX)->first();
                 $isReserve = $latest->role === DriverRole::Reserve;
@@ -52,7 +56,7 @@ class SeasonLineup
                 return new LineupEntry(
                     $latest->driver,
                     $latest->seasonTeam,
-                    $latest->usual_number,
+                    $setNumbers[$latest->driver->jolpica_driver_id] ?? $latest->usual_number,
                     $isReserve,
                     $isReserve || $latest->last_round_number === null || $lastRound === null || $latest->last_round_number >= $lastRound,
                     $rounds,

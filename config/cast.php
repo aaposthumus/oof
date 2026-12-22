@@ -21,6 +21,26 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Racing numbers for the upcoming season
+    |--------------------------------------------------------------------------
+    |
+    | Season => Jolpica driver id => number. Used by the Cast page only while
+    | that season has no line-up yet (the page then shows the latest season's
+    | drivers in its place); ignored as soon as the season has its own data.
+    | Only list drivers whose number differs from the one they last raced.
+    |
+    */
+
+    'numbers' => [
+        2027 => [
+            'norris' => 4,
+            'antonelli' => 12,
+            'rafael_camara' => 50,
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Also starring
     |--------------------------------------------------------------------------
     |
