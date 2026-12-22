@@ -162,6 +162,65 @@ class HallOfFameAndShamePageTest extends TestCase
         $this->assertMatchesRegularExpression('/leaderboard-row__score is-sorted">1</', $rows[$other->id]);
     }
 
+    public function test_glory_stamps_count_every_glory_stamp_of_a_driver_from_2023_and_nothing_else(): void
+    {
+        $driver = $this->racer('Anchor', $this->teams[2026], 7);
+        $other = $this->racer('Biscuit', $this->teams[2026], 16);
+        $old = $this->racer('Oldtimer', $this->teams[2022], 3);
+        $pending = $this->racer('Crumple', $this->teams[2026], 22);
+        $glory = Achievement::factory()->create(['shelf' => AchievementShelf::Glory]);
+        $oof = Achievement::factory()->create(['shelf' => AchievementShelf::Oof]);
+
+        foreach (range(1, 3) as $time) {
+            $this->stampFor($glory, $this->rounds[2026], driver: $driver);
+        }
+        $this->stampFor($glory, $this->rounds[2025], driver: $other);
+        foreach (range(1, 5) as $time) {
+            $this->stampFor($glory, $this->rounds[2022], driver: $old);
+            $this->stampFor($oof, $this->rounds[2026], driver: $other);
+            $this->stampFor($glory, $this->rounds[2026], driver: $pending, attributes: ['status' => AwardStatus::Pending]);
+        }
+        $this->oofieAward($this->oofie('creature_of_habit', AchievementSide::Glory), 2026, $other, '10 wins');
+
+        $stamps = $this->section($this->get('/hall-of-fame-and-shame')->assertOk()->getContent(), 'fame-stamps');
+        $rows = $this->rows($stamps);
+
+        $this->assertSame([$driver->id, $other->id], $this->rowOrder($stamps));
+        $this->assertMatchesRegularExpression('/leaderboard-row__score is-sorted">3</', $rows[$driver->id]);
+        $this->assertMatchesRegularExpression('/leaderboard-row__score is-sorted">1</', $rows[$other->id]);
+        $this->assertStringContainsString('href="'.url('/cast/anchor/2026').'"', $rows[$driver->id]);
+    }
+
+    public function test_glory_stamps_follow_glory_oofies_on_the_fame_side_in_the_same_order_as_shame(): void
+    {
+        $content = $this->get('/hall-of-fame-and-shame')->assertOk()->getContent();
+
+        $this->assertSeeInHtmlOrder(['data-hall="fame"', 'Most glory Oofies', 'data-hall="fame-stamps"', 'Most glory stamps', 'data-hall="shame-oofies"', 'Most OOF Oofies', 'data-hall="shame-stamps"', 'Most OOF stamps'], $content);
+    }
+
+    public function test_the_glory_stamps_ranking_keeps_the_top_ten_and_everyone_tied_on_the_last_place(): void
+    {
+        $glory = Achievement::factory()->create(['shelf' => AchievementShelf::Glory]);
+        $drivers = collect(range(1, 11))->map(fn (int $index): Driver => $this->racer("Racer{$index}", $this->teams[2026], $index));
+
+        foreach ($drivers as $index => $driver) {
+            foreach (range(1, $index < 9 ? 3 : 2) as $time) {
+                $this->stampFor($glory, $this->rounds[2026], driver: $driver);
+            }
+        }
+
+        $stamps = $this->section($this->get('/hall-of-fame-and-shame')->assertOk()->getContent(), 'fame-stamps');
+
+        $this->assertCount(11, $this->rowOrder($stamps));
+        $this->assertSame(2, substr_count($stamps, '<span class="sr-only">Position </span>10<'));
+
+        $this->stampFor($glory, $this->rounds[2026], driver: $drivers[10]);
+        $stamps = $this->section($this->get('/hall-of-fame-and-shame')->assertOk()->getContent(), 'fame-stamps');
+
+        $this->assertCount(10, $this->rowOrder($stamps));
+        $this->assertStringNotContainsString('Racer10', $stamps);
+    }
+
     public function test_the_rarest_oof_stamps_link_to_their_stamp_book_page_unless_locked(): void
     {
         $holder = $this->racer('Anchor', $this->teams[2026], 7);
@@ -229,10 +288,11 @@ class HallOfFameAndShamePageTest extends TestCase
         $this->oofieAward($this->oofie('creature_of_habit', AchievementSide::Glory), 2026, $driver, '10 wins');
         $this->oofieAward($this->oofie('oofscore_champion', AchievementSide::Oof), 2026, $driver, '900 points');
         $this->oofscores($this->rounds[2026], [$driver->id => 900]);
+        $this->stampFor(Achievement::factory()->create(['shelf' => AchievementShelf::Glory]), $this->rounds[2026], driver: $driver);
 
         $content = $this->get('/hall-of-fame-and-shame')->assertOk()->getContent();
 
-        $this->assertStringContainsString('Anchor', $content);
+        $this->assertStringContainsString('Anchor', $this->section($content, 'fame-stamps'));
         $this->assertStringNotContainsString('Realfirst', $content);
         $this->assertStringNotContainsString('Reallast', $content);
     }

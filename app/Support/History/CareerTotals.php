@@ -57,6 +57,16 @@ class CareerTotals
     }
 
     /**
+     * Drivers by glory stamps, every one of them.
+     *
+     * @return Collection<int, CareerRow>
+     */
+    public function gloryStamps(int $top = self::TOP): Collection
+    {
+        return $this->stamps(AchievementShelf::Glory, $top);
+    }
+
+    /**
      * Drivers by OOF-side Oofies.
      *
      * @return Collection<int, CareerRow>
@@ -73,16 +83,7 @@ class CareerTotals
      */
     public function oofStamps(int $top = self::TOP): Collection
     {
-        $counts = $this->awards()
-            ->where('shelf', AchievementShelf::Oof)
-            ->where('recipient_type', RecipientType::Driver)
-            ->whereNotNull('driver_id')
-            ->selectRaw('driver_id, season_id, count(*) as total')
-            ->groupBy('driver_id', 'season_id')
-            ->toBase()
-            ->get();
-
-        return $this->ranking($counts, $top);
+        return $this->stamps(AchievementShelf::Oof, $top);
     }
 
     /**
@@ -182,6 +183,25 @@ class CareerTotals
             ->map(fn (array $final): array => [...$final, 'driver' => $this->castDriver($final['driver_id'], $final['year'])])
             ->sortByDesc('year')
             ->values();
+    }
+
+    /**
+     * Drivers by their stamps of one shelf.
+     *
+     * @return Collection<int, CareerRow>
+     */
+    private function stamps(AchievementShelf $shelf, int $top): Collection
+    {
+        $counts = $this->awards()
+            ->where('shelf', $shelf)
+            ->where('recipient_type', RecipientType::Driver)
+            ->whereNotNull('driver_id')
+            ->selectRaw('driver_id, season_id, count(*) as total')
+            ->groupBy('driver_id', 'season_id')
+            ->toBase()
+            ->get();
+
+        return $this->ranking($counts, $top);
     }
 
     /**

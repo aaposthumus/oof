@@ -28,6 +28,21 @@
                 @endif
             </section>
 
+            <section class="race-session" aria-labelledby="hall-fame-stamps" data-hall="fame-stamps">
+                <div class="race-session__head">
+                    <div class="race-session__titles">
+                        <span class="race-eyebrow race-eyebrow--small">Fame</span>
+                        <h2 id="hall-fame-stamps" class="race-session__title">Most glory stamps</h2>
+                    </div>
+                </div>
+
+                @if ($fameStamps->isEmpty())
+                    <p class="race-session__empty">No glory stamps yet.</p>
+                @else
+                    <x-history.ranking :rows="$fameStamps" unit="stamp" />
+                @endif
+            </section>
+
             <section class="race-session" aria-labelledby="hall-shame-oofies" data-hall="shame-oofies">
                 <div class="race-session__head">
                     <div class="race-session__titles">
