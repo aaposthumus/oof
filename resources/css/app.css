@@ -4294,6 +4294,11 @@
         object-fit: contain;
     }
 
+    /* The cut-out keeps the track's shadow in the render's grey: multiply warms it on the cream. */
+    img.race-track__image {
+        mix-blend-mode: multiply;
+    }
+
     .race-flag__card {
         position: relative;
         padding: 12px;

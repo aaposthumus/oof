@@ -36,6 +36,13 @@ class Artwork
     public const array KINDS = ['backdrops', 'dioramas', 'flag-wavers', 'flag-waver-shadows', 'headshots', 'drivers', 'driver-headshots', 'presenters', 'extended-cast'];
 
     /**
+     * The kinds served with their background made transparent, as the stamp
+     * art is (App\Achievements\Stamps\BackgroundRemoval): the track
+     * dioramas, rendered on grey. The sources are never changed.
+     */
+    public const array CUT_OUT = ['dioramas'];
+
+    /**
      * A flag-waver's outline for the closed curtain: the object mask of its
      * image (white = the figure), made by bin/stamp-masks.py and stored
      * like the stamp masks (config stamps.background.mask), by the SHA-1
@@ -187,8 +194,27 @@ class Artwork
     private static function image(string $kind, string $name, string $label, string $alt): ArtImage
     {
         $path = self::sourcePath($kind, $name);
-        $version = is_file($path) ? substr(sha1(filemtime($path).':'.filesize($path)), 0, 10) : null;
 
-        return new ArtImage($kind, $name, $label, $alt, $version);
+        return new ArtImage($kind, $name, $label, $alt, is_file($path) ? self::version($kind, $path) : null);
+    }
+
+    /**
+     * The version in an image's address: it changes with the source and, for
+     * a track, whose background is removed when served (CUT_OUT), with the
+     * removal settings, since a browser keeps the address for good. The
+     * per-file lists and the mask folder's absolute path (which differs per
+     * release) stay out of it.
+     */
+    private static function version(string $kind, string $path): string
+    {
+        $parts = [filemtime($path), filesize($path)];
+
+        if (in_array($kind, self::CUT_OUT, true)) {
+            $settings = array_diff_key((array) config('stamps.background'), ['keep_enclosed' => true]);
+            $settings['mask'] = array_diff_key((array) ($settings['mask'] ?? []), ['files' => true, 'path' => true]);
+            $parts[] = json_encode($settings);
+        }
+
+        return substr(sha1(implode(':', $parts)), 0, 10);
     }
 }
