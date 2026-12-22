@@ -221,31 +221,119 @@ class HallOfFameAndShamePageTest extends TestCase
         $this->assertStringNotContainsString('Racer10', $stamps);
     }
 
-    public function test_the_rarest_oof_stamps_link_to_their_stamp_book_page_unless_locked(): void
+    public function test_the_rarest_oof_stamps_cut_off_at_four_and_lock_like_the_stamp_book(): void
     {
         $holder = $this->racer('Anchor', $this->teams[2026], 7);
         $rare = Achievement::factory()->create(['key' => 'bubble_burst', 'name' => 'Bubble Burst', 'shelf' => AchievementShelf::Oof]);
         $fourTimes = Achievement::factory()->create(['key' => 'clipped_wings', 'name' => 'Clipped Wings', 'shelf' => AchievementShelf::Oof]);
-        $common = Achievement::factory()->create(['key' => 'fine_dining', 'name' => 'Fine Dining', 'shelf' => AchievementShelf::Oof]);
+        $fiveTimes = Achievement::factory()->create(['key' => 'fine_dining', 'name' => 'Fine Dining', 'shelf' => AchievementShelf::Oof]);
         $lockedRare = Achievement::factory()->create(['key' => 'old_rare', 'name' => 'Old Rarity', 'shelf' => AchievementShelf::Oof]);
+        $old = Achievement::factory()->create(['key' => 'ancient', 'name' => 'Ancient History', 'shelf' => AchievementShelf::Oof]);
+        $glory = Achievement::factory()->create(['key' => 'gloryrare', 'name' => 'Glory Rarity', 'shelf' => AchievementShelf::Glory]);
 
         $this->stampFor($rare, $this->rounds[2026], driver: $holder);
+        $this->stampFor($old, $this->rounds[2022], driver: $holder);
+        $this->stampFor($glory, $this->rounds[2026], driver: $holder);
+        $this->stampFor($rare, $this->rounds[2026], driver: $holder, attributes: ['status' => AwardStatus::Pending]);
         foreach (range(1, 4) as $time) {
             $this->stampFor($fourTimes, $this->rounds[2026], driver: $holder);
         }
         foreach (range(1, 5) as $time) {
-            $this->stampFor($common, $this->rounds[2026], driver: $holder);
+            $this->stampFor($fiveTimes, $this->rounds[2026], driver: $holder);
         }
         $this->stampFor($lockedRare, $this->rounds[2025], driver: $holder);
 
         $rarest = $this->section($this->get('/hall-of-fame-and-shame')->assertOk()->getContent(), 'rarest');
 
-        $this->assertSeeInHtmlOrder(['data-rare-stamp="bubble_burst"', 'href="'.url('/stamp-book/2026/bubble_burst').'"', 'Bubble Burst', '×1', 'Anchor'], $rarest);
-        $this->assertSeeInHtmlOrder(['data-rare-stamp="locked"', 'Locked', '×1'], $rarest);
-        $this->assertSeeInHtmlOrder(['data-rare-stamp="clipped_wings"', 'href="'.url('/stamp-book/2026/clipped_wings').'"', '×4'], $rarest);
-        $this->assertStringNotContainsString('Fine Dining', $rarest);
-        $this->assertStringNotContainsString('Old Rarity', $rarest);
-        $this->assertStringNotContainsString('/stamp-book/2025/old_rare', $rarest);
+        $this->assertSeeInHtmlOrder(['data-rare-stamp="bubble_burst"', 'history-rare__count">×1<', 'Bubble Burst', 'Anchor'], $rarest);
+        $this->assertSeeInHtmlOrder(['data-rare-stamp="locked"', 'history-rare__count">×1<', 'Locked', 'Locked until it&#039;s earned this season'], $rarest);
+        $this->assertSeeInHtmlOrder(['data-rare-stamp="clipped_wings"', 'history-rare__count">×4<'], $rarest);
+        $this->assertSame(3, substr_count($rarest, 'data-rare-stamp='));
+        foreach (['Fine Dining', 'Old Rarity', 'Ancient History', 'Glory Rarity', '/stamp-book/2025/old_rare'] as $left) {
+            $this->assertStringNotContainsString($left, $rarest);
+        }
+    }
+
+    public function test_a_rare_card_does_not_link_as_a_whole_and_shows_one_holder_per_season_each_linking_to_that_seasons_stamp_book_page(): void
+    {
+        $anchor = $this->racer('Anchor', $this->teams[2026], 7, driver: ['given_name' => 'Realfirst', 'family_name' => 'Reallast']);
+        $biscuit = $this->racer('Biscuit', $this->teams[2025], 16);
+        $stamp = Achievement::factory()->create(['key' => 'clipped_wings', 'name' => 'Clipped Wings', 'shelf' => AchievementShelf::Oof]);
+        $this->stampFor($stamp, $this->rounds[2026], driver: $anchor);
+        $this->stampFor($stamp, $this->rounds[2026], driver: $anchor);
+        $this->stampFor($stamp, $this->rounds[2025], driver: $anchor);
+        $this->stampFor($stamp, $this->rounds[2025], driver: $biscuit);
+
+        $content = $this->get('/hall-of-fame-and-shame')->assertOk()->getContent();
+        $card = $this->between($content, 'data-rare-stamp="clipped_wings"', '</li>');
+
+        $this->assertSame(
+            [['2026', 'Anchor', url('/stamp-book/2026/clipped_wings')], ['2025', 'Anchor', url('/stamp-book/2025/clipped_wings')], ['2025', 'Biscuit', url('/stamp-book/2025/clipped_wings')]],
+            $this->holders($card),
+        );
+        $this->assertStringContainsString('history-rare__count">×4<', $card);
+        $this->assertStringContainsString('headshot__times">×2<', $this->between($card, 'data-rare-holder="2026"', '</a>'));
+        $this->assertSame(0, preg_match('/<a [^>]*class="stamp-tile__button"/', $card));
+        $this->assertSeeInHtmlOrder(['history-rare__count', 'stamp-tile__name">Clipped Wings', 'stamp-tile__earners', 'data-rare-holder'], $card);
+        $this->assertStringNotContainsString('Realfirst', $content);
+        $this->assertStringNotContainsString('Reallast', $content);
+    }
+
+    public function test_a_team_stamp_shows_the_team_per_season_under_its_stamp_book_name(): void
+    {
+        $team = $this->teams[2026];
+        $team->update(['name' => 'Rb F1 Team', 'pun_name' => 'Bull Run']);
+        $earlier = $this->team(2025, 'rb');
+        $earlier->update(['name' => 'Rb F1 Team', 'pun_name' => 'Bull Run Again']);
+        $drivers = [$this->racer('Anchor', $team, 7), $this->racer('Biscuit', $team, 16)];
+        $stamp = Achievement::factory()->create(['key' => 'dropped_the_baton', 'name' => 'Dropped the Baton', 'shelf' => AchievementShelf::Oof, 'recipient_type' => 'team']);
+        $this->teamStamp($stamp, $this->rounds[2026], $team, $drivers);
+        $this->teamStamp($stamp, $this->rounds[2025], $earlier, $drivers);
+
+        $card = $this->between($this->get('/hall-of-fame-and-shame')->assertOk()->getContent(), 'data-rare-stamp="dropped_the_baton"', '</li>');
+
+        $this->assertSame(
+            [['2026', 'Bull Run', url('/stamp-book/2026/dropped_the_baton')], ['2025', 'Bull Run Again', url('/stamp-book/2025/dropped_the_baton')]],
+            $this->holders($card),
+        );
+        $this->assertStringNotContainsString('Rb F1 Team', $card);
+    }
+
+    public function test_the_rarest_glory_stamps_mirror_the_oof_ones_on_the_fame_side_after_glory_stamps(): void
+    {
+        $holder = $this->racer('Anchor', $this->teams[2026], 7);
+        $rare = Achievement::factory()->create(['key' => 'plot_twist', 'name' => 'Plot Twist', 'shelf' => AchievementShelf::Glory]);
+        $fourTimes = Achievement::factory()->create(['key' => 'class_dismissed', 'name' => 'Class Dismissed', 'shelf' => AchievementShelf::Glory]);
+        $fiveTimes = Achievement::factory()->create(['key' => 'podium_pal', 'name' => 'Podium Pal', 'shelf' => AchievementShelf::Glory]);
+        $lockedRare = Achievement::factory()->create(['key' => 'old_glory', 'name' => 'Old Glory', 'shelf' => AchievementShelf::Glory]);
+        $old = Achievement::factory()->create(['key' => 'ancient_glory', 'name' => 'Ancient Glory', 'shelf' => AchievementShelf::Glory]);
+        $oof = Achievement::factory()->create(['key' => 'oofrare', 'name' => 'Oof Rarity', 'shelf' => AchievementShelf::Oof]);
+
+        $this->stampFor($rare, $this->rounds[2026], driver: $holder);
+        $this->stampFor($old, $this->rounds[2022], driver: $holder);
+        $this->stampFor($oof, $this->rounds[2026], driver: $holder);
+        $this->stampFor($rare, $this->rounds[2026], driver: $holder, attributes: ['status' => AwardStatus::Pending]);
+        foreach (range(1, 3) as $time) {
+            $this->stampFor($fourTimes, $this->rounds[2025], driver: $holder);
+        }
+        $this->stampFor($fourTimes, $this->rounds[2026], driver: $holder);
+        foreach (range(1, 5) as $time) {
+            $this->stampFor($fiveTimes, $this->rounds[2026], driver: $holder);
+        }
+        $this->stampFor($lockedRare, $this->rounds[2025], driver: $holder);
+
+        $content = $this->get('/hall-of-fame-and-shame')->assertOk()->getContent();
+        $fame = $this->section($content, 'fame-rarest');
+
+        $this->assertSeeInHtmlOrder(['data-hall="fame-stamps"', 'data-hall="fame-rarest"', 'The rarest glory stamps', 'data-hall="shame-oofies"'], $content);
+        $this->assertSeeInHtmlOrder(['data-rare-stamp="plot_twist"', 'history-rare__count">×1<', 'Plot Twist'], $fame);
+        $this->assertSeeInHtmlOrder(['data-rare-stamp="class_dismissed"', 'history-rare__count">×4<'], $fame);
+        $this->assertSame(['2026', '2025'], array_column($this->holders($this->between($fame, 'data-rare-stamp="class_dismissed"', '</li>')), 0));
+        $this->assertSeeInHtmlOrder(['data-rare-stamp="locked"', 'Locked until it&#039;s earned this season'], $fame);
+        $this->assertSame(3, substr_count($fame, 'data-rare-stamp='));
+        foreach (['Podium Pal', 'Old Glory', 'Ancient Glory', 'Oof Rarity'] as $left) {
+            $this->assertStringNotContainsString($left, $fame);
+        }
     }
 
     public function test_the_champions_by_season_and_the_best_single_season_show_every_tie(): void
@@ -303,6 +391,26 @@ class HallOfFameAndShamePageTest extends TestCase
         $this->assertNotFalse($start, "Missing section: {$key}");
 
         return substr($content, $start, strpos($content, '</section>', $start) - $start);
+    }
+
+    /**
+     * Each holder entry of a rare card: season, nickname and link.
+     *
+     * @return list<array{string, string, string}>
+     */
+    private function holders(string $card): array
+    {
+        preg_match_all('/<a href="([^"]+)" class="stamp-tile__earner" data-rare-holder="(\d+)">.*?nickname-label--sm">([^<]+)</s', $card, $matches, PREG_SET_ORDER);
+
+        return array_map(fn (array $match): array => [$match[2], $match[3], $match[1]], $matches);
+    }
+
+    private function between(string $content, string $from, string $to): string
+    {
+        $start = strpos($content, $from);
+        $this->assertNotFalse($start, "Missing: {$from}");
+
+        return substr($content, $start, strpos($content, $to, $start) - $start);
     }
 
     /**

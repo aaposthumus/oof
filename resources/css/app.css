@@ -9343,4 +9343,18 @@
             padding-block: 40px;
         }
     }
+
+    /* Rarest stamps: the count badge sits on the stamp's bottom-left corner. */
+    .history-rare__art {
+        position: relative;
+        display: block;
+    }
+
+    .history-rare__count {
+        position: absolute;
+        bottom: -6px;
+        left: -6px;
+        z-index: 1;
+        font-size: 14px;
+    }
 }

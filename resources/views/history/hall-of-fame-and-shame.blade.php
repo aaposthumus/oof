@@ -43,6 +43,22 @@
                 @endif
             </section>
 
+            <section class="race-session" aria-labelledby="hall-fame-rarest" data-hall="fame-rarest">
+                <div class="race-session__head">
+                    <div class="race-session__titles">
+                        <span class="race-eyebrow race-eyebrow--small">Fame · earned {{ $rareAtMost }} times or fewer</span>
+                        <h2 id="hall-fame-rarest" class="race-session__title">The rarest glory stamps</h2>
+                    </div>
+                    <span class="race-session__count">{{ $fameRarest->count() }} {{ Str::plural('stamp', $fameRarest->count()) }}</span>
+                </div>
+
+                @if ($fameRarest->isEmpty())
+                    <p class="race-session__empty">No glory stamp is that rare yet.</p>
+                @else
+                    <x-history.rare-stamps :stamps="$fameRarest" />
+                @endif
+            </section>
+
             <section class="race-session" aria-labelledby="hall-shame-oofies" data-hall="shame-oofies">
                 <div class="race-session__head">
                     <div class="race-session__titles">
@@ -85,45 +101,7 @@
                 @if ($rarest->isEmpty())
                     <p class="race-session__empty">No stamp is that rare yet.</p>
                 @else
-                    <ul class="stamp-tiles">
-                        @foreach ($rarest as $rare)
-                            <li class="stamp-tile" data-rare-stamp="{{ $rare->locked ? 'locked' : $rare->achievement->key }}">
-                                @if ($rare->url)
-                                    <a href="{{ $rare->url }}" class="stamp-tile__button">
-                                @else
-                                    <div class="stamp-tile__button">
-                                @endif
-                                    <span class="stamp-tile__head">
-                                        <x-stamp :stamp="$rare->stamp" size="sm" class="stamp-tile__stamp" />
-                                        <span class="stamp-tile__titles">
-                                            @if ($rare->locked)
-                                                <span class="stamp-tile__name stamp-tile__name--locked">Locked</span>
-                                            @else
-                                                <span class="stamp-tile__name">{{ $rare->stamp['name'] }}</span>
-                                            @endif
-                                            <span class="stamp-tile__total">×{{ $rare->count }}</span>
-                                        </span>
-                                    </span>
-                                    @if ($rare->locked)
-                                        <span class="stamp-sheet__locked">{{ config('oofies.locked.locked') }}</span>
-                                    @else
-                                        <span class="stamp-tile__earners">
-                                            @foreach ($rare->holders as $holder)
-                                                <span class="stamp-tile__earner">
-                                                    <x-headshot :earner="$holder['earner']" size="md" :times="$holder['times']" />
-                                                    <x-nickname-label size="sm">{{ $holder['earner']->label }}</x-nickname-label>
-                                                </span>
-                                            @endforeach
-                                        </span>
-                                    @endif
-                                @if ($rare->url)
-                                    </a>
-                                @else
-                                    </div>
-                                @endif
-                            </li>
-                        @endforeach
-                    </ul>
+                    <x-history.rare-stamps :stamps="$rarest" />
                 @endif
             </section>
 

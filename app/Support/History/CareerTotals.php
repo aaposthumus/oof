@@ -92,35 +92,20 @@ class CareerTotals
      *
      * @return Collection<int, RareStamp>
      */
-    public function rarestStamps(int $atMost = self::RARE_AT_MOST): Collection
+    public function rarestOofStamps(int $atMost = self::RARE_AT_MOST): Collection
     {
-        $rare = $this->awards()
-            ->where('shelf', AchievementShelf::Oof)
-            ->selectRaw('achievement_id, count(*) as total')
-            ->groupBy('achievement_id')
-            ->havingRaw('count(*) <= ?', [$atMost])
-            ->toBase()
-            ->pluck('total', 'achievement_id');
+        return $this->rarestStamps(AchievementShelf::Oof, $atMost);
+    }
 
-        if ($rare->isEmpty()) {
-            return collect();
-        }
-
-        return $this->awards()
-            ->where('shelf', AchievementShelf::Oof)
-            ->whereIn('achievement_id', $rare->keys())
-            ->with(['achievement', 'season', 'round.season', 'driver.nicknames', 'driverEntry', 'seasonTeam', 'team'])
-            ->orderBy('occurred_on')
-            ->orderBy('id')
-            ->get()
-            ->groupBy('achievement_id')
-            ->map(fn (Collection $awards): RareStamp => $this->rareStamp($awards))
-            ->sortBy([
-                fn (RareStamp $a, RareStamp $b): int => $a->count <=> $b->count,
-                fn (RareStamp $a, RareStamp $b): int => $b->latestYear <=> $a->latestYear,
-                fn (RareStamp $a, RareStamp $b): int => strcasecmp($a->achievement->name, $b->achievement->name),
-            ])
-            ->values();
+    /**
+     * The glory stamps earned at least once and at most $atMost times since
+     * the first season, rarest first, with their holders.
+     *
+     * @return Collection<int, RareStamp>
+     */
+    public function rarestGloryStamps(int $atMost = self::RARE_AT_MOST): Collection
+    {
+        return $this->rarestStamps(AchievementShelf::Glory, $atMost);
     }
 
     /**
@@ -182,6 +167,40 @@ class CareerTotals
             ->filter(fn (array $final): bool => $final['points'] === $record)
             ->map(fn (array $final): array => [...$final, 'driver' => $this->castDriver($final['driver_id'], $final['year'])])
             ->sortByDesc('year')
+            ->values();
+    }
+
+    /**
+     * @return Collection<int, RareStamp>
+     */
+    private function rarestStamps(AchievementShelf $shelf, int $atMost): Collection
+    {
+        $rare = $this->awards()
+            ->where('shelf', $shelf)
+            ->selectRaw('achievement_id, count(*) as total')
+            ->groupBy('achievement_id')
+            ->havingRaw('count(*) <= ?', [$atMost])
+            ->toBase()
+            ->pluck('total', 'achievement_id');
+
+        if ($rare->isEmpty()) {
+            return collect();
+        }
+
+        return $this->awards()
+            ->where('shelf', $shelf)
+            ->whereIn('achievement_id', $rare->keys())
+            ->with(['achievement', 'season', 'round.season', 'driver.nicknames', 'driverEntry', 'seasonTeam', 'team'])
+            ->orderBy('occurred_on')
+            ->orderBy('id')
+            ->get()
+            ->groupBy('achievement_id')
+            ->map(fn (Collection $awards): RareStamp => $this->rareStamp($awards))
+            ->sortBy([
+                fn (RareStamp $a, RareStamp $b): int => $a->count <=> $b->count,
+                fn (RareStamp $a, RareStamp $b): int => $b->latestYear <=> $a->latestYear,
+                fn (RareStamp $a, RareStamp $b): int => strcasecmp($a->achievement->name, $b->achievement->name),
+            ])
             ->values();
     }
 
@@ -260,6 +279,11 @@ class CareerTotals
     }
 
     /**
+     * A rare stamp with one holder entry per recipient and season, newest
+     * season first, each linking to the stamp's Stamp Book page of that
+     * season. The lock is the stamp's: StampLocks locks every archive
+     * season of a stamp not yet earned in the current season.
+     *
      * @param  Collection<int, AchievementAward>  $awards  Of one stamp, oldest first
      */
     private function rareStamp(Collection $awards): RareStamp
@@ -270,9 +294,14 @@ class CareerTotals
         $locked = $this->locks->isLocked($achievement->id, $year);
 
         $holders = $awards
-            ->groupBy(fn (AchievementAward $award): string => $award->recipient_type->value.':'.($award->driver_id ?? $award->team_id ?? ''))
-            ->map(fn (Collection $earned): array => ['earner' => Earner::of($earned->last()), 'times' => $earned->count()])
-            ->sortByDesc('times')
+            ->groupBy(fn (AchievementAward $award): string => $award->season->year.':'.$award->recipient_type->value.':'.($award->driver_id ?? $award->team_id ?? ''))
+            ->map(fn (Collection $earned): array => [
+                'earner' => Earner::of($earned->last()),
+                'year' => $earned->last()->season->year,
+                'times' => $earned->count(),
+                'url' => StampBook::stampUrl($earned->last()->season->year, $achievement->key),
+            ])
+            ->sort(fn (array $a, array $b): int => [$b['year'], $a['earner']->label] <=> [$a['year'], $b['earner']->label])
             ->values();
 
         return new RareStamp(
@@ -282,7 +311,6 @@ class CareerTotals
             $year,
             $holders,
             $locked,
-            $locked ? null : StampBook::stampUrl($year, $achievement->key),
         );
     }
 
