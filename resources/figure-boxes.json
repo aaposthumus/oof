@@ -827,18 +827,6 @@
             1105
         ]
     },
-    "characters/drivers/hirakawa.png": {
-        "sha1": "64d50449cfd23c1eb00b8ed7374863a88a04f2cc",
-        "bytes": 1029079,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            164,
-            1083,
-            1107
-        ]
-    },
     "characters/drivers/hulkenberg--birthday.png": {
         "sha1": "371bdfd193bf6b3da0d25802ffee6095b48638f4",
         "bytes": 1353831,
@@ -1581,6 +1569,18 @@
             164,
             1091,
             1120
+        ]
+    },
+    "characters/drivers/ryo-hirakawa.png": {
+        "sha1": "64d50449cfd23c1eb00b8ed7374863a88a04f2cc",
+        "bytes": 1029079,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            164,
+            1083,
+            1107
         ]
     },
     "characters/drivers/sainz--birthday.png": {
