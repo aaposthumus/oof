@@ -116,12 +116,15 @@ class BackgroundRemoval
 
     /**
      * The cache key of an art file's transparent copy: its content, the
-     * removal settings and its keep-list seeds.
+     * removal settings, its keep-list seeds, its mask's content and its
+     * mask_keep boxes. No absolute path: on the server the mask folder sits
+     * in the release, so its path changes with every deploy. The mask's place
+     * within it follows from the model (a setting) and the source's content.
      */
     public static function cacheKey(string $source): string
     {
         $settings = array_diff_key((array) config('stamps.background'), ['keep_enclosed' => true]);
-        $settings['mask'] = array_diff_key((array) ($settings['mask'] ?? []), ['files' => true]);
+        $settings['mask'] = array_diff_key((array) ($settings['mask'] ?? []), ['files' => true, 'path' => true]);
         $mask = self::maskPath($source);
 
         return sha1(implode('|', [hash_file('sha1', $source), json_encode($settings), json_encode(self::keepSeedsFor($source)), $mask === null ? 'no mask' : hash_file('sha1', $mask), json_encode(self::maskKeepFor($source))]));

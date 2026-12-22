@@ -488,19 +488,28 @@ About chunks:
 
 ---
 
-## Step 10. Warm the stamp cache, 4 to 9 minutes (estimate)
+## Step 10. Warm the image caches (optional), 5 to 12 minutes (estimate)
 
-The CMS frames a stamp on first view at about 1.7 s each, which is too slow for a list. Warm it
-from the command line:
+Optional: without it everything works, and only the first visit to each image is slower (about
+2 s for a stamp or a track). The CMS stamp list is where that shows most.
+
+Run both from the `current` release, after the art is on the server (step 4) and the new code is
+deployed (step 5):
 
 ```bash
-ssh oof@142.93.134.177 "cd ~/oof-o6o894df.on-forge.com/current && php artisan oof:stamps:preview | tail -3"
+ssh oof@142.93.134.177 "cd ~/oof-o6o894df.on-forge.com/current && php artisan oof:tracks:prebuild && php artisan oof:stamps:preview | tail -3"
 ```
+
+- `oof:tracks:prebuild` cuts the grey background out of the track dioramas and resizes them.
+  Measured locally: 29 tracks in about 1 minute, under 1 s warm.
 
 - Measured locally into an empty cache: 101 files in 174 s, slowest
   `oof/released-into-the-wild.png` at 2.1 s, then 0.4 s for all 101 warm.
 - 131 MB of cache in the shared `storage/app/private/stamps/framed`, plus 34 MB of preview copies.
-- The cache survives deploys: only changed art or settings are framed again.
+- The cache survives deploys: only changed art, masks or settings are built again. This holds
+  since 22 December 2026. Before that the cache key held the absolute path of the release's
+  `stamp-masks` folder, so every deploy built the stamps anew and left the old copies behind.
+- The track cut-outs are kept in `stamps/framed/cutout` with the stamps' own.
 
 Check: "Every catalogue achievement has art." In the browser (bypass cookie, logged in):
 
@@ -588,7 +597,7 @@ Old commit: `20e46c0`. Old release: noted in checklist item 2.
 | 7 Art resolve | Fix the files (step 4). No data involved. |
 | 8 Laps/nicknames | Safe to re-run. If it cannot finish: continue without it. Led Astray and Clean Sweep wait for laps, and the hourly import fills them later. |
 | 9 Engine | Re-run the failed season. If the results look wrong in step 11: keep the site down and compare with a local `--dry-run`, or restore (step 2) and go back to 20e46c0. |
-| 10 Stamps | Delete `storage/app/private/stamps/framed` and run `oof:stamps:preview` again. |
+| 10 Image caches | Delete `storage/app/private/stamps/framed` and run `oof:tracks:prebuild` and `oof:stamps:preview` again. |
 | 11 Smoke test | A wrong 2023 to 2025 value: keep the site down, compare with the local copy, and decide between a fix and a full restore. |
 
 Full restore in short: `down`, restore the dump (step 2), `git push --force-with-lease origin
@@ -629,7 +638,7 @@ The window itself:
 | 7 Art resolve | 2 min | known |
 | 8 Laps, nicknames, dig | 10 to 30 min | uncertain: the dump import into an empty lap table, 2 or 3 races from the API at 75 s each, and `oof:dig` |
 | 9 Engine: live seasons, backfill, proof | 8 to 18 min | measured locally (53 s + about 3.5 min + seconds), times 1.5 to 3 for a shared droplet |
-| 10 Stamp cache | 4 to 9 min | measured locally (174 s), times 1.5 to 3 |
+| 10 Image caches (optional) | 5 to 12 min | measured locally (174 s stamps, about 60 s tracks), times 1.5 to 3 |
 | 11 Smoke test, `up`, Push to deploy on | 15 min | known |
 | **Total** | **about 1 hour to 1 h 40 min** | plan a 2-hour window |
 

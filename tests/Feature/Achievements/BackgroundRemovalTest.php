@@ -227,6 +227,38 @@ class BackgroundRemovalTest extends TestCase
         $this->assertSame(0.0, $this->pixel($this->cutout("{$this->root}/art/glory/other-food.png"), 200, 200)[3], 'The keep-list applies to its own art file only.');
     }
 
+    public function test_the_cache_key_survives_another_base_path_and_changes_with_the_mask(): void
+    {
+        $release = function (string $name): string {
+            config(['stamps.art_path' => "{$this->root}/{$name}/art", 'stamps.background.mask.path' => "{$this->root}/{$name}/masks"]);
+            $source = "{$this->root}/{$name}/art/glory/fastest-food.png";
+            File::ensureDirectoryExists(dirname($source));
+            File::copy("{$this->root}/art/glory/fastest-food.png", $source);
+
+            return $source;
+        };
+        $mask = function (string $source, int $shade): void {
+            $image = imagecreatetruecolor(400, 400);
+            imagefill($image, 0, 0, imagecolorallocate($image, $shade, $shade, $shade));
+            $path = config('stamps.background.mask.path').'/'.config('stamps.background.mask.model').'/'.hash_file('sha1', $source).'.png';
+            File::ensureDirectoryExists(dirname($path));
+            imagepng($image, $path);
+        };
+        $this->doughnut('glory/fastest-food.png');
+
+        $first = $release('release-1');
+        $mask($first, 255);
+        $key = BackgroundRemoval::cacheKey($first);
+
+        $second = $release('release-2');
+        $this->assertNotSame($key, BackgroundRemoval::cacheKey($second), 'Without its mask the copy differs.');
+        $mask($second, 255);
+        $this->assertSame($key, BackgroundRemoval::cacheKey($second));
+
+        $mask($second, 200);
+        $this->assertNotSame($key, BackgroundRemoval::cacheKey($second));
+    }
+
     public function test_the_source_is_never_changed_and_the_copies_are_cached(): void
     {
         $source = $this->doughnut('glory/fastest-food.png');
