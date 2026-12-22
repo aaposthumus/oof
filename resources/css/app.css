@@ -3742,6 +3742,7 @@
         text-decoration: none;
         transform: rotate(var(--polaroid-tilt, 1deg));
         transition: transform 0.12s;
+        container-type: inline-size;
     }
 
     .polaroid-item:nth-child(4n + 2) .polaroid {
@@ -3772,13 +3773,13 @@
 
     .polaroid__photo {
         display: block;
-        height: 120px;
+        aspect-ratio: 1122 / 1402;
         overflow: hidden;
         border-radius: 2px;
     }
 
     .polaroid__image {
-        object-position: 50% 55%;
+        object-position: center bottom;
     }
 
     .polaroid__photo .art-placeholder__label {
@@ -3822,7 +3823,8 @@
 
     .polaroid__stamp {
         position: absolute;
-        top: 92px;
+        /* Over the photo's bottom edge: the photo's height follows the card's width. */
+        top: calc((100cqi - 14px) * 1402 / 1122 - 28px);
         right: -8px;
         line-height: 0;
         transform: rotate(8deg);
@@ -4013,10 +4015,6 @@
             padding: 10px 10px 16px;
         }
 
-        .polaroid__photo {
-            height: 190px;
-        }
-
         .polaroid__caption {
             gap: 12px;
             padding: 0 4px;
@@ -4036,7 +4034,7 @@
         }
 
         .polaroid__stamp {
-            top: 150px;
+            top: calc((100cqi - 20px) * 1402 / 1122 - 40px);
             right: -12px;
         }
 
@@ -4154,6 +4152,12 @@
         align-content: start;
     }
 
+    /* The title is sized to its column (cqi), see .race-hero__title. */
+    .race-hero__text,
+    .home-top__text {
+        container-type: inline-size;
+    }
+
     .race-hero__overline {
         display: flex;
         align-items: center;
@@ -4165,13 +4169,18 @@
         color: var(--oof-red);
     }
 
+    /*
+     * A name wraps between words only. The widest word of the race pages'
+     * names, "Netherlands", is 6.7em in Titan One, so a size of at most the
+     * column's width / 6.8 keeps every word on one line.
+     */
     .race-hero__title {
+        --race-title-size: 56px;
         margin: 0;
         font-family: var(--oof-titan);
         font-weight: 400;
-        font-size: 56px;
+        font-size: min(var(--race-title-size), calc(100cqi / 6.8));
         line-height: 0.95;
-        overflow-wrap: anywhere;
     }
 
     .race-hero__facts-headline {
@@ -4215,15 +4224,16 @@
         transform: rotate(-1.2deg);
     }
 
+    /* The backdrops' own shape (1122 x 1402), so the whole picture shows. */
     .race-photo__picture {
         display: block;
-        height: 240px;
+        aspect-ratio: 1122 / 1402;
         overflow: hidden;
         border-radius: 2px;
     }
 
     .race-photo__image {
-        object-position: 50% 55%;
+        object-position: center bottom;
     }
 
     .race-photo__caption {
@@ -4805,6 +4815,14 @@
         }
     }
 
+    @media (width >= 48rem) {
+        .race-hero__grid {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
+            gap: 32px;
+            align-items: center;
+        }
+    }
+
     @media (width >= 80rem) {
         .race-hero {
             gap: 0;
@@ -4845,7 +4863,7 @@
         }
 
         .race-hero__grid {
-            grid-template-columns: minmax(0, 1fr) 640px;
+            grid-template-columns: minmax(0, 1fr) 380px;
             gap: 72px;
             align-items: center;
         }
@@ -4864,7 +4882,7 @@
         }
 
         .race-hero__title {
-            font-size: 112px;
+            --race-title-size: 112px;
             line-height: 0.9;
         }
 
@@ -4886,10 +4904,6 @@
 
         .race-photo__paper {
             padding: 12px 12px 48px;
-        }
-
-        .race-photo__picture {
-            height: 460px;
         }
 
         .race-photo__caption {
@@ -8482,7 +8496,7 @@
     }
 
     .home-top__title {
-        font-size: 48px;
+        --race-title-size: 48px;
     }
 
     .home-top__title a {
@@ -8828,7 +8842,7 @@
         }
 
         .home-top__title {
-            font-size: 96px;
+            --race-title-size: 96px;
         }
 
         .home-top__photo {
