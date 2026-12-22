@@ -3160,7 +3160,8 @@
         max-height: 88dvh;
         margin: auto 0 0;
         padding: 0;
-        overflow: hidden;
+        /* clip, not hidden: a hidden box can still be scrolled by focus, and showModal() focusing the close button of the card mid-animation scrolled the dialog against it (the jerk). */
+        overflow: clip;
         overscroll-behavior: contain;
         color: var(--oof-charcoal);
         background: transparent;
@@ -3186,6 +3187,16 @@
         background: var(--oof-paper);
         border-radius: 14px 14px 0 0;
         box-shadow: 0 -4px 20px rgba(42, 39, 36, 0.18);
+    }
+
+    /* While the card animates in (stamp-overlay.js): its own layer, and no scrolling or scrollbar yet. A card that will scroll keeps the scrollbar's room, so nothing reflows when it appears. */
+    .stamp-overlay__panel.is-opening {
+        overflow: hidden;
+        will-change: transform;
+    }
+
+    .stamp-overlay__panel.is-opening.is-overflowing {
+        scrollbar-gutter: stable;
     }
 
     .stamp-overlay__close {

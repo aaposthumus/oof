@@ -26,6 +26,7 @@ if (overlay) {
     const loaded = new Map();
     let request = 0;
     let lockedAt = null;
+    let opening = 0;
 
     const lockScroll = () => {
         if (lockedAt !== null) {
@@ -64,9 +65,28 @@ if (overlay) {
 
         if (!overlay.open) {
             overlay.showModal();
+            holdScrollWhileOpening();
         }
 
         panel.scrollTop = 0;
+    };
+
+    /** Resolves when the panel's opening animation is over (at once without one). */
+    const opened = () => Promise.allSettled(panel.getAnimations().map((animation) => animation.finished));
+
+    /** Keeps the panel from scrolling until its opening animation is over. */
+    const holdScrollWhileOpening = () => {
+        const current = ++opening;
+
+        panel.classList.remove('is-opening', 'is-overflowing');
+        panel.classList.toggle('is-overflowing', panel.scrollHeight > panel.clientHeight);
+        panel.classList.add('is-opening');
+
+        opened().then(() => {
+            if (current === opening) {
+                panel.classList.remove('is-opening', 'is-overflowing');
+            }
+        });
     };
 
     const show = (content) => {
@@ -85,9 +105,6 @@ if (overlay) {
         body.replaceChildren(loading);
         open();
     };
-
-    /** Resolves when the panel's opening animation is over (at once without one). */
-    const opened = () => Promise.allSettled(panel.getAnimations().map((animation) => animation.finished));
 
     const load = async (url) => {
         const response = await fetch(url, { headers: { 'X-Stamp-Overlay': '1', Accept: 'text/html' } });
