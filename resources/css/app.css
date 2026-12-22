@@ -8483,6 +8483,15 @@
         margin: 4px 4px 0;
     }
 
+    .home-top__photo .race-photo__picture {
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .home-top__photo .race-photo__image {
+        object-position: center bottom;
+    }
+
     .home-top__card .sotw-card,
     .home-countdown {
         padding: 20px;
@@ -8492,20 +8501,20 @@
     }
 
     .sotw-card--home {
-        grid-template-columns: 140px minmax(0, 1fr);
+        grid-template-columns: 94px minmax(0, 1fr);
         justify-items: start;
-        gap: 16px;
+        gap: 10px 14px;
         align-items: center;
         margin: 0;
     }
 
     .home-top__card .sotw-card--home {
-        padding-top: 52px;
+        padding: 40px 16px 16px;
     }
 
     .sotw-card--home .sotw-card__flag {
-        top: 20px;
-        left: 20px;
+        top: 16px;
+        left: 16px;
         padding: 0;
         font-size: 11px;
         color: var(--oof-red);
@@ -8513,17 +8522,20 @@
     }
 
     .sotw-card--home .sotw-card__stamp .stamp {
-        --stamp-width: 140px;
+        --stamp-width: 94px;
+        --stamp-pad: 6px;
+        --stamp-hole: 2.7px;
+        --stamp-step: 7px;
     }
 
     .sotw-card--home .sotw-card__text {
         justify-items: start;
-        gap: 10px;
+        gap: 6px;
         text-align: left;
     }
 
     .sotw-card--home .sotw-card__name {
-        font-size: 24px;
+        font-size: 22px;
     }
 
     /* Mobile: the earner gets a row of its own under the stamp and its name. */
@@ -8548,7 +8560,7 @@
     .sotw-card--home .sotw-card__earner {
         grid-column: 1 / -1;
         gap: 12px;
-        margin-top: 4px;
+        margin-top: 0;
     }
 
     .sotw-card--home .sotw-card__earner .headshot {
@@ -8809,40 +8821,41 @@
             margin: 8px 0 0;
         }
 
-        .home-top__photo .race-photo__picture {
-            height: 760px;
-        }
-
-        .home-top--preview .home-top__photo .race-photo__picture {
-            height: 560px;
-        }
-
         .home-top__card {
             grid-area: card;
             margin-top: 14px;
         }
 
+        .home-top__card:not(.home-countdown) {
+            display: grid;
+            align-self: stretch;
+        }
+
         .home-top__card .sotw-card {
-            padding: 26px;
+            padding: 18px;
         }
 
         .sotw-card--home {
-            grid-template-columns: 210px minmax(0, 1fr);
-            gap: 18px 30px;
+            grid-template-columns: 140px minmax(0, 1fr);
+            align-content: center;
+            gap: 10px 22px;
         }
 
         .home-top__card .sotw-card--home {
-            padding-top: 60px;
+            padding-top: 44px;
         }
 
         .sotw-card--home .sotw-card__flag {
-            top: 26px;
-            left: 26px;
+            top: 18px;
+            left: 18px;
             font-size: 13px;
         }
 
         .sotw-card--home .sotw-card__stamp .stamp {
-            --stamp-width: 210px;
+            --stamp-width: 140px;
+            --stamp-pad: 9px;
+            --stamp-hole: 4px;
+            --stamp-step: 10.7px;
         }
 
         .sotw-card--home .sotw-card__text {
