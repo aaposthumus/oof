@@ -9362,7 +9362,7 @@
         font-size: 14px;
     }
 
-    /* A linked headshot with its nickname label (a holder or winner entry): the cast picker's lift and ring, on hover and keyboard focus. */
+    /* A linked headshot with its nickname label (a holder or winner entry): the cast picker's lift and ring at a smaller size, on hover and keyboard focus. */
     a.stamp-tile__earner {
         color: inherit;
         text-decoration: none;
@@ -9375,8 +9375,13 @@
 
     a.stamp-tile__earner:hover .headshot,
     a.stamp-tile__earner:focus-visible .headshot {
-        transform: translateY(-6px);
-        box-shadow: 0 0 0 3px var(--headshot-ring), 0 0 0 8px var(--oof-mustard), 0 12px 18px rgba(42, 39, 36, 0.22);
+        transform: translateY(-3px);
+        box-shadow: 0 0 0 3px var(--headshot-ring), 0 0 0 6px var(--oof-mustard), 0 8px 12px rgba(42, 39, 36, 0.2);
+    }
+
+    /* Room above linked entries for the lifted headshot and its ring, so they stay clear of the title. */
+    .stamp-tile__earners:has(> a.stamp-tile__earner) {
+        padding-top: 10px;
     }
 
     /* A stamp tile that is not a button (the Hall's rare cards, the Oofies): no pointer, no hover lift. */
