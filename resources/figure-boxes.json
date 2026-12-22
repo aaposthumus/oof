@@ -875,6 +875,78 @@
             1150
         ]
     },
+    "characters/drivers/kevin-magnussen--birthday.png": {
+        "sha1": "19f27cd41160c41d4008d2f781c8c1aad9f9ad67",
+        "bytes": 1301558,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            178,
+            1067,
+            1063
+        ]
+    },
+    "characters/drivers/kevin-magnussen--sheepish.png": {
+        "sha1": "d648d9aa941e6240e6ce1efecc4e2cd929354c5a",
+        "bytes": 1323027,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            182,
+            1067,
+            1065
+        ]
+    },
+    "characters/drivers/kevin-magnussen--shocked.png": {
+        "sha1": "0d8a5dce5b3848381b996ccbf5d3e7960ea5facb",
+        "bytes": 1342813,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            178,
+            1067,
+            1065
+        ]
+    },
+    "characters/drivers/kevin-magnussen--shrug.png": {
+        "sha1": "c5905544e565aaf00fed53cb32911ab95082c71f",
+        "bytes": 1329885,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            182,
+            1067,
+            1065
+        ]
+    },
+    "characters/drivers/kevin-magnussen--victory.png": {
+        "sha1": "d270d069b3719165fe45bf8db7cf24b846164f49",
+        "bytes": 1350604,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            176,
+            1065,
+            1065
+        ]
+    },
+    "characters/drivers/kevin-magnussen.png": {
+        "sha1": "a86ab8ad4220036218fa92ce7d2b024b23d2b83e",
+        "bytes": 1385461,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            178,
+            1067,
+            1065
+        ]
+    },
     "characters/drivers/lawson--birthday.png": {
         "sha1": "25f5de5484fb9a3f2725ab3de1675269849cba3a",
         "bytes": 1422181,
