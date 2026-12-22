@@ -4322,7 +4322,8 @@
      * the right one overlapping the left, and the flag-waver behind them
      * shows through as a backlit shadow (its mask, framed exactly like the
      * revealed image). Open, the panels gather at the sides and the whole
-     * flag-waver shows on its white paper, flag included.
+     * flag-waver shows on cream, flag included (multiply turns the art's
+     * white background into the stage's colour).
      * The shadow's values live here, on .curtain-stage. The blur is given
      * in px at the desktop frame and shrinks with the figure (below).
      */
@@ -4344,7 +4345,7 @@
         height: 360px;
         overflow: hidden;
         container-type: size;
-        background: #fff;
+        background: var(--oof-cream);
         border-radius: 4px;
     }
 
@@ -4362,6 +4363,7 @@
     .curtain-stage__image {
         object-fit: contain;
         object-position: 50% 50%;
+        mix-blend-mode: multiply;
     }
 
     .curtain-stage__rod {
