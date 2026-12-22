@@ -38,3 +38,5 @@ Thumbs.db
 
 # The origami art: kept on disk and in the shared folder on the server, not in Git
 /resources/images/origami/
+
+/resources/images/reference/
