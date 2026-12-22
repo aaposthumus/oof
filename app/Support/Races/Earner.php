@@ -110,7 +110,7 @@ class Earner
     public static function driver(Driver $driver, ?int $number, string $colour, ?CarbonInterface $date = null, ?int $year = null): self
     {
         if (! $driver->isRevealed()) {
-            return new self('driver:'.$driver->id, self::HIDDEN_LABEL, null, $colour, Artwork::driverHeadshot($driver), hidden: true);
+            return new self('driver:'.$driver->id, self::HIDDEN_LABEL, null, $colour, Artwork::driverHeadshot($driver, $year), hidden: true);
         }
 
         $url = $year === null || $year < RaceCalendar::firstYear()
@@ -122,7 +122,7 @@ class Earner
             PublicNickname::for($driver, $date, $number),
             $number,
             $colour,
-            Artwork::driverHeadshot($driver),
+            Artwork::driverHeadshot($driver, $year),
             url: $url,
         );
     }

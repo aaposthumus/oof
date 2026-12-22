@@ -105,7 +105,7 @@ class CastController extends Controller
             'previousYear' => $years[$index - 1] ?? null,
             'nextYear' => $years[$index + 1] ?? null,
             'motto' => $driver->currentNickname()?->motto,
-            'headshotFallback' => Artwork::driverHeadshot($driver),
+            'headshotFallback' => Artwork::driverHeadshot($driver, $year),
             'afterRound' => $standings->latestRound,
             'afterPlace' => $standings->latestRound === null ? null : TrackTime::place($standings->latestRound),
             'position' => $position,

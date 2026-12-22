@@ -4,14 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Support\Races\ArtResizer;
 use App\Support\Races\Artwork;
+use App\Support\Races\DriverArt;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
  * Artwork of the public pages (backdrops, dioramas, flag-wavers,
  * headshots, characters; see config races.art_path), resized to one of the
  * allowed widths and served as WebP. A driver's headshot is cut from his
- * identity portrait. The address carries a version of the source,
- * so it may be cached for good.
+ * identity portrait. A driver's image is named with its season folder
+ * (DriverArt): /art/drivers/800/2026/leclerc.webp. The address carries a
+ * version of the source, so it may be cached for good.
  */
 class ArtController extends Controller
 {
@@ -22,7 +24,7 @@ class ArtController extends Controller
         $source = Artwork::sourcePath($kind, $name);
         abort_unless(is_file($source), 404);
 
-        return response()->file($resizer->resized($source, $width, $kind === Artwork::DRIVER_HEADSHOTS), [
+        return response()->file($resizer->resized($source, $width, $kind === Artwork::DRIVER_HEADSHOTS, DriverArt::seasonOf($name)), [
             'Content-Type' => 'image/webp',
             'Cache-Control' => 'public, max-age=31536000, immutable',
         ]);

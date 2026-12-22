@@ -1,593 +1,5 @@
 {
-    "characters/drivers/albon--birthday.png": {
-        "sha1": "8235ceaa8a7ab8f7f3db8781313e5fe09a0a1769",
-        "bytes": 1330507,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            154,
-            1083,
-            1107
-        ]
-    },
-    "characters/drivers/albon--sheepish.png": {
-        "sha1": "2b6c520abd7702c9e413090ac3052114e1a61e83",
-        "bytes": 1329943,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            162,
-            1081,
-            1105
-        ]
-    },
-    "characters/drivers/albon--shocked.png": {
-        "sha1": "a951dcb993104f915ca03dadb3fb44d485eb50a1",
-        "bytes": 1001684,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            158,
-            1083,
-            1109
-        ]
-    },
-    "characters/drivers/albon--shrug.png": {
-        "sha1": "8f82573265a7104c12ae367a183842a79f97901b",
-        "bytes": 1368512,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            160,
-            1081,
-            1107
-        ]
-    },
-    "characters/drivers/albon--victory.png": {
-        "sha1": "4ce556432953d48ea73e879fa2f1f44745fa375b",
-        "bytes": 1379375,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            156,
-            1081,
-            1105
-        ]
-    },
-    "characters/drivers/albon.png": {
-        "sha1": "776995a930f2d3cf9d41284510378a449ab59133",
-        "bytes": 1398074,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            154,
-            1083,
-            1107
-        ]
-    },
-    "characters/drivers/alonso--birthday.png": {
-        "sha1": "c0b8004e5022fec191e8973e79c82fc248e3e8aa",
-        "bytes": 1440920,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            121,
-            107,
-            1101,
-            1138
-        ]
-    },
-    "characters/drivers/alonso--sheepish.png": {
-        "sha1": "623fb5b13b9db9e778685a6e191412f3759d9248",
-        "bytes": 1442515,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            121,
-            96,
-            1101,
-            1138
-        ]
-    },
-    "characters/drivers/alonso--shocked.png": {
-        "sha1": "fa96cc44447eed87f9b073af15d4eb8c1ffa748b",
-        "bytes": 1427957,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            131,
-            135,
-            1085,
-            1138
-        ]
-    },
-    "characters/drivers/alonso--shrug.png": {
-        "sha1": "949586ae93df83ff564c74fb0d0ccf15f63857cd",
-        "bytes": 1446667,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            133,
-            103,
-            1093,
-            1136
-        ]
-    },
-    "characters/drivers/alonso--victory.png": {
-        "sha1": "fa3c3b3720df14c5aaf3765c72aaca36a684eb0b",
-        "bytes": 1389384,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            144,
-            131,
-            1085,
-            1138
-        ]
-    },
-    "characters/drivers/alonso.png": {
-        "sha1": "e3237149ff4e16ca2a7bf9583c0d45e9f1b3ab63",
-        "bytes": 1411033,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            121,
-            107,
-            1101,
-            1140
-        ]
-    },
-    "characters/drivers/antonelli--birthday.png": {
-        "sha1": "20013b36bb4fdc45286454fcc4f0ed5b1a42e58f",
-        "bytes": 1400397,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            101,
-            39,
-            1112,
-            1152
-        ]
-    },
-    "characters/drivers/antonelli--sheepish.png": {
-        "sha1": "d2cce334c34f04173ebd942fe63a4cb3efe3316e",
-        "bytes": 1353423,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            101,
-            47,
-            1110,
-            1154
-        ]
-    },
-    "characters/drivers/antonelli--shocked.png": {
-        "sha1": "d3a669bb849aea8d66e4a187e5d4f858b4e5c6cc",
-        "bytes": 1098497,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            101,
-            41,
-            1110,
-            1148
-        ]
-    },
-    "characters/drivers/antonelli--shrug.png": {
-        "sha1": "b2ef403f37e30d3a5f2c0effa32828eb4826a7e0",
-        "bytes": 1076065,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            101,
-            58,
-            1110,
-            1150
-        ]
-    },
-    "characters/drivers/antonelli--victory.png": {
-        "sha1": "c06bf81d60954f8f0db6595df9bcdb87fdbb05d7",
-        "bytes": 1450915,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            103,
-            41,
-            1110,
-            1152
-        ]
-    },
-    "characters/drivers/antonelli.png": {
-        "sha1": "6c03bf09d527085f63a175218a76ada96c9fa7f0",
-        "bytes": 1472546,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            103,
-            41,
-            1109,
-            1152
-        ]
-    },
-    "characters/drivers/arvid-lindblad--birthday.png": {
-        "sha1": "144dfdc51a06f715b943fb79f12b45d2e2681a62",
-        "bytes": 1335155,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            152,
-            197,
-            1069,
-            1058
-        ]
-    },
-    "characters/drivers/arvid-lindblad--sheepish.png": {
-        "sha1": "35d9c1cd2d25bc54479d7d2cd1fb4cc7f26bc52a",
-        "bytes": 1295270,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            152,
-            197,
-            1067,
-            1058
-        ]
-    },
-    "characters/drivers/arvid-lindblad--shocked.png": {
-        "sha1": "f21a806970507b6a13f1879d6ba5bec310d1b426",
-        "bytes": 1397685,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            152,
-            203,
-            1069,
-            1061
-        ]
-    },
-    "characters/drivers/arvid-lindblad--shrug.png": {
-        "sha1": "66a738e72170cbe9e8f3d64408581ee4b89fb2b1",
-        "bytes": 1325412,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            152,
-            201,
-            1067,
-            1056
-        ]
-    },
-    "characters/drivers/arvid-lindblad--victory.png": {
-        "sha1": "d0e5ed49dd1d53256967b560e4d6be788b5f8e6a",
-        "bytes": 1380890,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            152,
-            195,
-            1067,
-            1058
-        ]
-    },
-    "characters/drivers/arvid-lindblad.png": {
-        "sha1": "76087db039712a083e9a6d9e1832f09cf67f3bef",
-        "bytes": 1431558,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            152,
-            197,
-            1067,
-            1058
-        ]
-    },
-    "characters/drivers/base-reference.png": {
-        "sha1": "760a7e3de885b880fa416ff6d9051ac6511c56b6",
-        "bytes": 1516982,
-        "width": 1520,
-        "height": 1520,
-        "box": [
-            187,
-            239,
-            1287,
-            1277
-        ]
-    },
-    "characters/drivers/bearman--birthday.png": {
-        "sha1": "21bfff35b83a9fd880ca78c6f36dcb3ba1fae341",
-        "bytes": 1300248,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            111,
-            1067,
-            1067
-        ]
-    },
-    "characters/drivers/bearman--sheepish.png": {
-        "sha1": "24880381b98e45b3d3265248967f3d7f49d09ba9",
-        "bytes": 978187,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            146,
-            119,
-            1067,
-            1069
-        ]
-    },
-    "characters/drivers/bearman--shocked.png": {
-        "sha1": "b37eb40852edb1a53dd43923cc01f0828a9b667a",
-        "bytes": 997662,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            131,
-            1067,
-            1077
-        ]
-    },
-    "characters/drivers/bearman--shrug.png": {
-        "sha1": "bb7aa61c4f48e44245497641ea6d2f60294f3b13",
-        "bytes": 989291,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            146,
-            131,
-            1067,
-            1073
-        ]
-    },
-    "characters/drivers/bearman--victory.png": {
-        "sha1": "3062dc60889b1b9e3e514dbd84ab2e6567dcbdc7",
-        "bytes": 1042834,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            146,
-            115,
-            1067,
-            1075
-        ]
-    },
-    "characters/drivers/bearman.png": {
-        "sha1": "356521fc50451708b3c6eb7744596d99727191bb",
-        "bytes": 1437469,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            129,
-            1065,
-            1069
-        ]
-    },
-    "characters/drivers/bortoleto--birthday.png": {
-        "sha1": "5c555d5dd90cbef363065f55fc39dc6d7a8e8ac9",
-        "bytes": 1326325,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            107,
-            125,
-            1114,
-            1128
-        ]
-    },
-    "characters/drivers/bortoleto--sheepish.png": {
-        "sha1": "6699027cb05edbbfca591b757bb60dc543b8f253",
-        "bytes": 986960,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            109,
-            135,
-            1114,
-            1128
-        ]
-    },
-    "characters/drivers/bortoleto--shocked.png": {
-        "sha1": "0b93aa3537b523ac885332747a53998d28ab35bc",
-        "bytes": 1051842,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            107,
-            125,
-            1114,
-            1126
-        ]
-    },
-    "characters/drivers/bortoleto--shrug.png": {
-        "sha1": "b6b1541aa951fb1534bddeb29dc96811b111fe21",
-        "bytes": 1369432,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            107,
-            125,
-            1112,
-            1128
-        ]
-    },
-    "characters/drivers/bortoleto--victory.png": {
-        "sha1": "c076b0d425736611440755c93d12f3e1cf76882a",
-        "bytes": 1111358,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            107,
-            45,
-            1112,
-            1128
-        ]
-    },
-    "characters/drivers/bortoleto.png": {
-        "sha1": "7a05a189b7584362baeb71d6cd8a0a7a1bc603e6",
-        "bytes": 1020196,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            103,
-            111,
-            1116,
-            1128
-        ]
-    },
-    "characters/drivers/bottas--birthday.png": {
-        "sha1": "36aa32c8d5561b6ba8720dfa0caf93fc538271ec",
-        "bytes": 1343333,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            121,
-            180,
-            1095,
-            1107
-        ]
-    },
-    "characters/drivers/bottas--sheepish.png": {
-        "sha1": "363006e7aaf72a4d17dd7bffa49542b271157583",
-        "bytes": 1342005,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            121,
-            182,
-            1097,
-            1107
-        ]
-    },
-    "characters/drivers/bottas--shocked.png": {
-        "sha1": "dfd454752dd6211c422058e15adff5cb95247e21",
-        "bytes": 1004685,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            121,
-            178,
-            1095,
-            1109
-        ]
-    },
-    "characters/drivers/bottas--shrug.png": {
-        "sha1": "e63e3b2676771d7ca5b92d662ef21ab95a5d7055",
-        "bytes": 1360753,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            121,
-            178,
-            1097,
-            1107
-        ]
-    },
-    "characters/drivers/bottas--victory.png": {
-        "sha1": "b5864583cee91d6cea8fa44cb9639af97e993973",
-        "bytes": 1368964,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            121,
-            178,
-            1095,
-            1107
-        ]
-    },
-    "characters/drivers/bottas.png": {
-        "sha1": "6a583c2f234a6212d70ca86b3bf98f5b11532f6e",
-        "bytes": 1362232,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            121,
-            178,
-            1097,
-            1107
-        ]
-    },
-    "characters/drivers/colapinto--birthday.png": {
-        "sha1": "6195bc4172f63128372ada4b7ae681223bb2992d",
-        "bytes": 1274712,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            144,
-            258,
-            1065,
-            1136
-        ]
-    },
-    "characters/drivers/colapinto--sheepish.png": {
-        "sha1": "a498b99da047d33ba194ddb2591337cd008cbbe2",
-        "bytes": 1261988,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            144,
-            250,
-            1067,
-            1138
-        ]
-    },
-    "characters/drivers/colapinto--shocked.png": {
-        "sha1": "d869e4fae9e9c59f01579700cb67722aa97732f7",
-        "bytes": 1255272,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            144,
-            280,
-            1067,
-            1138
-        ]
-    },
-    "characters/drivers/colapinto--shrug.png": {
-        "sha1": "493a5ed20992d5a8427ac9f2f37014fa8fd0582b",
-        "bytes": 1283670,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            144,
-            282,
-            1067,
-            1138
-        ]
-    },
-    "characters/drivers/colapinto--victory.png": {
-        "sha1": "35d97e0afa5d4d9bcd7a64ea767f0c2b453f3ecc",
-        "bytes": 1385989,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            144,
-            107,
-            1067,
-            1138
-        ]
-    },
-    "characters/drivers/colapinto.png": {
-        "sha1": "a1286ee4a6cd0f4d6fd15b3b54748d9d60d0298f",
-        "bytes": 1315439,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            144,
-            201,
-            1069,
-            1069
-        ]
-    },
-    "characters/drivers/de-vries.png": {
+    "characters/drivers/2023/de-vries.png": {
         "sha1": "7a2aa42d46712fcdf204545000579048524dd22a",
         "bytes": 1502751,
         "width": 1254,
@@ -599,1063 +11,7 @@
             1105
         ]
     },
-    "characters/drivers/doohan.png": {
-        "sha1": "b742f180e50932a5a04d476e8bf18d785eaf8645",
-        "bytes": 1498112,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            15,
-            1083,
-            1126
-        ]
-    },
-    "characters/drivers/gasly--birthday.png": {
-        "sha1": "2034f77e72e7fd8d22ac41ab3f874f8a34aefd13",
-        "bytes": 1354352,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            199,
-            1081,
-            1093
-        ]
-    },
-    "characters/drivers/gasly--sheepish.png": {
-        "sha1": "abe1f8117caa7b6bcdde0d2e5d1813e19d598eb0",
-        "bytes": 1294839,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            199,
-            1081,
-            1091
-        ]
-    },
-    "characters/drivers/gasly--shocked.png": {
-        "sha1": "30c47a9fc1f2d9b224ecd649536894ce29f026db",
-        "bytes": 1347227,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            105,
-            139,
-            1107,
-            1142
-        ]
-    },
-    "characters/drivers/gasly--shrug.png": {
-        "sha1": "0d18ff147c2e8c67e086fe3bac383d6c807706ff",
-        "bytes": 1321851,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            203,
-            1081,
-            1093
-        ]
-    },
-    "characters/drivers/gasly--victory.png": {
-        "sha1": "625959b3c935b7d3cda3cc51d9a173ac39e58303",
-        "bytes": 1320245,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            125,
-            199,
-            1079,
-            1095
-        ]
-    },
-    "characters/drivers/gasly.png": {
-        "sha1": "7a9c3251de297c1db2a050c70bda298660a8e9f8",
-        "bytes": 1291366,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            199,
-            1081,
-            1097
-        ]
-    },
-    "characters/drivers/hadjar--birthday.png": {
-        "sha1": "599624c3b7bc34823c8afa0ed7443a756e720047",
-        "bytes": 1300517,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            129,
-            143,
-            1087,
-            1112
-        ]
-    },
-    "characters/drivers/hadjar--sheepish.png": {
-        "sha1": "0f3bac23077ca8b53b33244a6748db4edaa42f33",
-        "bytes": 1270640,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            131,
-            164,
-            1087,
-            1112
-        ]
-    },
-    "characters/drivers/hadjar--shocked.png": {
-        "sha1": "9d99647d0e0defa3d0180098ec2777fe71cc82f2",
-        "bytes": 1319484,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            129,
-            164,
-            1085,
-            1114
-        ]
-    },
-    "characters/drivers/hadjar--shrug.png": {
-        "sha1": "4467c171a6fb1ee1708f3e645d1e70ad735fc478",
-        "bytes": 1326033,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            156,
-            1087,
-            1114
-        ]
-    },
-    "characters/drivers/hadjar--victory.png": {
-        "sha1": "e9bb26fcd91e1632fa0eaa6eac6c31dc855b6ecf",
-        "bytes": 1435919,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            143,
-            1087,
-            1118
-        ]
-    },
-    "characters/drivers/hadjar.png": {
-        "sha1": "de398df7fdb8516ec832a405da6630f5d8ca2c00",
-        "bytes": 1330681,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            129,
-            154,
-            1085,
-            1110
-        ]
-    },
-    "characters/drivers/hamilton--birthday.png": {
-        "sha1": "822d6377e82dd0e99156c1694e4f1d38f82b441c",
-        "bytes": 1321659,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            139,
-            1083,
-            1105
-        ]
-    },
-    "characters/drivers/hamilton--sheepish.png": {
-        "sha1": "c61919733d1503ed2b338a545c99061c5fd7e78d",
-        "bytes": 1036858,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            129,
-            146,
-            1085,
-            1107
-        ]
-    },
-    "characters/drivers/hamilton--shocked.png": {
-        "sha1": "a7df59fcf22ecac9402d0ebb7fac9b68da0add41",
-        "bytes": 1377660,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            129,
-            135,
-            1083,
-            1105
-        ]
-    },
-    "characters/drivers/hamilton--shrug.png": {
-        "sha1": "bba15d272141f0724da5b517b9e749c0806e2101",
-        "bytes": 1386352,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            129,
-            135,
-            1081,
-            1107
-        ]
-    },
-    "characters/drivers/hamilton--victory.png": {
-        "sha1": "a49ef38febc9b1cc8aa6952f7549624c477fd19d",
-        "bytes": 1455629,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            137,
-            1083,
-            1105
-        ]
-    },
-    "characters/drivers/hamilton.png": {
-        "sha1": "fe2ee00f3c298f6ab6ef07190c64a6691dcb5b62",
-        "bytes": 1448363,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            139,
-            1083,
-            1105
-        ]
-    },
-    "characters/drivers/hulkenberg--birthday.png": {
-        "sha1": "371bdfd193bf6b3da0d25802ffee6095b48638f4",
-        "bytes": 1353831,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            107,
-            41,
-            1109,
-            1150
-        ]
-    },
-    "characters/drivers/hulkenberg--sheepish.png": {
-        "sha1": "3f11f9ccb5c29eaa4c558a86239776b8ce5a9e1b",
-        "bytes": 1327705,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            107,
-            168,
-            1110,
-            1150
-        ]
-    },
-    "characters/drivers/hulkenberg--shocked.png": {
-        "sha1": "f06b32dc93ed78f90644bf44a05c42da6c211601",
-        "bytes": 1354946,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            97,
-            47,
-            1118,
-            1157
-        ]
-    },
-    "characters/drivers/hulkenberg--shrug.png": {
-        "sha1": "a744b8b38978a01f3bfec3ed3ec8eb3f6860d013",
-        "bytes": 1356671,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            107,
-            41,
-            1109,
-            1150
-        ]
-    },
-    "characters/drivers/hulkenberg--victory.png": {
-        "sha1": "ff2b50327bbc873f486efe904b8ce4b97840ee98",
-        "bytes": 1383501,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            107,
-            172,
-            1110,
-            1152
-        ]
-    },
-    "characters/drivers/hulkenberg.png": {
-        "sha1": "b3979b8752e01fd780f72c6dc9ab1c147f90e5c6",
-        "bytes": 1387251,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            107,
-            41,
-            1109,
-            1150
-        ]
-    },
-    "characters/drivers/kevin-magnussen--birthday.png": {
-        "sha1": "19f27cd41160c41d4008d2f781c8c1aad9f9ad67",
-        "bytes": 1301558,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            178,
-            1067,
-            1063
-        ]
-    },
-    "characters/drivers/kevin-magnussen--sheepish.png": {
-        "sha1": "d648d9aa941e6240e6ce1efecc4e2cd929354c5a",
-        "bytes": 1323027,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            182,
-            1067,
-            1065
-        ]
-    },
-    "characters/drivers/kevin-magnussen--shocked.png": {
-        "sha1": "0d8a5dce5b3848381b996ccbf5d3e7960ea5facb",
-        "bytes": 1342813,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            178,
-            1067,
-            1065
-        ]
-    },
-    "characters/drivers/kevin-magnussen--shrug.png": {
-        "sha1": "c5905544e565aaf00fed53cb32911ab95082c71f",
-        "bytes": 1329885,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            182,
-            1067,
-            1065
-        ]
-    },
-    "characters/drivers/kevin-magnussen--victory.png": {
-        "sha1": "d270d069b3719165fe45bf8db7cf24b846164f49",
-        "bytes": 1350604,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            176,
-            1065,
-            1065
-        ]
-    },
-    "characters/drivers/kevin-magnussen.png": {
-        "sha1": "a86ab8ad4220036218fa92ce7d2b024b23d2b83e",
-        "bytes": 1385461,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            178,
-            1067,
-            1065
-        ]
-    },
-    "characters/drivers/lawson--birthday.png": {
-        "sha1": "25f5de5484fb9a3f2725ab3de1675269849cba3a",
-        "bytes": 1422181,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            80,
-            1077,
-            1091
-        ]
-    },
-    "characters/drivers/lawson--sheepish.png": {
-        "sha1": "2b886c5e48c68320ecc6d5019ecffa455e459324",
-        "bytes": 1431563,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            109,
-            1077,
-            1089
-        ]
-    },
-    "characters/drivers/lawson--shocked.png": {
-        "sha1": "b580e1d62dd3de5bb4e0a4205ab8efde7572249d",
-        "bytes": 1363314,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            146,
-            107,
-            1077,
-            1093
-        ]
-    },
-    "characters/drivers/lawson--shrug.png": {
-        "sha1": "001d7003b589471daf7784ea168e430e3427dda0",
-        "bytes": 1391782,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            80,
-            207,
-            1075,
-            1093
-        ]
-    },
-    "characters/drivers/lawson--victory.png": {
-        "sha1": "6394dce944f421dee1dd2a9b6441474b77365196",
-        "bytes": 1476795,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            62,
-            1075,
-            1095
-        ]
-    },
-    "characters/drivers/lawson.png": {
-        "sha1": "d60b4b692daf4c278b673b4ac80b1ab10350c056",
-        "bytes": 1461095,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            78,
-            1075,
-            1093
-        ]
-    },
-    "characters/drivers/leclerc--birthday.png": {
-        "sha1": "49f25690220a768c73893008b96582ef47dea01a",
-        "bytes": 1338086,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            129,
-            160,
-            1083,
-            1107
-        ]
-    },
-    "characters/drivers/leclerc--sheepish.png": {
-        "sha1": "e84a41b32efbdd37272a594ac8bb186b681b39d3",
-        "bytes": 1340605,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            156,
-            1083,
-            1105
-        ]
-    },
-    "characters/drivers/leclerc--shocked.png": {
-        "sha1": "d2b30600cc96078c5616ce16cf56569c2fa7cbc3",
-        "bytes": 1401582,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            164,
-            1083,
-            1103
-        ]
-    },
-    "characters/drivers/leclerc--shrug.png": {
-        "sha1": "5a7a6e2acf714de5448ff620d31f38af3a566e8e",
-        "bytes": 1326024,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            129,
-            162,
-            1083,
-            1103
-        ]
-    },
-    "characters/drivers/leclerc--victory.png": {
-        "sha1": "c47a50bf213a2f6f2b5213f2f097253699bc0db0",
-        "bytes": 1324001,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            74,
-            162,
-            1083,
-            1105
-        ]
-    },
-    "characters/drivers/leclerc.png": {
-        "sha1": "a2c949629b3c9c9fb60f9b02b0f83820694b5ad8",
-        "bytes": 1327609,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            129,
-            160,
-            1081,
-            1105
-        ]
-    },
-    "characters/drivers/max-verstappen--birthday.png": {
-        "sha1": "9536cab0af4ee96fd95a53d3560242d9027b2fa7",
-        "bytes": 1485922,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            115,
-            74,
-            1089,
-            1124
-        ]
-    },
-    "characters/drivers/max-verstappen--sheepish.png": {
-        "sha1": "8c55d5361ef67e50d5cc1da52f2ca43c9872347f",
-        "bytes": 1463280,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            115,
-            82,
-            1091,
-            1124
-        ]
-    },
-    "characters/drivers/max-verstappen--shocked.png": {
-        "sha1": "b097ac7bccd425655d0417ddbe30a80d93d2278c",
-        "bytes": 1484665,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            117,
-            76,
-            1089,
-            1126
-        ]
-    },
-    "characters/drivers/max-verstappen--shrug.png": {
-        "sha1": "f7435d4a3f7d1b77520e41f2ebe12bfc4d487ad9",
-        "bytes": 1474318,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            117,
-            74,
-            1089,
-            1124
-        ]
-    },
-    "characters/drivers/max-verstappen--victory.png": {
-        "sha1": "daa0fc9b45568ee0aa592c8c1baf5bcd81131592",
-        "bytes": 1534825,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            115,
-            74,
-            1089,
-            1124
-        ]
-    },
-    "characters/drivers/max-verstappen.png": {
-        "sha1": "8b66159f57d37b9f9dd38196b7273c2fa4841f53",
-        "bytes": 1527388,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            115,
-            74,
-            1089,
-            1124
-        ]
-    },
-    "characters/drivers/norris--birthday.png": {
-        "sha1": "a47d926a6c3aa72d58d47cfa312b18476457ffdc",
-        "bytes": 1364603,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            121,
-            176,
-            1091,
-            1105
-        ]
-    },
-    "characters/drivers/norris--sheepish.png": {
-        "sha1": "2ccd6c732470eb4a3acf728c7e357d508d23dc4f",
-        "bytes": 1333401,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            119,
-            160,
-            1091,
-            1110
-        ]
-    },
-    "characters/drivers/norris--shocked.png": {
-        "sha1": "78d5cc38cbf3e0eab81b16ec970237615e2bbab9",
-        "bytes": 1348303,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            119,
-            174,
-            1091,
-            1110
-        ]
-    },
-    "characters/drivers/norris--shrug.png": {
-        "sha1": "67dabd9c6a896da94d855be710a0b786c1026266",
-        "bytes": 1348130,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            119,
-            172,
-            1091,
-            1107
-        ]
-    },
-    "characters/drivers/norris--victory.png": {
-        "sha1": "d86b4fa594a9fc75d3e0ab329c34bd216dd952bb",
-        "bytes": 1349209,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            119,
-            156,
-            1091,
-            1110
-        ]
-    },
-    "characters/drivers/norris.png": {
-        "sha1": "77ef52675ebd5b497dfa65cc2750bfcae7347a43",
-        "bytes": 1376441,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            119,
-            176,
-            1091,
-            1105
-        ]
-    },
-    "characters/drivers/ocon.png": {
-        "sha1": "e2659f1e9d7d34bed09c0549e5a8af80aaccdf67",
-        "bytes": 1448062,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            129,
-            166,
-            1081,
-            1107
-        ]
-    },
-    "characters/drivers/perez--birthday.png": {
-        "sha1": "3d2ed42ab95f1892f4f7200c6e45a6106f23866a",
-        "bytes": 1349665,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            94,
-            135,
-            1138,
-            1156
-        ]
-    },
-    "characters/drivers/perez--sheepish.png": {
-        "sha1": "c04308203626154295a14cc4b29b7f9e104a0ea1",
-        "bytes": 1102198,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            94,
-            143,
-            1138,
-            1154
-        ]
-    },
-    "characters/drivers/perez--shocked.png": {
-        "sha1": "2b7fe256dc47f438c5db0a86d7809fb28ce2af03",
-        "bytes": 1096755,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            94,
-            133,
-            1138,
-            1156
-        ]
-    },
-    "characters/drivers/perez--shrug.png": {
-        "sha1": "5b9c4159ceb3fd908576389edbbc706435b7aca5",
-        "bytes": 1115709,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            94,
-            137,
-            1138,
-            1156
-        ]
-    },
-    "characters/drivers/perez--victory.png": {
-        "sha1": "fca8ecb997957e96461c94195052fad54bd9d840",
-        "bytes": 1095530,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            94,
-            139,
-            1138,
-            1156
-        ]
-    },
-    "characters/drivers/perez.png": {
-        "sha1": "a87120c7089f52b13c33b6b769927da275fe23cb",
-        "bytes": 1062814,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            94,
-            135,
-            1138,
-            1156
-        ]
-    },
-    "characters/drivers/piastri--birthday.png": {
-        "sha1": "6cd035d6e1f4011bb682e3a081c497a289c3d352",
-        "bytes": 1315952,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            121,
-            180,
-            1089,
-            1105
-        ]
-    },
-    "characters/drivers/piastri--sheepish.png": {
-        "sha1": "1ade0efb289b6859f7622817f30d29b439be7ecd",
-        "bytes": 1280814,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            119,
-            190,
-            1089,
-            1105
-        ]
-    },
-    "characters/drivers/piastri--shocked.png": {
-        "sha1": "b2cbb272ab5e0c7bce718313ec044bccba63786e",
-        "bytes": 1322591,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            121,
-            182,
-            1091,
-            1105
-        ]
-    },
-    "characters/drivers/piastri--shrug.png": {
-        "sha1": "a75f49bca37b4d24dffdfaf34149e8ef849ed942",
-        "bytes": 1280915,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            119,
-            180,
-            1091,
-            1105
-        ]
-    },
-    "characters/drivers/piastri--victory.png": {
-        "sha1": "03bc655bfc60b193b73d2769dfae49fa9c747d40",
-        "bytes": 1301306,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            121,
-            180,
-            1091,
-            1105
-        ]
-    },
-    "characters/drivers/piastri.png": {
-        "sha1": "af091f3d520d869efb0dba1ef227f3582226ab3a",
-        "bytes": 1328374,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            119,
-            178,
-            1089,
-            1105
-        ]
-    },
-    "characters/drivers/rafael-camara--birthday.png": {
-        "sha1": "13f46ff3755843ff8356b708863088f935559226",
-        "bytes": 1270429,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            143,
-            1069,
-            1065
-        ]
-    },
-    "characters/drivers/rafael-camara--sheepish.png": {
-        "sha1": "5ad2f10a35427f090a401b8366367aa9eb70f7a5",
-        "bytes": 1257098,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            152,
-            1069,
-            1063
-        ]
-    },
-    "characters/drivers/rafael-camara--shocked.png": {
-        "sha1": "cbb5a3b9c48f9f399b7dc512c9b66b5a1e30faf0",
-        "bytes": 1263770,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            150,
-            148,
-            1067,
-            1065
-        ]
-    },
-    "characters/drivers/rafael-camara--shrug.png": {
-        "sha1": "2e7b5f780232707c0cbf7abc1a26943aed34f8f7",
-        "bytes": 1291625,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            141,
-            1067,
-            1065
-        ]
-    },
-    "characters/drivers/rafael-camara--victory.png": {
-        "sha1": "c54de969075a4d03692a5a11edbe3e4148bbb029",
-        "bytes": 1349369,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            150,
-            1067,
-            1069
-        ]
-    },
-    "characters/drivers/rafael-camara.png": {
-        "sha1": "28e1b2b9ff4979eab3ebb9f9c5274c1425f956c7",
-        "bytes": 1276572,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            148,
-            148,
-            1065,
-            1067
-        ]
-    },
-    "characters/drivers/ricciardo.png": {
-        "sha1": "e86cf67556221ecd722638d6b9ad68a544979dd0",
-        "bytes": 1464706,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            162,
-            1081,
-            1107
-        ]
-    },
-    "characters/drivers/russell--birthday.png": {
-        "sha1": "38f9aba7c81bbb37cf558a485a5d38abdf3cad4b",
-        "bytes": 1402312,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            119,
-            164,
-            1089,
-            1120
-        ]
-    },
-    "characters/drivers/russell--sheepish.png": {
-        "sha1": "a42720839b5c4d25939334b41ff89967406a4147",
-        "bytes": 1386696,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            119,
-            166,
-            1091,
-            1120
-        ]
-    },
-    "characters/drivers/russell--shocked.png": {
-        "sha1": "a0939e58e1a39e28adc5cf613c24761394a37f87",
-        "bytes": 1375984,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            119,
-            168,
-            1091,
-            1120
-        ]
-    },
-    "characters/drivers/russell--shrug.png": {
-        "sha1": "1564bdd3db2d60023bea3fdbf2a4b9bf3064d7b6",
-        "bytes": 1375930,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            121,
-            168,
-            1089,
-            1122
-        ]
-    },
-    "characters/drivers/russell--victory.png": {
-        "sha1": "86b4f65665fcdba021a4b7732a72cd193307ffd6",
-        "bytes": 1395993,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            121,
-            166,
-            1103,
-            1120
-        ]
-    },
-    "characters/drivers/russell.png": {
-        "sha1": "dc7481cb269a93022e6c4e5620405b3d980ab6e4",
-        "bytes": 1367893,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            119,
-            164,
-            1091,
-            1120
-        ]
-    },
-    "characters/drivers/ryo-hirakawa.png": {
-        "sha1": "64d50449cfd23c1eb00b8ed7374863a88a04f2cc",
-        "bytes": 1029079,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            164,
-            1083,
-            1107
-        ]
-    },
-    "characters/drivers/sainz--birthday.png": {
-        "sha1": "194a93f0e8c012b948a05741b3e5ba14de94cb34",
-        "bytes": 1318714,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            156,
-            1083,
-            1105
-        ]
-    },
-    "characters/drivers/sainz--sheepish.png": {
-        "sha1": "53004c349e649a42a39cb523fe784814080d7395",
-        "bytes": 1330080,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            148,
-            1083,
-            1105
-        ]
-    },
-    "characters/drivers/sainz--shocked.png": {
-        "sha1": "203d273f13d9a9dcdca30fa31b08ed98ac6fd937",
-        "bytes": 1061683,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            158,
-            1085,
-            1109
-        ]
-    },
-    "characters/drivers/sainz--shrug.png": {
-        "sha1": "7cc9d3e3493730e0885d733dced2ab2a5ed47b92",
-        "bytes": 1003296,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            156,
-            1083,
-            1105
-        ]
-    },
-    "characters/drivers/sainz--victory.png": {
-        "sha1": "e013e1885cc46b023794d96b8f8d3690151d814f",
-        "bytes": 1405938,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            125,
-            160,
-            1093,
-            1109
-        ]
-    },
-    "characters/drivers/sainz.png": {
-        "sha1": "d5a1c8a2f94b12085525e0bb5f6da1af07f5319d",
-        "bytes": 1341243,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            127,
-            160,
-            1083,
-            1105
-        ]
-    },
-    "characters/drivers/sargeant.png": {
+    "characters/drivers/2023/sargeant.png": {
         "sha1": "36ce4e05f032152c0f7104cf6e7b164db704ffa1",
         "bytes": 1450992,
         "width": 1254,
@@ -1667,7 +23,1651 @@
             1107
         ]
     },
-    "characters/drivers/stroll--birthday.png": {
+    "characters/drivers/2024/kevin-magnussen--birthday.png": {
+        "sha1": "19f27cd41160c41d4008d2f781c8c1aad9f9ad67",
+        "bytes": 1301558,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            178,
+            1067,
+            1063
+        ]
+    },
+    "characters/drivers/2024/kevin-magnussen--sheepish.png": {
+        "sha1": "d648d9aa941e6240e6ce1efecc4e2cd929354c5a",
+        "bytes": 1323027,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            182,
+            1067,
+            1065
+        ]
+    },
+    "characters/drivers/2024/kevin-magnussen--shocked.png": {
+        "sha1": "0d8a5dce5b3848381b996ccbf5d3e7960ea5facb",
+        "bytes": 1342813,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            178,
+            1067,
+            1065
+        ]
+    },
+    "characters/drivers/2024/kevin-magnussen--shrug.png": {
+        "sha1": "c5905544e565aaf00fed53cb32911ab95082c71f",
+        "bytes": 1329885,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            182,
+            1067,
+            1065
+        ]
+    },
+    "characters/drivers/2024/kevin-magnussen--victory.png": {
+        "sha1": "d270d069b3719165fe45bf8db7cf24b846164f49",
+        "bytes": 1350604,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            176,
+            1065,
+            1065
+        ]
+    },
+    "characters/drivers/2024/kevin-magnussen.png": {
+        "sha1": "a86ab8ad4220036218fa92ce7d2b024b23d2b83e",
+        "bytes": 1385461,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            178,
+            1067,
+            1065
+        ]
+    },
+    "characters/drivers/2024/ricciardo.png": {
+        "sha1": "e86cf67556221ecd722638d6b9ad68a544979dd0",
+        "bytes": 1464706,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            162,
+            1081,
+            1107
+        ]
+    },
+    "characters/drivers/2024/zhou.png": {
+        "sha1": "bb63cc67a53e54c317576cac30ce905735407151",
+        "bytes": 1364328,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            129,
+            162,
+            1081,
+            1107
+        ]
+    },
+    "characters/drivers/2025/doohan.png": {
+        "sha1": "b742f180e50932a5a04d476e8bf18d785eaf8645",
+        "bytes": 1498112,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            15,
+            1083,
+            1126
+        ]
+    },
+    "characters/drivers/2026/albon--birthday.png": {
+        "sha1": "8235ceaa8a7ab8f7f3db8781313e5fe09a0a1769",
+        "bytes": 1330507,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            154,
+            1083,
+            1107
+        ]
+    },
+    "characters/drivers/2026/albon--sheepish.png": {
+        "sha1": "2b6c520abd7702c9e413090ac3052114e1a61e83",
+        "bytes": 1329943,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            162,
+            1081,
+            1105
+        ]
+    },
+    "characters/drivers/2026/albon--shocked.png": {
+        "sha1": "a951dcb993104f915ca03dadb3fb44d485eb50a1",
+        "bytes": 1001684,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            158,
+            1083,
+            1109
+        ]
+    },
+    "characters/drivers/2026/albon--shrug.png": {
+        "sha1": "8f82573265a7104c12ae367a183842a79f97901b",
+        "bytes": 1368512,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            160,
+            1081,
+            1107
+        ]
+    },
+    "characters/drivers/2026/albon--victory.png": {
+        "sha1": "4ce556432953d48ea73e879fa2f1f44745fa375b",
+        "bytes": 1379375,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            156,
+            1081,
+            1105
+        ]
+    },
+    "characters/drivers/2026/albon.png": {
+        "sha1": "776995a930f2d3cf9d41284510378a449ab59133",
+        "bytes": 1398074,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            154,
+            1083,
+            1107
+        ]
+    },
+    "characters/drivers/2026/alonso--birthday.png": {
+        "sha1": "c0b8004e5022fec191e8973e79c82fc248e3e8aa",
+        "bytes": 1440920,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            121,
+            107,
+            1101,
+            1138
+        ]
+    },
+    "characters/drivers/2026/alonso--sheepish.png": {
+        "sha1": "623fb5b13b9db9e778685a6e191412f3759d9248",
+        "bytes": 1442515,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            121,
+            96,
+            1101,
+            1138
+        ]
+    },
+    "characters/drivers/2026/alonso--shocked.png": {
+        "sha1": "fa96cc44447eed87f9b073af15d4eb8c1ffa748b",
+        "bytes": 1427957,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            131,
+            135,
+            1085,
+            1138
+        ]
+    },
+    "characters/drivers/2026/alonso--shrug.png": {
+        "sha1": "949586ae93df83ff564c74fb0d0ccf15f63857cd",
+        "bytes": 1446667,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            133,
+            103,
+            1093,
+            1136
+        ]
+    },
+    "characters/drivers/2026/alonso--victory.png": {
+        "sha1": "fa3c3b3720df14c5aaf3765c72aaca36a684eb0b",
+        "bytes": 1389384,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            144,
+            131,
+            1085,
+            1138
+        ]
+    },
+    "characters/drivers/2026/alonso.png": {
+        "sha1": "e3237149ff4e16ca2a7bf9583c0d45e9f1b3ab63",
+        "bytes": 1411033,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            121,
+            107,
+            1101,
+            1140
+        ]
+    },
+    "characters/drivers/2026/antonelli--birthday.png": {
+        "sha1": "20013b36bb4fdc45286454fcc4f0ed5b1a42e58f",
+        "bytes": 1400397,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            101,
+            39,
+            1112,
+            1152
+        ]
+    },
+    "characters/drivers/2026/antonelli--sheepish.png": {
+        "sha1": "d2cce334c34f04173ebd942fe63a4cb3efe3316e",
+        "bytes": 1353423,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            101,
+            47,
+            1110,
+            1154
+        ]
+    },
+    "characters/drivers/2026/antonelli--shocked.png": {
+        "sha1": "d3a669bb849aea8d66e4a187e5d4f858b4e5c6cc",
+        "bytes": 1098497,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            101,
+            41,
+            1110,
+            1148
+        ]
+    },
+    "characters/drivers/2026/antonelli--shrug.png": {
+        "sha1": "b2ef403f37e30d3a5f2c0effa32828eb4826a7e0",
+        "bytes": 1076065,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            101,
+            58,
+            1110,
+            1150
+        ]
+    },
+    "characters/drivers/2026/antonelli--victory.png": {
+        "sha1": "c06bf81d60954f8f0db6595df9bcdb87fdbb05d7",
+        "bytes": 1450915,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            103,
+            41,
+            1110,
+            1152
+        ]
+    },
+    "characters/drivers/2026/antonelli.png": {
+        "sha1": "6c03bf09d527085f63a175218a76ada96c9fa7f0",
+        "bytes": 1472546,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            103,
+            41,
+            1109,
+            1152
+        ]
+    },
+    "characters/drivers/2026/arvid-lindblad--birthday.png": {
+        "sha1": "144dfdc51a06f715b943fb79f12b45d2e2681a62",
+        "bytes": 1335155,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            152,
+            197,
+            1069,
+            1058
+        ]
+    },
+    "characters/drivers/2026/arvid-lindblad--sheepish.png": {
+        "sha1": "35d9c1cd2d25bc54479d7d2cd1fb4cc7f26bc52a",
+        "bytes": 1295270,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            152,
+            197,
+            1067,
+            1058
+        ]
+    },
+    "characters/drivers/2026/arvid-lindblad--shocked.png": {
+        "sha1": "f21a806970507b6a13f1879d6ba5bec310d1b426",
+        "bytes": 1397685,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            152,
+            203,
+            1069,
+            1061
+        ]
+    },
+    "characters/drivers/2026/arvid-lindblad--shrug.png": {
+        "sha1": "66a738e72170cbe9e8f3d64408581ee4b89fb2b1",
+        "bytes": 1325412,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            152,
+            201,
+            1067,
+            1056
+        ]
+    },
+    "characters/drivers/2026/arvid-lindblad--victory.png": {
+        "sha1": "d0e5ed49dd1d53256967b560e4d6be788b5f8e6a",
+        "bytes": 1380890,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            152,
+            195,
+            1067,
+            1058
+        ]
+    },
+    "characters/drivers/2026/arvid-lindblad.png": {
+        "sha1": "76087db039712a083e9a6d9e1832f09cf67f3bef",
+        "bytes": 1431558,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            152,
+            197,
+            1067,
+            1058
+        ]
+    },
+    "characters/drivers/2026/bearman--birthday.png": {
+        "sha1": "21bfff35b83a9fd880ca78c6f36dcb3ba1fae341",
+        "bytes": 1300248,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            111,
+            1067,
+            1067
+        ]
+    },
+    "characters/drivers/2026/bearman--sheepish.png": {
+        "sha1": "24880381b98e45b3d3265248967f3d7f49d09ba9",
+        "bytes": 978187,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            146,
+            119,
+            1067,
+            1069
+        ]
+    },
+    "characters/drivers/2026/bearman--shocked.png": {
+        "sha1": "b37eb40852edb1a53dd43923cc01f0828a9b667a",
+        "bytes": 997662,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            131,
+            1067,
+            1077
+        ]
+    },
+    "characters/drivers/2026/bearman--shrug.png": {
+        "sha1": "bb7aa61c4f48e44245497641ea6d2f60294f3b13",
+        "bytes": 989291,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            146,
+            131,
+            1067,
+            1073
+        ]
+    },
+    "characters/drivers/2026/bearman--victory.png": {
+        "sha1": "3062dc60889b1b9e3e514dbd84ab2e6567dcbdc7",
+        "bytes": 1042834,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            146,
+            115,
+            1067,
+            1075
+        ]
+    },
+    "characters/drivers/2026/bearman.png": {
+        "sha1": "356521fc50451708b3c6eb7744596d99727191bb",
+        "bytes": 1437469,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            129,
+            1065,
+            1069
+        ]
+    },
+    "characters/drivers/2026/bortoleto--birthday.png": {
+        "sha1": "5c555d5dd90cbef363065f55fc39dc6d7a8e8ac9",
+        "bytes": 1326325,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            107,
+            125,
+            1114,
+            1128
+        ]
+    },
+    "characters/drivers/2026/bortoleto--sheepish.png": {
+        "sha1": "6699027cb05edbbfca591b757bb60dc543b8f253",
+        "bytes": 986960,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            109,
+            135,
+            1114,
+            1128
+        ]
+    },
+    "characters/drivers/2026/bortoleto--shocked.png": {
+        "sha1": "0b93aa3537b523ac885332747a53998d28ab35bc",
+        "bytes": 1051842,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            107,
+            125,
+            1114,
+            1126
+        ]
+    },
+    "characters/drivers/2026/bortoleto--shrug.png": {
+        "sha1": "b6b1541aa951fb1534bddeb29dc96811b111fe21",
+        "bytes": 1369432,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            107,
+            125,
+            1112,
+            1128
+        ]
+    },
+    "characters/drivers/2026/bortoleto--victory.png": {
+        "sha1": "c076b0d425736611440755c93d12f3e1cf76882a",
+        "bytes": 1111358,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            107,
+            45,
+            1112,
+            1128
+        ]
+    },
+    "characters/drivers/2026/bortoleto.png": {
+        "sha1": "7a05a189b7584362baeb71d6cd8a0a7a1bc603e6",
+        "bytes": 1020196,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            103,
+            111,
+            1116,
+            1128
+        ]
+    },
+    "characters/drivers/2026/bottas--birthday.png": {
+        "sha1": "36aa32c8d5561b6ba8720dfa0caf93fc538271ec",
+        "bytes": 1343333,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            121,
+            180,
+            1095,
+            1107
+        ]
+    },
+    "characters/drivers/2026/bottas--sheepish.png": {
+        "sha1": "363006e7aaf72a4d17dd7bffa49542b271157583",
+        "bytes": 1342005,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            121,
+            182,
+            1097,
+            1107
+        ]
+    },
+    "characters/drivers/2026/bottas--shocked.png": {
+        "sha1": "dfd454752dd6211c422058e15adff5cb95247e21",
+        "bytes": 1004685,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            121,
+            178,
+            1095,
+            1109
+        ]
+    },
+    "characters/drivers/2026/bottas--shrug.png": {
+        "sha1": "e63e3b2676771d7ca5b92d662ef21ab95a5d7055",
+        "bytes": 1360753,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            121,
+            178,
+            1097,
+            1107
+        ]
+    },
+    "characters/drivers/2026/bottas--victory.png": {
+        "sha1": "b5864583cee91d6cea8fa44cb9639af97e993973",
+        "bytes": 1368964,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            121,
+            178,
+            1095,
+            1107
+        ]
+    },
+    "characters/drivers/2026/bottas.png": {
+        "sha1": "6a583c2f234a6212d70ca86b3bf98f5b11532f6e",
+        "bytes": 1362232,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            121,
+            178,
+            1097,
+            1107
+        ]
+    },
+    "characters/drivers/2026/colapinto--birthday.png": {
+        "sha1": "6195bc4172f63128372ada4b7ae681223bb2992d",
+        "bytes": 1274712,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            144,
+            258,
+            1065,
+            1136
+        ]
+    },
+    "characters/drivers/2026/colapinto--sheepish.png": {
+        "sha1": "a498b99da047d33ba194ddb2591337cd008cbbe2",
+        "bytes": 1261988,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            144,
+            250,
+            1067,
+            1138
+        ]
+    },
+    "characters/drivers/2026/colapinto--shocked.png": {
+        "sha1": "d869e4fae9e9c59f01579700cb67722aa97732f7",
+        "bytes": 1255272,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            144,
+            280,
+            1067,
+            1138
+        ]
+    },
+    "characters/drivers/2026/colapinto--shrug.png": {
+        "sha1": "493a5ed20992d5a8427ac9f2f37014fa8fd0582b",
+        "bytes": 1283670,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            144,
+            282,
+            1067,
+            1138
+        ]
+    },
+    "characters/drivers/2026/colapinto--victory.png": {
+        "sha1": "35d97e0afa5d4d9bcd7a64ea767f0c2b453f3ecc",
+        "bytes": 1385989,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            144,
+            107,
+            1067,
+            1138
+        ]
+    },
+    "characters/drivers/2026/colapinto.png": {
+        "sha1": "a1286ee4a6cd0f4d6fd15b3b54748d9d60d0298f",
+        "bytes": 1315439,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            144,
+            201,
+            1069,
+            1069
+        ]
+    },
+    "characters/drivers/2026/gasly--birthday.png": {
+        "sha1": "2034f77e72e7fd8d22ac41ab3f874f8a34aefd13",
+        "bytes": 1354352,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            199,
+            1081,
+            1093
+        ]
+    },
+    "characters/drivers/2026/gasly--sheepish.png": {
+        "sha1": "abe1f8117caa7b6bcdde0d2e5d1813e19d598eb0",
+        "bytes": 1294839,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            199,
+            1081,
+            1091
+        ]
+    },
+    "characters/drivers/2026/gasly--shocked.png": {
+        "sha1": "30c47a9fc1f2d9b224ecd649536894ce29f026db",
+        "bytes": 1347227,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            105,
+            139,
+            1107,
+            1142
+        ]
+    },
+    "characters/drivers/2026/gasly--shrug.png": {
+        "sha1": "0d18ff147c2e8c67e086fe3bac383d6c807706ff",
+        "bytes": 1321851,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            203,
+            1081,
+            1093
+        ]
+    },
+    "characters/drivers/2026/gasly--victory.png": {
+        "sha1": "625959b3c935b7d3cda3cc51d9a173ac39e58303",
+        "bytes": 1320245,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            125,
+            199,
+            1079,
+            1095
+        ]
+    },
+    "characters/drivers/2026/gasly.png": {
+        "sha1": "7a9c3251de297c1db2a050c70bda298660a8e9f8",
+        "bytes": 1291366,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            199,
+            1081,
+            1097
+        ]
+    },
+    "characters/drivers/2026/hadjar--birthday.png": {
+        "sha1": "599624c3b7bc34823c8afa0ed7443a756e720047",
+        "bytes": 1300517,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            129,
+            143,
+            1087,
+            1112
+        ]
+    },
+    "characters/drivers/2026/hadjar--sheepish.png": {
+        "sha1": "0f3bac23077ca8b53b33244a6748db4edaa42f33",
+        "bytes": 1270640,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            131,
+            164,
+            1087,
+            1112
+        ]
+    },
+    "characters/drivers/2026/hadjar--shocked.png": {
+        "sha1": "9d99647d0e0defa3d0180098ec2777fe71cc82f2",
+        "bytes": 1319484,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            129,
+            164,
+            1085,
+            1114
+        ]
+    },
+    "characters/drivers/2026/hadjar--shrug.png": {
+        "sha1": "4467c171a6fb1ee1708f3e645d1e70ad735fc478",
+        "bytes": 1326033,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            156,
+            1087,
+            1114
+        ]
+    },
+    "characters/drivers/2026/hadjar--victory.png": {
+        "sha1": "e9bb26fcd91e1632fa0eaa6eac6c31dc855b6ecf",
+        "bytes": 1435919,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            143,
+            1087,
+            1118
+        ]
+    },
+    "characters/drivers/2026/hadjar.png": {
+        "sha1": "de398df7fdb8516ec832a405da6630f5d8ca2c00",
+        "bytes": 1330681,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            129,
+            154,
+            1085,
+            1110
+        ]
+    },
+    "characters/drivers/2026/hamilton--birthday.png": {
+        "sha1": "822d6377e82dd0e99156c1694e4f1d38f82b441c",
+        "bytes": 1321659,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            139,
+            1083,
+            1105
+        ]
+    },
+    "characters/drivers/2026/hamilton--sheepish.png": {
+        "sha1": "c61919733d1503ed2b338a545c99061c5fd7e78d",
+        "bytes": 1036858,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            129,
+            146,
+            1085,
+            1107
+        ]
+    },
+    "characters/drivers/2026/hamilton--shocked.png": {
+        "sha1": "a7df59fcf22ecac9402d0ebb7fac9b68da0add41",
+        "bytes": 1377660,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            129,
+            135,
+            1083,
+            1105
+        ]
+    },
+    "characters/drivers/2026/hamilton--shrug.png": {
+        "sha1": "bba15d272141f0724da5b517b9e749c0806e2101",
+        "bytes": 1386352,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            129,
+            135,
+            1081,
+            1107
+        ]
+    },
+    "characters/drivers/2026/hamilton--victory.png": {
+        "sha1": "a49ef38febc9b1cc8aa6952f7549624c477fd19d",
+        "bytes": 1455629,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            137,
+            1083,
+            1105
+        ]
+    },
+    "characters/drivers/2026/hamilton.png": {
+        "sha1": "fe2ee00f3c298f6ab6ef07190c64a6691dcb5b62",
+        "bytes": 1448363,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            139,
+            1083,
+            1105
+        ]
+    },
+    "characters/drivers/2026/hulkenberg--birthday.png": {
+        "sha1": "371bdfd193bf6b3da0d25802ffee6095b48638f4",
+        "bytes": 1353831,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            107,
+            41,
+            1109,
+            1150
+        ]
+    },
+    "characters/drivers/2026/hulkenberg--sheepish.png": {
+        "sha1": "3f11f9ccb5c29eaa4c558a86239776b8ce5a9e1b",
+        "bytes": 1327705,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            107,
+            168,
+            1110,
+            1150
+        ]
+    },
+    "characters/drivers/2026/hulkenberg--shocked.png": {
+        "sha1": "f06b32dc93ed78f90644bf44a05c42da6c211601",
+        "bytes": 1354946,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            97,
+            47,
+            1118,
+            1157
+        ]
+    },
+    "characters/drivers/2026/hulkenberg--shrug.png": {
+        "sha1": "a744b8b38978a01f3bfec3ed3ec8eb3f6860d013",
+        "bytes": 1356671,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            107,
+            41,
+            1109,
+            1150
+        ]
+    },
+    "characters/drivers/2026/hulkenberg--victory.png": {
+        "sha1": "ff2b50327bbc873f486efe904b8ce4b97840ee98",
+        "bytes": 1383501,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            107,
+            172,
+            1110,
+            1152
+        ]
+    },
+    "characters/drivers/2026/hulkenberg.png": {
+        "sha1": "b3979b8752e01fd780f72c6dc9ab1c147f90e5c6",
+        "bytes": 1387251,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            107,
+            41,
+            1109,
+            1150
+        ]
+    },
+    "characters/drivers/2026/lawson--birthday.png": {
+        "sha1": "25f5de5484fb9a3f2725ab3de1675269849cba3a",
+        "bytes": 1422181,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            80,
+            1077,
+            1091
+        ]
+    },
+    "characters/drivers/2026/lawson--sheepish.png": {
+        "sha1": "2b886c5e48c68320ecc6d5019ecffa455e459324",
+        "bytes": 1431563,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            109,
+            1077,
+            1089
+        ]
+    },
+    "characters/drivers/2026/lawson--shocked.png": {
+        "sha1": "b580e1d62dd3de5bb4e0a4205ab8efde7572249d",
+        "bytes": 1363314,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            146,
+            107,
+            1077,
+            1093
+        ]
+    },
+    "characters/drivers/2026/lawson--shrug.png": {
+        "sha1": "001d7003b589471daf7784ea168e430e3427dda0",
+        "bytes": 1391782,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            80,
+            207,
+            1075,
+            1093
+        ]
+    },
+    "characters/drivers/2026/lawson--victory.png": {
+        "sha1": "6394dce944f421dee1dd2a9b6441474b77365196",
+        "bytes": 1476795,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            62,
+            1075,
+            1095
+        ]
+    },
+    "characters/drivers/2026/lawson.png": {
+        "sha1": "d60b4b692daf4c278b673b4ac80b1ab10350c056",
+        "bytes": 1461095,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            78,
+            1075,
+            1093
+        ]
+    },
+    "characters/drivers/2026/leclerc--birthday.png": {
+        "sha1": "49f25690220a768c73893008b96582ef47dea01a",
+        "bytes": 1338086,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            129,
+            160,
+            1083,
+            1107
+        ]
+    },
+    "characters/drivers/2026/leclerc--sheepish.png": {
+        "sha1": "e84a41b32efbdd37272a594ac8bb186b681b39d3",
+        "bytes": 1340605,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            156,
+            1083,
+            1105
+        ]
+    },
+    "characters/drivers/2026/leclerc--shocked.png": {
+        "sha1": "d2b30600cc96078c5616ce16cf56569c2fa7cbc3",
+        "bytes": 1401582,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            164,
+            1083,
+            1103
+        ]
+    },
+    "characters/drivers/2026/leclerc--shrug.png": {
+        "sha1": "5a7a6e2acf714de5448ff620d31f38af3a566e8e",
+        "bytes": 1326024,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            129,
+            162,
+            1083,
+            1103
+        ]
+    },
+    "characters/drivers/2026/leclerc--victory.png": {
+        "sha1": "c47a50bf213a2f6f2b5213f2f097253699bc0db0",
+        "bytes": 1324001,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            74,
+            162,
+            1083,
+            1105
+        ]
+    },
+    "characters/drivers/2026/leclerc.png": {
+        "sha1": "a2c949629b3c9c9fb60f9b02b0f83820694b5ad8",
+        "bytes": 1327609,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            129,
+            160,
+            1081,
+            1105
+        ]
+    },
+    "characters/drivers/2026/max-verstappen--birthday.png": {
+        "sha1": "9536cab0af4ee96fd95a53d3560242d9027b2fa7",
+        "bytes": 1485922,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            115,
+            74,
+            1089,
+            1124
+        ]
+    },
+    "characters/drivers/2026/max-verstappen--sheepish.png": {
+        "sha1": "8c55d5361ef67e50d5cc1da52f2ca43c9872347f",
+        "bytes": 1463280,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            115,
+            82,
+            1091,
+            1124
+        ]
+    },
+    "characters/drivers/2026/max-verstappen--shocked.png": {
+        "sha1": "b097ac7bccd425655d0417ddbe30a80d93d2278c",
+        "bytes": 1484665,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            117,
+            76,
+            1089,
+            1126
+        ]
+    },
+    "characters/drivers/2026/max-verstappen--shrug.png": {
+        "sha1": "f7435d4a3f7d1b77520e41f2ebe12bfc4d487ad9",
+        "bytes": 1474318,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            117,
+            74,
+            1089,
+            1124
+        ]
+    },
+    "characters/drivers/2026/max-verstappen--victory.png": {
+        "sha1": "daa0fc9b45568ee0aa592c8c1baf5bcd81131592",
+        "bytes": 1534825,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            115,
+            74,
+            1089,
+            1124
+        ]
+    },
+    "characters/drivers/2026/max-verstappen.png": {
+        "sha1": "8b66159f57d37b9f9dd38196b7273c2fa4841f53",
+        "bytes": 1527388,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            115,
+            74,
+            1089,
+            1124
+        ]
+    },
+    "characters/drivers/2026/norris--birthday.png": {
+        "sha1": "a47d926a6c3aa72d58d47cfa312b18476457ffdc",
+        "bytes": 1364603,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            121,
+            176,
+            1091,
+            1105
+        ]
+    },
+    "characters/drivers/2026/norris--sheepish.png": {
+        "sha1": "2ccd6c732470eb4a3acf728c7e357d508d23dc4f",
+        "bytes": 1333401,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            119,
+            160,
+            1091,
+            1110
+        ]
+    },
+    "characters/drivers/2026/norris--shocked.png": {
+        "sha1": "78d5cc38cbf3e0eab81b16ec970237615e2bbab9",
+        "bytes": 1348303,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            119,
+            174,
+            1091,
+            1110
+        ]
+    },
+    "characters/drivers/2026/norris--shrug.png": {
+        "sha1": "67dabd9c6a896da94d855be710a0b786c1026266",
+        "bytes": 1348130,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            119,
+            172,
+            1091,
+            1107
+        ]
+    },
+    "characters/drivers/2026/norris--victory.png": {
+        "sha1": "d86b4fa594a9fc75d3e0ab329c34bd216dd952bb",
+        "bytes": 1349209,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            119,
+            156,
+            1091,
+            1110
+        ]
+    },
+    "characters/drivers/2026/norris.png": {
+        "sha1": "77ef52675ebd5b497dfa65cc2750bfcae7347a43",
+        "bytes": 1376441,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            119,
+            176,
+            1091,
+            1105
+        ]
+    },
+    "characters/drivers/2026/ocon.png": {
+        "sha1": "e2659f1e9d7d34bed09c0549e5a8af80aaccdf67",
+        "bytes": 1448062,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            129,
+            166,
+            1081,
+            1107
+        ]
+    },
+    "characters/drivers/2026/perez--birthday.png": {
+        "sha1": "3d2ed42ab95f1892f4f7200c6e45a6106f23866a",
+        "bytes": 1349665,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            94,
+            135,
+            1138,
+            1156
+        ]
+    },
+    "characters/drivers/2026/perez--sheepish.png": {
+        "sha1": "c04308203626154295a14cc4b29b7f9e104a0ea1",
+        "bytes": 1102198,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            94,
+            143,
+            1138,
+            1154
+        ]
+    },
+    "characters/drivers/2026/perez--shocked.png": {
+        "sha1": "2b7fe256dc47f438c5db0a86d7809fb28ce2af03",
+        "bytes": 1096755,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            94,
+            133,
+            1138,
+            1156
+        ]
+    },
+    "characters/drivers/2026/perez--shrug.png": {
+        "sha1": "5b9c4159ceb3fd908576389edbbc706435b7aca5",
+        "bytes": 1115709,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            94,
+            137,
+            1138,
+            1156
+        ]
+    },
+    "characters/drivers/2026/perez--victory.png": {
+        "sha1": "fca8ecb997957e96461c94195052fad54bd9d840",
+        "bytes": 1095530,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            94,
+            139,
+            1138,
+            1156
+        ]
+    },
+    "characters/drivers/2026/perez.png": {
+        "sha1": "a87120c7089f52b13c33b6b769927da275fe23cb",
+        "bytes": 1062814,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            94,
+            135,
+            1138,
+            1156
+        ]
+    },
+    "characters/drivers/2026/piastri--birthday.png": {
+        "sha1": "6cd035d6e1f4011bb682e3a081c497a289c3d352",
+        "bytes": 1315952,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            121,
+            180,
+            1089,
+            1105
+        ]
+    },
+    "characters/drivers/2026/piastri--sheepish.png": {
+        "sha1": "1ade0efb289b6859f7622817f30d29b439be7ecd",
+        "bytes": 1280814,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            119,
+            190,
+            1089,
+            1105
+        ]
+    },
+    "characters/drivers/2026/piastri--shocked.png": {
+        "sha1": "b2cbb272ab5e0c7bce718313ec044bccba63786e",
+        "bytes": 1322591,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            121,
+            182,
+            1091,
+            1105
+        ]
+    },
+    "characters/drivers/2026/piastri--shrug.png": {
+        "sha1": "a75f49bca37b4d24dffdfaf34149e8ef849ed942",
+        "bytes": 1280915,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            119,
+            180,
+            1091,
+            1105
+        ]
+    },
+    "characters/drivers/2026/piastri--victory.png": {
+        "sha1": "03bc655bfc60b193b73d2769dfae49fa9c747d40",
+        "bytes": 1301306,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            121,
+            180,
+            1091,
+            1105
+        ]
+    },
+    "characters/drivers/2026/piastri.png": {
+        "sha1": "af091f3d520d869efb0dba1ef227f3582226ab3a",
+        "bytes": 1328374,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            119,
+            178,
+            1089,
+            1105
+        ]
+    },
+    "characters/drivers/2026/rafael-camara--birthday.png": {
+        "sha1": "13f46ff3755843ff8356b708863088f935559226",
+        "bytes": 1270429,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            143,
+            1069,
+            1065
+        ]
+    },
+    "characters/drivers/2026/rafael-camara--sheepish.png": {
+        "sha1": "5ad2f10a35427f090a401b8366367aa9eb70f7a5",
+        "bytes": 1257098,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            152,
+            1069,
+            1063
+        ]
+    },
+    "characters/drivers/2026/rafael-camara--shocked.png": {
+        "sha1": "cbb5a3b9c48f9f399b7dc512c9b66b5a1e30faf0",
+        "bytes": 1263770,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            150,
+            148,
+            1067,
+            1065
+        ]
+    },
+    "characters/drivers/2026/rafael-camara--shrug.png": {
+        "sha1": "2e7b5f780232707c0cbf7abc1a26943aed34f8f7",
+        "bytes": 1291625,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            141,
+            1067,
+            1065
+        ]
+    },
+    "characters/drivers/2026/rafael-camara--victory.png": {
+        "sha1": "c54de969075a4d03692a5a11edbe3e4148bbb029",
+        "bytes": 1349369,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            150,
+            1067,
+            1069
+        ]
+    },
+    "characters/drivers/2026/rafael-camara.png": {
+        "sha1": "28e1b2b9ff4979eab3ebb9f9c5274c1425f956c7",
+        "bytes": 1276572,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            148,
+            148,
+            1065,
+            1067
+        ]
+    },
+    "characters/drivers/2026/russell--birthday.png": {
+        "sha1": "38f9aba7c81bbb37cf558a485a5d38abdf3cad4b",
+        "bytes": 1402312,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            119,
+            164,
+            1089,
+            1120
+        ]
+    },
+    "characters/drivers/2026/russell--sheepish.png": {
+        "sha1": "a42720839b5c4d25939334b41ff89967406a4147",
+        "bytes": 1386696,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            119,
+            166,
+            1091,
+            1120
+        ]
+    },
+    "characters/drivers/2026/russell--shocked.png": {
+        "sha1": "a0939e58e1a39e28adc5cf613c24761394a37f87",
+        "bytes": 1375984,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            119,
+            168,
+            1091,
+            1120
+        ]
+    },
+    "characters/drivers/2026/russell--shrug.png": {
+        "sha1": "1564bdd3db2d60023bea3fdbf2a4b9bf3064d7b6",
+        "bytes": 1375930,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            121,
+            168,
+            1089,
+            1122
+        ]
+    },
+    "characters/drivers/2026/russell--victory.png": {
+        "sha1": "86b4f65665fcdba021a4b7732a72cd193307ffd6",
+        "bytes": 1395993,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            121,
+            166,
+            1103,
+            1120
+        ]
+    },
+    "characters/drivers/2026/russell.png": {
+        "sha1": "dc7481cb269a93022e6c4e5620405b3d980ab6e4",
+        "bytes": 1367893,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            119,
+            164,
+            1091,
+            1120
+        ]
+    },
+    "characters/drivers/2026/ryo-hirakawa.png": {
+        "sha1": "64d50449cfd23c1eb00b8ed7374863a88a04f2cc",
+        "bytes": 1029079,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            164,
+            1083,
+            1107
+        ]
+    },
+    "characters/drivers/2026/sainz--birthday.png": {
+        "sha1": "194a93f0e8c012b948a05741b3e5ba14de94cb34",
+        "bytes": 1318714,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            156,
+            1083,
+            1105
+        ]
+    },
+    "characters/drivers/2026/sainz--sheepish.png": {
+        "sha1": "53004c349e649a42a39cb523fe784814080d7395",
+        "bytes": 1330080,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            148,
+            1083,
+            1105
+        ]
+    },
+    "characters/drivers/2026/sainz--shocked.png": {
+        "sha1": "203d273f13d9a9dcdca30fa31b08ed98ac6fd937",
+        "bytes": 1061683,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            158,
+            1085,
+            1109
+        ]
+    },
+    "characters/drivers/2026/sainz--shrug.png": {
+        "sha1": "7cc9d3e3493730e0885d733dced2ab2a5ed47b92",
+        "bytes": 1003296,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            156,
+            1083,
+            1105
+        ]
+    },
+    "characters/drivers/2026/sainz--victory.png": {
+        "sha1": "e013e1885cc46b023794d96b8f8d3690151d814f",
+        "bytes": 1405938,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            125,
+            160,
+            1093,
+            1109
+        ]
+    },
+    "characters/drivers/2026/sainz.png": {
+        "sha1": "d5a1c8a2f94b12085525e0bb5f6da1af07f5319d",
+        "bytes": 1341243,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            160,
+            1083,
+            1105
+        ]
+    },
+    "characters/drivers/2026/stroll--birthday.png": {
         "sha1": "151aa57d8e9c05416785d9c4fe66d81d84320c02",
         "bytes": 1355769,
         "width": 1254,
@@ -1679,7 +1679,7 @@
             1138
         ]
     },
-    "characters/drivers/stroll--sheepish.png": {
+    "characters/drivers/2026/stroll--sheepish.png": {
         "sha1": "7c2342f7988caee1791ed1e21685c5c4d8b3f1aa",
         "bytes": 1306234,
         "width": 1254,
@@ -1691,7 +1691,7 @@
             1134
         ]
     },
-    "characters/drivers/stroll--shocked.png": {
+    "characters/drivers/2026/stroll--shocked.png": {
         "sha1": "cbe2ce4fa605935e055ffe032af24a3c7fb90e7a",
         "bytes": 1481545,
         "width": 1254,
@@ -1703,7 +1703,7 @@
             1138
         ]
     },
-    "characters/drivers/stroll--shrug.png": {
+    "characters/drivers/2026/stroll--shrug.png": {
         "sha1": "0418090ce9114f72b0719785f36056a15d652367",
         "bytes": 1361506,
         "width": 1254,
@@ -1715,7 +1715,7 @@
             1144
         ]
     },
-    "characters/drivers/stroll--victory.png": {
+    "characters/drivers/2026/stroll--victory.png": {
         "sha1": "7576a406f0d4ae7b82acf0b8931a9d12f4bf6577",
         "bytes": 559039,
         "width": 1254,
@@ -1727,7 +1727,7 @@
             1069
         ]
     },
-    "characters/drivers/stroll.png": {
+    "characters/drivers/2026/stroll.png": {
         "sha1": "bcd83c379a7597e6f8be1079620be44744a25d8e",
         "bytes": 1457968,
         "width": 1254,
@@ -1739,7 +1739,7 @@
             1140
         ]
     },
-    "characters/drivers/tsunoda.png": {
+    "characters/drivers/2026/tsunoda.png": {
         "sha1": "e9920fa43a6c0a9af9e3b94575ec11ed80c103b9",
         "bytes": 1450209,
         "width": 1254,
@@ -1747,18 +1747,6 @@
         "box": [
             127,
             47,
-            1081,
-            1107
-        ]
-    },
-    "characters/drivers/zhou.png": {
-        "sha1": "bb63cc67a53e54c317576cac30ce905735407151",
-        "bytes": 1364328,
-        "width": 1254,
-        "height": 1254,
-        "box": [
-            129,
-            162,
             1081,
             1107
         ]

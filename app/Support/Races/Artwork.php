@@ -45,13 +45,13 @@ class Artwork
 
     /**
      * A driver's round headshot: cut from his identity portrait
-     * (characters/drivers/<driver>.png) around the head and helmet.
+     * (characters/drivers/<season>/<driver>.png) around the head and helmet.
      */
     public const string DRIVER_HEADSHOTS = 'driver-headshots';
 
     /**
      * A driver's other poses, beside the identity portrait:
-     * characters/drivers/<driver>--<pose>.png, for the posting pipeline.
+     * characters/drivers/<season>/<driver>--<pose>.png, for the posting pipeline.
      */
     public const array DRIVER_POSES = ['victory', 'shocked', 'shrug', 'sheepish', 'birthday'];
 
@@ -98,35 +98,36 @@ class Artwork
     }
 
     /**
-     * His round headshot, cut from his identity portrait. A driver without
-     * a nickname yet gets the placeholder, so neither the image path nor
-     * its file name gives his real name away.
+     * His round headshot in a season (null: the current season), cut from
+     * his identity portrait. A driver without a nickname yet gets the
+     * placeholder, so neither the image path nor its file name gives his
+     * real name away.
      */
-    public static function driverHeadshot(Driver $driver): ArtImage
+    public static function driverHeadshot(Driver $driver, ?int $season = null): ArtImage
     {
-        return self::image(self::DRIVER_HEADSHOTS, self::driverName($driver), 'headshot', '');
+        return self::image(self::DRIVER_HEADSHOTS, DriverArt::name($driver, $season), 'headshot', '');
     }
 
     /**
-     * The driver's identity portrait (his full character, in his car), for
-     * the Cast and driver pages.
+     * The driver's identity portrait in a season (his full character, in
+     * his car), for the Cast and driver pages.
      */
-    public static function driverCharacter(Driver $driver, string $label): ArtImage
+    public static function driverCharacter(Driver $driver, string $label, ?int $season = null): ArtImage
     {
-        return self::image('drivers', self::driverName($driver), "character · {$label}", '');
+        return self::image('drivers', DriverArt::name($driver, $season), "character · {$label}", '');
     }
 
     /**
-     * One of the driver's other poses (DRIVER_POSES), by its file name
-     * <driver>--<pose>.png next to the identity portrait.
+     * One of the driver's other poses (DRIVER_POSES) in a season, by its
+     * file name <driver>--<pose>.png beside the identity portrait.
      */
-    public static function driverPose(Driver $driver, string $pose): ArtImage
+    public static function driverPose(Driver $driver, string $pose, ?int $season = null): ArtImage
     {
         if (! in_array($pose, self::DRIVER_POSES, true)) {
             throw new InvalidArgumentException("Unknown pose [{$pose}]: use ".implode(', ', self::DRIVER_POSES).'.');
         }
 
-        return self::image('drivers', self::driverName($driver).'--'.$pose, "{$pose} · ".PublicNickname::for($driver), '');
+        return self::image('drivers', DriverArt::name($driver, $season, $pose), "{$pose} · ".PublicNickname::for($driver), '');
     }
 
     /**
@@ -165,15 +166,6 @@ class Artwork
     public static function folder(string $kind): string
     {
         return self::FOLDERS[$kind] ?? $kind;
-    }
-
-    /**
-     * The driver's file name (his Jolpica id in kebab case), or
-     * "no-nickname" (never drawn) before he has a nickname.
-     */
-    private static function driverName(Driver $driver): string
-    {
-        return PublicNickname::hasNickname($driver) ? str_replace('_', '-', $driver->jolpica_driver_id) : self::NO_NICKNAME;
     }
 
     /**

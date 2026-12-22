@@ -8,14 +8,16 @@ use RuntimeException;
 /**
  * Resizes a PNG to a width and saves it as WebP, keeping transparency;
  * with headshot, first cut to the square around the head (HeadshotCrop).
- * The copies are cached by the source's content, the crop and the width,
- * so a new or changed source is picked up without a rebuild.
+ * The copies are cached by the source's content, the crop (with the
+ * season folder of a driver's portrait) and the width, so a new or
+ * changed source is picked up without a rebuild.
  */
 class ArtResizer
 {
-    public function resized(string $source, int $width, bool $headshot = false): string
+    public function resized(string $source, int $width, bool $headshot = false, ?int $season = null): string
     {
-        $target = rtrim((string) config('races.art_cache_path'), '/').'/'.sha1_file($source).($headshot ? '-headshot'.HeadshotCrop::VERSION : '')."-{$width}.webp";
+        $crop = $headshot ? '-headshot'.HeadshotCrop::VERSION.($season === null ? '' : "-{$season}") : '';
+        $target = rtrim((string) config('races.art_cache_path'), '/').'/'.sha1_file($source).$crop."-{$width}.webp";
 
         if (is_file($target)) {
             return $target;

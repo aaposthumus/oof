@@ -24,7 +24,11 @@ class ArtPlaceholderTest extends TestCase
         $this->racesPagesVisible(2027);
         $this->artDirectory = storage_path('framework/testing/race-art-'.uniqid());
         File::ensureDirectoryExists($this->artDirectory);
-        config(['races.art_path' => $this->artDirectory, 'races.art_cache_path' => $this->artDirectory.'/cache']);
+        config([
+            'races.art_path' => $this->artDirectory,
+            'races.art_cache_path' => $this->artDirectory.'/cache',
+            'races.figure_boxes_path' => $this->artDirectory.'/figure-boxes.json',
+        ]);
     }
 
     protected function tearDown(): void
@@ -73,7 +77,7 @@ class ArtPlaceholderTest extends TestCase
 
         $response = $this->get('/races/2025/monaco')->assertOk();
 
-        $response->assertSee('data-art-placeholder="characters/drivers/'.str_replace('_', '-', $award->driver->jolpica_driver_id).'.png"', false);
+        $response->assertSee('data-art-placeholder="characters/drivers/2025/'.str_replace('_', '-', $award->driver->jolpica_driver_id).'.png"', false);
         $response->assertSee('roundel--xs headshot__number">'.$award->driverEntry->car_number.'<', false);
     }
 
@@ -81,8 +85,9 @@ class ArtPlaceholderTest extends TestCase
     {
         $round = $this->weekend(2025, 8, '2025-05-25');
         $driver = Driver::factory()->create(['jolpica_driver_id' => 'kevin_magnussen']);
-        File::ensureDirectoryExists($this->artDirectory.'/characters/drivers');
-        imagepng(imagecreatetruecolor(100, 100), $this->artDirectory.'/characters/drivers/kevin-magnussen.png');
+        File::ensureDirectoryExists($this->artDirectory.'/characters/drivers/2024');
+        imagepng(imagecreatetruecolor(100, 100), $this->artDirectory.'/characters/drivers/2024/kevin-magnussen.png');
+        $this->artisan('oof:figure-boxes')->assertSuccessful();
         $this->stampFor(Achievement::factory()->create(), $round, driver: $driver);
 
         $response = $this->get('/races/2025/monaco')->assertOk();

@@ -50,25 +50,27 @@ class DriverArtTest extends TestCase
 
     public function test_the_identity_portrait_shows_on_the_cast_and_driver_pages_and_the_headshot_is_cut_from_it(): void
     {
-        $this->portrait('leclerc');
+        $this->portrait('2027/leclerc');
+        $this->artisan('oof:figure-boxes')->assertSuccessful();
         $this->racer('LeClutch', $this->team(2027, 'ferrari'), 16, driver: ['jolpica_driver_id' => 'leclerc']);
         $this->racer('HammerOn', $this->team(2027, 'ferrari'), 44, driver: ['jolpica_driver_id' => 'hamilton']);
 
         $this->get('/cast')
             ->assertOk()
-            ->assertSee('/art/driver-headshots/240/leclerc.webp?v=', false)
-            ->assertSee('/art/drivers/800/leclerc.webp?v=', false)
-            ->assertSee('data-art-placeholder="characters/drivers/hamilton.png"', false);
+            ->assertSee('/art/driver-headshots/240/2027/leclerc.webp?v=', false)
+            ->assertSee('/art/drivers/800/2027/leclerc.webp?v=', false)
+            ->assertSee('data-art-placeholder="characters/drivers/2027/hamilton.png"', false);
 
-        $this->get('/cast/leclutch')->assertOk()->assertSee('/art/drivers/800/leclerc.webp?v=', false);
+        $this->get('/cast/leclutch')->assertOk()->assertSee('/art/drivers/800/2027/leclerc.webp?v=', false);
 
-        $this->get('/art/driver-headshots/240/leclerc.webp')->assertOk()->assertHeader('Content-Type', 'image/webp');
-        $this->get('/art/drivers/480/leclerc.webp')->assertOk();
+        $this->get('/art/driver-headshots/240/2027/leclerc.webp')->assertOk()->assertHeader('Content-Type', 'image/webp');
+        $this->get('/art/drivers/480/2027/leclerc.webp')->assertOk();
+        $this->assertFileExists($this->artDirectory.'/cache/'.sha1_file($this->artDirectory.'/characters/drivers/2027/leclerc.png').'-headshot'.HeadshotCrop::VERSION.'-2027-240.webp', 'the headshot is cached by its season');
     }
 
     public function test_the_headshot_is_a_square_around_the_helmet_at_the_top_of_the_figure(): void
     {
-        $source = $this->portrait('leclerc');
+        $source = $this->portrait('2027/leclerc');
         $crop = HeadshotCrop::of(imagecreatefrompng($source));
 
         $this->assertEqualsWithDelta(500, $crop['x'] + $crop['size'] / 2, 25, 'centred on the helmet, not on the car');
@@ -98,7 +100,7 @@ class DriverArtTest extends TestCase
 
     public function test_a_measured_figure_is_placed_on_the_plate_by_its_box_and_a_changed_image_is_shown_whole(): void
     {
-        $this->portrait('leclerc');
+        $this->portrait('2027/leclerc');
         $this->racer('LeClutch', $this->team(2027, 'ferrari'), 16, driver: ['jolpica_driver_id' => 'leclerc']);
 
         $this->get('/cast')->assertOk()->assertDontSee('cast-plate__stage--figure', false);
@@ -113,7 +115,7 @@ class DriverArtTest extends TestCase
             ->assertSee('--figure-feet: 0.8;"', false);
         $this->get('/cast/leclutch')->assertOk()->assertSee('--figure-width: 0.70', false);
 
-        $this->portrait('leclerc', helmet: false);
+        $this->portrait('2027/leclerc', helmet: false);
         app()->forgetInstance(FigureBoxes::class);
 
         $this->get('/cast')->assertOk()->assertDontSee('cast-plate__stage--figure', false)->assertDontSee('--figure-width', false);
@@ -152,13 +154,14 @@ class DriverArtTest extends TestCase
     {
         $driver = Driver::factory()->create(['jolpica_driver_id' => 'leclerc']);
         DriverNickname::factory()->create(['driver_id' => $driver->id, 'nickname' => 'LeClutch']);
-        $this->portrait('leclerc--victory');
+        $this->portrait('2026/leclerc--victory');
+        $this->artisan('oof:figure-boxes')->assertSuccessful();
 
-        $this->assertTrue(Artwork::driverPose($driver, 'victory')->exists());
-        $this->assertSame('characters/drivers/leclerc--victory.png', Artwork::driverPose($driver, 'victory')->relativePath());
+        $this->assertTrue(Artwork::driverPose($driver, 'victory', 2026)->exists());
+        $this->assertSame('characters/drivers/2026/leclerc--victory.png', Artwork::driverPose($driver, 'victory', 2026)->relativePath());
         $this->assertSame(
-            ['leclerc--victory', 'leclerc--shocked', 'leclerc--shrug', 'leclerc--sheepish', 'leclerc--birthday'],
-            array_map(fn (string $pose): string => Artwork::driverPose($driver, $pose)->name, Artwork::DRIVER_POSES),
+            ['2026/leclerc--victory', '2026/leclerc--shocked', '2026/leclerc--shrug', '2026/leclerc--sheepish', '2026/leclerc--birthday'],
+            array_map(fn (string $pose): string => Artwork::driverPose($driver, $pose, 2026)->name, Artwork::DRIVER_POSES),
         );
 
         $this->expectException(InvalidArgumentException::class);
@@ -170,7 +173,8 @@ class DriverArtTest extends TestCase
         config(['admin.emails' => ['admin@example.com']]);
         $this->actingAs(User::factory()->create(['email' => 'admin@example.com']));
         Filament::setCurrentPanel('nimda');
-        $this->portrait('kevin-magnussen');
+        $this->portrait('2024/kevin-magnussen');
+        $this->artisan('oof:figure-boxes')->assertSuccessful();
         $driver = $this->racer(null, $this->team(2024, 'haas'), 20, driver: ['jolpica_driver_id' => 'kevin_magnussen']);
 
         $this->get("/cast/driver-{$driver->id}")
@@ -187,14 +191,15 @@ class DriverArtTest extends TestCase
         $this->get('/cast/magnumforce')
             ->assertOk()
             ->assertSee('MagnumForce')
-            ->assertSee('/art/drivers/800/kevin-magnussen.webp?v=', false)
+            ->assertSee('/art/drivers/800/2024/kevin-magnussen.webp?v=', false)
             ->assertDontSee('no-nickname');
     }
 
     /**
      * A portrait like the real ones: a white square with a helmet (circle)
      * at the top centre and a wide car below it, off to the left. Without
-     * helmet: only the car, so the file changes.
+     * helmet: only the car, so the file changes. The name includes the
+     * season folder ("2027/leclerc").
      */
     private function portrait(string $name, bool $helmet = true): string
     {
@@ -208,6 +213,7 @@ class DriverArtTest extends TestCase
         imagefilledrectangle($image, 100, 450, 800, 799, imagecolorallocate($image, 230, 120, 30));
 
         $path = $this->artDirectory."/characters/drivers/{$name}.png";
+        File::ensureDirectoryExists(dirname($path));
         imagepng($image, $path);
 
         return $path;

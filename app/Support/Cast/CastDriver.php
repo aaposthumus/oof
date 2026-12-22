@@ -27,7 +27,7 @@ class CastDriver
     {
         $earner = Earner::driver($driver, $number, Earner::colourOf($seasonTeam), null, $year);
 
-        return new self($driver, $earner, Artwork::driverCharacter($driver, $earner->label), $year, $isReserve);
+        return new self($driver, $earner, Artwork::driverCharacter($driver, $earner->label, $year), $year, $isReserve);
     }
 
     public static function fromLineup(LineupEntry $entry, int $year): self

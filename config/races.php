@@ -93,10 +93,11 @@ return [
     |   dioramas/<circuit>.png          track diorama
     |   headshots/team--<team>.png      team headshot, for team stamps
     |   headshots/safety-car.png        the Safety Car's headshot
-    |   characters/drivers/<driver>.png the driver's identity portrait (Cast, driver
+    |   characters/drivers/<season>/<driver>.png
+    |                                   the driver's identity portrait (Cast, driver
     |                                   page); his round headshot is cut from it
     |                                   automatically (head and helmet, centred)
-    |   characters/drivers/<driver>--<pose>.png
+    |   characters/drivers/<season>/<driver>--<pose>.png
     |                                   his other poses: victory, shocked, shrug,
     |                                   sheepish, birthday (Artwork::driverPose)
     |   characters/flag-wavers/<circuit>.png
@@ -107,6 +108,12 @@ return [
     | <circuit> is the Jolpica circuitId and <driver> the Jolpica driverId,
     | in kebab case (albert_park: albert-park); <team> is the team's slug.
     | A driver without a nickname yet always shows the placeholder.
+    |
+    | <season> is the first season a driver image applies to (a new livery
+    | goes in a new folder). Each file is looked up on its own (DriverArt):
+    | for a page of season S, from the newest folder not later than S, else
+    | from the earliest folder that has it; the folders are read from the
+    | figure-boxes file below, so a new image shows once it is measured.
     |
     */
 

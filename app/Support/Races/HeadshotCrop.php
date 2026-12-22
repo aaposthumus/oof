@@ -18,10 +18,10 @@ use GdImage;
 class HeadshotCrop
 {
     /**
-     * Part of the cached copies' names: raise it when the crop changes, so
-     * every headshot is cut again.
+     * Part of the cached copies' names (with the portrait's season folder):
+     * raise it when the crop changes, so every headshot is cut again.
      */
-    public const int VERSION = 3;
+    public const int VERSION = 4;
 
     /**
      * Pixels further from the background colour than this (sum of the RGB
