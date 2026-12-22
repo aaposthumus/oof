@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\View\Components\SiteHeader;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\DataProvider;
+use ReflectionClassConstant;
 use Tests\TestCase;
 
 class SiteHeaderTest extends TestCase
@@ -39,6 +41,32 @@ class SiteHeaderTest extends TestCase
         $html = Blade::render('<x-site-header />');
 
         $this->assertStringContainsString('href="'.url('/about').'"', $html);
+    }
+
+    public function test_no_menu_item_links_to_a_hash_when_its_page_exists(): void
+    {
+        $html = Blade::render('<x-site-header />');
+        $items = [...(new ReflectionClassConstant(SiteHeader::class, 'MAIN_ITEMS'))->getValue(), ...(new ReflectionClassConstant(SiteHeader::class, 'HISTORY_ITEMS'))->getValue()];
+
+        foreach ($items as $item) {
+            $link = '/<a\s+href="([^"]*)"[^>]*>(?:(?!<\/a>).)*?'.preg_quote($item['label'], '/').'/s';
+            preg_match_all($link, $html, $matches);
+
+            $this->assertNotEmpty($matches[1], "{$item['label']} is not a link.");
+
+            foreach ($matches[1] as $href) {
+                $this->assertSame(Route::has($item['route']), $href !== '#', "{$item['label']} links to {$href}.");
+            }
+        }
+    }
+
+    public function test_the_main_menu_links_to_its_pages_on_desktop_and_in_the_mobile_panel(): void
+    {
+        $html = Blade::render('<x-site-header />');
+
+        foreach (['/leaderboard' => 'Leaderboard', '/cast' => 'Cast', '/stamp-book' => 'Stamp Book', '/races' => 'Races', '/about' => 'About'] as $path => $label) {
+            $this->assertSame(2, preg_match_all('/<a\s+href="'.preg_quote(url($path), '/').'"[^>]*>\s*<svg.*?<span>'.$label.'<\/span>/s', $html), "{$label} should link to {$path} twice.");
+        }
     }
 
     public function test_pages_without_a_route_link_to_a_hash(): void
@@ -79,6 +107,7 @@ class SiteHeaderTest extends TestCase
             'a Races season' => ['races.season', 'Races'],
             'a race page' => ['races.show', 'Races'],
             'a driver page' => ['cast.driver', 'Cast'],
+            'a Cast season' => ['cast.season', 'Cast'],
             'a Leaderboard season' => ['leaderboard.season', 'Leaderboard'],
         ];
     }

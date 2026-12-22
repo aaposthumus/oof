@@ -23,6 +23,7 @@ Route::get('/about', AboutController::class)->middleware('site.live')->name('abo
 
 Route::middleware('site.live')->group(function () {
     Route::get('/cast', [CastController::class, 'index'])->name('cast');
+    Route::get('/cast/{year}', [CastController::class, 'season'])->where('year', '[0-9]{4}')->name('cast.season');
     Route::get('/cast/{slug}/{year?}', [CastController::class, 'driver'])->where('slug', '[a-z0-9-]+')->whereNumber('year')->name('cast.driver');
     Route::get('/races', [RacesController::class, 'index'])->name('races');
     Route::get('/races/{year}', [RacesController::class, 'season'])->whereNumber('year')->name('races.season');

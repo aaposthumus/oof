@@ -1,9 +1,28 @@
+@php
+    use App\Support\Cast\CastSeason;
+@endphp
+
 <x-layouts.site title="The cast · OOF!" class="cast-page">
     <div class="cast">
         <section class="cast-intro">
             <span class="race-eyebrow">The cast · {{ $driverCount }} {{ Str::plural('driver', $driverCount) }}@if ($reserveCount > 0) · {{ $reserveCount }} {{ Str::plural('reserve', $reserveCount) }}@endif</span>
             <h1 class="cast-intro__title">{{ $text['headline'] }}</h1>
             <p class="cast-intro__lead">{{ $text['intro'] }}</p>
+
+            <nav class="season-switcher" aria-label="Season">
+                @if ($previousYear)
+                    <a href="{{ CastSeason::url($previousYear) }}" class="season-switcher__arrow" aria-label="Previous season: {{ $previousYear }}" rel="prev">‹</a>
+                @else
+                    <span class="season-switcher__arrow is-disabled" aria-hidden="true">‹</span>
+                @endif
+                <span class="season-switcher__label">Season</span>
+                <span class="season-switcher__year" aria-current="page">{{ $switcherYear }}</span>
+                @if ($nextYear)
+                    <a href="{{ CastSeason::url($nextYear) }}" class="season-switcher__arrow" aria-label="Next season: {{ $nextYear }}" rel="next">›</a>
+                @else
+                    <span class="season-switcher__arrow is-disabled" aria-hidden="true">›</span>
+                @endif
+            </nav>
         </section>
 
         @if ($drivers->isNotEmpty())

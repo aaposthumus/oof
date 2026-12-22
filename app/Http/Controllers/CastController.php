@@ -16,6 +16,7 @@ use App\Support\Cast\SeasonLineup;
 use App\Support\Cast\SeasonStandings;
 use App\Support\Cast\TrophyCabinet;
 use App\Support\Races\Artwork;
+use App\Support\Races\RaceCalendar;
 use App\Support\Races\StampLocks;
 use App\Support\Races\StampView;
 use App\Support\Races\TrackTime;
@@ -24,10 +25,12 @@ use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 /**
  * The Cast page (/cast: the current season's drivers as a character select
- * screen, and the supporting cast) and the driver pages
+ * screen, and the supporting cast), a season's drivers (/cast/{year}) and
+ * the driver pages
  * (/cast/{nickname}/{year?}: hero, trophy cabinet, season timeline and the
  * drivers around him). A driver not yet revealed has no page.
  */
@@ -40,24 +43,33 @@ class CastController extends Controller
 
     public function index(): View
     {
-        $now = CarbonImmutable::now();
         $season = CastSeason::current();
         $lineup = $season === null ? null : SeasonLineup::for($season, upcomingNumbers: true);
-        $grid = $lineup?->grid() ?? collect();
-        $standings = $season === null ? null : SeasonStandings::for($season);
-        $selected = $season === null ? null : PreSelectedRacer::pick($grid, $season, $standings, $now);
-        $characters = Character::query()->shown($now)->get();
 
-        return view('cast.index', [
-            'year' => $season?->year,
-            'text' => config('cast.seasons.'.$season?->year) ?? config('cast.default_text'),
-            'drivers' => $grid->map(fn (LineupEntry $entry): CastDriver => CastDriver::fromLineup($entry, $season->year)),
-            'selectedId' => $selected?->driver->id,
-            'driverCount' => $grid->reject(fn (LineupEntry $entry): bool => $entry->isReserve)->count(),
-            'reserveCount' => $grid->filter(fn (LineupEntry $entry): bool => $entry->isReserve)->count(),
-            'presenters' => $characters->filter(fn (Character $character): bool => $character->isPresenter())->values(),
-            'supporting' => $characters->reject(fn (Character $character): bool => $character->isPresenter())->values(),
-        ]);
+        return $this->castPage($season, $lineup?->grid() ?? collect(), RaceCalendar::currentYear());
+    }
+
+    /**
+     * The drivers who raced in a season and have a nickname, as the Cast
+     * page shows them. The upcoming season is /cast itself.
+     */
+    public function season(int $year): View|RedirectResponse
+    {
+        abort_unless(RaceCalendar::isServed($year), 404);
+
+        if ($year === RaceCalendar::currentYear()) {
+            return redirect()->route('cast');
+        }
+
+        $season = Season::query()->where('year', $year)->first();
+        abort_if($season === null, 404);
+
+        $racers = SeasonLineup::for($season)->entries
+            ->filter(fn (LineupEntry $entry): bool => ! ($entry->isReserve && $entry->roundsRaced === 0)
+                && $entry->driver->currentNickname() !== null)
+            ->values();
+
+        return $this->castPage($season, $racers, $year);
     }
 
     public function driver(Request $request, string $slug, ?int $year = null): View|RedirectResponse
@@ -76,6 +88,34 @@ class CastController extends Controller
         $year ??= in_array($castYear, $years, true) ? $castYear : max($years);
 
         return view('cast.driver', $this->driverPage($driver, $year, $years, $request->query('sort') === TrophyCabinet::SORT_TIER ? TrophyCabinet::SORT_TIER : TrophyCabinet::SORT_EARNED));
+    }
+
+    /**
+     * @param  Collection<int, LineupEntry>  $entries  The drivers to show, in roster order
+     * @param  int  $switcherYear  The season the switcher shows (the upcoming one on /cast, even while an earlier season stands in for it)
+     */
+    private function castPage(?Season $season, Collection $entries, int $switcherYear): View
+    {
+        $now = CarbonImmutable::now();
+        $standings = $season === null ? null : SeasonStandings::for($season);
+        $selected = $season === null ? null : PreSelectedRacer::pick($entries, $season, $standings, $now);
+        $characters = Character::query()->shown($now)->get();
+        $years = CastSeason::years();
+        $position = array_search($switcherYear, $years, true);
+
+        return view('cast.index', [
+            'year' => $season?->year,
+            'switcherYear' => $switcherYear,
+            'previousYear' => $years[$position - 1] ?? null,
+            'nextYear' => $years[$position + 1] ?? null,
+            'text' => config('cast.seasons.'.$season?->year) ?? config('cast.default_text'),
+            'drivers' => $entries->map(fn (LineupEntry $entry): CastDriver => CastDriver::fromLineup($entry, $season->year)),
+            'selectedId' => $selected?->driver->id,
+            'driverCount' => $entries->reject(fn (LineupEntry $entry): bool => $entry->isReserve)->count(),
+            'reserveCount' => $entries->filter(fn (LineupEntry $entry): bool => $entry->isReserve)->count(),
+            'presenters' => $characters->filter(fn (Character $character): bool => $character->isPresenter())->values(),
+            'supporting' => $characters->reject(fn (Character $character): bool => $character->isPresenter())->values(),
+        ]);
     }
 
     /**
