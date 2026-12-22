@@ -113,6 +113,7 @@
                     </div>
                 </div>
 
+                <div class="race-section-head">
                 @if ($champions->isEmpty())
                     <p class="race-session__empty">No OOFscore Champion yet.</p>
                 @else
@@ -139,29 +140,30 @@
                         @endforeach
                     </ul>
                 @endif
+
+                @if ($bestSeasons->isNotEmpty())
+                    <div data-hall="best-season">
+                        @foreach ($bestSeasons as $best)
+                            @php($driver = $best['driver'])
+                            <div class="leaderboard-mover leaderboard-mover--up" style="--row-colour: {{ $driver->colour() }}">
+                                <div class="leaderboard-mover__card">
+                                    <x-headshot :earner="$driver->earner" size="xl" class="leaderboard-mover__headshot" />
+                                    <div class="leaderboard-mover__who">
+                                        <span class="leaderboard-mover__label">Best single season · {{ $best['year'] }}</span>
+                                        @if ($driver->url())
+                                            <a href="{{ $driver->url() }}" class="nickname-label leaderboard-mover__name">{{ $driver->label() }}</a>
+                                        @else
+                                            <span class="nickname-label leaderboard-mover__name">{{ $driver->label() }}</span>
+                                        @endif
+                                    </div>
+                                    <span class="leaderboard-mover__places">{{ $best['points'] }}<span class="leaderboard-mover__unit">OOFscore</span></span>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+                </div>
             </section>
         </div>
-
-        @if ($bestSeasons->isNotEmpty())
-            <section class="leaderboard-movers" aria-label="Best single season" data-hall="best-season">
-                @foreach ($bestSeasons as $best)
-                    @php($driver = $best['driver'])
-                    <div class="leaderboard-mover leaderboard-mover--up" style="--row-colour: {{ $driver->colour() }}">
-                        <div class="leaderboard-mover__card">
-                            <x-headshot :earner="$driver->earner" size="xl" class="leaderboard-mover__headshot" />
-                            <div class="leaderboard-mover__who">
-                                <span class="leaderboard-mover__label">Best single season · {{ $best['year'] }}</span>
-                                @if ($driver->url())
-                                    <a href="{{ $driver->url() }}" class="nickname-label leaderboard-mover__name">{{ $driver->label() }}</a>
-                                @else
-                                    <span class="nickname-label leaderboard-mover__name">{{ $driver->label() }}</span>
-                                @endif
-                            </div>
-                            <span class="leaderboard-mover__places">{{ $best['points'] }} OOFscore</span>
-                        </div>
-                    </div>
-                @endforeach
-            </section>
-        @endif
     </div>
 </x-layouts.site>

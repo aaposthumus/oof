@@ -273,7 +273,8 @@ class HallOfFameAndShamePageTest extends TestCase
         );
         $this->assertStringContainsString('history-rare__count">×4<', $card);
         $this->assertStringContainsString('headshot__times">×2<', $this->between($card, 'data-rare-holder="2026"', '</a>'));
-        $this->assertSame(0, preg_match('/<a [^>]*class="stamp-tile__button"/', $card));
+        $this->assertSame(0, preg_match('/<a [^>]*class="stamp-tile__button/', $card));
+        $this->assertStringContainsString('stamp-tile__button stamp-tile__button--static', $card);
         $this->assertSeeInHtmlOrder(['history-rare__count', 'stamp-tile__name">Clipped Wings', 'stamp-tile__earners', 'data-rare-holder'], $card);
         $this->assertStringNotContainsString('Realfirst', $content);
         $this->assertStringNotContainsString('Reallast', $content);
@@ -356,8 +357,12 @@ class HallOfFameAndShamePageTest extends TestCase
 
         $best = $this->section($content, 'best-season');
         $this->assertSame(2, substr_count($best, 'Best single season · 2026'));
-        $this->assertSeeInHtmlOrder(['Anchor', '900 OOFscore', 'Biscuit', '900 OOFscore'], $best);
+        $this->assertSeeInHtmlOrder(['Anchor', '900<span class="leaderboard-mover__unit">OOFscore</span>', 'Biscuit', '900<span class="leaderboard-mover__unit">OOFscore</span>'], $best);
         $this->assertStringNotContainsString('Crumple', $best);
+
+        $this->assertSeeInHtmlOrder(['data-champion-season="2025"', 'data-hall="best-season"'], $champions);
+        $this->assertSame(1, substr_count($champions, 'class="race-section-head"'));
+        $this->assertSeeInHtmlOrder(['class="race-section-head"', 'data-champion-season="2026"', 'data-hall="best-season"'], $champions);
     }
 
     public function test_a_champion_in_a_season_whose_oofie_is_locked_shows_as_a_lock(): void

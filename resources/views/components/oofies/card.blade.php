@@ -9,7 +9,7 @@
 
 @php($stamp = $card->stamp)
 
-<article {{ $attributes->class(['stamp-tile__button']) }} data-oofie="{{ $card->locked ? 'locked' : $card->key() }}">
+<article {{ $attributes->class(['stamp-tile__button', 'stamp-tile__button--static']) }} data-oofie="{{ $card->locked ? 'locked' : $card->key() }}">
     <div class="stamp-tile__head">
         <x-stamp :stamp="$stamp" size="sm" class="stamp-tile__stamp" />
         <div class="stamp-tile__titles">

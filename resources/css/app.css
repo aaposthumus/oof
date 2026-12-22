@@ -9357,4 +9357,41 @@
         z-index: 1;
         font-size: 14px;
     }
+
+    /* A stamp tile that is not a button (the Hall's rare cards, the Oofies): no pointer, no hover lift. */
+    .stamp-tile__button--static {
+        cursor: default;
+    }
+
+    .stamp-tile__button--static:hover {
+        transform: none;
+    }
+
+    /* The score of a leaderboard mover card: the number big, its unit small beneath, so it never swallows the name's column. */
+    .leaderboard-mover__unit {
+        display: block;
+        font-family: var(--oof-shantell);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        line-height: 1.2;
+        text-transform: uppercase;
+        color: var(--oof-soft);
+    }
+
+    /* A mover card's label stays on one line; the nickname label's column is what gives. */
+    .leaderboard-mover__label {
+        white-space: nowrap;
+    }
+
+    @media (max-width: 47.99rem) {
+        .leaderboard-mover__card {
+            gap: 12px;
+            padding-inline: 14px;
+        }
+
+        .leaderboard-mover__label {
+            letter-spacing: 0.08em;
+        }
+    }
 }

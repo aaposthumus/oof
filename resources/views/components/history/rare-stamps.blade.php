@@ -11,7 +11,7 @@
 <ul {{ $attributes->class(['stamp-tiles']) }}>
     @foreach ($stamps as $rare)
         <li class="stamp-tile" data-rare-stamp="{{ $rare->locked ? 'locked' : $rare->achievement->key }}">
-            <div class="stamp-tile__button">
+            <div class="stamp-tile__button stamp-tile__button--static">
                 <div class="stamp-tile__head">
                     <span class="history-rare__art">
                         <x-stamp :stamp="$rare->stamp" size="sm" class="stamp-tile__stamp" />
