@@ -170,6 +170,7 @@ class OofiesPageTest extends TestCase
         $this->assertSame(2, substr_count($card, 'data-oofie-group'));
         $this->assertSame(1, substr_count($card, 'Fine Dining ×4'));
         $this->assertSeeInHtmlOrder(['Fine Dining ×4', 'Anchor', 'Biscuit', 'Table for One ×3', 'Anchor'], $card);
+        $this->assertSame(3, preg_match_all('/<a href="[^"]+" class="stamp-tile__earner">\s*<span class="headshot[^>]*>.*?<span class="stamp-sheet__when">(?:Anchor|Biscuit)</s', $card));
     }
 
     public function test_slow_food_goes_to_the_team_under_its_pun_name_without_the_drivers_name(): void

@@ -35,14 +35,17 @@
                         <span class="stamp-sheet__who">{{ $group['label'] }}</span>
                         <span class="stamp-tile__earners">
                             @foreach ($group['winners'] as $winner)
-                                <span class="stamp-tile__earner">
-                                    <x-headshot :earner="$winner->earner" size="sm" />
-                                    @if ($winner->earner->url)
-                                        <a href="{{ $winner->earner->url }}" class="stamp-sheet__when">{{ $winner->earner->label }}</a>
-                                    @else
+                                @if ($winner->earner->url)
+                                    <a href="{{ $winner->earner->url }}" class="stamp-tile__earner">
+                                        <x-headshot :earner="$winner->earner" size="sm" />
                                         <span class="stamp-sheet__when">{{ $winner->earner->label }}</span>
-                                    @endif
-                                </span>
+                                    </a>
+                                @else
+                                    <span class="stamp-tile__earner">
+                                        <x-headshot :earner="$winner->earner" size="sm" />
+                                        <span class="stamp-sheet__when">{{ $winner->earner->label }}</span>
+                                    </span>
+                                @endif
                             @endforeach
                         </span>
                     </li>

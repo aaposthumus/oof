@@ -6386,7 +6386,9 @@
     }
 
     a.leader-row__name:hover,
-    a.stamp-sheet__who:hover {
+    a.leader-row__name:focus-visible,
+    a.stamp-sheet__who:hover,
+    a.stamp-sheet__who:focus-visible {
         text-decoration: underline;
         text-underline-offset: 3px;
     }
@@ -7925,7 +7927,8 @@
         text-decoration: none;
     }
 
-    a.leaderboard-row__name:hover {
+    a.leaderboard-row__name:hover,
+    a.leaderboard-row__name:focus-visible {
         text-decoration: underline;
         text-underline-offset: 3px;
     }
@@ -8016,7 +8019,8 @@
         text-decoration: none;
     }
 
-    a.leaderboard-mover__name:hover {
+    a.leaderboard-mover__name:hover,
+    a.leaderboard-mover__name:focus-visible {
         text-decoration: underline;
     }
 
@@ -9356,6 +9360,23 @@
         left: -6px;
         z-index: 1;
         font-size: 14px;
+    }
+
+    /* A linked headshot with its nickname label (a holder or winner entry): the cast picker's lift and ring, on hover and keyboard focus. */
+    a.stamp-tile__earner {
+        color: inherit;
+        text-decoration: none;
+        outline-offset: 6px;
+    }
+
+    a.stamp-tile__earner .headshot {
+        transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    a.stamp-tile__earner:hover .headshot,
+    a.stamp-tile__earner:focus-visible .headshot {
+        transform: translateY(-6px);
+        box-shadow: 0 0 0 3px var(--headshot-ring), 0 0 0 8px var(--oof-mustard), 0 12px 18px rgba(42, 39, 36, 0.22);
     }
 
     /* A stamp tile that is not a button (the Hall's rare cards, the Oofies): no pointer, no hover lift. */
