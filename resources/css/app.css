@@ -4817,7 +4817,7 @@
 
     @media (width >= 48rem) {
         .race-hero__grid {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
+            grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
             gap: 32px;
             align-items: center;
         }
@@ -4863,7 +4863,7 @@
         }
 
         .race-hero__grid {
-            grid-template-columns: minmax(0, 1fr) 380px;
+            grid-template-columns: minmax(0, 1fr) 440px;
             gap: 72px;
             align-items: center;
         }
