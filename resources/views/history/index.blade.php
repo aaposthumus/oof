@@ -22,6 +22,7 @@
                         </div>
                     </div>
 
+                    <div class="race-section-head">
                     @if ($season['oofies']->isNotEmpty())
                         <ul class="stamp-sheet__earnings">
                             @foreach ($season['oofies'] as $oofie)
@@ -55,6 +56,7 @@
                             @endforeach
                         </nav>
                     @endif
+                    </div>
                 </section>
             @endforeach
         </div>
