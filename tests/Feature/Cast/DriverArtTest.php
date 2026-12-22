@@ -8,6 +8,8 @@ use App\Models\DriverNickname;
 use App\Models\User;
 use App\Support\Races\ArtResizer;
 use App\Support\Races\Artwork;
+use App\Support\Races\FigureBounds;
+use App\Support\Races\FigureBoxes;
 use App\Support\Races\HeadshotCrop;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
@@ -32,7 +34,11 @@ class DriverArtTest extends TestCase
         $this->travelTo('2027-01-10 12:00:00');
         $this->artDirectory = storage_path('framework/testing/driver-art-'.uniqid());
         File::ensureDirectoryExists($this->artDirectory.'/characters/drivers');
-        config(['races.art_path' => $this->artDirectory, 'races.art_cache_path' => $this->artDirectory.'/cache']);
+        config([
+            'races.art_path' => $this->artDirectory,
+            'races.art_cache_path' => $this->artDirectory.'/cache',
+            'races.figure_boxes_path' => $this->artDirectory.'/figure-boxes.json',
+        ]);
     }
 
     protected function tearDown(): void
@@ -90,6 +96,58 @@ class DriverArtTest extends TestCase
         $this->assertSame(0xC8A0DC, imagecolorat($headshot, intdiv($crop['size'], 2), 150 - $crop['y']), 'the helmet centre is inside');
     }
 
+    public function test_a_measured_figure_is_placed_on_the_plate_by_its_box_and_a_changed_image_is_shown_whole(): void
+    {
+        $this->portrait('leclerc');
+        $this->racer('LeClutch', $this->team(2027, 'ferrari'), 16, driver: ['jolpica_driver_id' => 'leclerc']);
+
+        $this->get('/cast')->assertOk()->assertDontSee('cast-plate__stage--figure', false);
+
+        $this->artisan('oof:figure-boxes')->assertSuccessful();
+
+        $this->get('/cast')
+            ->assertOk()
+            ->assertSee('cast-plate__stage cast-plate__stage--figure', false)
+            ->assertSee('style="--figure-width: 0.70', false)
+            ->assertSee('--figure-centre: 0.45', false)
+            ->assertSee('--figure-feet: 0.8;"', false);
+        $this->get('/cast/leclutch')->assertOk()->assertSee('--figure-width: 0.70', false);
+
+        $this->portrait('leclerc', helmet: false);
+        app()->forgetInstance(FigureBoxes::class);
+
+        $this->get('/cast')->assertOk()->assertDontSee('cast-plate__stage--figure', false)->assertDontSee('--figure-width', false);
+    }
+
+    public function test_the_figure_box_leaves_out_the_floor_shadow_but_keeps_grey_parts_of_the_figure(): void
+    {
+        $image = imagecreatetruecolor(1000, 1000);
+        imagefill($image, 0, 0, imagecolorallocate($image, 254, 254, 254));
+        imagefilledellipse($image, 500, 805, 900, 70, imagecolorallocate($image, 215, 212, 210));
+        imagefilledellipse($image, 500, 800, 260, 24, imagecolorallocate($image, 160, 156, 152));
+        imagefilledrectangle($image, 200, 400, 800, 650, imagecolorallocate($image, 230, 30, 30));
+        imagefilledrectangle($image, 420, 650, 580, 799, imagecolorallocate($image, 30, 30, 120));
+        imagefilledrectangle($image, 380, 200, 620, 230, imagecolorallocate($image, 190, 190, 190));
+
+        $this->assertEqualsWithDelta(['left' => 200, 'top' => 200, 'right' => 800, 'bottom' => 799], FigureBounds::of($image), 3);
+    }
+
+    public function test_every_helmet_is_cut_to_the_same_size_centred_on_its_visor_whatever_sits_on_it(): void
+    {
+        $plain = $this->helmetPortrait();
+        $hatted = $this->helmetPortrait(function (\GdImage $image): void {
+            imagefilledrectangle($image, 150, 60, 850, 140, imagecolorallocate($image, 140, 80, 30));
+            imagefilledellipse($image, 760, 300, 140, 160, imagecolorallocate($image, 250, 200, 40));
+        });
+
+        $plainCrop = HeadshotCrop::of($plain);
+        $hattedCrop = HeadshotCrop::of($hatted);
+
+        $this->assertSame($plainCrop['size'], $hattedCrop['size'], 'a hat and a raised hand do not shrink the helmet');
+        $this->assertEqualsWithDelta(500, $hattedCrop['x'] + $hattedCrop['size'] / 2, 6, 'centred on the visor, not on the hat and hand');
+        $this->assertEqualsWithDelta(2.1 * 300, $plainCrop['size'], 15);
+    }
+
     public function test_the_five_poses_have_their_own_names_next_to_the_portrait(): void
     {
         $driver = Driver::factory()->create(['jolpica_driver_id' => 'leclerc']);
@@ -135,18 +193,44 @@ class DriverArtTest extends TestCase
 
     /**
      * A portrait like the real ones: a white square with a helmet (circle)
-     * at the top centre and a wide car below it, off to the left.
+     * at the top centre and a wide car below it, off to the left. Without
+     * helmet: only the car, so the file changes.
      */
-    private function portrait(string $name): string
+    private function portrait(string $name, bool $helmet = true): string
     {
         $image = imagecreatetruecolor(1000, 1000);
         imagefill($image, 0, 0, imagecolorallocate($image, 255, 255, 255));
-        imagefilledellipse($image, 500, 260, 300, 300, imagecolorallocate($image, 60, 140, 220));
-        imagefilledrectangle($image, 100, 450, 800, 800, imagecolorallocate($image, 230, 120, 30));
+
+        if ($helmet) {
+            imagefilledellipse($image, 500, 260, 300, 300, imagecolorallocate($image, 60, 140, 220));
+        }
+
+        imagefilledrectangle($image, 100, 450, 800, 799, imagecolorallocate($image, 230, 120, 30));
 
         $path = $this->artDirectory."/characters/drivers/{$name}.png";
         imagepng($image, $path);
 
         return $path;
+    }
+
+    /**
+     * A helmet (circle) with a black visor 300 wide, centred at x 500, on a
+     * car; the extra drawing goes on top.
+     *
+     * @param  (callable(\GdImage): void)|null  $extra
+     */
+    private function helmetPortrait(?callable $extra = null): \GdImage
+    {
+        $image = imagecreatetruecolor(1000, 1000);
+        imagefill($image, 0, 0, imagecolorallocate($image, 254, 254, 254));
+        imagefilledellipse($image, 500, 330, 440, 440, imagecolorallocate($image, 230, 120, 40));
+        imagefilledrectangle($image, 350, 320, 649, 430, imagecolorallocate($image, 10, 10, 10));
+        imagefilledrectangle($image, 100, 600, 900, 850, imagecolorallocate($image, 40, 90, 200));
+
+        if ($extra !== null) {
+            $extra($image);
+        }
+
+        return $image;
     }
 }

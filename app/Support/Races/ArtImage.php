@@ -35,6 +35,14 @@ class ArtImage
     }
 
     /**
+     * Where the figure sits in the image, when measured (oof:figure-boxes).
+     */
+    public function figureBox(): ?FigureBox
+    {
+        return $this->exists() ? app(FigureBoxes::class)->for($this) : null;
+    }
+
+    /**
      * The path below the art folder, as shown in the report of missing art.
      */
     public function relativePath(): string

@@ -114,6 +114,18 @@ return [
 
     'art_cache_path' => storage_path('app/private/art'),
 
+    /*
+    | The box around the figure in every driver image (all poses), so the
+    | cast plates show every figure at the same width with the feet on one
+    | baseline. Measured by `php artisan oof:figure-boxes` where the art is
+    | (the Mac) and committed; production only reads it. After new or
+    | changed driver art: run it again and commit the file. A box whose
+    | image has since changed is not used (that figure is shown whole, as
+    | before), and `oof:figure-boxes --check` lists them.
+    */
+
+    'figure_boxes_path' => resource_path('figure-boxes.json'),
+
     'art_widths' => [120, 240, 480, 800, 1280],
 
     /*

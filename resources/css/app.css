@@ -5273,6 +5273,43 @@
         mix-blend-mode: multiply;
     }
 
+    /*
+     * A measured figure (App\Support\Races\FigureBox): its width is
+     * --figure-share of the stage's width, its feet on the baseline at
+     * --figure-baseline of the stage's height; a tall figure is made smaller
+     * so its top stays --figure-headroom below the stage's top. The stage
+     * is the size container, which isolates the multiply blend, so it
+     * carries the paper's gradient itself.
+     */
+    .cast-plate {
+        --figure-share: 0.66;
+        --figure-baseline: 0.86;
+        --figure-headroom: 0.05;
+    }
+
+    .cast-plate__stage--figure {
+        position: relative;
+        padding: 0;
+        overflow: hidden;
+        container-type: size;
+        background: radial-gradient(ellipse 70% 60% at 50% 40%, #fbf4e4 0, var(--oof-cream) 62%, #e6d5b0 100%);
+    }
+
+    .cast-plate__stage--figure .cast-plate__image.art {
+        position: absolute;
+        top: calc(var(--figure-baseline) * 100%);
+        left: 50%;
+        width: min(
+            calc(var(--figure-share) * 100cqw / var(--figure-width)),
+            calc((var(--figure-baseline) - var(--figure-headroom)) * 100cqh / var(--figure-height))
+        );
+        max-width: none;
+        height: auto;
+        aspect-ratio: auto;
+        object-fit: fill;
+        transform: translate(calc(var(--figure-centre) * -100%), calc(var(--figure-feet) * -100%));
+    }
+
     .cast-plate__image.art-placeholder,
     .cast-plate__image.silhouette {
         border-radius: 6px;
@@ -5484,6 +5521,10 @@
 
         .cast-plate--md .cast-plate__stage {
             height: 430px;
+        }
+
+        .cast-plate--md {
+            --figure-share: 0.7;
         }
 
         .cast-plate--md .cast-plate__name {
