@@ -6,6 +6,7 @@ use App\Http\Controllers\CastController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Dev\CurtainTeaserController;
 use App\Http\Controllers\HallOfFameAndShameController;
+use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\OofiesController;
@@ -38,6 +39,7 @@ Route::middleware('site.live')->group(function () {
     Route::get('/oofies', [OofiesController::class, 'index'])->name('oofies');
     Route::get('/oofies/{year}', [OofiesController::class, 'season'])->whereNumber('year')->name('oofies.season');
     Route::get('/hall-of-fame-and-shame', HallOfFameAndShameController::class)->name('hall-of-fame-and-shame');
+    Route::get('/history', HistoryController::class)->name('history');
 
     // Artwork and stamp art of the public pages, resized to WebP.
     Route::get('/art/{kind}/{width}/{name}.webp', ArtController::class)->whereNumber('width')->where('name', '(?:[0-9]{4}/)?[a-z0-9-]+')->name('art.show');

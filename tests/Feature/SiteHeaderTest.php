@@ -60,6 +60,15 @@ class SiteHeaderTest extends TestCase
         }
     }
 
+    public function test_the_history_menu_links_to_its_three_pages_on_desktop_and_in_the_mobile_panel(): void
+    {
+        $html = Blade::render('<x-site-header />');
+
+        foreach (['/history' => 'History', '/oofies' => 'The Oofies', '/hall-of-fame-and-shame' => 'Hall of Fame and Shame'] as $path => $label) {
+            $this->assertSame(2, preg_match_all('/<a\s+href="'.preg_quote(url($path), '/').'"[^>]*>'.$label.'<\/a>/s', $html), "{$label} should link to {$path} twice.");
+        }
+    }
+
     public function test_the_main_menu_links_to_its_pages_on_desktop_and_in_the_mobile_panel(): void
     {
         $html = Blade::render('<x-site-header />');
@@ -69,11 +78,11 @@ class SiteHeaderTest extends TestCase
         }
     }
 
-    public function test_pages_without_a_route_link_to_a_hash(): void
+    public function test_every_menu_page_is_built_so_no_link_points_to_a_hash(): void
     {
         $html = Blade::render('<x-site-header />');
 
-        $this->assertStringContainsString('href="#"', $html);
+        $this->assertStringNotContainsString('href="#"', $html);
     }
 
     public function test_the_current_page_is_marked_active_and_linked_to_its_route(): void

@@ -11,7 +11,7 @@
         <span class="leaderboard-table__pos">Pos</span>
         <span class="leaderboard-table__driver">Driver</span>
         <span class="leaderboard-table__count">Seasons</span>
-        <span class="leaderboard-table__count leaderboard-table__count--score is-sorted">{{ Str::title($unit) }}</span>
+        <span class="leaderboard-table__count leaderboard-table__count--score is-sorted">{{ Str::title(Str::plural($unit)) }}</span>
     </div>
 
     <ol class="leaderboard-table__rows">
