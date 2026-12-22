@@ -587,6 +587,30 @@
             1069
         ]
     },
+    "characters/drivers/de-vries.png": {
+        "sha1": "7a2aa42d46712fcdf204545000579048524dd22a",
+        "bytes": 1502751,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            160,
+            1081,
+            1105
+        ]
+    },
+    "characters/drivers/doohan.png": {
+        "sha1": "b742f180e50932a5a04d476e8bf18d785eaf8645",
+        "bytes": 1498112,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            15,
+            1083,
+            1126
+        ]
+    },
     "characters/drivers/gasly--birthday.png": {
         "sha1": "2034f77e72e7fd8d22ac41ab3f874f8a34aefd13",
         "bytes": 1354352,
@@ -801,6 +825,18 @@
             139,
             1083,
             1105
+        ]
+    },
+    "characters/drivers/hirakawa.png": {
+        "sha1": "64d50449cfd23c1eb00b8ed7374863a88a04f2cc",
+        "bytes": 1029079,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            164,
+            1083,
+            1107
         ]
     },
     "characters/drivers/hulkenberg--birthday.png": {
@@ -1235,6 +1271,18 @@
             1105
         ]
     },
+    "characters/drivers/ocon.png": {
+        "sha1": "e2659f1e9d7d34bed09c0549e5a8af80aaccdf67",
+        "bytes": 1448062,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            129,
+            166,
+            1081,
+            1107
+        ]
+    },
     "characters/drivers/perez--birthday.png": {
         "sha1": "3d2ed42ab95f1892f4f7200c6e45a6106f23866a",
         "bytes": 1349665,
@@ -1451,6 +1499,18 @@
             1067
         ]
     },
+    "characters/drivers/ricciardo.png": {
+        "sha1": "e86cf67556221ecd722638d6b9ad68a544979dd0",
+        "bytes": 1464706,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            162,
+            1081,
+            1107
+        ]
+    },
     "characters/drivers/russell--birthday.png": {
         "sha1": "38f9aba7c81bbb37cf558a485a5d38abdf3cad4b",
         "bytes": 1402312,
@@ -1595,6 +1655,18 @@
             1105
         ]
     },
+    "characters/drivers/sargeant.png": {
+        "sha1": "36ce4e05f032152c0f7104cf6e7b164db704ffa1",
+        "bytes": 1450992,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            125,
+            156,
+            1083,
+            1107
+        ]
+    },
     "characters/drivers/stroll--birthday.png": {
         "sha1": "151aa57d8e9c05416785d9c4fe66d81d84320c02",
         "bytes": 1355769,
@@ -1665,6 +1737,30 @@
             125,
             1099,
             1140
+        ]
+    },
+    "characters/drivers/tsunoda.png": {
+        "sha1": "e9920fa43a6c0a9af9e3b94575ec11ed80c103b9",
+        "bytes": 1450209,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            127,
+            47,
+            1081,
+            1107
+        ]
+    },
+    "characters/drivers/zhou.png": {
+        "sha1": "bb63cc67a53e54c317576cac30ce905735407151",
+        "bytes": 1364328,
+        "width": 1254,
+        "height": 1254,
+        "box": [
+            129,
+            162,
+            1081,
+            1107
         ]
     }
 }
