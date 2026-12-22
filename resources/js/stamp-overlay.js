@@ -2,10 +2,13 @@
  * The stamp overlay: the page's one <dialog data-stamp-overlay>, opened by
  * a tile with
  * - data-stamp-open="<template id>": the template's content, at once; or
- * - data-stamp-src="<url>": a short loading state, then the content the
- *   server returns for the X-Stamp-Overlay header (the Stamp Book). Such a
- *   tile is a link to the same address, its own page without JavaScript;
- *   if loading fails, the link is followed.
+ * - data-stamp-src="<url>": the content the server returns for the
+ *   X-Stamp-Overlay header (the Stamp Book); only when that takes longer
+ *   than LOADING_AFTER, a loading state first. The card must not change size
+ *   while its opening animation runs (that made it jerk), so it opens with
+ *   the content in it, and content that comes after a loading state waits
+ *   for the animation to end. Such a tile is a link to the same address, its
+ *   own page without JavaScript; if loading fails, the link is followed.
  * Closes on the close button, Escape (native) or a click on the backdrop.
  *
  * While it is open the page behind it does not scroll at all: the body is
@@ -13,6 +16,8 @@
  * padding, so nothing shifts sideways) and put back exactly on close. Only
  * the panel scrolls, and never hands its scroll on to the page.
  */
+const LOADING_AFTER = 300;
+
 const overlay = document.querySelector('[data-stamp-overlay]');
 
 if (overlay) {
@@ -56,11 +61,12 @@ if (overlay) {
 
     const open = () => {
         lockScroll();
-        panel.scrollTop = 0;
 
         if (!overlay.open) {
             overlay.showModal();
         }
+
+        panel.scrollTop = 0;
     };
 
     const show = (content) => {
@@ -70,6 +76,31 @@ if (overlay) {
     };
 
     const fragment = (html) => document.createRange().createContextualFragment(html);
+
+    const showLoading = () => {
+        const loading = document.createElement('p');
+        loading.className = 'stamp-sheet__loading';
+        loading.textContent = 'Opening the stamp…';
+        body.setAttribute('aria-busy', 'true');
+        body.replaceChildren(loading);
+        open();
+    };
+
+    /** Resolves when the panel's opening animation is over (at once without one). */
+    const opened = () => Promise.allSettled(panel.getAnimations().map((animation) => animation.finished));
+
+    const load = async (url) => {
+        const response = await fetch(url, { headers: { 'X-Stamp-Overlay': '1', Accept: 'text/html' } });
+
+        if (!response.ok) {
+            throw new Error(`Stamp details: ${response.status}`);
+        }
+
+        const html = await response.text();
+        loaded.set(url, html);
+
+        return html;
+    };
 
     const fetchInto = async (opener) => {
         const url = opener.dataset.stampSrc;
@@ -82,27 +113,30 @@ if (overlay) {
             return;
         }
 
-        const loading = document.createElement('p');
-        loading.className = 'stamp-sheet__loading';
-        loading.textContent = 'Opening the stamp…';
-        body.setAttribute('aria-busy', 'true');
-        body.replaceChildren(loading);
-        open();
+        const loadingTimer = setTimeout(() => {
+            if (current === request) {
+                showLoading();
+            }
+        }, LOADING_AFTER);
 
         try {
-            const response = await fetch(url, { headers: { 'X-Stamp-Overlay': '1', Accept: 'text/html' } });
+            const html = await load(url);
+            clearTimeout(loadingTimer);
 
-            if (!response.ok) {
-                throw new Error(`Stamp details: ${response.status}`);
-            }
+            if (overlay.open) {
+                await opened();
 
-            const html = await response.text();
-            loaded.set(url, html);
-
-            if (current === request && overlay.open) {
+                if (current === request && overlay.open) {
+                    show(fragment(html));
+                }
+            } else if (current === request) {
+                // Closing raises `request`, so a card the visitor closed stays closed.
                 show(fragment(html));
+                open();
             }
         } catch {
+            clearTimeout(loadingTimer);
+
             if (current === request) {
                 window.location.href = opener.href ?? url;
             }
