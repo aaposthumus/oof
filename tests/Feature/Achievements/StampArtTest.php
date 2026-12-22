@@ -12,10 +12,8 @@ use Tests\TestCase;
  * Framing the achievement art for the stamp window (Phase 12f): background
  * removed, trimmed to its visible content and scaled so every object covers
  * the same share of the window, never closer than 6 percent to an edge,
- * centred, on a transparent window; the sources are never changed. The
- * synthetic shadow is off here, so the box measured is the object's own (it
- * has its own test in BackgroundRemovalTest). Fixtures are drawn in a
- * scratch folder, never in resources/images.
+ * centred, on a transparent window; the sources are never changed. Fixtures
+ * are drawn in a scratch folder, never in resources/images.
  */
 class StampArtTest extends TestCase
 {
@@ -28,7 +26,7 @@ class StampArtTest extends TestCase
         parent::setUp();
 
         $this->root = storage_path('framework/testing/stamps-'.uniqid());
-        config(['stamps.art_path' => "{$this->root}/art", 'stamps.cache_path' => "{$this->root}/cache", 'stamps.shadow.enabled' => false]);
+        config(['stamps.art_path' => "{$this->root}/art", 'stamps.cache_path' => "{$this->root}/cache"]);
     }
 
     protected function tearDown(): void
@@ -163,6 +161,23 @@ class StampArtTest extends TestCase
 
         config(['stamps.area_share' => 0.3]);
         $this->assertNotSame($first, $art->framed($source), 'Other settings give another copy.');
+    }
+
+    public function test_the_address_version_changes_with_the_framing_code_the_settings_and_the_source(): void
+    {
+        $source = $this->art('oof/versioned.png', 100, 100, 400, 500);
+        $art = app(StampArt::class);
+        $first = $art->version($source);
+
+        $this->assertSame($first, $art->version($source));
+
+        config(['stamps.area_share' => 0.3]);
+        $second = $art->version($source);
+        $this->assertNotSame($first, $second);
+
+        touch($source, filemtime($source) + 10);
+        clearstatcache();
+        $this->assertNotSame($second, $art->version($source));
     }
 
     public function test_the_art_path_follows_the_shelf_the_oofie_side_and_the_variant(): void

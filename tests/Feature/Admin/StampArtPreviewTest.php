@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Achievements\Stamps\StampArt;
 use App\Filament\Resources\Achievements\Pages\EditAchievement;
 use App\Filament\Resources\Achievements\Pages\ListAchievements;
 use App\Models\Achievement;
@@ -79,13 +80,15 @@ class StampArtPreviewTest extends TestCase
     {
         $this->actingAsAdmin();
         $earlyBird = Achievement::firstWhere('key', 'early_bird');
+        $art = app(StampArt::class);
+        $address = route('stamps.show', ['achievement' => $earlyBird, 'v' => $art->version($art->pathFor($earlyBird))]);
 
         Livewire::test(ListAchievements::class)
-            ->assertTableColumnStateSet('art', route('stamps.show', $earlyBird), $earlyBird)
+            ->assertTableColumnStateSet('art', $address, $earlyBird)
             ->assertTableColumnStateNotSet('art', route('stamps.show', Achievement::firstWhere('key', 'encore')), Achievement::firstWhere('key', 'encore'));
 
         Livewire::test(EditAchievement::class, ['record' => $earlyBird->getRouteKey()])
             ->assertOk()
-            ->assertSee(route('stamps.show', $earlyBird));
+            ->assertSee($address);
     }
 }

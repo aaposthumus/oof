@@ -34,8 +34,10 @@ class StampView
      */
     public function ofAchievement(Achievement $achievement, ?AchievementTier $tier, AchievementShelf $shelf, bool $locked): array
     {
-        $hasArt = ! $locked && $this->art->pathFor($achievement) !== null;
-        $url = fn (int $width): string => route('stamps.public', ['achievement' => $achievement->key, 'width' => $width]);
+        $source = $locked ? null : $this->art->pathFor($achievement);
+        $hasArt = $source !== null;
+        $version = $hasArt ? $this->art->version($source) : null;
+        $url = fn (int $width): string => route('stamps.public', ['achievement' => $achievement->key, 'width' => $width, 'v' => $version]);
 
         return [
             'key' => $achievement->key,

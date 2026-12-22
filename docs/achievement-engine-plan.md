@@ -2098,6 +2098,13 @@ it-was-like-that-when-i-got-there, by-a-whisker), so they go now.
   - Without a mask, an art file falls back to the flood fill alone, floor shadow
     included, while the synthetic shadow is still added.
 
+**Synthetic shadow removed. Done.**
+
+Decided by the owner on 22 December 2026: on some stamps the synthetic shadow looks
+unrealistic, so no stamp gets one (the `shadow` settings and the code are gone). The masks
+and keep boxes are unchanged. `StampArt::FRAMING_VERSION` (2) is part of the framed
+copies' cache key, and the stamps' image addresses carry a `?v=` version.
+
 **Phase 12g: backfill and report. Done.**
 
 - `oof:achievements:sync`: 0 created, 0 fields changed (each step had synced already).

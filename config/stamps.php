@@ -41,29 +41,6 @@ return [
     // A row or column holds content only with at least this many visible pixels, so stray specks are ignored.
     'min_content_pixels' => 3,
 
-    // One synthetic shadow, the same for every stamp, in place of the art's own floor shadows (removed by the object masks): a soft ellipse under the object, behind it.
-    'shadow' => [
-
-        'enabled' => true,
-
-        // The ellipse follows the width of the object's visible pixels in this bottom share of its box (its footprint); 1 uses the whole bounding box.
-        'footprint' => 0.12,
-
-        // The ellipse's width as a multiple of the footprint's width, and its height as a share of its own width.
-        'width' => 1.15,
-        'height' => 0.14,
-
-        // How far the centre sits below the object's bottom edge, as a share of the ellipse's half height.
-        'drop' => 0.0,
-
-        // The share of the radius over which the edge fades out (blur), and the opacity at the centre.
-        'blur' => 0.7,
-        'opacity' => 0.28,
-
-        'colour' => [20, 24, 32],
-
-    ],
-
     /*
     |--------------------------------------------------------------------------
     | Background removal

@@ -255,7 +255,6 @@ class BackgroundRemovalTest extends TestCase
             imagefilledrectangle($image, 40, 40, 360, 360, imagecolorallocate($image, 250, 248, 247));
             imagefilledrectangle($image, 150, 150, 250, 250, imagecolorallocate($image, 200, 60, 40));
         });
-        config(['stamps.shadow.enabled' => false]);
 
         $framed = app(StampArt::class)->frame($source);
         [$left, $top, $right, $bottom] = app(StampArt::class)->contentBox($framed);
@@ -337,27 +336,23 @@ class BackgroundRemovalTest extends TestCase
         $this->assertSame(0.0, $this->pixel($this->cutout($other), 90, 355)[3], 'Other files keep their mask.');
     }
 
-    public function test_the_synthetic_shadow_is_a_soft_ellipse_under_the_footprint_behind_the_object(): void
+    public function test_the_framed_stamp_gets_no_shadow_of_its_own(): void
     {
-        $source = $this->art('glory/raised-arm.png', function (GdImage $image) {
-            // A body with an arm sticking out to the right at the top: the footprint is the body only.
+        $source = $this->art('glory/block.png', function (GdImage $image) {
             imagefilledrectangle($image, 150, 100, 250, 300, imagecolorallocate($image, 200, 60, 40));
-            imagefilledrectangle($image, 250, 100, 350, 130, imagecolorallocate($image, 200, 60, 40));
         });
-        config(['stamps.shadow.enabled' => true]);
 
         $framed = app(StampArt::class)->frame($source);
-        [$left, , $right, $bottom] = app(StampArt::class)->contentBox(app(StampArt::class)->frame($source));
-        $opacityAt = fn (int $x, int $y) => (127 - ((imagecolorat($framed, $x, $y) >> 24) & 0x7F)) / 127.0;
-        config(['stamps.shadow.enabled' => false]);
-        [$bodyLeft, , , $bodyBottom] = app(StampArt::class)->contentBox(app(StampArt::class)->frame($source));
-        $bodyRight = $bodyLeft + (int) round(($right - $left) * 100 / 200);
+        [$left, , $right, $bottom] = app(StampArt::class)->contentBox($framed);
+        $painted = 0;
 
-        $this->assertGreaterThan(0.15, $opacityAt(intdiv($bodyLeft + $bodyRight, 2), $bodyBottom + 2), 'Shadow right under the body.');
-        $this->assertLessThanOrEqual(0.29, $opacityAt(intdiv($bodyLeft + $bodyRight, 2), $bodyBottom + 2));
-        $this->assertSame(0.0, $opacityAt($right - 2, $bodyBottom + 2), 'Not under the arm: it follows the footprint.');
-        $this->assertSame(0.0, $opacityAt(intdiv($bodyLeft + $bodyRight, 2), $bodyBottom + 60), 'Low and flat.');
-        $this->assertSame(1.0, $opacityAt(intdiv($bodyLeft + $bodyRight, 2), $bodyBottom - 5), 'Behind the object, which stays opaque.');
+        for ($y = $bottom + 3; $y < imagesy($framed); $y++) {
+            for ($x = $left; $x <= $right; $x++) {
+                $painted += ((imagecolorat($framed, $x, $y) >> 24) & 0x7F) === 127 ? 0 : 1;
+            }
+        }
+
+        $this->assertSame(0, $painted, 'Nothing is drawn under the object.');
     }
 
     public function test_the_preview_command_reports_the_enclosed_regions_with_their_seeds(): void
