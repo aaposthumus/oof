@@ -260,7 +260,7 @@ class BackgroundRemovalTest extends TestCase
         [$left, $top, $right, $bottom] = app(StampArt::class)->contentBox($framed);
 
         $this->assertEqualsWithDelta(1.0, ($right - $left + 1) / ($bottom - $top + 1), 0.01, 'The box is the block, not the shading around it.');
-        $this->assertEqualsWithDelta(0.392, ($right - $left + 1) * ($bottom - $top + 1) / (800 * 1000), 0.003);
+        $this->assertEqualsWithDelta(0.54, ($right - $left + 1) * ($bottom - $top + 1) / (800 * 1000), 0.003);
         $this->assertSame(127, (imagecolorat($framed, 2, 2) >> 24) & 0x7F, 'The window around it is transparent.');
     }
 

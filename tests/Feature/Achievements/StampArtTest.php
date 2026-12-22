@@ -83,26 +83,26 @@ class StampArtTest extends TestCase
         return ($right - $left + 1) * ($bottom - $top + 1) / (imagesx($framed) * imagesy($framed));
     }
 
-    public function test_a_square_object_is_unchanged_15_percent_left_and_right(): void
+    public function test_a_square_object_covers_the_area_share_inside_the_minimum_margin(): void
     {
         $framed = app(StampArt::class)->frame($this->art('glory/square.png', 80, 700, 400, 400));
         $margins = $this->margins($framed);
 
         $this->assertSame([800, 1000], [imagesx($framed), imagesy($framed)]);
-        $this->assertEqualsWithDelta(0.15, $margins['left'], 0.002);
-        $this->assertEqualsWithDelta(0.15, $margins['right'], 0.002);
-        $this->assertEqualsWithDelta(0.22, $margins['top'], 0.002);
-        $this->assertEqualsWithDelta(0.22, $margins['bottom'], 0.002);
-        $this->assertEqualsWithDelta(0.392, $this->areaShare($framed), 0.003);
+        $this->assertEqualsWithDelta(0.089, $margins['left'], 0.002);
+        $this->assertEqualsWithDelta(0.089, $margins['right'], 0.002);
+        $this->assertEqualsWithDelta(0.171, $margins['top'], 0.002);
+        $this->assertEqualsWithDelta(0.171, $margins['bottom'], 0.002);
+        $this->assertEqualsWithDelta(0.54, $this->areaShare($framed), 0.003);
     }
 
-    public function test_a_wide_object_covers_the_same_area_and_gets_more_width_than_a_15_percent_margin(): void
+    public function test_a_wide_object_covers_the_same_area_and_gets_more_width_than_a_square_one(): void
     {
-        $framed = app(StampArt::class)->frame($this->art('glory/wide.png', 300, 50, 500, 350));
+        $framed = app(StampArt::class)->frame($this->art('glory/wide.png', 300, 50, 440, 400));
         $margins = $this->margins($framed);
 
-        $this->assertEqualsWithDelta(0.392, $this->areaShare($framed), 0.003);
-        $this->assertLessThan(0.15, $margins['left'], 'Wider than the old 15% margin gave it.');
+        $this->assertEqualsWithDelta(0.54, $this->areaShare($framed), 0.003);
+        $this->assertLessThan(0.089, $margins['left'], 'Wider than a square object.');
         $this->assertGreaterThanOrEqual(0.06, $margins['left']);
         $this->assertEqualsWithDelta($margins['left'], $margins['right'], 0.002);
         $this->assertEqualsWithDelta($margins['top'], $margins['bottom'], 0.002);
@@ -115,16 +115,16 @@ class StampArtTest extends TestCase
 
         $this->assertEqualsWithDelta(0.06, $margins['left'], 0.002);
         $this->assertEqualsWithDelta(0.06, $margins['right'], 0.002);
-        $this->assertLessThan(0.392, $this->areaShare($framed), 'The minimum margin wins over the area.');
+        $this->assertLessThan(0.54, $this->areaShare($framed), 'The minimum margin wins over the area.');
         $this->assertEqualsWithDelta($margins['top'], $margins['bottom'], 0.002);
     }
 
     public function test_a_tall_object_covers_the_same_area_and_stays_inside_the_minimum_margin(): void
     {
-        $framed = app(StampArt::class)->frame($this->art('glory/tall.png', 80, 700, 300, 600));
+        $framed = app(StampArt::class)->frame($this->art('glory/tall.png', 80, 700, 300, 500));
         $margins = $this->margins($framed);
 
-        $this->assertEqualsWithDelta(0.392, $this->areaShare($framed), 0.003);
+        $this->assertEqualsWithDelta(0.54, $this->areaShare($framed), 0.003);
         $this->assertGreaterThanOrEqual(0.06, $margins['top']);
         $this->assertEqualsWithDelta($margins['top'], $margins['bottom'], 0.002);
         $this->assertEqualsWithDelta($margins['left'], $margins['right'], 0.002);
@@ -135,7 +135,7 @@ class StampArtTest extends TestCase
         $framed = app(StampArt::class)->frame($this->art('glory/speck.png', 400, 400, 400, 500, speck: true));
         $margins = $this->margins($framed);
 
-        $this->assertEqualsWithDelta(0.392, $this->areaShare($framed), 0.003);
+        $this->assertEqualsWithDelta(0.54, $this->areaShare($framed), 0.003);
         $this->assertEqualsWithDelta($margins['left'], $margins['right'], 0.002);
         $this->assertEqualsWithDelta($margins['top'], $margins['bottom'], 0.002);
     }
@@ -144,7 +144,7 @@ class StampArtTest extends TestCase
     {
         $framed = app(StampArt::class)->frame($this->art('glory/clear.png', 100, 100, 400, 500, transparent: true));
 
-        $this->assertEqualsWithDelta(0.392, $this->areaShare($framed), 0.003);
+        $this->assertEqualsWithDelta(0.54, $this->areaShare($framed), 0.003);
         $this->assertSame(127, (imagecolorat($framed, 2, 2) >> 24) & 0x7F);
     }
 

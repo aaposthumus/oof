@@ -21,7 +21,8 @@ use RuntimeException;
  * trimmed to its visible content (every pixel from trim_min_opacity; a row
  * or column needs a few such pixels, so stray specks do not count) and
  * scaled so its bounding box covers the same share of the window for every
- * image (area_share), never closer than min_margin to an edge, centred, on
+ * image (area_share: equal visual weight), never closer than min_margin to an
+ * edge, so very wide or very tall art stops there and covers less; centred, on
  * a transparent window (config/stamps.php). The transparent and framed
  * copies are cached by the source's content and the settings.
  */
