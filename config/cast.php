@@ -29,6 +29,9 @@ return [
     | drivers in its place); ignored as soon as the season has its own data.
     | Only list drivers whose number differs from the one they last raced.
     |
+    | 2027: these are all the differences from 2026, checked against the
+    | published 2027 entry list, which also confirms Câmara's 50.
+    |
     */
 
     'numbers' => [
