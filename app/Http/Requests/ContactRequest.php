@@ -13,6 +13,14 @@ use Illuminate\Validation\Rule;
  */
 class ContactRequest extends FormRequest
 {
+    /**
+     * Errors go back to the form's own address, also when it was sent from
+     * the popup on the holding page.
+     *
+     * @var string
+     */
+    protected $redirectRoute = 'contact';
+
     public function authorize(): bool
     {
         return true;

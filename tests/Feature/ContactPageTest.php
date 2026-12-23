@@ -18,6 +18,7 @@ class ContactPageTest extends TestCase
         parent::setUp();
 
         config([
+            'oof.site_live' => true,
             'oof.contact_to' => 'hello@theoofone.test',
             'services.turnstile.site_key' => '1x00000000000000000000AA',
             'services.turnstile.secret_key' => '1x0000000000000000000000000000000AA',

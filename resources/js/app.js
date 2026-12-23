@@ -4,6 +4,7 @@ import './privacy-toc';
 import './contact-turnstile';
 import './local-time';
 import './lights-out';
+import './contact-popup';
 import './stamp-overlay';
 import './cast-select';
 import './stamp-book';

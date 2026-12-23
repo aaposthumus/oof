@@ -26,7 +26,7 @@
 
         <div class="cookie-consent__head">
             <h2 id="cookie-consent-title" class="cookie-consent__title">A few cookies, no crumbs</h2>
-            <p id="cookie-consent-intro" class="cookie-consent__intro">Necessary cookies keep the site working. Analytics cookies tell us which pages get read. You choose.</p>
+            <p id="cookie-consent-intro" class="cookie-consent__intro">Necessary cookies keep the site working. Analytics cookies tell us which pages get read. You choose. <a href="{{ route('privacy') }}" class="cookie-consent__link"{!! $holding ? ' data-popup-open="privacy"' : '' !!}>Privacy statement</a></p>
         </div>
 
         <fieldset class="cookie-consent__categories">

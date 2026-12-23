@@ -31,6 +31,11 @@ class SiteFooter extends Component
     ];
 
     /**
+     * @param  bool  $holding  On the holding page the legal links open its popups.
+     */
+    public function __construct(public bool $holding = false) {}
+
+    /**
      * The enabled social links, in configured order.
      *
      * @return list<array{key: string, label: string, url: string}>
@@ -46,24 +51,32 @@ class SiteFooter extends Component
     /**
      * The links in the footer's bottom row.
      *
-     * @return list<array{label: string, url: string, cookieSettings: bool}>
+     * @return list<array{label: string, url: string, cookieSettings: bool, popup: ?string, anchor: ?string}>
      */
     public function legalLinks(): array
     {
-        return array_map(fn (array $item): array => [
-            'label' => $item['label'],
-            'url' => Route::has($item['route']) ? route($item['route']).(isset($item['fragment']) ? '#'.$item['fragment'] : '') : '#',
-            'cookieSettings' => ($item['cookieSettings'] ?? false) && CookieConsent::analyticsEnabled(),
-        ], self::LEGAL_ITEMS);
+        return array_map(function (array $item): array {
+            $cookieSettings = ($item['cookieSettings'] ?? false) && CookieConsent::analyticsEnabled();
+            $opensPopup = $this->holding && ! $cookieSettings;
+
+            return [
+                'label' => $item['label'],
+                'url' => Route::has($item['route']) ? route($item['route']).(isset($item['fragment']) ? '#'.$item['fragment'] : '') : '#',
+                'cookieSettings' => $cookieSettings,
+                'popup' => $opensPopup ? $item['route'] : null,
+                'anchor' => $opensPopup ? ($item['fragment'] ?? null) : null,
+            ];
+        }, self::LEGAL_ITEMS);
     }
 
     /**
      * Where the logo points: the holding page stays on "/" until launch,
-     * so the real home page lives on /home before then.
+     * so the real home page lives on /home before then. The holding page
+     * itself never links there: /home is locked to its visitors.
      */
     public function homeUrl(): string
     {
-        return config('oof.site_live') ? route('home') : route('home-page');
+        return config('oof.site_live') || $this->holding ? route('home') : route('home-page');
     }
 
     public function render(): View

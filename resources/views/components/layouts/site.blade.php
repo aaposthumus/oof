@@ -1,4 +1,4 @@
-@props(['title' => null, 'header' => true])
+@props(['title' => null, 'header' => true, 'holding' => false])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -21,8 +21,8 @@
             {{ $slot }}
         </main>
 
-        <x-site-footer />
+        <x-site-footer :holding="$holding" />
 
-        <x-cookie-consent-banner />
+        <x-cookie-consent-banner :holding="$holding" />
     </body>
 </html>

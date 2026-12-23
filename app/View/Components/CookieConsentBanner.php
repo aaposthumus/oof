@@ -23,7 +23,7 @@ class CookieConsentBanner extends Component
 
     public readonly bool $needsChoice;
 
-    public function __construct(Request $request)
+    public function __construct(Request $request, public readonly bool $holding = false)
     {
         $this->measurementId = CookieConsent::measurementId();
         $this->choice = CookieConsent::choice($request);

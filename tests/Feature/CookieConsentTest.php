@@ -23,7 +23,7 @@ class CookieConsentTest extends TestCase
         $response->assertDontSee('data-cookie-settings', false);
         $response->assertDontSee('A few cookies, no crumbs');
         $response->assertDontSee('googletagmanager', false);
-        $response->assertSee('href="'.url('/privacy').'#cookies-and-your-choices" class="site-footer__legal-link">Cookie settings', false);
+        $response->assertSee('href="'.url('/privacy').'#cookies-and-your-choices" class="site-footer__legal-link" data-popup-open="privacy" data-popup-anchor="cookies-and-your-choices">Cookie settings', false);
     }
 
     /**

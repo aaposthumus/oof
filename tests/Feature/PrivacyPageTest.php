@@ -11,6 +11,7 @@ class PrivacyPageTest extends TestCase
         parent::setUp();
 
         config([
+            'oof.site_live' => true,
             'oof.privacy.owner_name' => '',
             'oof.privacy.updated_at' => '2026-12-14',
             'oof.analytics.measurement_id' => '',

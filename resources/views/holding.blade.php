@@ -1,4 +1,10 @@
-<x-layouts.site :header="false" title="OOF! · Coming February 2027" class="holding-page">
+@php($title = match ($popup) {
+    'contact' => 'Contact · OOF!',
+    'privacy' => 'Privacy · OOF!',
+    default => 'OOF! · Coming February 2027',
+})
+
+<x-layouts.site :header="false" :holding="true" :title="$title" class="holding-page">
     <section class="holding-hero">
         <div class="holding-hero__band" aria-hidden="true">
             <span></span>
@@ -83,4 +89,13 @@
             @endif
         </div>
     </section>
+
+    <x-stamp-overlay :open="$popup">
+        <div class="popup popup--contact" data-popup="contact" data-popup-label="Contact" data-popup-path="{{ route('contact', absolute: false) }}" @if ($popup !== 'contact') hidden @endif>
+            @include('contact.content', ['popup' => true])
+        </div>
+        <div class="popup popup--privacy" data-popup="privacy" data-popup-label="Privacy" data-popup-path="{{ route('privacy', absolute: false) }}" @if ($popup !== 'privacy') hidden @endif>
+            @include('privacy.article', ['popup' => true])
+        </div>
+    </x-stamp-overlay>
 </x-layouts.site>

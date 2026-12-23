@@ -5,19 +5,29 @@
  * and the badge hides until the interaction is done.
  *
  * The token goes into the form as "cf-turnstile-response", which the server checks.
+ *
+ * The contact page loads Cloudflare's script itself. In the holding page's
+ * popup the script (data-script) is only loaded once the form is shown.
  */
-const container = document.querySelector('[data-contact-turnstile]');
+let pending = null;
+let widgetId = null;
 
 function renderTurnstile() {
-    const widget = container.querySelector('[data-contact-turnstile-widget]');
+    const container = pending;
+    const widget = container?.querySelector('[data-contact-turnstile-widget]');
 
-    if (widget.dataset.rendered) {
+    if (!widget || widget.dataset.rendered) {
         return;
     }
 
     widget.dataset.rendered = 'true';
 
-    window.turnstile.render(widget, {
+    // The popup swaps the form for the server's answer; the old form's widget goes with it.
+    if (widgetId !== null) {
+        window.turnstile.remove(widgetId);
+    }
+
+    widgetId = window.turnstile.render(widget, {
         sitekey: container.dataset.sitekey,
         appearance: 'interaction-only',
         theme: 'light',
@@ -30,10 +40,27 @@ function renderTurnstile() {
     });
 }
 
-if (container) {
+export function mountTurnstile(container) {
+    pending = container;
+
     if (window.turnstile) {
         renderTurnstile();
-    } else {
-        window.oofTurnstileReady = renderTurnstile;
+
+        return;
     }
+
+    window.oofTurnstileReady = renderTurnstile;
+
+    if (container.dataset.script && !document.querySelector(`script[src="${container.dataset.script}"]`)) {
+        const script = document.createElement('script');
+        script.src = container.dataset.script;
+        script.async = true;
+        document.head.append(script);
+    }
+}
+
+const pageContainer = document.querySelector('[data-contact-turnstile]:not([data-script])');
+
+if (pageContainer) {
+    mountTurnstile(pageContainer);
 }

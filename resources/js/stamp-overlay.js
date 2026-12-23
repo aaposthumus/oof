@@ -11,6 +11,11 @@
  *   own page without JavaScript; if loading fails, the link is followed.
  * Closes on the close button, Escape (native) or a click on the backdrop.
  *
+ * On the holding page it holds popups instead: [data-popup="name"] panes that
+ * stay in the dialog (a half-written message survives closing), shown by
+ * data-popup-open="name" (data-popup-anchor="<id>" to start at a section).
+ * The pane shown gets a "popup:shown" event.
+ *
  * While it is open the page behind it does not scroll at all: the body is
  * fixed in place at its scroll position (with the scrollbar's width as
  * padding, so nothing shifts sideways) and put back exactly on close. Only
@@ -160,6 +165,55 @@ if (overlay) {
         }
     };
 
+    const popups = [...body.querySelectorAll(':scope > [data-popup]')];
+
+    const showPopup = (name, anchor) => {
+        const popup = popups.find((candidate) => candidate.dataset.popup === name);
+
+        if (!popup) {
+            return false;
+        }
+
+        for (const candidate of popups) {
+            candidate.hidden = candidate !== popup;
+        }
+
+        overlay.setAttribute('aria-label', popup.dataset.popupLabel);
+        open();
+
+        const section = anchor ? popup.querySelector(`#${CSS.escape(anchor)}`) : null;
+
+        if (section) {
+            panel.scrollTop = section.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+        }
+
+        popup.dispatchEvent(new CustomEvent('popup:shown', { bubbles: true }));
+
+        return true;
+    };
+
+    const isPlainClick = (event) => !(event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0);
+
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('[data-popup-open]');
+
+        if (link && isPlainClick(event) && showPopup(link.dataset.popupOpen, link.dataset.popupAnchor)) {
+            event.preventDefault();
+        }
+    });
+
+    overlay.addEventListener('click', (event) => {
+        if (event.target.closest('[data-popup-close]') && isPlainClick(event)) {
+            event.preventDefault();
+            overlay.close();
+        }
+
+        // Opened from the cookie banner, the banner is still there underneath: go back to it.
+        if (event.target.closest('[data-cookie-settings]') && document.querySelector('[data-cookie-consent][open]')) {
+            overlay.close();
+        }
+    });
+
     document.addEventListener('click', (event) => {
         const opener = event.target.closest('[data-stamp-open], [data-stamp-src]');
 
@@ -187,13 +241,24 @@ if (overlay) {
     overlay.addEventListener('close', () => {
         request++;
         unlockScroll();
-    });
 
-    overlay.querySelector('[data-stamp-overlay-close]')?.addEventListener('click', () => overlay.close());
+        // Arrived on /contact or /privacy: closed, this is the holding page again.
+        if (popups.some((popup) => popup.dataset.popupPath === window.location.pathname)) {
+            window.history.replaceState(null, '', '/');
+        }
+    });
 
     overlay.addEventListener('click', (event) => {
         if (event.target === overlay) {
             overlay.close();
         }
     });
+
+    // Reopen the popup the server showed as the modal one, once every script has loaded its listeners.
+    if (overlay.dataset.popupInitial) {
+        queueMicrotask(() => {
+            overlay.removeAttribute('open');
+            showPopup(overlay.dataset.popupInitial, window.location.hash.slice(1));
+        });
+    }
 }

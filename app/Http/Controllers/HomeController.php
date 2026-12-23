@@ -6,6 +6,7 @@ use App\Enums\HeadlineKind;
 use App\Models\AchievementAward;
 use App\Models\Round;
 use App\Support\Headlines\RaceStory;
+use App\Support\HoldingPage;
 use App\Support\Home\HomeTop;
 use App\Support\Leaderboard\Leaderboard;
 use App\Support\Races\Artwork;
@@ -19,12 +20,11 @@ use App\Support\Races\StampOfTheWeekend;
 use App\Support\Races\StampTile;
 use App\Support\Races\StampView;
 use App\Support\Races\Weekend;
-use App\Support\RevealCountdown;
-use App\Support\SocialLinks;
 use App\Support\StampBook\StampBook;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
 /**
@@ -52,16 +52,13 @@ class HomeController extends Controller
         private readonly RaceStory $story,
     ) {}
 
-    public function index(): View
+    public function index(Request $request, HoldingPage $holdingPage): View
     {
         if (config('oof.site_live')) {
             return $this->home();
         }
 
-        return view('holding', [
-            'countdown' => RevealCountdown::fromConfig(),
-            'socialLinks' => SocialLinks::enabled(),
-        ]);
+        return $holdingPage->view($request);
     }
 
     public function page(): View|RedirectResponse
