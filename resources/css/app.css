@@ -5268,6 +5268,21 @@
         box-shadow: 0 0 0 3px var(--headshot-ring), 0 0 0 8px var(--oof-mustard), 0 12px 18px rgba(42, 39, 36, 0.22);
     }
 
+    .cast-pick__team {
+        margin-top: -9px;
+        font-size: 11px;
+        font-weight: 800;
+        line-height: 1.2;
+        color: var(--oof-soft);
+        white-space: nowrap;
+    }
+
+    @media (width < 23rem) {
+        .cast-pick__team {
+            font-size: 9px;
+        }
+    }
+
     .cast-selected {
         display: none;
     }
@@ -5364,6 +5379,7 @@
 
     .cast-plate__name {
         position: absolute;
+        grid-area: 1 / 1 / 2 / 2;
         left: 20px;
         bottom: -18px;
         z-index: 2;
@@ -5379,6 +5395,16 @@
         clip-path: polygon(2% 0, 98% 4%, 100% 50%, 97% 100%, 1% 96%, 0 50%);
         filter: drop-shadow(0 2px 2px rgba(42, 39, 36, 0.22));
         overflow-wrap: anywhere;
+    }
+
+    .cast-plate__team {
+        justify-self: start;
+        margin: 30px 0 -18px 22px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--oof-soft);
     }
 
     .cast-selected__button {
@@ -5648,6 +5674,15 @@
         font-size: 44px;
         line-height: 0.98;
         overflow-wrap: anywhere;
+    }
+
+    .driver-hero__team {
+        margin: -8px 0 0;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--oof-soft);
     }
 
     .driver-hero__motto {
@@ -6234,6 +6269,11 @@
 
         .driver-hero__text {
             gap: 26px;
+        }
+
+        .driver-hero__team {
+            margin-top: -16px;
+            font-size: 14px;
         }
 
         .driver-hero__title {

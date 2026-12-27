@@ -1,7 +1,8 @@
 {{--
     A driver's full character on a cream plate: the team colour as a bar on
     top, the racing number in a roundel and the nickname on tape crossing
-    the plate's bottom edge. Before his reveal: the silhouette, "???" and
+    the plate's bottom edge, with the
+    team's pun name under it (md only). Before his reveal: the silhouette, "???" and
     no number. Size: md (the Cast page's selected racer) or lg (the
     driver page's hero, with a kraft sheet behind it). With a measured
     figure box (oof:figure-boxes) every figure is shown at the same share
@@ -32,4 +33,7 @@
         @endif
     </span>
     <figcaption class="cast-plate__name">{{ $driver->label() }}</figcaption>
+    @if ($size === 'md' && $driver->teamPunName)
+        <span class="cast-plate__team">{{ $driver->teamPunName }}</span>
+    @endif
 </figure>

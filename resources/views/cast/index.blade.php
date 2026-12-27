@@ -43,6 +43,9 @@
                                 @endif
                                     <x-headshot :earner="$driver->earner" :size="$driver->isReserve ? 'lg' : 'xl'" number class="cast-pick__headshot" />
                                     <x-nickname-label size="sm" class="cast-pick__name">{{ $driver->label() }}</x-nickname-label>
+                                    @if ($teamsOnPicks && $driver->teamPunName)
+                                        <span class="cast-pick__team">{{ $driver->teamPunName }}</span>
+                                    @endif
                                 @if ($driver->url())
                                     </a>
                                 @else
