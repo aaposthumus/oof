@@ -91,7 +91,7 @@ return [
     |
     |   backdrops/<circuit>.png         circuit backdrop (polaroids, hero)
     |   dioramas/<circuit>.png          track diorama
-    |   headshots/team--<team>.png      team headshot, for team stamps
+    |   headshots/team--<pun name>.png  team headshot, for team stamps
     |   headshots/safety-car.png        the Safety Car's headshot
     |   characters/drivers/<season>/<driver>.png
     |                                   the driver's identity portrait (Cast, driver
@@ -106,7 +106,10 @@ return [
     |                                   the supporting cast (characters.image)
     |
     | <circuit> is the Jolpica circuitId and <driver> the Jolpica driverId,
-    | in kebab case (albert_park: albert-park); <team> is the team's slug.
+    | in kebab case (albert_park: albert-park); <pun name> is the team's pun
+    | name of that season in kebab case (Alp & Away: alp-away). A real team
+    | name never appears in a file name: a circuit whose id holds one is
+    | renamed in art_circuit_names.
     | A driver without a nickname yet always shows the placeholder.
     |
     | <season> is the first season a driver image applies to (a new livery
@@ -118,6 +121,10 @@ return [
     */
 
     'art_path' => resource_path('images/origami'),
+
+    'art_circuit_names' => [
+        'red_bull_ring' => 'bull-run-ring',
+    ],
 
     'art_cache_path' => storage_path('app/private/art'),
 

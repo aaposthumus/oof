@@ -10,7 +10,7 @@ export default defineConfig({
             refresh: true,
             fonts: [
                 bunny('Figtree', {
-                    weights: [400, 700, 800],
+                    weights: [400, 500, 700, 800],
                 }),
                 bunny('Shantell Sans', {
                     weights: [400, 600],

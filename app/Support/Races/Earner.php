@@ -60,7 +60,7 @@ class Earner
                 self::teamLabel($award),
                 null,
                 $colour,
-                Artwork::teamHeadshot($award->team),
+                Artwork::teamHeadshot($award->seasonTeam),
             ),
             RecipientType::SafetyCar => new self('safety-car', 'Safety Car', null, '#dda735', Artwork::safetyCarHeadshot()),
             default => self::driver(
