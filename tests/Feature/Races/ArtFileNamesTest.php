@@ -2,29 +2,18 @@
 
 namespace Tests\Feature\Races;
 
-use App\Models\Circuit;
-use App\Models\Round;
 use App\Models\SeasonTeam;
 use App\Support\Races\Artwork;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\TestCase;
 
 /**
- * A real team name never appears in an art file name, so never in an image
- * address either.
+ * Team headshots are named by pun name: a real team name never appears in
+ * their file name or image address.
  */
 class ArtFileNamesTest extends TestCase
 {
     use LazilyRefreshDatabase;
-
-    public function test_a_circuit_named_after_a_team_has_its_art_under_another_name(): void
-    {
-        $round = Round::factory()->for(Circuit::factory()->state(['jolpica_circuit_id' => 'red_bull_ring']))->create();
-
-        foreach ([Artwork::backdrop($round), Artwork::diorama($round), Artwork::flagWaver($round), Artwork::flagWaverShadow($round), Artwork::flagWaverOf('red_bull_ring')] as $image) {
-            $this->assertSame('bull-run-ring', $image->name);
-        }
-    }
 
     public function test_a_team_headshot_is_named_by_the_pun_name(): void
     {

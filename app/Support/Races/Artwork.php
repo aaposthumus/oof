@@ -3,6 +3,7 @@
 namespace App\Support\Races;
 
 use App\Models\Character;
+use App\Models\Circuit;
 use App\Models\Driver;
 use App\Models\Round;
 use App\Models\SeasonTeam;
@@ -70,17 +71,17 @@ class Artwork
 
     public static function backdrop(Round $round): ArtImage
     {
-        return self::image('backdrops', self::circuitName($round->circuit?->jolpica_circuit_id), 'circuit backdrop · '.TrackTime::place($round), TrackTime::place($round).' circuit backdrop');
+        return self::image('backdrops', self::circuitName($round->circuit), 'circuit backdrop · '.TrackTime::place($round), TrackTime::place($round).' circuit backdrop');
     }
 
     public static function diorama(Round $round): ArtImage
     {
-        return self::image('dioramas', self::circuitName($round->circuit?->jolpica_circuit_id), 'track diorama · '.TrackTime::place($round), TrackTime::place($round).' track diorama');
+        return self::image('dioramas', self::circuitName($round->circuit), 'track diorama · '.TrackTime::place($round), TrackTime::place($round).' track diorama');
     }
 
     public static function flagWaver(Round $round): ArtImage
     {
-        return self::image('flag-wavers', self::circuitName($round->circuit?->jolpica_circuit_id), 'flag-waver · '.TrackTime::place($round), 'The '.TrackTime::place($round).' flag-waver');
+        return self::image('flag-wavers', self::circuitName($round->circuit), 'flag-waver · '.TrackTime::place($round), 'The '.TrackTime::place($round).' flag-waver');
     }
 
     /**
@@ -88,9 +89,7 @@ class Artwork
      */
     public static function flagWaverOf(string $circuitId): ArtImage
     {
-        $name = self::circuitName($circuitId);
-
-        return self::image('flag-wavers', $name, "flag-waver · {$name}", '');
+        return self::image('flag-wavers', str_replace('_', '-', $circuitId), "flag-waver · {$circuitId}", '');
     }
 
     /**
@@ -103,7 +102,7 @@ class Artwork
 
     public static function flagWaverShadowOf(string $circuitId): ArtImage
     {
-        return self::image(self::FLAG_WAVER_SHADOWS, self::circuitName($circuitId), 'flag-waver shadow', '');
+        return self::image(self::FLAG_WAVER_SHADOWS, str_replace('_', '-', $circuitId), 'flag-waver shadow', '');
     }
 
     /**
@@ -192,15 +191,9 @@ class Artwork
         return $masks.'/'.(is_file($image) ? sha1_file($image) : 'missing-'.$name).'.png';
     }
 
-    /**
-     * A circuit's file name: its Jolpica circuitId in kebab case, unless
-     * config races.art_circuit_names gives it another.
-     */
-    public static function circuitName(?string $circuitId): string
+    private static function circuitName(?Circuit $circuit): string
     {
-        $circuitId ??= 'unknown';
-
-        return config("races.art_circuit_names.{$circuitId}") ?? str_replace('_', '-', $circuitId);
+        return str_replace('_', '-', $circuit->jolpica_circuit_id ?? 'unknown');
     }
 
     private static function image(string $kind, string $name, string $label, string $alt): ArtImage
