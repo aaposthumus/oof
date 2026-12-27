@@ -61,7 +61,7 @@ class WeekendLeaderboard
                         $round->season->year,
                     );
 
-                return ['earner' => $earner, 'points' => $standing->points - (int) ($before[$standing->driver_id] ?? 0)];
+                return ['earner' => $earner->withTeam($entry?->seasonTeam), 'points' => $standing->points - (int) ($before[$standing->driver_id] ?? 0)];
             })
             ->filter(fn (array $row): bool => $row['points'] > 0)
             ->sortByDesc('points')

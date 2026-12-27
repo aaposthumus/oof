@@ -270,7 +270,7 @@ class CareerTotals
             ->filter(fn (array $row): bool => $row['position'] <= $top);
 
         return $ranked
-            ->map(fn (array $row): CareerRow => new CareerRow($this->castDriver($row['driver_id'], $row['year']), $row['position'], $row['total'], $row['seasons']))
+            ->map(fn (array $row): CareerRow => new CareerRow($this->castDriver($row['driver_id'], $row['year']), $row['position'], $row['total'], $row['seasons'], $this->latestTeamPunName($row['driver_id'])))
             ->sortBy([
                 fn (CareerRow $a, CareerRow $b): int => $a->position <=> $b->position,
                 fn (CareerRow $a, CareerRow $b): int => [$a->driver->hidden(), Str::lower(Str::ascii($a->driver->label()))] <=> [$b->driver->hidden(), Str::lower(Str::ascii($b->driver->label()))],
@@ -296,7 +296,7 @@ class CareerTotals
         $holders = $awards
             ->groupBy(fn (AchievementAward $award): string => $award->season->year.':'.$award->recipient_type->value.':'.($award->driver_id ?? $award->team_id ?? ''))
             ->map(fn (Collection $earned): array => [
-                'earner' => Earner::of($earned->last()),
+                'earner' => $this->holder($earned->last()),
                 'year' => $earned->last()->season->year,
                 'times' => $earned->count(),
                 'url' => StampBook::stampUrl($earned->last()->season->year, $achievement->key),
@@ -315,20 +315,60 @@ class CareerTotals
     }
 
     /**
+     * A rare stamp's holder, a driver with his team of that season (from
+     * his seat where the award names none).
+     */
+    private function holder(AchievementAward $award): Earner
+    {
+        $earner = Earner::of($award);
+
+        if ($award->driver_id === null || $earner->teamPunName !== null) {
+            return $earner;
+        }
+
+        return $earner->withTeam($this->seat($award->driver_id, $award->season->year)?->seasonTeam);
+    }
+
+    /**
      * The driver as he showed in that season: its team colour and number.
      */
     private function castDriver(int $driverId, int $year): CastDriver
     {
         $driver = Driver::query()->with('nicknames')->findOrFail($driverId);
+        $seat = $this->seat($driverId, $year);
 
+        return CastDriver::of($driver, $seat?->seasonTeam, $seat->usual_number ?? $driver->numberIn($year), $year);
+    }
+
+    /**
+     * The pun name of the driver's latest team in the seasons the site serves.
+     */
+    private function latestTeamPunName(int $driverId): ?string
+    {
         $seat = SeasonDriver::query()
+            ->where('driver_id', $driverId)
+            ->join('seasons', 'seasons.id', '=', 'season_drivers.season_id')
+            ->whereBetween('seasons.year', [RaceCalendar::firstYear(), RaceCalendar::currentYear()])
+            ->orderByDesc('seasons.year')
+            ->orderByDesc('season_drivers.last_round_number')
+            ->select('season_drivers.*')
+            ->with('seasonTeam')
+            ->first();
+
+        return blank($seat?->seasonTeam?->pun_name) ? null : $seat->seasonTeam->pun_name;
+    }
+
+    /**
+     * The driver's latest stint of a season.
+     */
+    private function seat(int $driverId, int $year): ?SeasonDriver
+    {
+        return SeasonDriver::query()
             ->where('driver_id', $driverId)
             ->whereHas('season', fn (Builder $season) => $season->where('year', $year))
             ->with('seasonTeam')
             ->orderByDesc('last_round_number')
             ->first();
-
-        return CastDriver::of($driver, $seat?->seasonTeam, $seat->usual_number ?? $driver->numberIn($year), $year);
     }
 
     /**

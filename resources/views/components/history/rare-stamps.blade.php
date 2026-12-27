@@ -28,6 +28,7 @@
                                     <a href="{{ $holder['url'] }}" class="stamp-tile__earner" data-rare-holder="{{ $holder['year'] }}">
                                         <x-headshot :earner="$holder['earner']" size="md" :times="$holder['times']" />
                                         <x-nickname-label size="sm">{{ $holder['earner']->label }}</x-nickname-label>
+                                        <x-team-label :name="$holder['earner']->teamPunName" />
                                         <span class="stamp-sheet__when">{{ $holder['year'] }}</span>
                                     </a>
                                 @endforeach

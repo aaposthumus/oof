@@ -195,14 +195,17 @@
                             <x-roundel :number="$loop->iteration" size="md" :gold="$loop->first" class="leader-row__rank" />
                             <x-headshot :earner="$row['earner']" size="md" class="leader-row__headshot" />
                             <span class="leader-row__who">
-                                @if ($row['earner']->url)
-                                    <a href="{{ $row['earner']->url }}" class="leader-row__name">{{ $row['earner']->label }}</a>
-                                @else
-                                    <span class="leader-row__name">{{ $row['earner']->label }}</span>
-                                @endif
-                                @if ($row['earner']->number !== null && $row['earner']->headshot->exists())
-                                    <x-roundel :number="$row['earner']->number" size="xs" class="leader-row__number" />
-                                @endif
+                                <span class="leader-row__name-line">
+                                    @if ($row['earner']->url)
+                                        <a href="{{ $row['earner']->url }}" class="leader-row__name">{{ $row['earner']->label }}</a>
+                                    @else
+                                        <span class="leader-row__name">{{ $row['earner']->label }}</span>
+                                    @endif
+                                    @if ($row['earner']->number !== null && $row['earner']->headshot->exists())
+                                        <x-roundel :number="$row['earner']->number" size="xs" class="leader-row__number" />
+                                    @endif
+                                </span>
+                                <x-team-label :name="$row['earner']->teamPunName" />
                             </span>
                             <span class="leader-row__bar" aria-hidden="true"><span style="width: {{ $best > 0 ? round($row['points'] / $best * 100) : 0 }}%"></span></span>
                             <span class="leader-row__points">+{{ $row['points'] }}</span>

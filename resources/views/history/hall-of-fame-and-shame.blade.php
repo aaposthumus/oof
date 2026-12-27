@@ -133,6 +133,7 @@
                                         @else
                                             <span class="stamp-sheet__who">{{ $winner->earner->label }}</span>
                                         @endif
+                                        <x-team-label :name="$winner->earner->teamPunName" />
                                         <span class="stamp-sheet__when">{{ \App\Support\Races\SeasonAwardDetail::for($winner->award) }}</span>
                                     </li>
                                 @endforeach
@@ -155,6 +156,7 @@
                                         @else
                                             <span class="nickname-label leaderboard-mover__name">{{ $driver->label() }}</span>
                                         @endif
+                                        <x-team-label :name="$driver->teamPunName" />
                                     </div>
                                     <span class="leaderboard-mover__places">{{ $best['points'] }}<span class="leaderboard-mover__unit">OOFscore</span></span>
                                 </div>

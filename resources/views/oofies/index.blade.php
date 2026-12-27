@@ -52,6 +52,9 @@
                                 {{ $driver->label() }}
                             @endif
                         </h2>
+                        @if ($driver->teamPunName)
+                            <p class="driver-hero__team">{{ $driver->teamPunName }}</p>
+                        @endif
                         @if ($champion['winner']->detail !== '')
                             <p class="driver-hero__motto">{{ $champion['winner']->detail }}</p>
                         @endif

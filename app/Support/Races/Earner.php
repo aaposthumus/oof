@@ -34,7 +34,21 @@ class Earner
         public readonly ArtImage $headshot,
         public readonly bool $hidden = false,
         public readonly ?string $url = null,
+        public readonly ?string $teamPunName = null,
     ) {}
+
+    /**
+     * The same earner with the pun name of the driver's team, where it has
+     * none yet: never the real name, and nothing before his reveal.
+     */
+    public function withTeam(?SeasonTeam $seasonTeam): self
+    {
+        if ($this->hidden || $this->teamPunName !== null || blank($seasonTeam?->pun_name)) {
+            return $this;
+        }
+
+        return new self($this->key, $this->label, $this->number, $this->colour, $this->headshot, $this->hidden, $this->url, $seasonTeam->pun_name);
+    }
 
     public static function of(AchievementAward $award): self
     {
@@ -55,7 +69,7 @@ class Earner
                 $colour,
                 $award->occurred_on,
                 $award->round?->season?->year,
-            ),
+            )->withTeam($award->seasonTeam),
         };
     }
 

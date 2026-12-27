@@ -30,9 +30,9 @@ class CastDriver
     {
         $earner = Earner::driver($driver, $number, Earner::colourOf($seasonTeam), null, $year);
 
-        $teamPunName = $earner->hidden || blank($seasonTeam?->pun_name) ? null : $seasonTeam->pun_name;
+        $earner = $earner->withTeam($seasonTeam);
 
-        return new self($driver, $earner, Artwork::driverCharacter($driver, $earner->label, $year), $year, $isReserve, $teamPunName);
+        return new self($driver, $earner, Artwork::driverCharacter($driver, $earner->label, $year), $year, $isReserve, $earner->teamPunName);
     }
 
     /**

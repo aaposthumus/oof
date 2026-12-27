@@ -39,11 +39,13 @@
                                     <a href="{{ $winner->earner->url }}" class="stamp-tile__earner">
                                         <x-headshot :earner="$winner->earner" size="sm" />
                                         <span class="stamp-sheet__when">{{ $winner->earner->label }}</span>
+                                        <x-team-label :name="$winner->earner->teamPunName" />
                                     </a>
                                 @else
                                     <span class="stamp-tile__earner">
                                         <x-headshot :earner="$winner->earner" size="sm" />
                                         <span class="stamp-sheet__when">{{ $winner->earner->label }}</span>
+                                        <x-team-label :name="$winner->earner->teamPunName" />
                                     </span>
                                 @endif
                             @endforeach
@@ -59,6 +61,7 @@
                         @else
                             <span class="stamp-sheet__who">{{ $winner->earner->label }}</span>
                         @endif
+                        <x-team-label :name="$winner->earner->teamPunName" />
                         @if ($winner->detail !== '')
                             <span class="stamp-sheet__when">{{ $winner->detail }}</span>
                         @endif

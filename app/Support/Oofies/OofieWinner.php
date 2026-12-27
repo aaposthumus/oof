@@ -41,6 +41,6 @@ class OofieWinner
             Earner::colourOf($award->seasonTeam),
             $award->occurred_on,
             $year,
-        );
+        )->withTeam($award->seasonTeam);
     }
 }

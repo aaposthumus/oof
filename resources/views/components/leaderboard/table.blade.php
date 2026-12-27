@@ -51,15 +51,18 @@
                 <x-headshot :earner="$driver->earner" size="sm" class="leaderboard-row__headshot" />
 
                 <span class="leaderboard-row__who">
-                    <span class="leaderboard-row__name-line">
-                        @if ($driver->url())
-                            <a href="{{ $driver->url() }}" class="leaderboard-row__name">{{ $driver->label() }}</a>
-                        @else
-                            <span class="leaderboard-row__name">{{ $driver->label() }}</span>
-                        @endif
-                        @if (! $driver->hidden() && $driver->number() !== null)
-                            <x-roundel :number="$driver->number()" size="xs" class="leaderboard-row__number" />
-                        @endif
+                    <span class="leaderboard-row__identity">
+                        <span class="leaderboard-row__name-line">
+                            @if ($driver->url())
+                                <a href="{{ $driver->url() }}" class="leaderboard-row__name">{{ $driver->label() }}</a>
+                            @else
+                                <span class="leaderboard-row__name">{{ $driver->label() }}</span>
+                            @endif
+                            @if (! $driver->hidden() && $driver->number() !== null)
+                                <x-roundel :number="$driver->number()" size="xs" class="leaderboard-row__number" />
+                            @endif
+                        </span>
+                        <x-team-label :name="$driver->teamPunName" />
                     </span>
 
                     <span class="leaderboard-row__counts">
