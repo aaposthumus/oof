@@ -42,7 +42,7 @@
 
             <div class="driver-hero__text">
                 <span class="race-eyebrow">Driver · {{ $afterRound ? 'after round '.$afterRound->round_number : $year.' · before round 1' }}</span>
-                <h1 class="driver-hero__title">{{ $label }}</h1>
+                <h1 class="driver-hero__title" style="--name-length: {{ mb_strlen($label) }}">{{ $label }}</h1>
                 @if ($cast->teamPunName)
                     <p class="driver-hero__team">{{ $cast->teamPunName }}</p>
                 @endif

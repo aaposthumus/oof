@@ -193,7 +193,7 @@ class LeaderboardPageTest extends TestCase
         $this->assertSame(-2, $board->biggestFaller()->change);
 
         $this->get('/leaderboard')->assertOk()
-            ->assertSeeInOrder(['Biggest climber', 'Fuse', '3 places', 'Biggest faller', 'Crumple', '2 places']);
+            ->assertSeeTextInOrder(['Fuse', 'Biggest climber', '3 places', 'Crumple', 'Biggest faller', '2 places']);
     }
 
     public function test_once_round_1_has_run_only_the_explanation_stays_in_the_intro(): void

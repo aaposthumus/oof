@@ -45,7 +45,7 @@
 
                     <div class="driver-hero__text">
                         <span class="race-eyebrow">OOFscore Champion · {{ $year }}</span>
-                        <h2 class="driver-hero__title">
+                        <h2 class="driver-hero__title" style="--name-length: {{ mb_strlen($driver->label()) }}">
                             @if ($driver->url())
                                 <a href="{{ $driver->url() }}">{{ $driver->label() }}</a>
                             @else
