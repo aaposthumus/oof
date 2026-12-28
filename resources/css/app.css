@@ -9797,41 +9797,85 @@
         }
     }
 
-    /* Climber and faller: nickname and figure each on one line; on a narrow card the figure scales down. */
+    /*
+     * Climber and faller: nickname and figure each on one line. Full size from
+     * tablet up; below that only as small as the card needs. The nickname runs
+     * up to 7.2em wide.
+     */
     .leaderboard-movers .leaderboard-mover__card {
         container-type: inline-size;
     }
 
+    .leaderboard-movers .leaderboard-mover__name {
+        padding-inline: 6px;
+        font-size: min(16px, calc((100cqi - 12px) / 7.2));
+    }
+
     .leaderboard-movers .leaderboard-mover__places {
-        font-size: min(24px, 7cqi);
         white-space: nowrap;
+    }
+
+    @media (width < 48rem) {
+        .leaderboard-movers .leaderboard-mover__card {
+            gap: 8px;
+            padding-inline: 10px;
+        }
+
+        .leaderboard-movers .leaderboard-mover__places {
+            font-size: min(24px, 7.1cqi);
+        }
     }
 
     @media (width < 23rem) {
         .leaderboard-movers .leaderboard-mover__card {
             grid-template-columns: 48px minmax(0, 1fr) auto;
-            gap: 8px;
-            padding-inline: 10px;
         }
 
         .leaderboard-movers .leaderboard-mover__headshot {
             --headshot-size: 48px;
         }
+
+        .leaderboard-movers .leaderboard-mover__places {
+            font-size: min(24px, 6.4cqi);
+        }
     }
 
-    @media (width >= 80rem) {
+    @media (width >= 48rem) {
         .leaderboard-movers .leaderboard-mover__card {
-            grid-template-columns: 72px minmax(0, 1fr) auto;
-            gap: 16px;
-            padding-inline: 20px;
+            grid-template-columns: 96px minmax(0, 1fr) auto;
+            gap: 24px;
+            padding-inline: 32px;
         }
 
         .leaderboard-movers .leaderboard-mover__headshot {
-            --headshot-size: 72px;
+            --headshot-size: 96px;
+        }
+
+        .leaderboard-movers .leaderboard-mover__name {
+            padding-inline: 14px;
+            font-size: min(22px, calc((100cqi - 28px) / 7.2));
         }
 
         .leaderboard-movers .leaderboard-mover__places {
-            font-size: min(44px, 7.6cqi);
+            font-size: 44px;
+            line-height: 1;
+        }
+    }
+
+    /* Side by side only where two full-size cards fit; otherwise one under the other. */
+    @media (width >= 80rem) {
+        .leaderboard-movers {
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 580px), 1fr));
+        }
+
+        .leaderboard-movers .leaderboard-mover__card {
+            gap: 12px;
+            padding-inline: 16px;
+        }
+
+        .leaderboard-movers .leaderboard-mover__name {
+            padding-inline: 10px;
+            font-size: min(22px, calc((100cqi - 20px) / 7.2));
         }
     }
 }
