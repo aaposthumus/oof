@@ -26,7 +26,7 @@
                 @endif
             </div>
 
-            <h3 class="stamp-sheet__subtitle">Earned by {{ $driverLabel }}{{ $stamp->count() > 1 ? ' · '.$stamp->count().'×' : '' }}</h3>
+            <h3 class="stamp-sheet__subtitle">Earned by <x-nickname :name="$driverLabel" />{{ $stamp->count() > 1 ? ' · '.$stamp->count().'×' : '' }}</h3>
             <ul class="stamp-sheet__earnings">
                 @foreach ($stamp->earnings() as $earning)
                     <li class="stamp-sheet__earning stamp-sheet__earning--plain">

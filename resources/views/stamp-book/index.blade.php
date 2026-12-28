@@ -59,7 +59,11 @@
                         @if ($selected)
                             <x-headshot :earner="$selected->earner" size="xs" class="book-picker__headshot" />
                         @endif
-                        <span class="book-picker__current">{{ $selected?->label() ?? 'All drivers' }}</span>
+                        @if ($selected)
+                            <x-nickname :name="$selected->label()" class="book-picker__current" />
+                        @else
+                            <span class="book-picker__current">All drivers</span>
+                        @endif
                         <span class="book-picker__caret" aria-hidden="true">▼</span>
                     </summary>
                     <ul class="book-picker__list">
@@ -70,7 +74,7 @@
                             <li>
                                 <a href="{{ StampBook::url($year, $driver->driver->castSlug()) }}" class="book-picker__option" @if ($driver->driver->id === $selectedId) aria-current="true" @endif>
                                     <x-headshot :earner="$driver->earner" size="xs" />
-                                    <span>{{ $driver->label() }}</span>
+                                    <x-nickname :name="$driver->label()" />
                                 </a>
                             </li>
                         @endforeach
@@ -84,7 +88,7 @@
 
             @if ($selected)
                 <p class="book-legend">
-                    <span class="book-legend__item"><span class="book-legend__swatch" aria-hidden="true"></span>earned by {{ $selected->label() }}</span>
+                    <span class="book-legend__item"><span class="book-legend__swatch" aria-hidden="true"></span><span>earned by <x-nickname :name="$selected->label()" /></span></span>
                     <span class="book-legend__item"><span class="book-legend__swatch book-legend__swatch--others" aria-hidden="true"></span>earned by others</span>
                 </p>
             @endif

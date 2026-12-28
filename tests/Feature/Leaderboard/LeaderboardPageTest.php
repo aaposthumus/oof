@@ -196,6 +196,17 @@ class LeaderboardPageTest extends TestCase
             ->assertSeeTextInOrder(['Fuse', 'Biggest climber', '3 places', 'Crumple', 'Biggest faller', '2 places']);
     }
 
+    public function test_a_long_nickname_is_rendered_whole_with_its_title_for_the_fit_script(): void
+    {
+        $name = str_repeat('Bearly', 10).'Last';
+        [$a] = $this->grid([$name]);
+        $this->oofscores($this->weekend(2027, 1, '2027-03-07', 'Australian Grand Prix', 'Melbourne'), [$a->id => 20]);
+
+        $this->get('/leaderboard')->assertOk()
+            ->assertSee('data-nickname title="'.$name.'"', false)
+            ->assertSee('>'.$name.'</', false);
+    }
+
     public function test_once_round_1_has_run_only_the_explanation_stays_in_the_intro(): void
     {
         config(['leaderboard.seasons.2027' => ['headline' => 'So far', 'before_start' => 'Everyone starts on zero.', 'intro' => 'Only OOF stamps count.']]);
@@ -240,7 +251,7 @@ class LeaderboardPageTest extends TestCase
             ->getContent();
 
         $row = $this->rows($content)[$hidden->id];
-        $this->assertStringContainsString('<span class="leaderboard-row__name">???</span>', $row);
+        $this->assertStringContainsString('<span data-nickname title="???" class="leaderboard-row__name">???</span>', $row);
         $this->assertStringContainsString('A driver still to be revealed', $row);
         $this->assertStringNotContainsString('leaderboard-row__number', $row);
         $this->assertStringContainsString('A driver still to be revealed', $this->between($content, 'aria-label="Podium"', '</section>'));

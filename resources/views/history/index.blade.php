@@ -36,9 +36,9 @@
                                         <li class="stamp-sheet__earning" data-history-oofie="{{ $oofie['key'] }}">
                                             <x-headshot :earner="$winner->earner" size="sm" />
                                             @if ($winner->earner->url)
-                                                <a href="{{ $winner->earner->url }}" class="stamp-sheet__who">{{ $winner->earner->label }}</a>
+                                                <x-nickname as="a" :name="$winner->earner->label" href="{{ $winner->earner->url }}" class="stamp-sheet__who" />
                                             @else
-                                                <span class="stamp-sheet__who">{{ $winner->earner->label }}</span>
+                                                <x-nickname :name="$winner->earner->label" class="stamp-sheet__who" />
                                             @endif
                                             <span class="stamp-sheet__when">{{ implode(' · ', array_filter([$oofie['name'], $winner->detail])) }}</span>
                                         </li>

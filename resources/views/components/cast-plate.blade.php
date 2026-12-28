@@ -32,7 +32,7 @@
             <x-roundel :number="$driver->number()" :size="$size === 'lg' ? 'xl' : 'lg'" class="cast-plate__number" />
         @endif
     </span>
-    <figcaption class="cast-plate__name">{{ $driver->label() }}</figcaption>
+    <x-nickname as="figcaption" :name="$driver->label()" class="cast-plate__name" />
     @if ($size === 'md' && $driver->teamPunName)
         <span class="cast-plate__team">{{ $driver->teamPunName }}</span>
     @endif

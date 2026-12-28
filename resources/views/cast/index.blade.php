@@ -42,7 +42,7 @@
                                     <span class="cast-pick__link" tabindex="0">
                                 @endif
                                     <x-headshot :earner="$driver->earner" :size="$driver->isReserve ? 'lg' : 'xl'" number class="cast-pick__headshot" />
-                                    <x-nickname-label size="sm" class="cast-pick__name">{{ $driver->label() }}</x-nickname-label>
+                                    <x-nickname :name="$driver->label()" class="nickname-label nickname-label--sm cast-pick__name" />
                                     @if ($teamsOnPicks && $driver->teamPunName)
                                         <span class="cast-pick__team">{{ $driver->teamPunName }}</span>
                                     @endif

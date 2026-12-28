@@ -145,7 +145,7 @@ class CastPageTest extends TestCase
     {
         $response->assertOk();
         $this->assertMatchesRegularExpression(
-            '/data-cast-selected-body>\s*<figure[^>]*>.*?<figcaption class="cast-plate__name">'.$nickname.'</s',
+            '/data-cast-selected-body>\s*<figure[^>]*>.*?<figcaption data-nickname title="'.$nickname.'" class="cast-plate__name">'.$nickname.'</s',
             $response->getContent(),
         );
     }

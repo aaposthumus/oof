@@ -28,9 +28,9 @@
                     <span class="leaderboard-row__identity">
                         <span class="leaderboard-row__name-line">
                             @if ($driver->url())
-                                <a href="{{ $driver->url() }}" class="leaderboard-row__name">{{ $driver->label() }}</a>
+                                <x-nickname as="a" :name="$driver->label()" href="{{ $driver->url() }}" class="leaderboard-row__name" />
                             @else
-                                <span class="leaderboard-row__name">{{ $driver->label() }}</span>
+                                <x-nickname :name="$driver->label()" class="leaderboard-row__name" />
                             @endif
                             @if (! $driver->hidden() && $driver->number() !== null)
                                 <x-roundel :number="$driver->number()" size="xs" class="leaderboard-row__number" />

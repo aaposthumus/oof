@@ -42,7 +42,7 @@
 
             <div class="driver-hero__text">
                 <span class="race-eyebrow">Driver · {{ $afterRound ? 'after round '.$afterRound->round_number : $year.' · before round 1' }}</span>
-                <h1 class="driver-hero__title" style="--name-length: {{ mb_strlen($label) }}">{{ $label }}</h1>
+                <x-nickname as="h1" :name="$label" class="driver-hero__title" style="--name-length: {{ min(mb_strlen($label), 13) }}" />
                 @if ($cast->teamPunName)
                     <p class="driver-hero__team">{{ $cast->teamPunName }}</p>
                 @endif
@@ -92,7 +92,7 @@
         <section id="cabinet" class="driver-cabinet" aria-labelledby="driver-cabinet-title">
             <div class="driver-section-head">
                 <div class="race-section-head">
-                    <span class="race-eyebrow">{{ $year }} · {{ $label }}</span>
+                    <span class="race-eyebrow">{{ $year }} · <x-nickname :name="$label" /></span>
                     <h2 id="driver-cabinet-title" class="driver-heading">The trophy cabinet</h2>
                 </div>
                 @unless ($cabinet->isEmpty())
@@ -201,7 +201,7 @@
         @if ($around->isNotEmpty())
             <section class="driver-around" aria-labelledby="driver-around-title">
                 <div class="driver-section-head">
-                    <h2 id="driver-around-title" class="driver-heading">Around {{ $label }}</h2>
+                    <h2 id="driver-around-title" class="driver-heading">Around <x-nickname :name="$label" /></h2>
                     <a href="{{ route('cast') }}" class="race-link">All cast →</a>
                 </div>
 
@@ -224,7 +224,7 @@
                                     @endif
                                 </span>
                                 <span class="around-card__name">
-                                    <span class="around-card__tape">{{ $other->label() }}</span>
+                                    <x-nickname :name="$other->label()" class="around-card__tape" />
                                     @if ($other->number() !== null)
                                         <x-roundel :number="$other->number()" size="md" />
                                     @endif

@@ -129,9 +129,9 @@
                                     <li class="stamp-sheet__earning" data-champion-season="{{ $season['year'] }}">
                                         <x-headshot :earner="$winner->earner" size="sm" />
                                         @if ($winner->earner->url)
-                                            <a href="{{ $winner->earner->url }}" class="stamp-sheet__who">{{ $winner->earner->label }}</a>
+                                            <x-nickname as="a" :name="$winner->earner->label" href="{{ $winner->earner->url }}" class="stamp-sheet__who" />
                                         @else
-                                            <span class="stamp-sheet__who">{{ $winner->earner->label }}</span>
+                                            <x-nickname :name="$winner->earner->label" class="stamp-sheet__who" />
                                         @endif
                                         <x-team-label :name="$winner->earner->teamPunName" />
                                         <span class="stamp-sheet__when">{{ \App\Support\Races\SeasonAwardDetail::for($winner->award) }}</span>
@@ -152,9 +152,9 @@
                                     <div class="leaderboard-mover__who">
                                         <span class="leaderboard-mover__label">Best single season · {{ $best['year'] }}</span>
                                         @if ($driver->url())
-                                            <a href="{{ $driver->url() }}" class="nickname-label leaderboard-mover__name">{{ $driver->label() }}</a>
+                                            <x-nickname as="a" :name="$driver->label()" href="{{ $driver->url() }}" class="nickname-label leaderboard-mover__name" />
                                         @else
-                                            <span class="nickname-label leaderboard-mover__name">{{ $driver->label() }}</span>
+                                            <x-nickname :name="$driver->label()" class="nickname-label leaderboard-mover__name" />
                                         @endif
                                         <x-team-label :name="$driver->teamPunName" />
                                     </div>

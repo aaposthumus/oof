@@ -160,7 +160,7 @@
                                             @foreach ($tile->shownEarners() as $row)
                                                 <span class="stamp-tile__earner">
                                                     <x-headshot :earner="$row['earner']" size="md" :times="$row['times']" />
-                                                    <x-nickname-label size="sm">{{ $row['earner']->label }}</x-nickname-label>
+                                                    <x-nickname :name="$row['earner']->label" class="nickname-label nickname-label--sm" />
                                                 </span>
                                             @endforeach
                                             @if ($tile->hiddenEarnerCount() > 0)
@@ -197,9 +197,9 @@
                             <span class="leader-row__who">
                                 <span class="leader-row__name-line">
                                     @if ($row['earner']->url)
-                                        <a href="{{ $row['earner']->url }}" class="leader-row__name">{{ $row['earner']->label }}</a>
+                                        <x-nickname as="a" :name="$row['earner']->label" href="{{ $row['earner']->url }}" class="leader-row__name" />
                                     @else
-                                        <span class="leader-row__name">{{ $row['earner']->label }}</span>
+                                        <x-nickname :name="$row['earner']->label" class="leader-row__name" />
                                     @endif
                                     @if ($row['earner']->number !== null && $row['earner']->headshot->exists())
                                         <x-roundel :number="$row['earner']->number" size="xs" class="leader-row__number" />

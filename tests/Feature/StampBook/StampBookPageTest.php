@@ -172,7 +172,7 @@ class StampBookPageTest extends TestCase
 
         $response = $this->get('/stamp-book?driver=goldrush')->assertOk();
 
-        $response->assertSee('<span class="book-picker__current">GoldRush</span>', false);
+        $response->assertSee('<span data-nickname title="GoldRush" class="book-picker__current">GoldRush</span>', false);
         $response->assertSee('data-book-spot="own"', false);
         $response->assertSee('×2</span>', false);
         $response->assertSee('data-book-spot="others"', false);
@@ -223,7 +223,7 @@ class StampBookPageTest extends TestCase
             ->assertDontSee('Magnussen')
             ->assertDontSee('Kevin');
 
-        $this->get('/stamp-book/2024?driver=driver-'.$driver->id)->assertOk()->assertSee('<span class="book-picker__current">No. 20</span>', false);
+        $this->get('/stamp-book/2024?driver=driver-'.$driver->id)->assertOk()->assertSee('<span data-nickname title="No. 20" class="book-picker__current">No. 20</span>', false);
     }
 
     public function test_the_overlay_details_load_on_tap_and_are_not_in_the_book_page(): void

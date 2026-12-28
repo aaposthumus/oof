@@ -48,9 +48,9 @@
                         <x-roundel :number="$owner['rank']" size="sm" :gold="$owner['rank'] === 1" class="book-most__rank" />
                         <x-headshot :earner="$owner['earner']" size="sm" class="book-most__headshot" />
                         @if ($owner['earner']->url)
-                            <a href="{{ $owner['earner']->url }}" class="book-most__name">{{ $owner['earner']->label }}</a>
+                            <x-nickname as="a" :name="$owner['earner']->label" href="{{ $owner['earner']->url }}" class="book-most__name" />
                         @else
-                            <span class="book-most__name">{{ $owner['earner']->label }}</span>
+                            <x-nickname :name="$owner['earner']->label" class="book-most__name" />
                         @endif
                         <span class="book-most__times">×{{ $owner['times'] }}</span>
                     </li>
@@ -64,7 +64,7 @@
                 @foreach ($spot->earnings() as $earning)
                     <li class="book-earnings__row">
                         <x-headshot :earner="$earning['earner']" size="xs" class="book-earnings__headshot" />
-                        <span class="book-earnings__who">{{ $earning['earner']->label }}</span>
+                        <x-nickname :name="$earning['earner']->label" class="book-earnings__who" />
                         <span class="book-earnings__place">{{ $earning['place'] }}</span>
                         <span class="book-earnings__date">
                             <span class="book-earnings__date-long">{{ $earning['award']->occurred_on?->format('j F Y') }}</span>

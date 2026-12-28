@@ -38,13 +38,13 @@
                                 @if ($winner->earner->url)
                                     <a href="{{ $winner->earner->url }}" class="stamp-tile__earner">
                                         <x-headshot :earner="$winner->earner" size="sm" />
-                                        <span class="stamp-sheet__when">{{ $winner->earner->label }}</span>
+                                        <x-nickname :name="$winner->earner->label" class="stamp-sheet__when" />
                                         <x-team-label :name="$winner->earner->teamPunName" />
                                     </a>
                                 @else
                                     <span class="stamp-tile__earner">
                                         <x-headshot :earner="$winner->earner" size="sm" />
-                                        <span class="stamp-sheet__when">{{ $winner->earner->label }}</span>
+                                        <x-nickname :name="$winner->earner->label" class="stamp-sheet__when" />
                                         <x-team-label :name="$winner->earner->teamPunName" />
                                     </span>
                                 @endif
@@ -57,9 +57,9 @@
                     <li class="stamp-sheet__earning">
                         <x-headshot :earner="$winner->earner" size="sm" />
                         @if ($winner->earner->url)
-                            <a href="{{ $winner->earner->url }}" class="stamp-sheet__who">{{ $winner->earner->label }}</a>
+                            <x-nickname as="a" :name="$winner->earner->label" href="{{ $winner->earner->url }}" class="stamp-sheet__who" />
                         @else
-                            <span class="stamp-sheet__who">{{ $winner->earner->label }}</span>
+                            <x-nickname :name="$winner->earner->label" class="stamp-sheet__who" />
                         @endif
                         <x-team-label :name="$winner->earner->teamPunName" />
                         @if ($winner->detail !== '')

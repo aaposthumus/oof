@@ -28,9 +28,9 @@
         <div class="sotw-card__earner">
             <x-headshot :earner="$pick['earner']" size="lg" number />
             @if ($pick['earner']->url)
-                <a href="{{ $pick['earner']->url }}" class="sotw-card__earner-link"><x-nickname-label size="lg">{{ $pick['earner']->label }}</x-nickname-label></a>
+                <a href="{{ $pick['earner']->url }}" class="sotw-card__earner-link"><x-nickname :name="$pick['earner']->label" class="nickname-label nickname-label--lg" /></a>
             @else
-                <x-nickname-label size="lg">{{ $pick['earner']->label }}</x-nickname-label>
+                <x-nickname :name="$pick['earner']->label" class="nickname-label nickname-label--lg" />
             @endif
         </div>
     </div>

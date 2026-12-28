@@ -92,7 +92,7 @@ class AroundDriverTest extends TestCase
 
         $this->get('/cast/a2')
             ->assertOk()
-            ->assertSee('Around A2')
+            ->assertSeeText('Around A2')
             ->assertSee('Teammate · P1')
             ->assertSee('P2 · Right ahead')
             ->assertSee('P4 · Right behind');

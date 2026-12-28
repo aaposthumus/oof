@@ -8,6 +8,7 @@ import './contact-popup';
 import './stamp-overlay';
 import './cast-select';
 import './stamp-book';
+import './nickname-fit';
 
 /**
  * The cookie banner, and with it everything analytics, only loads on pages

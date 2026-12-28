@@ -45,13 +45,11 @@
 
                     <div class="driver-hero__text">
                         <span class="race-eyebrow">OOFscore Champion · {{ $year }}</span>
-                        <h2 class="driver-hero__title" style="--name-length: {{ mb_strlen($driver->label()) }}">
-                            @if ($driver->url())
-                                <a href="{{ $driver->url() }}">{{ $driver->label() }}</a>
-                            @else
-                                {{ $driver->label() }}
-                            @endif
-                        </h2>
+                        @if ($driver->url())
+                            <h2 class="driver-hero__title" style="--name-length: {{ min(mb_strlen($driver->label()), 13) }}"><x-nickname as="a" :name="$driver->label()" href="{{ $driver->url() }}" /></h2>
+                        @else
+                            <x-nickname as="h2" :name="$driver->label()" class="driver-hero__title" style="--name-length: {{ min(mb_strlen($driver->label()), 13) }}" />
+                        @endif
                         @if ($driver->teamPunName)
                             <p class="driver-hero__team">{{ $driver->teamPunName }}</p>
                         @endif

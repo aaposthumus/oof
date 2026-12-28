@@ -32,9 +32,9 @@
                         <li class="stamp-sheet__earning">
                             <x-headshot :earner="$earning->earner" size="sm" />
                             @if ($earning->earner->url)
-                                <a href="{{ $earning->earner->url }}" class="stamp-sheet__who">{{ $earning->earner->label }}</a>
+                                <x-nickname as="a" :name="$earning->earner->label" href="{{ $earning->earner->url }}" class="stamp-sheet__who" />
                             @else
-                                <span class="stamp-sheet__who">{{ $earning->earner->label }}</span>
+                                <x-nickname :name="$earning->earner->label" class="stamp-sheet__who" />
                             @endif
                             <span class="stamp-sheet__when">{{ $earning->sessionLabel }}{{ $earning->where ? ' · '.$earning->where : '' }}</span>
                         </li>

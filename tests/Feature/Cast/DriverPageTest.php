@@ -112,7 +112,7 @@ class DriverPageTest extends TestCase
 
         $this->assertSame(1, substr_count($wide, 'cabinet-stand__new'));
         $this->assertMatchesRegularExpression('/cabinet-stand__new">new<\/span>\s*<\/span>\s*<span class="cabinet-stand__foot"[^>]*><\/span>\s*<span class="cabinet-stand__label">Hot Off The Press/', $wide);
-        $this->assertStringContainsString('Earned by Outlawson · 2×', $content);
+        $this->assertStringContainsString('Earned by Outlawson · 2×', strip_tags($content));
         $this->assertStringContainsString('Melbourne · Qualifying · 6 March', $content);
         $this->assertStringContainsString('Melbourne · Race · 7 March', $content);
     }
@@ -123,7 +123,7 @@ class DriverPageTest extends TestCase
 
         $this->get('/cast/outlawson')
             ->assertOk()
-            ->assertSee('Earned by Outlawson · 2×', false)
+            ->assertSeeText('Earned by Outlawson · 2×')
             ->assertSeeInOrder(['2027 · Usual Suspect ×5', '2027 · Fine Dining ×3'], false)
             ->assertSee('Collected a stamp more often than any other driver in the season. Awarded once for every stamp he tops.', false)
             ->assertSee('stamp-badge--shelf-oofies">Oofie<', false)

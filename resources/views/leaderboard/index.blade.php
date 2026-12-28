@@ -68,9 +68,9 @@
                                 <x-headshot :earner="$driver->earner" size="xl" class="leaderboard-mover__headshot" />
                                 <div class="leaderboard-mover__who">
                                     @if ($driver->url())
-                                        <a href="{{ $driver->url() }}" class="nickname-label leaderboard-mover__name">{{ $driver->label() }}</a>
+                                        <x-nickname as="a" :name="$driver->label()" href="{{ $driver->url() }}" class="nickname-label leaderboard-mover__name" />
                                     @else
-                                        <span class="nickname-label leaderboard-mover__name">{{ $driver->label() }}</span>
+                                        <x-nickname :name="$driver->label()" class="nickname-label leaderboard-mover__name" />
                                     @endif
                                     <span class="leaderboard-mover__label">{{ $mover['label'] }}</span>
                                 </div>

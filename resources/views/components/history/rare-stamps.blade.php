@@ -27,7 +27,7 @@
                                 @foreach ($rare->holders as $holder)
                                     <a href="{{ $holder['url'] }}" class="stamp-tile__earner" data-rare-holder="{{ $holder['year'] }}">
                                         <x-headshot :earner="$holder['earner']" size="md" :times="$holder['times']" />
-                                        <x-nickname-label size="sm">{{ $holder['earner']->label }}</x-nickname-label>
+                                        <x-nickname :name="$holder['earner']->label" class="nickname-label nickname-label--sm" />
                                         <x-team-label :name="$holder['earner']->teamPunName" />
                                         <span class="stamp-sheet__when">{{ $holder['year'] }}</span>
                                     </a>

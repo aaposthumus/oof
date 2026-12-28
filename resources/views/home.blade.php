@@ -111,7 +111,7 @@
                                             @if ($tile->count() > 1)
                                                 <span class="home-stamp__count">×{{ $tile->count() }}</span>
                                             @endif
-                                            <x-nickname-label size="sm" class="home-stamp__earner">{{ $earners->first()['earner']->label }}{{ $earners->count() > 1 ? ' +'.($earners->count() - 1) : '' }}</x-nickname-label>
+                                            <x-nickname :name="$earners->first()['earner']->label" :suffix="$earners->count() > 1 ? ' +'.($earners->count() - 1) : ''" class="nickname-label nickname-label--sm home-stamp__earner" />
                                         </span>
                                         @if ($tile->locked)
                                             <span class="home-stamp__name home-stamp__name--locked">Locked</span>

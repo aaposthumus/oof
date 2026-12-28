@@ -107,7 +107,7 @@ class HallOfFameAndShamePageTest extends TestCase
         $this->assertMatchesRegularExpression('/leaderboard-row__score is-sorted">2</', $rows[$collector->id]);
         $this->assertStringContainsString('2<span class="leaderboard-row__unit"> seasons', $rows[$collector->id]);
         $this->assertMatchesRegularExpression('/leaderboard-row__score is-sorted">1</', $rows[$homebody->id]);
-        $this->assertStringNotContainsString('leaderboard-row__name">Bull Run', $shame);
+        $this->assertStringNotContainsString('class="leaderboard-row__name">Bull Run', $shame);
     }
 
     public function test_a_ranking_keeps_the_top_ten_and_everyone_tied_on_the_last_place(): void

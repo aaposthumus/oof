@@ -5255,7 +5255,6 @@
     }
 
     .cast-pick__name {
-        max-width: none;
         padding: 2px 5px;
         font-size: 11px;
         white-space: nowrap;
@@ -5570,7 +5569,7 @@
         }
 
         .cast-pick__name {
-            max-width: calc(100% - 6px);
+            max-width: calc(100% + 6px);
             padding: 2px 9px;
             font-size: 14px;
         }
@@ -9715,21 +9714,68 @@
 }
 
 /*
- * Driver nicknames stay on one line everywhere: the layout gives them room,
- * or the type scales down with the space there is. Comes last, to win over
- * each display's own sizes.
+ * Driver nicknames ([data-nickname], the x-nickname component) stay on one
+ * line in the space their layout gives them, whatever their length:
+ * nickname-fit.js scales a long one down, and the ellipsis is the fallback.
+ * Comes last, to win over each display's own sizes.
  */
 @layer components {
-    .nickname-label,
-    .cast-plate__name,
-    .around-card__tape,
-    .leaderboard-podium__name,
-    .leader-row__name,
-    .leaderboard-row__name,
-    .book-most__name,
-    .driver-hero__title {
+    /* Both axes: clipping one alone still counts the hidden text as scrollable. The margin keeps descenders whole. */
+    [data-nickname] {
+        overflow: clip;
+        overflow-clip-margin: 3px;
         white-space: nowrap;
         overflow-wrap: normal;
+        text-overflow: ellipsis;
+    }
+
+    :where([data-nickname]) {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    :where(span, a)[data-nickname] {
+        display: inline-block;
+    }
+
+    /* Character names are not drivers' nicknames, but don't break either. */
+    .nickname-label {
+        white-space: nowrap;
+    }
+
+    /* A name never widens what holds it. */
+    .book-filter,
+    .leaderboard-podium__card,
+    .cast-pick__link,
+    .leaderboard-mover__who,
+    .driver-hero__text,
+    .stamp-tile__earner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* The card's text column is as wide as the card allows, not as the name. */
+    .sotw-card__text {
+        grid-template-columns: minmax(0, 1fr);
+        justify-self: stretch;
+        min-width: 0;
+    }
+
+    :where(.sotw-card, .around-cards, .around-card__link, .race-sessions, .race-session, .race-section-head, .stamp-sheet__earnings, .driver-section-head, .driver-around) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .around-cards > *,
+    .driver-heading,
+    .driver-section-head > *,
+    .book-filter__controls,
+    .book-legend__item,
+    .book-legend__item > span,
+    .book-picker,
+    .cast-pick,
+    .sotw-card__earner-link,
+    .book-picker__button {
+        min-width: 0;
+        max-width: 100%;
     }
 
     .leaderboard-podium__card,
@@ -9744,7 +9790,7 @@
         font-size: min(16px, 12cqi);
     }
 
-    /* Only a long name shrinks: Titan One runs up to 0.7em a letter. */
+    /* Sized for up to 13 letters; a longer name is fitted like any other. */
     .driver-hero__title {
         font-size: min(44px, calc(100cqi / (var(--name-length, 13) * 0.71)));
     }
@@ -9756,6 +9802,8 @@
     /* The sotw earner's tape drops under the headshot when there is no room beside it. */
     .sotw-card__earner {
         flex-wrap: wrap;
+        min-width: 0;
+        max-width: 100%;
     }
 
     @media (width < 48rem) {
@@ -9782,6 +9830,19 @@
     }
 
     @media (width >= 80rem) {
+        .driver-hero__title {
+            font-size: min(72px, calc(100cqi / (var(--name-length, 13) * 0.71)));
+        }
+
+        /* Inside the podium card's side margins. */
+        .leaderboard-podium__name {
+            max-width: calc(100% - 32px);
+        }
+
+        .book-picker__current {
+            max-width: 12em;
+        }
+
         .leaderboard-mover__name {
             padding-inline: 14px;
             font-size: min(22px, 12cqi);
@@ -9790,10 +9851,6 @@
         /* The plate gives up some width before the name has to shrink far. */
         .driver-hero {
             grid-template-columns: minmax(0, 600px) minmax(460px, 1fr);
-        }
-
-        .driver-hero__title {
-            font-size: min(72px, calc(100cqi / (var(--name-length, 13) * 0.71)));
         }
     }
 

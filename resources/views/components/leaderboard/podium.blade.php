@@ -25,9 +25,9 @@
                             @endif
                         </span>
                         @if ($driver->url())
-                            <a href="{{ $driver->url() }}" class="leaderboard-podium__name">{{ $driver->label() }}</a>
+                            <x-nickname as="a" :name="$driver->label()" href="{{ $driver->url() }}" class="leaderboard-podium__name" />
                         @else
-                            <span class="leaderboard-podium__name">{{ $driver->label() }}</span>
+                            <x-nickname :name="$driver->label()" class="leaderboard-podium__name" />
                         @endif
                         <span class="leaderboard-podium__meta">
                             <span class="leaderboard-podium__number-move">

@@ -85,8 +85,8 @@ class NoRealTeamNamesTest extends TestCase
     {
         $response = $this->get(RaceCalendar::roundUrl($this->round))->assertOk();
 
-        $response->assertSee('<span class="stamp-sheet__who">Forza Fever</span>', false);
-        $response->assertSee('<span class="stamp-sheet__who">Brakeman &amp; Pebble</span>', false);
+        $response->assertSee('<span data-nickname title="Forza Fever" class="stamp-sheet__who">Forza Fever</span>', false);
+        $response->assertSee('<span data-nickname title="Brakeman &amp; Pebble" class="stamp-sheet__who">Brakeman &amp; Pebble</span>', false);
         $response->assertSee('Forza Fever</span>', false);
     }
 
