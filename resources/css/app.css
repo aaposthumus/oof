@@ -9862,20 +9862,29 @@
         }
     }
 
-    /* Side by side only where two full-size cards fit; otherwise one under the other. */
-    @media (width >= 80rem) {
+    /*
+     * Side by side from 64rem. Where two full-size cards don't fit, the spacing
+     * tightens and the figure alone scales: what the card has left after the
+     * avatar (96px), the gaps (20px) and the longest nickname (180px), for a
+     * figure up to 5.65em wide ("▲12 places").
+     */
+    @media (width >= 64rem) {
         .leaderboard-movers {
-            grid-template-columns: repeat(auto-fill, minmax(min(100%, 580px), 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .leaderboard-movers .leaderboard-mover__card {
-            gap: 12px;
-            padding-inline: 16px;
+            gap: 10px;
+            padding-inline: 12px;
         }
 
         .leaderboard-movers .leaderboard-mover__name {
-            padding-inline: 10px;
-            font-size: min(22px, calc((100cqi - 20px) / 7.2));
+            padding-inline: 8px;
+            font-size: min(22px, calc((100cqi - 16px) / 7.2));
+        }
+
+        .leaderboard-movers .leaderboard-mover__places {
+            font-size: min(44px, calc((100cqi - 290px) / 5.65));
         }
     }
 }
