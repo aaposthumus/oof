@@ -9796,4 +9796,42 @@
             font-size: min(72px, calc(100cqi / (var(--name-length, 13) * 0.71)));
         }
     }
+
+    /* Climber and faller: nickname and figure each on one line; on a narrow card the figure scales down. */
+    .leaderboard-movers .leaderboard-mover__card {
+        container-type: inline-size;
+    }
+
+    .leaderboard-movers .leaderboard-mover__places {
+        font-size: min(24px, 7cqi);
+        white-space: nowrap;
+    }
+
+    @media (width < 23rem) {
+        .leaderboard-movers .leaderboard-mover__card {
+            grid-template-columns: 48px minmax(0, 1fr) auto;
+            gap: 8px;
+            padding-inline: 10px;
+        }
+
+        .leaderboard-movers .leaderboard-mover__headshot {
+            --headshot-size: 48px;
+        }
+    }
+
+    @media (width >= 80rem) {
+        .leaderboard-movers .leaderboard-mover__card {
+            grid-template-columns: 72px minmax(0, 1fr) auto;
+            gap: 16px;
+            padding-inline: 20px;
+        }
+
+        .leaderboard-movers .leaderboard-mover__headshot {
+            --headshot-size: 72px;
+        }
+
+        .leaderboard-movers .leaderboard-mover__places {
+            font-size: min(44px, 7.6cqi);
+        }
+    }
 }

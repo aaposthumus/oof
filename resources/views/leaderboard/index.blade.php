@@ -75,7 +75,7 @@
                                     <span class="leaderboard-mover__label">{{ $mover['label'] }}</span>
                                 </div>
                                 <span class="leaderboard-mover__places">
-                                    <span aria-hidden="true">{{ $mover['modifier'] === 'up' ? '▲' : '▼' }}</span>{{ $places }} <span class="leaderboard-mover__unit">{{ Str::plural('place', $places) }}</span><span class="sr-only"> {{ $mover['modifier'] === 'up' ? 'gained' : 'lost' }}</span>
+                                    <span aria-hidden="true">{{ $mover['modifier'] === 'up' ? '▲' : '▼' }}</span>{{ $places }} {{ Str::plural('place', $places) }}<span class="sr-only"> {{ $mover['modifier'] === 'up' ? 'gained' : 'lost' }}</span>
                                 </span>
                             </div>
                         </div>
